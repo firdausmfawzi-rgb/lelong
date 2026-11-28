@@ -2674,7 +2674,8 @@ const favWord=on=>tx(on?'saved':'save').replace(/^[^A-Za-z]+/,'');
 const SHRI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/><path d="M8.64 10.57l6.72-3.64M8.64 13.43l6.72 3.64"/></svg>';   // owner 24/11/2026: the share icon he asked for, three rings joined by two lines
 function priceLite(r,ex,bt){const p=num(r[7]),mv=ex||suspect(r)||locked(r[8])?0:num(r[8]),s=p&&mv>p?Math.round((1-p/mv)*100):0;   // the same figures as valueBox(): the % below market value and the market value, only where they are open
  return '<div class="pricebox lt-price"><span class="pl">'+tx(stOf(r)==='unsold'?'auction_price_last':'auction_price')+'</span><div class="price">'+dash(r[7])+'</div>'
-  +(s?'<div class="lt-bmv"><b>'+tx('pv_below',{p:s})+'</b><span>'+tx('market_value')+' '+winRm(mv)+'</span></div>':bt?'<div class="lt-bmv"><b>'+esc(bt)+'</b></div>':'')+'</div>'}
+  +(s?'<div class="lt-bmv"><b>'+tx('pv_below',{p:s})+'</b><span>'+tx('market_value')+' '+winRm(mv)+'</span></div>':mv?'<div class="lt-bmv"><span>'+tx('market_value')+'</span><span>'+winRm(mv)+'</span></div>'   // owner 29/11/2026: a 1st auction's market value is its reserve price (bmvfix.py), so nothing is below it: the card still shows the market value
+   :bt?'<div class="lt-bmv"><b>'+esc(bt)+'</b></div>':'')+'</div>'}
 function cardLite(r,i,st,end,ex){QLOCK=true;try{
  const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
  const cal=!ex&&dt(r[12])>=T0?calUrl(r):'';   // owner 24/11/2026: 'Add to calendar' is on the front of the card too
