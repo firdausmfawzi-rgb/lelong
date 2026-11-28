@@ -3196,10 +3196,11 @@ function priceLite(r,ex,bt){const p=num(r[7]),mv=ex||suspect(r)||locked(r[8])?0:
   +(s?'<div class="lt-bmv"><b>'+tx('pv_below',{p:s})+'</b><span>'+tx('market_value')+' '+winRm(mv)+'</span></div>':mv?'<div class="lt-bmv"><span>'+tx('market_value')+'</span><span>'+winRm(mv)+'</span></div>'   // Jay 29/11/2026: a 1st auction's market value is its reserve price (bmvfix.py), so nothing is below it: the card still shows the market value
    :bt?'<div class="lt-bmv"><b>'+esc(bt)+'</b></div>':'')+'</div>'}
 // Jay 29/11/2026: the client card shows the sizes: Built-up for highrise (condo / apartment / SOHO, flat); Built-up and Land size for landed
-// (terrace, bungalow / semi-D, factory / warehouse). A size not on record shows '-'. Shoplot / offices, land and the rest: no size row (not asked).
-function sizeRows(r){const hi=isHigh(r),ld=r[21]===CATS[1]||r[21]===CATS[2]||r[21]===CATS[3];if(!hi&&!ld)return '';
+// (terrace, bungalow / semi-D, factory / warehouse). A size not on record shows '-'. Later the same day (Jay: "tambah sekali baris saiz untuk
+// Shoplot / Offices, Land, Others dan Resort / Hotel"): every other category shows both too, except Land, which has no building: Land size only.
+function sizeRows(r){const hi=isHigh(r),land=r[21]===CATS[6];
  const row=(k,v)=>'<div class="cyl"><span>'+tx(k)+':</span><b>'+(locked(v)?XX:ok(v)?esc(v):'-')+'</b></div>';
- return row('built_up',r[11])+(ld?row('land',r[10]):'')}
+ return (land?'':row('built_up',r[11]))+(hi?'':row('land',r[10]))}
 function cardLite(r,i,st,end,ex){QLOCK=true;try{
  const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
  const up=!ex&&dt(r[12])>=T0,cal=up?calUrl(r):'';   // Jay 24/11/2026: 'Add to calendar' is on the front of the card too
