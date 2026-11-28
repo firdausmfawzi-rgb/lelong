@@ -2676,6 +2676,11 @@ function priceLite(r,ex,bt){const p=num(r[7]),mv=ex||suspect(r)||locked(r[8])?0:
  return '<div class="pricebox lt-price"><span class="pl">'+tx(stOf(r)==='unsold'?'auction_price_last':'auction_price')+'</span><div class="price">'+dash(r[7])+'</div>'
   +(s?'<div class="lt-bmv"><b>'+tx('pv_below',{p:s})+'</b><span>'+tx('market_value')+' '+winRm(mv)+'</span></div>':mv?'<div class="lt-bmv"><span>'+tx('market_value')+'</span><span>'+winRm(mv)+'</span></div>'   // owner 29/11/2026: a 1st auction's market value is its reserve price (bmvfix.py), so nothing is below it: the card still shows the market value
    :bt?'<div class="lt-bmv"><b>'+esc(bt)+'</b></div>':'')+'</div>'}
+// owner 29/11/2026: the client card shows the sizes: Built-up for highrise (condo / apartment / SOHO, flat); Land size only for Land (no building);
+// Built-up and Land size for every other category. A size not on record shows '-'.
+function sizeRows(r){const hi=isHigh(r),land=r[21]===CATS[6];
+ const row=(k,v)=>'<div class="cyl"><span>'+tx(k)+':</span><b>'+(locked(v)?XX:ok(v)?esc(v):'-')+'</b></div>';
+ return (land?'':row('built_up',r[11]))+(hi?'':row('land',r[10]))}
 function cardLite(r,i,st,end,ex){QLOCK=true;try{
  const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
  const cal=!ex&&dt(r[12])>=T0?calUrl(r):'';   // owner 24/11/2026: 'Add to calendar' is on the front of the card too
@@ -2686,7 +2691,7 @@ function cardLite(r,i,st,end,ex){QLOCK=true;try{
  return '<article class="card v2 lite'+(ex?' expired':'')+(sharedId?' hl':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'">'
  +(hz?'<div class="lt-ph">'+hz+sb+hb+'</div>':'')+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
  +kindLine(r,cn)+'<div class="head"><div class="addr">'+hlAddr(r[1])+'</div>'+(hz?'':sb+hb)+'</div>'
- +priceLite(r,ex,bt)+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+whenRows(r,ex,cn,'')
+ +priceLite(r,ex,bt)+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+whenRows(r,ex,cn,'')+sizeRows(r)
  +(TRIAL?'<p class="lt-lock">'+LOCKI+'<span>'+tx('lt_lock')+'</span></p>':'')
  +'<div class="acts lt-acts'+(cal?' three':'')+'"><button type="button" class="detbtn" data-id="'+esc(r[20])+'">'+tx('detail_lite')+'\u00a0\u203A</button><a class="wa-unit sm" href="'+esc(waUnit(r,st))+'" target="_blank" rel="noopener">'+tx('wa_short')+'</a>'
  +(cal?'<a class="calbtn ic" href="'+esc(cal)+'" target="_blank" rel="noopener" aria-label="'+esc(tx('cal_add'))+'" title="'+esc(tx('cal_add'))+'">'+CALI+'<span>'+tx('cal_lite')+'</span></a>':'')+'</div></article>'}finally{QLOCK=false}}
