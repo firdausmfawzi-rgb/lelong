@@ -528,6 +528,13 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 .sh-foot{display:flex;gap:10px;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .sh-foot .btn{flex:1;min-height:50px}
 .fld{display:flex;flex-direction:column;gap:6px}
+.agdd{border:1.5px solid var(--accent);border-radius:14px;background:var(--card,transparent);animation:agGlow 2.2s ease-in-out infinite}
+.agdd>summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;cursor:pointer;list-style:none;font-size:.95rem;font-weight:700}
+.agdd>summary::-webkit-details-marker{display:none}.agdd>summary::after{content:"▾";margin-left:auto}.agdd[open]>summary::after{content:"▴"}
+.agdd-n{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--accent-fg)}
+.agdd-b{display:flex;flex-direction:column;gap:6px;padding:0 14px 14px}.agdd-l{margin-top:8px;font-size:.9rem;font-weight:700;color:var(--muted)}
+@keyframes agGlow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent),0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent),0 0 18px color-mix(in srgb,var(--accent) 60%,transparent)}}
+@media (prefers-reduced-motion:reduce){.agdd{animation:none;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent)}}
 .fld>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.95rem;font-weight:700;color:var(--muted)}
 .cy-hint{font-size:.88rem;color:var(--muted);margin-top:-4px}
 .cy-note{background:var(--red-bg);color:var(--red);border:1px solid var(--red);border-radius:10px;padding:9px 11px;font-size:.95rem;line-height:1.4;margin-top:-6px}
@@ -1348,7 +1355,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <small id="dadFilterNote" role="status"></small><button id="dadRetry" type="button" class="btn" data-i18n="dad_retry" hidden>Retry</button>
 <button id="dadLedger" type="button" class="btn" data-i18n="dad_ledger">Ad expiry dates</button>
 </div>
-<div class="fld" id="agFld" hidden><span data-i18n="f_ag">For Agent Use</span><div class="seg"><button type="button" id="agToggle" aria-pressed="false" data-i18n="ag_tg">Listings and photos from the agents' Telegram channels only</button></div><div class="seg" id="agWmSeg" role="group" style="margin-top:8px"><button type="button" data-v="" data-i18n="all">All</button><button type="button" data-v="1" data-i18n="ag_wm1">With Watermark</button><button type="button" data-v="0" data-i18n="ag_wm0">No Watermark</button></div></div>
+<div class="fld" id="agFld" hidden><details class="agdd" id="agDd"><summary><span data-i18n="f_ag">For Agent Use</span><span class="agdd-n" id="agDdN" hidden></span></summary><div class="agdd-b"><div class="seg"><button type="button" id="agToggle" aria-pressed="false" data-i18n="ag_tg">Listings and photos from the agents' Telegram channels only</button></div><div class="seg" id="agWmSeg" role="group" style="margin-top:8px"><button type="button" data-v="" data-i18n="all">All</button><button type="button" data-v="1" data-i18n="ag_wm1">With Watermark</button><button type="button" data-v="0" data-i18n="ag_wm0">No Watermark</button></div><label class="agdd-l" for="agDate" data-i18n="ag_date">Listing import date</label><select id="agDate"></select></div></details></div>
 </div>
 <div class="sh-foot"><button class="btn rs" type="button" data-i18n="reset_all">Reset all</button><button class="btn primary" id="apply" type="button">Show</button></div>
 </div>
@@ -1480,7 +1487,7 @@ h_bmv_t:'Market value and discount',
 h_bmv:'<p><b>Market value</b> is the value of the property estimated by a valuer for the bank.</p><p><b>Below market value</b> shows how much cheaper the auction price is. Example: "30% below market value" means a property worth RM 100,000 starts at RM 70,000.</p><p>If a market value looks wrong, it is shown as N/A.</p>',
 h_tenure_t:'Freehold and leasehold',
 h_tenure:'<p><b>Freehold</b> - you own it with no time limit.</p><p><b>Leasehold</b> - you own it for a fixed period, for example 99 years. When a date is shown, it is when the lease ends. Fewer years left usually means a lower value.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_ag:'For Agent Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_wm1:'With Watermark',ag_wm0:'No Watermark',
+f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_ag:'For Agent Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
 rail_card_walk:'{metres} m walk to {station}',
 dad_all_owners:"All admins",
 dad_heading:"Admin Done Ads",
@@ -1576,7 +1583,7 @@ h_bmv_t:'Nilai pasaran dan diskaun',
 h_bmv:'<p><b>Nilai pasaran</b> ialah nilai hartanah yang dianggarkan oleh penilai untuk bank.</p><p><b>Bawah nilai pasaran</b> menunjukkan berapa lebih murah harga lelong. Contoh: "30% bawah nilai pasaran" bermaksud hartanah bernilai RM 100,000 bermula pada RM 70,000.</p><p>Jika nilai pasaran nampak salah, ia ditunjukkan sebagai N/A.</p>',
 h_tenure_t:'Freehold dan leasehold',
 h_tenure:'<p><b>Freehold (pegangan bebas)</b> - milik anda tanpa had masa.</p><p><b>Leasehold (pajakan)</b> - milik anda untuk tempoh tertentu, contohnya 99 tahun. Jika ada tarikh, itu tarikh pajakan tamat. Baki tahun yang sedikit biasanya bermaksud nilai lebih rendah.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_ag:'Untuk Kegunaan Ejen',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',
+f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_ag:'Untuk Kegunaan Ejen',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
 rail_card_walk:'{metres} m jalan kaki ke {station}',
 dad_all_owners:"Semua admin",
 dad_heading:"Admin Done Ads",
@@ -1712,7 +1719,7 @@ const GENT={'Apartment / Condo / SOHO':1,'Terrace / Link / Townhouse':1,'Semi-De
 fill($('jenis'),uniq(28),tx('all_type',{n:DATA.length}));
 const selT=new Set();   // Auction Date: any number of dates can be ticked at once
 const selY=new Set();   // Completion Year (only offered under Condominium / Apartment / SOHO): any number of years
-let bmv=0,laca='',railOnly=false,agOnly=false,agWm='',status='available';   // 'available' = Active + Unsold (shown as "No bidder"): what a client's search shows by default
+let bmv=0,laca='',railOnly=false,agOnly=false,agWm='',agDay='',status='available';   // 'available' = Active + Unsold (shown as "No bidder"): what a client's search shows by default
 let sharedId=(location.hash||'').slice(1)||null;   // a shared link's unit: its share id (sid), or the real id in links made before 30/10/2026
 if(sharedId){const m=DATA.find(r=>r[20]===sharedId||r[SID]===sharedId)||DATA.find(r=>(r[WAS]||[]).includes(sharedId));sharedId=m?m[20]:null}
 const track=gtrack;
@@ -2581,10 +2588,24 @@ function railWalkNote(r){
 // (agent/photos2.json, PH2). The owner's agent view on the main site only: PH2 is filled nowhere else, so the field stays hidden.
 // later the same day ("Letak filter tambahan : All | With Watermark | No Watermark"): agWm '1' = the photo set carries another agent's
 // watermark, '0' = checked and clean, '' = all. A set not checked yet is in All only. Either choice narrows to the group's units.
-function agSelected(){return !!(PH2&&PH2.size)&&(agOnly||agWm!=='')}
-function agOk(r){if(!agSelected())return true;const o=PH2.get(r[SID]);return !!o&&(agWm===''||String(o[2])===agWm)}
-function agUI(){const on=!!(PH2&&PH2.size);if(!on){agOnly=false;agWm=''}$('agFld').hidden=!on;$('agToggle').setAttribute('aria-pressed',String(on&&agOnly));
- [...$('agWmSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===agWm)))}
+// 30/11/2026 ("tambah 1 lagi filter ... listing import date dan nyatakan berapa listing setiap tarikh. Kemudian buat bahagian ni dropdown
+// ... dan glowingkan"): agDay = the Malaysia day the set's Telegram post was posted ('-' = none on record), each with its number of
+// listings under the watermark choice; the whole block is a closed dropdown that glows.
+function agSelected(){return !!(PH2&&PH2.size)&&(agOnly||agWm!==''||agDay!=='')}
+function agDayOf(o){return /^\d{4}-\d\d-\d\d$/.test(o[3]||'')?o[3]:'-'}
+function agOk(r){if(!agSelected())return true;const o=PH2.get(r[SID]);return !!o&&(agWm===''||String(o[2])===agWm)&&(agDay===''||agDayOf(o)===agDay)}
+let AGSIG='';
+function agDates(){const n=new Map();let all=0;for(const r of DATA){const o=PH2.get(r[SID]);if(!o||(agWm!==''&&String(o[2])!==agWm))continue;all++;const d=agDayOf(o);n.set(d,(n.get(d)||0)+1)}
+ if(agDay&&!n.has(agDay))n.set(agDay,0);
+ const sig=LANG+'|'+agWm+'|'+agDay+'|'+all+'|'+[...n].join(';');if(sig===AGSIG)return;AGSIG=sig;
+ const fmt=d=>{const t=new Date(d+'T00:00:00');return t.toLocaleDateString(LANG==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'short',year:'numeric'})};
+ const days=[...n.keys()].filter(d=>d!=='-').sort().reverse(),sel=$('agDate');
+ sel.innerHTML='<option value="">'+esc(tx('ag_date_all',{n:all}))+'</option>'+days.map(d=>'<option value="'+d+'">'+esc(fmt(d)+' ('+n.get(d)+')')+'</option>').join('')+(n.has('-')?'<option value="-">'+esc(tx('ag_date_none',{n:n.get('-')}))+'</option>':'');
+ sel.value=agDay}
+function agUI(){const on=!!(PH2&&PH2.size);if(!on){agOnly=false;agWm='';agDay=''}$('agFld').hidden=!on;$('agToggle').setAttribute('aria-pressed',String(on&&agOnly));
+ [...$('agWmSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===agWm)));
+ const k=$('agDdN');k.hidden=!agSelected();k.textContent=agSelected()?tx('ag_on'):'';
+ if(on)agDates()}
 function railSelected(){return railFilterOn()&&railOnly}
 function railUI(){const on=railFilterOn();if(!on)railOnly=false;$('railFld').hidden=!on;$('railToggle').setAttribute('aria-pressed',String(railSelected()))}
 function paint(){
@@ -3422,7 +3443,7 @@ function fchipsUI(){const el=$('fchips'),c=[];
   if($('dadOwner').value)add('dadOwner',$('dadOwner').value);
   if($('dadState').value)add('dadState',tx('dad_'+$('dadState').value));
   if(railSelected())add('rail',tx('f_rail')+' · '+tx('rail_walk'));
-  if(agSelected())add('ag',tx('f_ag')+(agWm?' · '+tx('ag_wm'+agWm):''));
+  if(agSelected())add('ag',tx('f_ag')+(agWm?' · '+tx('ag_wm'+agWm):'')+(agDay?' · '+(agDay==='-'?tx('ag_date'):agDay.split('-').reverse().join('/')):''));
   if(c.length>1)c.push('<button type="button" class="fchip all" data-f="all">'+esc(tx('chip_all'))+'</button>')}
  el.innerHTML=c.join('');el.hidden=!c.length}
 // Compare (My list): the first four saved units side by side; ★ marks the best value of a row
@@ -3552,7 +3573,7 @@ function render(){facetOpts();
  saveLast();
 }
 function clearShared(){if(!sharedId)return;sharedId=null;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
-function reset(quiet){clearShared();favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;agOnly=false;agWm='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
+function reset(quiet){clearShared();favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;agOnly=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
 
 $('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render()};
 $('dadRetry').onclick=dadRefresh;
@@ -3588,6 +3609,7 @@ $('list').addEventListener('change',async e=>{
  finally{dadSaving.delete(key);dadSync()}
 });
 
+$('agDate').onchange=()=>{if(!(PH2&&PH2.size))return;clearShared();favMode=false;agDay=$('agDate').value;paint();render();track('filter_agent_day',{on:!!agDay})};
 $('agWmSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!(PH2&&PH2.size))return;clearShared();favMode=false;agWm=b.dataset.v;paint();render();track('filter_agent_wm',{v:agWm||'all'})};
 $('agToggle').onclick=()=>{if(!(PH2&&PH2.size))return;clearShared();favMode=false;agOnly=!agOnly;paint();render();track('filter_agent_tg',{on:agOnly})};
 $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=false;railOnly=!railOnly;paint();render();track('filter_rail',{on:railOnly})};
@@ -3717,7 +3739,7 @@ $('fchips').onclick=e=>{const b=e.target.closest('.fchip');if(!b)return;const f=
  if(f==='q')$('q').value='';else if(f==='new')NEWONLY=false;else if(f==='negeri'){$('negeri').value='';daerahOpts()}
  else if(f==='daerah'){b.dataset.v!=null?selD.delete(b.dataset.v):selD.clear();daerahOpts()}
  else if(f==='cat'){$('cat').value='';cyFlag(false)}else if(f==='pegangan')$('pegangan').value='';else if(f==='impSel')$('impSel').value='';else if(f==='bankSel')$('bankSel').value='';else if(f==='jenis')$('jenis').value='';else if(f==='tarikh')selT.clear();else if(f==='cy')selY.clear();
- else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='ag'){agOnly=false;agWm=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
+ else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='ag'){agOnly=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
  paint();render()};
 // summary tiles: show exactly those units (the free preview's discount tile leads to the Premium page)
 $('stats').onclick=e=>{const b=e.target.closest('.stat');if(!b)return;const k=b.dataset.st;track('stats_click',{stat:k});
@@ -4052,7 +4074,7 @@ async function loadListings(){if(TRIAL)return (RTRIAL?fetch(TRIAL_DATA+'?v='+Dat
  PH2=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/photos2.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&a.kid===ACCESS.akid){
   const U=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},DKEY3,b64(a.ct)))).units||{},ok=h=>/^[0-9a-f]{20}$/.test(h),M=new Map();
   for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok)||cur.startsWith('u:')||(e.k!=='u'&&cur))continue;
-   M.set(o.sid,[o.photo,o.photos,e.w]);o.photo=(e.k==='u'?'u:':'b:')+e.p[0];o.photos=e.p.length>1?e.p:undefined}
+   M.set(o.sid,[o.photo,o.photos,e.w,e.d]);o.photo=(e.k==='u'?'u:':'b:')+e.p[0];o.photos=e.p.length>1?e.p:undefined}
   PH2=M}}catch(x){}}
  return j}
 // visitor counter (11/11/2026, the owner's page and its free preview only): 'in' when the page opens, a beat each minute while it is on
