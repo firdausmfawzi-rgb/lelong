@@ -1348,14 +1348,14 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <div class="fld" id="bmvFld"><span><span data-i18n="fl_bmv">Discount from market value (at least)</span><button type="button" class="q" data-h="bmv" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="bmvSeg"></div></div>
 <div class="fld"><span><span>LACA</span><button type="button" class="q" data-h="laca" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="lacaSeg"></div></div>
 <div class="fld" id="railFld" hidden><span data-i18n="f_rail">KTM / LRT / MRT</span><div class="seg"><button type="button" id="railToggle" aria-pressed="false" data-i18n="rail_walk">Verified walk below 1 km</button></div></div>
-<div class="fld dad-filters" id="dadFld" hidden>
+<div class="fld dad-filters" id="dadFld" hidden><details class="agdd" id="dadDd"><summary><span data-i18n="f_adm">For Admin Use</span><span class="agdd-n" id="dadDdN" hidden></span></summary><div class="agdd-b">
 <label for="dadOwner">Admin Done Ads</label>
 <select id="dadOwner"><option value="" data-i18n="dad_all_owners">All admins</option><option>Faezah</option><option>Suhaila</option></select>
 <label for="dadState" data-i18n="dad_state">Posting status</label>
 <select id="dadState"><option value="" data-i18n="dad_all">All statuses</option><option value="posted" data-i18n="dad_posted">Posted on at least one portal</option><option value="pending" data-i18n="dad_pending">Still to post on at least one portal</option><option value="expired" data-i18n="dad_expired">Expired on at least one portal</option><option value="relist" data-i18n="dad_relist">Back at auction: repost the ads</option><option value="reposted" data-i18n="dad_reposted_f">Done Reposted</option></select>
 <small id="dadFilterNote" role="status"></small><button id="dadRetry" type="button" class="btn" data-i18n="dad_retry" hidden>Retry</button>
 <button id="dadLedger" type="button" class="btn" data-i18n="dad_ledger">Ad expiry dates</button>
-</div>
+</div></details></div>
 <div class="fld" id="agFld" hidden><details class="agdd" id="agDd"><summary><span data-i18n="f_ag">For Agent Use</span><span class="agdd-n" id="agDdN" hidden></span></summary><div class="agdd-b"><div class="seg"><button type="button" id="agToggle" aria-pressed="false" data-i18n="ag_tg">Listings and photos from the agents' Telegram channels only</button></div><div class="seg" id="agWmSeg" role="group" style="margin-top:8px"><button type="button" data-v="" data-i18n="all">All</button><button type="button" data-v="1" data-i18n="ag_wm1">With Watermark</button><button type="button" data-v="0" data-i18n="ag_wm0">No Watermark</button></div><label class="agdd-l" for="agDate" data-i18n="ag_date">Listing import date</label><select id="agDate"></select></div></details></div>
 </div>
 <div class="sh-foot"><button class="btn rs" type="button" data-i18n="reset_all">Reset all</button><button class="btn primary" id="apply" type="button">Show</button></div>
@@ -1488,7 +1488,7 @@ h_bmv_t:'Market value and discount',
 h_bmv:'<p><b>Market value</b> is the value of the property estimated by a valuer for the bank.</p><p><b>Below market value</b> shows how much cheaper the auction price is. Example: "30% below market value" means a property worth RM 100,000 starts at RM 70,000.</p><p>If a market value looks wrong, it is shown as N/A.</p>',
 h_tenure_t:'Freehold and leasehold',
 h_tenure:'<p><b>Freehold</b> - you own it with no time limit.</p><p><b>Leasehold</b> - you own it for a fixed period, for example 99 years. When a date is shown, it is when the lease ends. Fewer years left usually means a lower value.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_ag:'For Agent Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
+f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_ag:'For Agent Use',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
 rail_card_walk:'{metres} m walk to {station}',
 dad_all_owners:"All admins",
 dad_heading:"Admin Done Ads",
@@ -1584,7 +1584,7 @@ h_bmv_t:'Nilai pasaran dan diskaun',
 h_bmv:'<p><b>Nilai pasaran</b> ialah nilai hartanah yang dianggarkan oleh penilai untuk bank.</p><p><b>Bawah nilai pasaran</b> menunjukkan berapa lebih murah harga lelong. Contoh: "30% bawah nilai pasaran" bermaksud hartanah bernilai RM 100,000 bermula pada RM 70,000.</p><p>Jika nilai pasaran nampak salah, ia ditunjukkan sebagai N/A.</p>',
 h_tenure_t:'Freehold dan leasehold',
 h_tenure:'<p><b>Freehold (pegangan bebas)</b> - milik anda tanpa had masa.</p><p><b>Leasehold (pajakan)</b> - milik anda untuk tempoh tertentu, contohnya 99 tahun. Jika ada tarikh, itu tarikh pajakan tamat. Baki tahun yang sedikit biasanya bermaksud nilai lebih rendah.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_ag:'Untuk Kegunaan Ejen',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
+f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_ag:'Untuk Kegunaan Ejen',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
 rail_card_walk:'{metres} m jalan kaki ke {station}',
 dad_all_owners:"Semua admin",
 dad_heading:"Admin Done Ads",
@@ -2439,6 +2439,7 @@ function dadFilterUI(){
  if(!enabled){$('dadOwner').value='';$('dadState').value='';return}
  const status=DAD.status();
  $('dadState').disabled=status!=='ready'||!DAD.sourceReady();
+ {const k=$('dadDdN'),on=!!($('dadOwner').value||$('dadState').value);k.hidden=!on;k.textContent=on?tx('ag_on'):''}
  $('dadFilterNote').textContent=status==='ready'?(DAD.sourceReady()?'':tx('dad_source_error')):tx(status==='error'?'dad_error':'dad_wait');
  $('dadRetry').hidden=status!=='error'&&DAD.sourceReady();
 }
@@ -3576,7 +3577,7 @@ function render(){facetOpts();
 function clearShared(){if(!sharedId)return;sharedId=null;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
 function reset(quiet){clearShared();favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;agOnly=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
 
-$('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render()};
+$('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render();dadFilterUI()};
 $('dadRetry').onclick=dadRefresh;
 $('dadLedger').onclick=()=>dadOpenLedger($('dadOwner').value);
 $('emptyMsg').addEventListener('click',e=>{if(e.target.closest('.dad-retry'))dadRefresh()});
