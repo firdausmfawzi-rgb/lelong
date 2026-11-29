@@ -860,7 +860,7 @@ footer a{white-space:nowrap}
     <ul class="ticks">
      <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Updated every day</span></li>
      <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>POS, arrears and auction date information in one place</span></li>
-     <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Free VIP access for 1 month: press the button above to get the code, or <a href="https://wa.me/60196522361?text=VIP" target="_blank" rel="noopener">WhatsApp me with the code “VIP”</a>.</span></li>
+     <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Free VIP access for 1 month: <a href="https://wa.me/60196522361?text=VIP" target="_blank" rel="noopener">WhatsApp me with the code “VIP”</a>.</span></li>
     </ul>
     <div class="tiles" id="tiles" hidden>
      <div class="tile" id="tile-bmv" hidden><b class="num" id="t-bmv"></b><span>units 30% or more below market value</span></div>
@@ -875,18 +875,6 @@ footer a{white-space:nowrap}
    <div class="disc"><b>Disclaimer.</b> This guide is general information, not legal or financial advice. Every auction has its own terms in the POS (Proclamation of Sale) of that unit: the deposit percentage, the time to pay the balance and who bears the arrears can differ. Always read the POS of the unit and get advice from your lawyer and bank before deciding. Firdaus Jay is a property agent, not a licensed lawyer or financial adviser, and does not guarantee any auction outcome. This site is not officially linked to any bank, court or auctioneer. Unit details at client.lelongbidgroup.com are gathered from public sources, updated every day, and may change without notice.</div>
   </div>
  </section>
- <div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-h" hidden>
-  <div class="pm-box">
-   <div class="pm-ico" aria-hidden="true"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg></div>
-   <h2 id="pm-h">Congratulations!</h2>
-   <p class="pm-p">You have received a free <span id="pm-plan">VIP</span> access code for <b id="pm-days">30</b> days.</p>
-   <div class="pm-code"><code id="pm-code">Getting your code ready…</code></div>
-   <p class="pm-exp small" id="pm-exp"></p>
-   <button class="btn btn-gold pm-copy" type="button" id="pm-copy" disabled>Copy the code</button>
-   <p class="pm-hint" id="pm-hint" aria-live="polite">Press Copy the code first. You will paste it on the list site.</p>
-   <a class="btn btn-neon pm-go" id="pm-go" href="https://client.lelongbidgroup.com/" aria-disabled="true">Go to the property list<svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
- </div>
 </main>
 <dialog class="tbox" id="tbox" aria-label="View full"><div class="tbox-in"><button class="tbox-x" type="button" id="tbox-x" aria-label="Close">&times;</button>
   <img id="tbox-img" alt="" width="1548" height="2000"><div class="tbox-nav"><button type="button" id="tbox-p" aria-label="Previous">&lsaquo;</button><span id="tbox-n"></span><button type="button" id="tbox-nx" aria-label="Next">&rsaquo;</button></div></div></dialog>
@@ -1088,26 +1076,8 @@ footer a{white-space:nowrap}
  f.title=a.getAttribute('aria-label')||'';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;a.replaceWith(f)})})();
 </script>
 <script>
-(function(){   // Premium code pop-up (Jay 19/11/2026): the shared Premium code of the owner's site, from the portal; it must be copied first
- var D=document,$=function(id){return D.getElementById(id)},cta=$('cta'),pm=$('pm');if(!cta||!pm)return;
- var P={"copied": "✓ Code copied", "after": "The code is copied. On the list site, press I have an access code and paste this code.", "until": "Valid until {d}", "fail": "The code could not be copied yet. Press and hold the code to copy it, then press Copy the code again."},LANG='en',CLIENT='https://client.lelongbidgroup.com/?dari=proses&lang='+LANG+'&t='+Date.now().toString(36),code='',copied=false;
- var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
- var go=$('pm-go'),cp=$('pm-copy'),hint=$('pm-hint');
- function nice(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?Number(m[3])+' '+MON[Number(m[2])-1]+' '+m[1]:d}
- function done(){copied=true;cp.textContent=P.copied;cp.classList.add('done');hint.textContent=P.after;go.setAttribute('aria-disabled','false');go.href=CLIENT;try{go.focus()}catch(e){}}
- function copy(){if(!code)return;var ok=function(){done()},bad=function(){
-   try{var r=D.createRange();r.selectNodeContents($('pm-code'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);if(D.execCommand('copy')){done();return}}catch(e){}
-   hint.textContent=P.fail};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(ok,bad);else bad()}
- cp.addEventListener('click',copy);
- go.addEventListener('click',function(e){if(!copied){e.preventDefault();hint.textContent=P.fail.split('.')[0]+'.';return}e.preventDefault();location.href=CLIENT});
- D.addEventListener('keydown',function(e){if(!pm.hidden&&e.key==='Escape')e.preventDefault()},true);
- cta.addEventListener('click',function(e){e.preventDefault();pm.hidden=false;D.body.classList.add('pm-open');
-  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000);
-  fetch('https://agent.lelongbidgroup.com/api/proses-code',{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(tm);
-   if(!j||!j.code){location.href=CLIENT;return}
-   code=String(j.code);$('pm-code').textContent=code;if(j.days)$('pm-days').textContent=String(j.days);$('pm-plan').textContent=j.plan==='sip'?'VIP':'Premium';if(j.expires)$('pm-exp').textContent=P.until.replace('{d}',nice(j.expires));
-   cp.disabled=false;try{cp.focus()}catch(e){}}).catch(function(){location.href=CLIENT})});
+(function(){   // Jay 29/11/2026: the last button goes straight to the list's free view (no code pop-up), in this guide's language
+ var c=document.getElementById('cta');if(c)c.href='https://client.lelongbidgroup.com/?lang=en';
 })();
 </script>
 </body>

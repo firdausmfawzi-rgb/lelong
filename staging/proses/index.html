@@ -860,7 +860,7 @@ footer a{white-space:nowrap}
     <ul class="ticks">
      <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Dikemas kini setiap hari</span></li>
      <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Maklumat POS, tunggakan dan tarikh lelong dalam satu tempat</span></li>
-     <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Akses VIP percuma 1 bulan: tekan butang di atas untuk terima kod, atau <a href="https://wa.me/60196522361?text=VIP" target="_blank" rel="noopener">WhatsApp saya dengan kod “VIP”</a>.</span></li>
+     <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Akses VIP percuma 1 bulan: <a href="https://wa.me/60196522361?text=VIP" target="_blank" rel="noopener">WhatsApp saya dengan kod “VIP”</a>.</span></li>
     </ul>
     <div class="tiles" id="tiles" hidden>
      <div class="tile" id="tile-bmv" hidden><b class="num" id="t-bmv"></b><span>unit 30% atau lebih di bawah harga pasaran</span></div>
@@ -875,18 +875,6 @@ footer a{white-space:nowrap}
    <div class="disc"><b>Penafian.</b> Panduan ini ialah maklumat umum, bukan nasihat guaman atau kewangan. Setiap lelongan ada syarat sendiri dalam POS (Perisytiharan Jualan) unit itu: peratus deposit, tempoh bayar baki dan siapa yang menanggung tunggakan boleh berbeza. Sentiasa rujuk POS unit berkenaan dan dapatkan nasihat peguam dan bank anda sebelum membuat keputusan. Firdaus Jay ialah Perunding Hartanah Lelong, bukan peguam atau penasihat kewangan berlesen, dan tidak menjamin sebarang keputusan lelongan. Laman ini tidak berkaitan secara rasmi dengan mana-mana bank, mahkamah atau pelelong. Maklumat unit di client.lelongbidgroup.com dikumpul daripada sumber awam, dikemas kini setiap hari, dan boleh berubah tanpa notis.</div>
   </div>
  </section>
- <div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-h" hidden>
-  <div class="pm-box">
-   <div class="pm-ico" aria-hidden="true"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg></div>
-   <h2 id="pm-h">Tahniah!</h2>
-   <p class="pm-p">Anda menerima kod akses <span id="pm-plan">VIP</span> secara percuma selama <b id="pm-days">30</b> hari.</p>
-   <div class="pm-code"><code id="pm-code">Menyediakan kod anda…</code></div>
-   <p class="pm-exp small" id="pm-exp"></p>
-   <button class="btn btn-gold pm-copy" type="button" id="pm-copy" disabled>Salin kod</button>
-   <p class="pm-hint" id="pm-hint" aria-live="polite">Tekan Salin kod dahulu. Anda akan menampalnya di laman senarai.</p>
-   <a class="btn btn-neon pm-go" id="pm-go" href="https://client.lelongbidgroup.com/" aria-disabled="true">Teruskan ke senarai hartanah<svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
- </div>
 </main>
 <dialog class="tbox" id="tbox" aria-label="Lihat penuh"><div class="tbox-in"><button class="tbox-x" type="button" id="tbox-x" aria-label="Tutup">&times;</button>
   <img id="tbox-img" alt="" width="1548" height="2000"><div class="tbox-nav"><button type="button" id="tbox-p" aria-label="Sebelum">&lsaquo;</button><span id="tbox-n"></span><button type="button" id="tbox-nx" aria-label="Seterusnya">&rsaquo;</button></div></div></dialog>
@@ -1088,26 +1076,8 @@ footer a{white-space:nowrap}
  f.title=a.getAttribute('aria-label')||'';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;a.replaceWith(f)})})();
 </script>
 <script>
-(function(){   // Premium code pop-up (Jay 19/11/2026): the shared Premium code of the owner's site, from the portal; it must be copied first
- var D=document,$=function(id){return D.getElementById(id)},cta=$('cta'),pm=$('pm');if(!cta||!pm)return;
- var P={"copied": "✓ Kod disalin", "after": "Kod sudah disalin. Di laman senarai, tekan I have an access code dan tampal kod ini.", "until": "Sah sehingga {d}", "fail": "Kod belum dapat disalin. Tekan dan tahan pada kod untuk menyalinnya, kemudian tekan Salin kod sekali lagi."},LANG='ms',CLIENT='https://client.lelongbidgroup.com/?dari=proses&lang='+LANG+'&t='+Date.now().toString(36),code='',copied=false;
- var MON=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
- var go=$('pm-go'),cp=$('pm-copy'),hint=$('pm-hint');
- function nice(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?Number(m[3])+' '+MON[Number(m[2])-1]+' '+m[1]:d}
- function done(){copied=true;cp.textContent=P.copied;cp.classList.add('done');hint.textContent=P.after;go.setAttribute('aria-disabled','false');go.href=CLIENT;try{go.focus()}catch(e){}}
- function copy(){if(!code)return;var ok=function(){done()},bad=function(){
-   try{var r=D.createRange();r.selectNodeContents($('pm-code'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);if(D.execCommand('copy')){done();return}}catch(e){}
-   hint.textContent=P.fail};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(ok,bad);else bad()}
- cp.addEventListener('click',copy);
- go.addEventListener('click',function(e){if(!copied){e.preventDefault();hint.textContent=P.fail.split('.')[0]+'.';return}e.preventDefault();location.href=CLIENT});
- D.addEventListener('keydown',function(e){if(!pm.hidden&&e.key==='Escape')e.preventDefault()},true);
- cta.addEventListener('click',function(e){e.preventDefault();pm.hidden=false;D.body.classList.add('pm-open');
-  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000);
-  fetch('https://agent.lelongbidgroup.com/api/proses-code',{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(tm);
-   if(!j||!j.code){location.href=CLIENT;return}
-   code=String(j.code);$('pm-code').textContent=code;if(j.days)$('pm-days').textContent=String(j.days);$('pm-plan').textContent=j.plan==='sip'?'VIP':'Premium';if(j.expires)$('pm-exp').textContent=P.until.replace('{d}',nice(j.expires));
-   cp.disabled=false;try{cp.focus()}catch(e){}}).catch(function(){location.href=CLIENT})});
+(function(){   // Jay 29/11/2026: the last button goes straight to the list's free view (no code pop-up), in this guide's language
+ var c=document.getElementById('cta');if(c)c.href='https://client.lelongbidgroup.com/?lang=ms';
 })();
 </script>
 </body>
