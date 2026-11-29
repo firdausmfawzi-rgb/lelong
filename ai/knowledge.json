@@ -1,34 +1,34 @@
 {
-  "updated": "2026-11-29",
-  "built": "2026-11-29",
+  "updated": "2026-11-30",
+  "built": "2026-11-30",
   "totals": {
-    "active": 4881,
-    "listed": 7825,
+    "active": 4879,
+    "listed": 7813,
     "bmv30": 803,
-    "next7": 724,
-    "next30": 2108,
-    "new3": 352
+    "next7": 847,
+    "next30": 2115,
+    "new3": 199
   },
   "by_state": {
     "Selangor": {
-      "active": 1634,
-      "next7": 224,
+      "active": 1633,
+      "next7": 266,
       "median_price": 306000,
       "median_bmv": 20.0,
       "kinds": {
         "Apartment": 443,
         "Terrace House": 400,
         "Serviced Apartment": 249,
-        "Condominium": 174,
+        "Condominium": 175,
         "SOHO / SOFO": 56,
         "Office": 50,
-        "Semi-D / Bungalow": 47,
+        "Semi-D / Bungalow": 46,
         "Flat": 37,
         "Semi-Detached House": 36,
         "Shop Lot": 35,
         "Bungalow": 27,
         "Townhouse": 26,
-        "Retail Lot": 17,
+        "Retail Lot": 16,
         "Land": 15,
         "Shop Office": 9,
         "Factory": 4,
@@ -40,7 +40,7 @@
     },
     "Kuala Lumpur": {
       "active": 582,
-      "next7": 69,
+      "next7": 73,
       "median_price": 406620,
       "median_bmv": 19.0,
       "kinds": {
@@ -66,7 +66,7 @@
     },
     "Johor": {
       "active": 492,
-      "next7": 88,
+      "next7": 106,
       "median_price": 391830,
       "median_bmv": 19.0,
       "kinds": {
@@ -89,7 +89,7 @@
     },
     "Perak": {
       "active": 447,
-      "next7": 75,
+      "next7": 97,
       "median_price": 200000,
       "median_bmv": 19.0,
       "kinds": {
@@ -138,7 +138,7 @@
     },
     "Penang": {
       "active": 279,
-      "next7": 64,
+      "next7": 76,
       "median_price": 300000,
       "median_bmv": 19.0,
       "kinds": {
@@ -190,7 +190,7 @@
     },
     "Kedah": {
       "active": 232,
-      "next7": 44,
+      "next7": 61,
       "median_price": 270000,
       "median_bmv": 19.0,
       "kinds": {
@@ -211,12 +211,12 @@
       }
     },
     "Melaka": {
-      "active": 179,
-      "next7": 34,
+      "active": 178,
+      "next7": 35,
       "median_price": 240000,
-      "median_bmv": 20.0,
+      "median_bmv": 21.0,
       "kinds": {
-        "Terrace House": 78,
+        "Terrace House": 77,
         "Serviced Apartment": 25,
         "Apartment": 24,
         "Retail Lot": 10,
@@ -257,7 +257,7 @@
     },
     "Pahang": {
       "active": 147,
-      "next7": 30,
+      "next7": 33,
       "median_price": 250000,
       "median_bmv": 27.0,
       "kinds": {
@@ -278,7 +278,7 @@
     },
     "Sarawak": {
       "active": 92,
-      "next7": 24,
+      "next7": 26,
       "median_price": 382500,
       "median_bmv": 17.0,
       "kinds": {
@@ -298,7 +298,7 @@
     },
     "Terengganu": {
       "active": 71,
-      "next7": 21,
+      "next7": 23,
       "median_price": 255150,
       "median_bmv": 27.0,
       "kinds": {
@@ -351,7 +351,7 @@
   },
   "by_kind": {
     "Terrace House": {
-      "active": 1615,
+      "active": 1614,
       "median_price": 315900,
       "median_bmv": 19.0
     },
@@ -366,13 +366,13 @@
       "median_bmv": 21.0
     },
     "Condominium": {
-      "active": 480,
-      "median_price": 367000,
+      "active": 481,
+      "median_price": 369000,
       "median_bmv": 19.0
     },
     "Semi-D / Bungalow": {
-      "active": 197,
-      "median_price": 486000,
+      "active": 196,
+      "median_price": 483000,
       "median_bmv": 19.0
     },
     "Semi-Detached House": {
@@ -401,8 +401,8 @@
       "median_bmv": 33.0
     },
     "Retail Lot": {
-      "active": 92,
-      "median_price": 378950,
+      "active": 91,
+      "median_price": 377900,
       "median_bmv": 41.0
     },
     "SOHO / SOFO": {
@@ -518,15 +518,15 @@
   ],
   "price_bands": {
     "<200k": 1275,
-    "200k-400k": 2027,
-    "400k-700k": 1078,
+    "200k-400k": 2026,
+    "400k-700k": 1079,
     "700k-1M": 240,
-    ">1M": 261
+    ">1M": 259
   },
   "rounds": {
     "1st": 1464,
-    "2nd": 906,
-    "3rd+": 2511
+    "2nd": 905,
+    "3rd+": 2510
   },
   "outcomes_28d": {
     "sold": 390,
@@ -534,7 +534,7 @@
     "calloff": 724
   },
   "laca": {
-    "laca": 2318,
+    "laca": 2316,
     "non_laca": 2558
   },
   "market": {}
