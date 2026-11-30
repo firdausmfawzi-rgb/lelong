@@ -1488,7 +1488,7 @@ h_bmv_t:'Market value and discount',
 h_bmv:'<p><b>Market value</b> is the value of the property estimated by a valuer for the bank.</p><p><b>Below market value</b> shows how much cheaper the auction price is. Example: "30% below market value" means a property worth RM 100,000 starts at RM 70,000.</p><p>If a market value looks wrong, it is shown as N/A.</p>',
 h_tenure_t:'Freehold and leasehold',
 h_tenure:'<p><b>Freehold</b> - you own it with no time limit.</p><p><b>Leasehold</b> - you own it for a fixed period, for example 99 years. When a date is shown, it is when the lease ends. Fewer years left usually means a lower value.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_ag:'For Agent Use',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
+f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_ag:'For Agent Use',sb_share:'Share to client with photos',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
 rail_card_walk:'{metres} m walk to {station}',
 dad_all_owners:"All admins",
 dad_heading:"Admin Done Ads",
@@ -1584,7 +1584,7 @@ h_bmv_t:'Nilai pasaran dan diskaun',
 h_bmv:'<p><b>Nilai pasaran</b> ialah nilai hartanah yang dianggarkan oleh penilai untuk bank.</p><p><b>Bawah nilai pasaran</b> menunjukkan berapa lebih murah harga lelong. Contoh: "30% bawah nilai pasaran" bermaksud hartanah bernilai RM 100,000 bermula pada RM 70,000.</p><p>Jika nilai pasaran nampak salah, ia ditunjukkan sebagai N/A.</p>',
 h_tenure_t:'Freehold dan leasehold',
 h_tenure:'<p><b>Freehold (pegangan bebas)</b> - milik anda tanpa had masa.</p><p><b>Leasehold (pajakan)</b> - milik anda untuk tempoh tertentu, contohnya 99 tahun. Jika ada tarikh, itu tarikh pajakan tamat. Baki tahun yang sedikit biasanya bermaksud nilai lebih rendah.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_ag:'Untuk Kegunaan Ejen',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
+f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_ag:'Untuk Kegunaan Ejen',sb_share:'Kongsi kepada client dengan gambar',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
 rail_card_walk:'{metres} m jalan kaki ke {station}',
 dad_all_owners:"Semua admin",
 dad_heading:"Admin Done Ads",
@@ -2275,6 +2275,32 @@ function adsHtml(r){const A=(Array.isArray(r[33])?r[33]:[]).filter(a=>Array.isAr
   +'<table class="sbads"><thead><tr><th>'+esc(tx('sb_ads_c1'))+'</th><th>'+esc(tx('sb_ads_c2'))+'</th><th>'+esc(tx('sb_ads_c3'))+'</th><th>'+esc(tx('sb_ads_c4'))+'</th></tr></thead><tbody>'
   +A.map(a=>'<tr'+(num(a[0])===med?' class="mid"':'')+'><td>'+hot(num(a[0]))+'</td><td>'+(num(a[1])>0?Math.round(num(a[1])).toLocaleString('en-MY')+' sq ft':'-')+'</td><td>'+(num(a[2])>0?num(a[2]):'-')+'</td><td>'+esc(mon(a[3]))+'</td></tr>').join('')+'</tbody></table>'
   +'<p>'+esc(tx('sb_ads_s',{lo:'\u0001lo',hi:'\u0001hi',m:'\u0001m',r:'\u0001r'})).replace(/\u0001(lo|hi|m|r)/g,(s,k)=>k==='r'?'<span class="rentok">'+rmF(used)+'</span>':hot(S[k]))+'</p><div class="sbx">'+esc(tx('sb_ads_n'))+'</div></details>'}
+// 30/11/2026 (Jay: "untuk bahagian Investor Score page Agent Specialist Firdaus Jay sahaja, ada button share bahagian ni ke client sekali
+// dengan gambar unit"): the breakdown window as text (score, address, each part with its marks and the unit's own figures, the
+// deductions, the note), sent with the unit's photos the way the card's Share does. His agent view only (same gate as the photo share).
+// No commission, ad text or rental ad table goes into it.
+function scoreText(r){const o=scoreParts(r);if(!o)return '';const f1=v=>String(Math.round(v*10)/10),rm=v=>rmF(v),L=[];
+ L.push('\u{1F4CA} *'+tx('score_t')+': '+o.sc+'/100 \u00b7 '+tx('score_'+scBand(o.sc))+'*');
+ if(ok(r[1]))L.push('\u{1F4CD} '+pv(r[1]));
+ L.push('');
+ o.P.forEach(([k,pts,max,x])=>{let d;
+  if(k==='disc')d=tx('sb_disc_d',{p:f1(x.disc),a:rm(x.p),b:rm(x.mv)});
+  else if(k==='yield')d=tx('sb_yield_d',{r:rm(x.rent),s:!locked2(r[31])&&num(r[31])>0?rentSrc(r):tx('sb_src_est'),y:f1(x.yld)});
+  else if(k==='ten')d=ok(x.t)?x.t:tx('sb_ten_unk');
+  else if(k==='area')d=x.ar&&x.q&&x.ar.pp?tx('sb_area_d',{a:rm(x.p/x.q),b:rm(x.ar.pp),n:x.ar.n,d:r[3]}):tx('sb_area_none');
+  else d=tx('sb_cf_d',{r:rm(x.net),i:rm(x.inst),l:x.ltv,k:SIP.rate,y:SIP.ten,u:rm(x.run),c:(x.cf<0?'\u2212':'+')+rm(Math.abs(x.cf))});
+  L.push('\u25AA\uFE0F *'+tx('sb_'+k)+': '+f1(pts)+' / '+max+'*',d,'')});
+ const minus=o.M.reduce((x,m)=>x+m[1],0);
+ L.push('\u25AA\uFE0F *'+tx('sb_risk')+': '+(minus?'\u2212'+minus:'0')+'*',o.M.length?o.M.map(([k,v,x])=>tx('sb_r_'+k,x)+' (\u2212'+v+')').join('; '):tx('sb_r_none'),'');
+ L.push(tx('sb_tot')+': '+tx('sb_scale',{a:f1(o.raw),b:o.sc}),'',tx('sb_note'),'',LANG==='ms'?'\u{1F449} Lihat butiran penuh:':'\u{1F449} See the full details:');
+ return L.join('\n')}
+async function scoreShare(r){const text=scoreText(r);if(!text)return;
+ const url=BASE+'?utm_source=share&utm_medium=unit&utm_campaign=score_share#'+(r[SID]||r[20]);
+ track('share_click',{share_type:'score',unit_id:r[20],category:r[21]||''});
+ if(await sharePhotos(r,text,url))return;
+ if(navigator.share){try{await navigator.share({text:text+'\n'+url});track('share_done',{share_type:'score'});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+'\n'+url);toast(tx('link_copied'))}catch(e){}
+ window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')}
 // why a unit has no investor score (30/10/2026, "Investor score: reason"): the first missing input of scoreParts()
 function scoreWhy(r){if(!(num(r[7])>0))return 'score_na_price';if(suspect(r))return 'score_na_mvbad';if(!(num(r[8])>0))return 'score_na_mv';
  return r[21]===CATS[6]?'score_na_land':isCom(r)?'score_na_com':isHigh(r)?'score_na_rent_b':'score_na_rent_a'}
@@ -3656,7 +3682,8 @@ function listClick(e){const t=e.target;
  const s=t.closest('.sh');if(s){const r=DATA.find(x=>x[20]===s.dataset.id);doShare('unit',r);return}
  const f=t.closest('.fav');if(f){toggleFav(f.dataset.id,f);return}
  const unit=el=>{const c=el.closest('.card');return {unit_id:c&&c.dataset.id}};
- const sb2=t.closest('.scbtn');if(sb2){const r=DATA.find(x=>x[20]===sb2.dataset.id);if(r)openModal(tx('sb_t'),scoreHtml(r),'<button class="btn" type="button" data-close>'+esc(tx('close'))+'</button>');track('score_breakdown_open',unit(sb2));return}
+ const sb2=t.closest('.scbtn');if(sb2){const r=DATA.find(x=>x[20]===sb2.dataset.id);if(r){openModal(tx('sb_t'),scoreHtml(r),(ISAGENT&&!TRIAL?'<button class="btn primary" type="button" id="sbShare">\u{1F4E4} '+esc(tx('sb_share'))+'</button>':'')+'<button class="btn" type="button" data-close>'+esc(tx('close'))+'</button>');
+  const sbs=G('sbShare');if(sbs)sbs.onclick=()=>scoreShare(r)}track('score_breakdown_open',unit(sb2));return}
  const pdl=t.closest('.posdl');if(pdl){posDownload(pdl.dataset.id);track('pos_download_click',unit(pdl));return}
  const fb=t.closest('.fa-btn');if(fb){const m=fb.parentNode.querySelector('.fa-menu');m.hidden=!m.hidden;fb.setAttribute('aria-expanded',String(!m.hidden));return}
  const fo=t.closest('.fa-opt');if(fo){const r=DATA.find(x=>x[20]===fo.dataset.id);if(r){if(fo.dataset.k==='com')faComOpen(r);else{faOpen(r,fo.dataset.k);track('admin_ad_copy',{kind:fo.dataset.k})}}return}
