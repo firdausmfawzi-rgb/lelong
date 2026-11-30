@@ -1455,7 +1455,7 @@ fl_bank:'Bank (agent commission)',fa_na:'N/A',fa_restr:'Restriction',rr_h:'Room 
 cd_today:'Today!',cd_tom:'Tomorrow!',cd_in:'In {n} days',cd_yest:'Yesterday',cd_ago:'{n} days ago',nth:'{v} auction',
 wa_btn:'💬 WhatsApp {name} about this unit',wa_btn_end:'💬 Ask {name} about similar units',
 reset_top:'\u21BA Reset',pos_btn:'Request POS from agent',wa_pos:'Hi {name}, please send me the Proclamation of Sale (POS) for this unit:',wa_unit:'Hi {name}, I am interested in this auction unit:',wa_unit_end:'Hi {name}, I saw this unit ({st}). Do you have similar units?',
-wa_price:'Auction price: {p}',wa_date:'Auction date: {d}',what:'What does this mean?',link_copied:'Link copied',sh_ph_wait:'Preparing {n} photos\u2026',sh_ph_t:'Share with photos',sh_ph_ready:'{n} photos are ready. Tap the button to share them with the unit details.',sh_ph_go:'Share {n} photos',
+wa_price:'Auction price: {p}',wa_date:'Auction date: {d}',reg_next:'Next auction date: to be announced (no bidder on {d})',what:'What does this mean?',link_copied:'Link copied',sh_ph_wait:'Preparing {n} photos\u2026',sh_ph_t:'Share with photos',sh_ph_ready:'{n} photos are ready. Tap the button to share them with the unit details.',sh_ph_go:'Share {n} photos',
 share_list:'Bank auction properties below market value. Contact {name}: {phone}',share_unit:'{t} in {d}, {s}. {p}{b}. Auction {a}.',
 theme_dark:'Switch to dark mode',theme_light:'Switch to light mode',size_al:'Text size',size0:'Normal text',size1:'Bigger text',size2:'Biggest text',
 gate_t:'Private auction list',gate_p:'This list is for clients of {name} only. Enter the access code you received on WhatsApp.',
@@ -1551,7 +1551,7 @@ fl_bank:'Bank (komisen ejen)',fa_na:'N/A',fa_restr:'Sekatan',rr_h:'Sewa bilik',r
 cd_today:'Hari ini!',cd_tom:'Esok!',cd_in:'{n} hari lagi',cd_yest:'Semalam',cd_ago:'{n} hari lepas',nth:'Lelong ke-{v}',
 wa_btn:'💬 WhatsApp {name} tentang unit ini',wa_btn_end:'💬 Tanya {name} tentang unit serupa',
 reset_top:'\u21BA Reset',pos_btn:'Minta POS daripada ejen',wa_pos:'Hi {name}, mohon hantar Perisytiharan Jualan (POS) untuk unit ini:',wa_unit:'Hi {name}, saya berminat dengan unit lelong ini:',wa_unit_end:'Hi {name}, saya nampak unit ini ({st}). Ada unit yang serupa?',
-wa_price:'Harga lelong: {p}',wa_date:'Tarikh lelong: {d}',what:'Apa maksudnya?',link_copied:'Pautan disalin',sh_ph_wait:'Menyediakan {n} gambar\u2026',sh_ph_t:'Kongsi dengan gambar',sh_ph_ready:'{n} gambar sudah sedia. Tekan butang untuk kongsi bersama butiran unit.',sh_ph_go:'Kongsi {n} gambar',
+wa_price:'Harga lelong: {p}',wa_date:'Tarikh lelong: {d}',reg_next:'Tarikh lelong seterusnya: akan diumumkan (tiada pembida pada {d})',what:'Apa maksudnya?',link_copied:'Pautan disalin',sh_ph_wait:'Menyediakan {n} gambar\u2026',sh_ph_t:'Kongsi dengan gambar',sh_ph_ready:'{n} gambar sudah sedia. Tekan butang untuk kongsi bersama butiran unit.',sh_ph_go:'Kongsi {n} gambar',
 share_list:'Hartanah lelong bank di bawah nilai pasaran. Hubungi {name}: {phone}',share_unit:'{t} di {d}, {s}. {p}{b}. Lelong {a}.',
 theme_dark:'Tukar ke mod gelap',theme_light:'Tukar ke mod cerah',size_al:'Saiz tulisan',size0:'Tulisan biasa',size1:'Tulisan besar',size2:'Tulisan paling besar',
 gate_t:'Senarai lelong peribadi',gate_p:'Senarai ini untuk klien {name} sahaja. Masukkan kod akses yang anda terima di WhatsApp.',
@@ -3334,8 +3334,8 @@ function regOpen(r){if(!r)return;REG.f=REG.b=null;
  const ic=k=>'<div class="rg-ic" id="rg'+k+'"><div class="rg-pv"><span class="rg-cam" aria-hidden="true">\uD83E\uDEAA</span><b>'+tx(k==='F'?'reg_icf':'reg_icb')+'</b></div>'   // Jay 26/11/2026: two ways, the camera straight away or a photo already on the phone
   +'<div class="rg-ich"><label class="rg-pick"><input type="file" accept="image/*" capture="environment" data-k="'+k+'"><span aria-hidden="true">\uD83D\uDCF7</span>'+tx('reg_cam')+'</label>'
   +'<label class="rg-pick"><input type="file" accept="image/*" data-k="'+k+'"><span aria-hidden="true">\uD83D\uDDBC\uFE0F</span>'+tx('reg_up')+'</label></div></div>';
- const when=fmtDay(r[12])+(ok(r[13])?' '+r[13]:'');
- const body='<div class="rg-unit"><b>'+tx('reg_unit')+'</b><span>'+esc(pv(typeName(r)))+'</span><span class="rg-addr">'+esc(pv(r[1]))+'</span><small>'+esc(tx('wa_date',{d:when}))+'</small></div>'
+ const when=regWhen(r);
+ const body='<div class="rg-unit"><b>'+tx('reg_unit')+'</b><span>'+esc(pv(typeName(r)))+'</span><span class="rg-addr">'+esc(pv(r[1]))+'</span><small>'+esc(when)+'</small></div>'
   +'<label class="rg-f"><span>'+tx('reg_name')+'</span><input type="text" id="rgName" autocomplete="name" autocapitalize="characters" maxlength="90"></label>'
   +'<label class="rg-f"><span>'+tx('reg_nric')+'</span><input type="text" id="rgNric" inputmode="numeric" maxlength="14" placeholder="000000-00-0000" autocomplete="off"></label>'
   +'<label class="rg-f"><span>'+tx('reg_phone')+'</span><input type="tel" id="rgPh" autocomplete="tel" maxlength="16" placeholder="01X-XXXXXXX"></label>'
@@ -3366,15 +3366,20 @@ function regOpen(r){if(!r)return;REG.f=REG.b=null;
   if(!bb||bb.x1-bb.x0+bb.y1-bb.y0<25)return bad('reg_e_sig');if(!G('rgOk').checked)return bad('reg_e_ok');
   const tag=(nm.split(' ')[0]||'').replace(/[^A-Z0-9]/g,'').slice(0,14)||'CLIENT';
   const files=[new File([REG.f],'IC-'+tx('reg_f_front')+'-'+tag+'.jpg',{type:REG.f.type||'image/jpeg'}),new File([REG.b],'IC-'+tx('reg_f_back')+'-'+tag+'.jpg',{type:REG.b.type||'image/jpeg'}),regSigFile(cv,bb,tx('reg_f_sig')+'-'+tag+'.png')];
-  const text=[tx('reg_wa_h'),'',pv(typeName(r))+', '+pv(r[1]),tx('wa_date',{d:when}),agentLink(r),'',tx('reg_name')+': '+nm,tx('reg_nric')+': '+ic.slice(0,6)+'-'+ic.slice(6,8)+'-'+ic.slice(8),tx('reg_phone')+': '+ph,'',tx('reg_wa_att')].join('\n');
+  const text=[tx('reg_wa_h'),'',pv(typeName(r))+', '+pv(r[1]),when,agentLink(r),'',tx('reg_name')+': '+nm,tx('reg_nric')+': '+ic.slice(0,6)+'-'+ic.slice(6,8)+'-'+ic.slice(8),tx('reg_phone')+': '+ph,'',tx('reg_wa_att')].join('\n');
   copyText(text).catch(()=>{});
   const can=!!(navigator.canShare&&navigator.canShare({files}));
   if(!can){regDone(text,files,false);track('register_send',{via:'fallback'});return}
   navigator.share({files,text,title:tx('reg_t')}).then(()=>{regDone(text,files,true);track('register_send',{via:'share'})})
    .catch(e=>{if(e&&e.name==='AbortError')return;regDone(text,files,false);track('register_send',{via:'fallback'})})}}
+// 30/11/2026 (Jay: "untuk listing No Bidder ni kena ada sekali button Share Bidding Registration untuk page ejen Firdaus Jay"): the button
+// followed the calendar button, so it left once the auction day had passed. A "No bidder, Pending Next Auction" unit (liveUnsold) keeps
+// it, the link still opens Register Bidding for it, and the date line says the next date is not announced yet.
+const regNext=r=>liveUnsold(r)&&!(dt(r[12])>=T0);
+const regWhen=r=>{const d=fmtDay(r[12])+(ok(r[13])?' '+r[13]:'');return regNext(r)?tx('reg_next',{d:fmtDay(r[12])}):tx('wa_date',{d})};
 // Jay 26/11/2026 (Agent Specialist view): the link a client opens to land on this unit with Register Bidding already open (?reg=1, see the end of the page script)
 async function regShare(r){if(!r)return;const url=BASE+'?reg=1&utm_source=share&utm_medium=register&utm_campaign=register_link#'+(r[SID]||r[20]);
- const text=[tx('regl_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4C6} '+tx('wa_date',{d:fmtDay(r[12])+(ok(r[13])?' '+r[13]:'')}),''].join('\n');
+ const text=[tx('regl_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4C6} '+regWhen(r),''].join('\n');
  if(navigator.share){try{await navigator.share({title:tx('reg_t'),text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
  window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')}
@@ -3406,7 +3411,7 @@ function card(r,i){
  +(simple?'':xtraDrop(r,ex))
  +'<div class="acts v2 three"><button type="button" class="detbtn" data-id="'+esc(r[20])+'">'+tx('detail_btn')+'\u00a0\u203A</button><a class="wa-unit sm" href="'+esc(waUnit(r,st))+'" target="_blank" rel="noopener">'+tx('wa_short')+'</a>'+posCard(r)+'</div>'
  +'<div class="acts v3 icons">'+favBtn(r,fav)+shareBtn(r)+calBtn(cal)+faBtn(r,st)+'</div>'
- +(cal&&!TRIAL?'<button type="button" class="regbtn regshare" data-id="'+esc(r[20])+'"><span aria-hidden="true">\uD83D\uDD17</span><span>'+tx('regl_btn')+'</span><span aria-hidden="true">\u203A</span></button>':'')   // Jay 26/11/2026: the agent sends a client the link that opens Register Bidding for this unit
+ +((cal||regNext(r))&&!TRIAL?'<button type="button" class="regbtn regshare" data-id="'+esc(r[20])+'"><span aria-hidden="true">\uD83D\uDD17</span><span>'+tx('regl_btn')+'</span><span aria-hidden="true">\u203A</span></button>':'')   // Jay 26/11/2026: the agent sends a client the link that opens Register Bidding for this unit
  +'</article>';   // 11/11/2026: no Map button, the photo opens the map
 }
 // Full details of one unit (1/11/2026): everything, nothing folded, in one window; the Back button closes it (modal history entry)
@@ -3856,7 +3861,7 @@ atRentRow=id=>{const r=DATA.find(x=>x[20]===id);return !!r&&Array.isArray(r[33])
 atScoreRow=id=>{const r=DATA.find(x=>x[20]===id);return !!r&&canSip()&&invScore(r)!=null};   // 24/11/2026: a unit that has an investor score to show (the score sits in the unit window)
 if(FROMPROSES&&TRIAL&&!GATEASK)setTimeout(prosesSpot,700);else if(!sharedId&&agTourDue())setTimeout(agTourStart,500);else if(welcomePending())setTimeout(showWelcome,400);   // an agent's first visit: the dismissible walkthrough; a fresh code: the welcome window. 24/11/2026: the client guide never opens by itself, only from 'Need help?'
 if(sharedId)setTimeout(()=>toFirst(true),350);
-if(sharedId&&/[?&]reg=1(&|$)/.test(location.search))setTimeout(()=>{const r=DATA.find(x=>x[20]===sharedId);if(r&&dt(r[12])>=T0){regOpen(r);track('register_link_open',{unit_id:sharedId})}},700);   // Jay 26/11/2026: Share Register Link   // shared unit link (#id, 29/10/2026): open straight on that unit's card, not the top of the page
+if(sharedId&&/[?&]reg=1(&|$)/.test(location.search))setTimeout(()=>{const r=DATA.find(x=>x[20]===sharedId);if(r&&(dt(r[12])>=T0||regNext(r))){regOpen(r);track('register_link_open',{unit_id:sharedId})}},700);   // Jay 26/11/2026: Share Register Link   // shared unit link (#id, 29/10/2026): open straight on that unit's card, not the top of the page
 // ===== AI assistant (2/11/2026): an on-screen character (two looks) that answers questions about the auction data in this page,
 // shows the client around by highlighting and tapping the page's own controls, and reads the daily market summary written by the
 // AI brain on the VPS (ai/knowledge.json). It answers only about this list: anything else gets a polite "this site only". No API
