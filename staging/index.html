@@ -2916,7 +2916,7 @@ function faMudahAd(r,a,tp,p,mv,good,pct){const L=[],miss=[],h=faIprop(r);
  if(when&&isExp(r))miss.push('fa_m_past');
  if(/^https:\/\//i.test(a.map||r[4]||''))L.push('','📍 NEARBY GOOGLE MAPS PIN:',a.map||r[4]);
  L.push('','Kindly note the following:','+ NO INSIDE VIEWING. Self-survey from outside only','+ Cash ready: 10% Deposit | 5% legal cost | 2-5% misc');
- const fx=ADS&&Array.isArray(ADS.first)?ADS.first:[];if(fx.length)L.push('',...fx);
+ L.push('',...faFirst(true));   // 30/11/2026 (owner: "Ya, tukar"): his new closing block here too, in place of the ad pack's old one (ADS.first)
  const co=ADS&&Array.isArray(ADS.contact)?ADS.contact:[];if(co.length)L.push('',...co);else miss.push('fa_m_contact');
  return {text:L.join('\n'),miss,src:bed?(a.src||''):'',n:a.n||0,amen:false,osm:false}}
 // 11/11/2026 (owner's templates, owner's page only): Mudah and iProperty ads for Active and No bidder units, one layout for both:
