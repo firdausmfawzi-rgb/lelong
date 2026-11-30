@@ -3399,7 +3399,8 @@ function regOpen(r){if(!r)return;REG.f=REG.b=null;
 // 30/11/2026 (Jay: "untuk listing No Bidder ni kena ada sekali button Share Bidding Registration untuk page ejen Firdaus Jay"): the button
 // followed the calendar button, so it left once the auction day had passed. A "No bidder, Pending Next Auction" unit (liveUnsold) keeps
 // it, the link still opens Register Bidding for it, and the date line says the next date is not announced yet.
-const regNext=r=>liveUnsold(r)&&!(dt(r[12])>=T0);
+// later (owner: "Bahagian No Bidder yang dah lebih 1 bulan ... button untuk share bidding registration"): a No bidder unit of any age, not only the last 30 days.
+const regNext=r=>stOf(r)==='unsold'&&!(dt(r[12])>=T0);
 const regWhen=r=>{const d=fmtDay(r[12])+(ok(r[13])?' '+r[13]:'');return regNext(r)?tx('reg_next',{d:fmtDay(r[12])}):tx('wa_date',{d})};
 // Jay 26/11/2026 (Agent Specialist view): the link a client opens to land on this unit with Register Bidding already open (?reg=1, see the end of the page script)
 async function regShare(r){if(!r)return;const url=BASE+'?reg=1&utm_source=share&utm_medium=register&utm_campaign=register_link#'+(r[SID]||r[20]);
