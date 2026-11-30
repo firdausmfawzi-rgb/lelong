@@ -2931,6 +2931,10 @@ function faConv(r,a){
  const nb=faNearby(r,a),items=nb.amen.filter(x=>x.t!=='transit').slice(0,2).map(x=>({t:x.t,n:x.n}));   // owner: 2 amenities and 1 highway, no rail line   // until the research reaches this area: the older amenity list
  if(nb.highway)items.push({t:'road',n:'Easy Access to '+nb.highway.replace(/^Easy access via\s*/i,'')});
  return {items,amen:nb.amen.length>0,osm:!!items.length&&!!nb.osm}}
+// 30/11/2026 (owner, For Admin): the closing block of the three ad texts, his wording; iProperty & PropertyGuru without the emoticons.
+// It replaces "Get FIRST ACCESS! / View our website:" (17/11/2026) and brings the Telegram channel line back.
+function faFirst(emo){const e=x=>emo?x+' ':'';
+ return [e('📢')+'Get FIRST ACCESS to the Latest Auction Listings!','',e('🏡')+'Discover your next property on our website:','client.lelongbidgroup.com','',e('📲')+'Stay updated—join my Telegram channel:','t.me/lelongbid8']}
 function faTplAd(r,emo){
  const a=ADS?.units?.[r[SID]]||{},miss=[],L=[],high=isHigh(r);
  const clean=v=>{const s=String(v??'').replace(/\s+/g,' ').trim();return /^(?:-|n\/?a|nil|null|unknown|locked2?|xx)?$/i.test(s)?'':s};
@@ -2976,7 +2980,7 @@ function faTplAd(r,emo){
  const note=['','Kindly note the following:','+ NO INSIDE VIEWING. Self-survey from outside only','+ Cash ready: 10% Deposit | 5% legal cost | 2-5% misc'];
  if(emo)L.push(...mapL,...note);else L.push(...note,...mapL);
  const co=Array.isArray(ADS?.contact)?ADS.contact.map(clean).filter(Boolean):[];if(co.length)L.push('',...co);else miss.push('fa_m_contact');
- L.push('',(emo?'📢 ':'')+'Get FIRST ACCESS!','View our website:','https://client.lelongbidgroup.com');   // 17/11/2026 (owner): no Telegram line
+ L.push('',...faFirst(emo));   // 30/11/2026 (owner): his new closing block
  let text=L.join('\n').trim();if(!emo)text=text.replace(/\p{Extended_Pictographic}️?/gu,'').replace(/[ \t]+$/gm,'');
  return {text,miss,src:bed?(a.src||''):'',n:a.n||0,amen:cv.amen,osm:cv.osm}}
 // Threads & Facebook (owner 25/11/2026): his sample, line for line. "MURAH! <project>, <town>"; the full address; PROPERTY DETAILS; Force Sale;
@@ -3163,7 +3167,7 @@ function faTelegram(r) {
    lines.push(contact ? contact[1]+(index===0?'  ':'   ')+contact[2] : line);
   });
  } else miss.push('fa_m_contact');
- lines.push('','📢 Get FIRST ACCESS!', 'View our website:', 'https://client.lelongbidgroup.com');   // 17/11/2026 (owner): no Telegram line
+ lines.push('',...faFirst(true));   // 30/11/2026 (owner): his new closing block
  return {text:lines.join('\n').trim(),miss,src:bed?(a.src||''):'',n:a.n||0,
   amen:nearby.amen.length>0,osm:!!(nearby.amen.length||nearby.highway)&&!!nearby.osm};
 }
@@ -3243,6 +3247,7 @@ function faIprop(r) {
  const contact = Array.isArray(ADS?.contact) ? ADS.contact.map(clean).filter(Boolean) : [];
  if (contact.length) lines.push('', ...contact.map(v=>v.replace(/^Contact:$/i,'Contact').replace(/^(REN:\s*\d+)\s*\(.*\)$/i,'$1')));
  else miss.push('fa_m_contact');
+ lines.push('',...faFirst(false));   // 30/11/2026 (owner): the closing block on the older iProperty layout too
  const text = lines.join('\n').replace(/\p{Extended_Pictographic}️?/gu,'').trim();
  return {text,miss,src:bed?(a.src||''):'',n:a.n||0,amen:false,osm:false,place,discount,pending};
 }
