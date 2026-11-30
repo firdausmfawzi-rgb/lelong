@@ -2690,7 +2690,7 @@ function agDates(){const n=new Map();let all=0;for(const r of DATA){let d;if(agC
  sel.innerHTML='<option value="">'+esc(tx('ag_date_all',{n:all}))+'</option>'+days.map(d=>'<option value="'+d+'">'+esc(fmt(d)+' ('+n.get(d)+')')+'</option>').join('')+(n.has('-')?'<option value="-">'+esc(tx('ag_date_none',{n:n.get('-')}))+'</option>':'');
  sel.value=agDay}
 function agUI(){const on=agHas();if(!on){agOnly=false;agCx=false;agWm='';agDay=''}$('agFld').hidden=!on;$('agToggle').setAttribute('aria-pressed',String(on&&agOnly));
- $('agCxToggle').setAttribute('aria-pressed',String(on&&agCx));
+ if(!(CX&&CX.size))agCx=false;$('agCxToggle').parentNode.hidden=!(CX&&CX.size);$('agCxToggle').setAttribute('aria-pressed',String(on&&agCx));
  [...$('agWmSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(!agCx&&b.dataset.v===agWm)));
  const k=$('agDdN');k.hidden=!agSelected();k.textContent=agSelected()?tx('ag_on'):'';
  if(on)agDates()}
