@@ -3343,10 +3343,10 @@ function sizeRows(r){const hi=isHigh(r),land=r[21]===CATS[6];
  const rs=rsTag(r),row=(k,v,x)=>'<div class="cyl"><span>'+tx(k)+':</span><b>'+(locked(v)?XX:ok(v)?esc(v):'-')+'</b>'+(x||'')+'</div>';
  return (land?'':row('built_up',r[11],hi?rs:''))+(hi?'':row('land',r[10],rs))}
 // Jay 2/12/2026: the client card (Premium / VIP) shows the restriction the unit's POS states, on the right of Land size (Built-up for highrise)
-function rsTag(r){if(TRIAL||faOn())return '';const p=r[RP],l=r[RL],st='margin-left:auto;padding:1px 10px;border-radius:999px;font-size:.85rem;white-space:nowrap;';   // Jay 2/12/2026: a label from the listing site only (POS does not state it) shows too, in a grey pill marked (ads)
+function rsTag(r){if(TRIAL||faOn())return '';const p=r[RP],l=r[RL],st='margin-left:auto;padding:1px 10px;border-radius:999px;font-size:.85rem;white-space:nowrap;';   // Jay 2/12/2026: a label from the listing site only (POS does not state it) shows too; later (Jay: red so the client sees it) the same red pill, no (ads) mark
  if(ok(p))return '<b style="'+st+'background:#fdecea;color:#c62828">'+esc(p)+'</b>';
  if(!ok(l)||locked(l)||/^(-|n\/?a|nil|none|no|tiada|no restriction|tiada sekatan)$/i.test(String(l).trim()))return '';
- return '<b style="'+st+'background:#eceff1;color:#546e7a">'+esc(l)+' ('+tx('rr_ads')+')</b>'}
+ return '<b style="'+st+'background:#fdecea;color:#c62828">'+esc(l)+'</b>'}
 function cardLite(r,i,st,end,ex){QLOCK=true;try{
  const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
  const up=!ex&&dt(r[12])>=T0,cal=up?calUrl(r):'';   // Jay 24/11/2026: 'Add to calendar' is on the front of the card too
