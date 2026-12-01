@@ -1,42 +1,42 @@
 {
  "v": 2,
  "updated": "2026-12-01",
- "kid": "5dd20e0c",
- "akid": "dc03f9c8",
+ "kid": "344eb67d",
+ "akid": "ea40ec03",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "bBrHuPEKAlM0v08w6q/ZAw=="
+  "salt": "uAVq/Ceojh+rh0ChsnqC8A=="
  },
  "codes": {
-  "7d371c17bd45f8d322cf7a933eb4b465": {
+  "a682724836883e8144fa980d2b7d6dcc": {
    "label": "LA20",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "mftD1PRtyMSXKfvW",
-   "wk": "z7gMgSjJQpBbEVdiwvX+/fBXYxTNVcwNuLFCelBqBqvbKbiaC1fLte+NbnwXJdgj",
-   "iv2": "HkA1R147KJdlxkPA",
-   "wk2": "3zbN/CceTufcScmMYlotc6kLEg4RaNSxgq6+ayUkEjPGnWkR0MNRZHGfhD7LUj5p",
-   "iv3": "YnmZbjJDCpnIvcKU",
-   "wk3": "1Eb5qACgCFQ5Hnuk1otLYofBmWgm7G4Wtg2nmrXKDEUoF+an6HIFUlwI69tWmS0A"
+   "iv": "3EfYUrXF9bpW1AID",
+   "wk": "0ASYruSPTONcqC1BRHoi9zDjlZKhsurANPJh4M5YkowzJ46MxYxrz2ADP7pLTdqd",
+   "iv2": "QzcRWtdZOXwTwUmU",
+   "wk2": "bhYldCQ+pIBzSzAQLHvFotNUXc3tuzUfXYdF720I9NZr9cVr6Rs334I5VA5Z15IU",
+   "iv3": "VXJOFjGq/rj43gnN",
+   "wk3": "3AzLiTuKU+I6Iq1sylsSSWDDS3UJaouf0ccJIGEtfvIJMq1Z+9d4FVrxMszy/K9C"
   },
-  "f48dd5f008ca10c60decdaa7622776d9": {
+  "26ba697c4d80f911f06fd36c5677757e": {
    "label": "PB26",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "548972433f31d841c95f1b1e55f8c2da": {
+  "2b07e8a290e3283a1f290779d6e87553": {
    "label": "PB53",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "d6693798b7c5338ad970a5803b8fb000": {
+  "7a3ce85e431396784177060e967407ba": {
    "label": "PB62",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium",
-   "iv": "+KQ8MsHo/g6DbHnk",
-   "wk": "fFGE4RP3h5Hw4CGUMqe1xcx322G5bko8r5FzaqvRhjW6+cXGt6g6UZpYFugljPgW"
+   "iv": "b/No2OnRp9/NPZf6",
+   "wk": "h8D+F0l7PYPoCCtjrcBsxCUTDesZxWY3zv//hhFBqoPXx+KNeVPEBp6uUqstDgj2"
   }
  }
 }
