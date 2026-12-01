@@ -1414,7 +1414,7 @@ const FIELDS=["no", "address", "state", "district", "maps", "type", "bmv", "pric
 const NBU=FIELDS.indexOf('nb_unproven');   // 4/11/2026: a No bidder with no BidNow page behind it: labelled 'not confirmed'
 const PHS=FIELDS.indexOf('photos');   // 26/11/2026: the whole Telegram album of a unit photo, cover first
 const WAS=FIELDS.indexOf('was');   // 16/11/2026: the ids a card had before it was joined into one (old shared links, saved units)
-const RP=FIELDS.indexOf('restr_pos');   // Jay 1/12/2026: Bumi Lot / Malay Reserve / Native Land, only when the unit's POS says so (public_data.restr_of)
+const RP=FIELDS.indexOf('restr_pos');const RL=FIELDS.indexOf('restrictions');   // Jay 1/12/2026: Bumi Lot / Malay Reserve / Native Land, only when the unit's POS says so (public_data.restr_of)
 const SID=FIELDS.indexOf('sid');   // share id (30/10/2026): a shared link carries this keyed hash, never the real id (the full address)
 const G=id=>document.getElementById(id);const gtrack=(n,p)=>{try{if(window.gtag)gtag('event',n,p||{})}catch(e){}};
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -3339,10 +3339,13 @@ function priceLite(r,ex,bt){const p=num(r[7]),mv=ex||suspect(r)||locked(r[8])?0:
 // (terrace, bungalow / semi-D, factory / warehouse). A size not on record shows '-'. Later the same day (Jay: "tambah sekali baris saiz untuk
 // Shoplot / Offices, Land, Others dan Resort / Hotel"): every other category shows both too, except Land, which has no building: Land size only.
 function sizeRows(r){const hi=isHigh(r),land=r[21]===CATS[6];
- const row=(k,v)=>'<div class="cyl"><span>'+tx(k)+':</span><b>'+(locked(v)?XX:ok(v)?esc(v):'-')+'</b></div>';
- return (land?'':row('built_up',r[11]))+(hi?'':row('land',r[10]))}
-// Jay 2/12/2026: the client card (Premium / VIP) shows the restriction the unit's POS states, under the sizes
-function rsRow(r){const l=r[RP];if(TRIAL||faOn()||!ok(l))return '';return '<div class="cyl"><span>'+tx('fa_restr')+':</span><b style="color:#c62828">'+esc(l)+'</b></div>'}
+ const rs=rsTag(r),row=(k,v,x)=>'<div class="cyl"><span>'+tx(k)+':</span><b>'+(locked(v)?XX:ok(v)?esc(v):'-')+'</b>'+(x||'')+'</div>';
+ return (land?'':row('built_up',r[11],hi?rs:''))+(hi?'':row('land',r[10],rs))}
+// Jay 2/12/2026: the client card (Premium / VIP) shows the restriction the unit's POS states, on the right of Land size (Built-up for highrise)
+function rsTag(r){if(TRIAL||faOn())return '';const p=r[RP],l=r[RL],st='margin-left:auto;padding:1px 10px;border-radius:999px;font-size:.85rem;white-space:nowrap;';   // Jay 2/12/2026: a label from the listing site only (POS does not state it) shows too, in a grey pill marked (ads)
+ if(ok(p))return '<b style="'+st+'background:#fdecea;color:#c62828">'+esc(p)+'</b>';
+ if(!ok(l)||locked(l)||/^(-|n\/?a|nil|none|no|tiada|no restriction|tiada sekatan)$/i.test(String(l).trim()))return '';
+ return '<b style="'+st+'background:#eceff1;color:#546e7a">'+esc(l)+' ('+tx('rr_ads')+')</b>'}
 function cardLite(r,i,st,end,ex){QLOCK=true;try{
  const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
  const up=!ex&&dt(r[12])>=T0,cal=up?calUrl(r):'';   // Jay 24/11/2026: 'Add to calendar' is on the front of the card too
@@ -3353,7 +3356,7 @@ function cardLite(r,i,st,end,ex){QLOCK=true;try{
  return '<article class="card v2 lite'+(ex?' expired':'')+(sharedId?' hl':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'">'
  +(hz?'<div class="lt-ph">'+hz+sb+hb+'</div>':'')+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
  +kindLine(r,cn)+'<div class="head"><div class="addr">'+hlAddr(r[1])+'</div>'+(hz?'':sb+hb)+'</div>'
- +priceLite(r,ex,bt)+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+whenRows(r,ex,cn,'')+sizeRows(r)+rsRow(r)
+ +priceLite(r,ex,bt)+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+whenRows(r,ex,cn,'')+sizeRows(r)
  +(TRIAL?'<p class="lt-lock">'+LOCKI+'<span>'+tx('lt_lock')+'</span></p>':'')
  +'<div class="acts lt-acts'+(cal?' three':'')+'"><button type="button" class="detbtn" data-id="'+esc(r[20])+'">'+tx('detail_lite')+'\u00a0\u203A</button><a class="wa-unit sm" href="'+esc(waUnit(r,st))+'" target="_blank" rel="noopener">'+tx('wa_short')+'</a>'
  +(cal?'<a class="calbtn ic" href="'+esc(cal)+'" target="_blank" rel="noopener" aria-label="'+esc(tx('cal_add'))+'" title="'+esc(tx('cal_add'))+'">'+CALI+'<span>'+tx('cal_lite')+'</span></a>':'')+'</div>'
