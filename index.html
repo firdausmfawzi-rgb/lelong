@@ -4132,7 +4132,12 @@ G('gateForm').addEventListener('submit',async ev=>{ev.preventDefault();if(GATE_B
 // access.json and data.json from two different publishes (a CDN copy is a few minutes old): read access.json fresh and unwrap again
 async function rekey(){try{ACCESS=await fetch('access.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){ACCESS=null}
  let c='';try{c=localStorage.getItem('lelong.code')||''}catch(e){}const e=c?await checkCode(c):null;return !!e&&e!=='expired'}
-const getData=fresh=>fetch('data.json'+(fresh?'?v='+Date.now():''),{cache:'no-store'}).then(r=>r.json());
+// 1/12/2026 (owner: the page felt heavy): a data file is no longer downloaded again at every open. The browser keeps the sealed file
+// as it came and asks the host whether it changed (cache:'no-cache' = always ask; unchanged = a 304 answer with no body). Nothing
+// unsealed is stored. fresh = past every copy, used when the copy held turns out to be from another publish.
+// (The build tools rewrite the literal fetch('...') paths below for staging and the trial sites: keep each one written out.)
+const fv=fresh=>fresh?'?v='+Date.now():'',fopt=fresh=>({cache:fresh?'no-store':'no-cache'});
+const getData=fresh=>fetch('data.json'+fv(fresh),fopt(fresh)).then(r=>r.json());
 async function gunzip(buf){if(window.DecompressionStream)return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  const f=await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');return f.strFromU8(f.gunzipSync(new Uint8Array(buf)))}   // Safari before iOS 16.4
 /* Page check (26/11/2026, anti-bot; no owner name here: agent pages refuse it): every view checks in with the portal at each load; the Free data key comes from it. */
@@ -4159,16 +4164,19 @@ async function freeOpen(j){if(!j||!j.ct||!j.fid){bgAsk('f','').catch(()=>{});ret
  catch(e){if(e.message==='load')throw e;try{const c=JSON.parse(localStorage.getItem('lelong.fk')||'[]');if(c[0]===j.fid)k=c[1]}catch(x){}if(!k)throw new Error('load')}
  const dk=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
  return JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},dk,b64(j.ct))))}
-async function loadListings(){if(TRIAL)return (RTRIAL?fetch(TRIAL_DATA+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()):getData(true)).then(freeOpen);
- const hp=(TIER==='sip'&&DKEY2)?fetch('vip/history.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;   // VIP history downloads alongside the main data
- const gp=(ISAGENT&&DKEY3)?fetch('agent/info.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):null;   // agent-only contacts: agent view with an agent code only
+async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f),fopt(f)).then(r=>r.json()):getData(f)).then(freeOpen);return g(false).catch(()=>g(true))}   // the copy held first; anything wrong with it = one fresh download
+ const side=p=>p.then(r=>r.ok?r.json():null).catch(()=>null);
+ const hist=f=>side(fetch('vip/history.json'+fv(f),fopt(f))),info=f=>side(fetch('agent/info.json'+fv(f),fopt(f)));
+ const openH=async h=>{if(!h||!h.ct)throw new Error('history');return JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(h.iv)},DKEY2,b64(h.ct))))};
+ const hp=(TIER==='sip'&&DKEY2)?hist(false):null;   // VIP history downloads alongside the main data
+ const gp=(ISAGENT&&DKEY3)?info(false).then(a=>(a&&a.ct&&a.kid!==ACCESS.akid)?info(true):a):null;   // agent-only contacts: agent view with an agent code only
  const bgp=bgPaid();let env=await getData(false);await bgp;
  if(env.kid!==ACCESS.kid){if(!(await rekey()))throw new Error('code');if(env.kid!==ACCESS.kid)env=await getData(true);if(env.kid!==ACCESS.kid)throw new Error('key')}
  const j=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(env.iv)},DKEY,b64(env.ct))));
  // VIP Investor Plan (26/10/2026): 12 months of No bidder / Cancelled / Sold units from vip/history.json, sealed with its own key that
  // only a VIP code unwraps (DKEY2). Any failure just leaves the 30-day list.
- if(hp){try{const h=await hp;if(!h||!h.ct)throw new Error('history');
-  const hj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(h.iv)},DKEY2,b64(h.ct))));const ids=new Set(j.listings.map(o=>o.id));
+ if(hp){try{let hj;try{hj=await openH(await hp)}catch(x){hj=await openH(await hist(true))}   // a copy from another publish does not open: once more, fresh
+  const ids=new Set(j.listings.map(o=>o.id));
   j.listings=j.listings.concat((hj.listings||[]).filter(o=>o&&o.id&&!ids.has(o.id)));j.vip_days=hj.days||365}catch(x){j.vip_err=true}}   // the member is told under the status buttons
  AGINFO=null;if(gp){try{const a=await gp;if(a&&a.ct&&a.kid===ACCESS.akid){const aj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},DKEY3,b64(a.ct))));AGINFO=new Map(Object.entries(aj.units||{}))}}catch(x){AGINFO=null}}   // a key mismatch or any error = no column, never a wrong one
  ADS=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/ads.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&a.kid===ACCESS.akid)ADS=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},DKEY3,b64(a.ct))))}catch(x){ADS=null}}   // no file yet: the text is built from the listing alone and says what is missing
