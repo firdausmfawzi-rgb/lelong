@@ -1,42 +1,49 @@
 {
  "v": 2,
- "updated": "2026-12-01",
- "kid": "e47acd82",
- "akid": "d741b7d9",
+ "updated": "2026-12-02",
+ "kid": "3c8b0c3a",
+ "akid": "64025130",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "laQF880nzzoZFbwKXh9jEg=="
+  "salt": "cbZnGhnyCfQNzOCaR+foIw=="
  },
  "codes": {
-  "483c5cf1b86a33958164e7546edcda2c": {
+  "1b613b7f0eb142a37a7d86881bc83c2c": {
    "label": "MA35",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "/gK0Pu5B4imo+D6t",
-   "wk": "JypiuZbvdyMxgy+l2Sjtv+4efJVcihVDytuSCvtz9yXVdWNvxcLvGulQOLdpSDDm",
-   "iv2": "1LZU2vj0iQa8UCkM",
-   "wk2": "JU2Jk5XNtMAOidNtapuVSBVU5+EQ8aXqfgXrbZFtsulbiUokSih1vhYUG2qyRJWS",
-   "iv3": "jVja8WK03Ubm8ubd",
-   "wk3": "FlgXLEl8NCRR4jPX8V3qgHmoGWX4S5U7L+5aU9+76NwA6z+RnxoFbrRwmoUEQonI"
+   "iv": "v+FWdvP+teqEouKn",
+   "wk": "byS1E/oBVILHdCl2CttiXuiizVBW5NhC9oex3iE/Hiu8EbYCTNzk1X0RDNMCgkGs",
+   "iv2": "voAFNxcve/TeO96m",
+   "wk2": "1hZ/uoPY45FsBCm5JYYJd+nQtmPuEMxfr5xjFyG/fLIfrw86hgur9y+7Nkp2CInW",
+   "iv3": "tppPEMPeYau2nV7B",
+   "wk3": "jBzlmSlpDbKP8ANSwo9n7v4JrRNJ/68tWt7zUt3fifKEcJJkOtY8GkXJcjZl5u/0"
   },
-  "6969b30584a9a79d27af95a29bf4dd64": {
+  "67c642c7497840cdaa523e6bec5ceb32": {
    "label": "PB42",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "ced99342babbd38d4787b971dbf6af4e": {
+  "9a362acd73e973bdf72df0d66fb8a6ed": {
    "label": "PB52",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "1cb10e88d41250e4820e1d0fdc47bb86": {
+  "2ffdd485ffb41f8794c2899b4169e1b7": {
    "label": "PB58",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium",
-   "iv": "EfioENbiSYpZTV7T",
-   "wk": "cVl3lfCI4PV3IkaaB6+s5q0nt7TTrhjG6weMQampxYmmqGSvxW2zPdEYfLDvaZdY"
+   "iv": "Eh0kAvCu0VLO+7vG",
+   "wk": "PL+KWQGj2/wvXcu841HF9+dBkwuvAKXjfoUV71Ux+NGvBmmG4ZkgM/Zz5qGhixII"
+  },
+  "b7ef336b4526d080918a013a875d655a": {
+   "label": "PB107",
+   "exp": "2026-12-09T23:59:59+08:00",
+   "tier": "premium",
+   "iv": "Sr2a/0849Xp2wXu5",
+   "wk": "5SsvVoYjgdCMd7e9TZxCzLk2G/ONZJnjlaJNVMMiFgV41+3ttnzZqc5TDGOxDWwV"
   }
  }
 }

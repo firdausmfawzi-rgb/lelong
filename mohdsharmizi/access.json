@@ -1,42 +1,49 @@
 {
  "v": 2,
- "updated": "2026-12-01",
- "kid": "e47acd82",
- "akid": "d741b7d9",
+ "updated": "2026-12-02",
+ "kid": "3c8b0c3a",
+ "akid": "64025130",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "2DMDfasT8ul0Mk5xXAGl4Q=="
+  "salt": "LL7gwblcqiw/QGYzpvhGqA=="
  },
  "codes": {
-  "81e9658e7e43178f04058ac055286cb9": {
+  "87824ee39105a12e2561830664966aa1": {
    "label": "MS34",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "f4k3Nknxy6am8Qxt",
-   "wk": "MUmpHH+0y3qcmbvV9mW6/iLByqoq1Kx5EH6jGTonqmQz4EkbGwcQnlcUixGZHB6e",
-   "iv2": "lJEhWkehA9eKmYnb",
-   "wk2": "BbOUrAZ/TjgWpliZ5ZLaSwr/E7NkqiqEaQDxIfRv9XFtXBiYB5J8AvGGuvTXN10d",
-   "iv3": "LYU8/jGvmCPTe5JK",
-   "wk3": "r4elF/yA+pHizCiR50ICPz9WPZ8UdfkE1XOXhpQKRjg4AGAiS6QRj28vtdJ5FdO8"
+   "iv": "ExGS0UvHCY9JdgxX",
+   "wk": "YvdHfN8FkExjGbxAG4XbaXogoHGsBq2+pDs4WU7lgkPUUuGTaejSGQNSM8nXzJ2x",
+   "iv2": "T0HOy+mK2ygEvike",
+   "wk2": "yNIDxfcofUHGN+GhMy3Q0klRHbI2aH1yHenbN5TU8nOeG1Gnl6vii9Ayd4NPdHu7",
+   "iv3": "c5nVocKf6fo9Z4Ko",
+   "wk3": "YJQzkv8tC4glbWreGJOCC5VkEvFWVqSXLnxaxNmGVAK4u3fc5qUZqs8AcblUGzuR"
   },
-  "90040885d2dc8f6dd502166695fe2661": {
+  "69413d417287c496ab8022386fba4c46": {
    "label": "PB38",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "9c219451d87785375c30d1d2fddd4d24": {
+  "80aeebb8c1076e3abbe66b5c50c4f852": {
    "label": "PB55",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "3662e1dfcfb9fea8899083a0d284a2f3": {
+  "1f930f63b73bd3cc839d954b460dfabc": {
    "label": "PB56",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium",
-   "iv": "CtRZcniH+mvoN2yo",
-   "wk": "DP8DUVVmnroh7ENSesSnOuTx2TreUAt82yfaUU5ClcQ0GT0TRXTz0R+xmc3VeukA"
+   "iv": "64ltNWhKRuIbX+9u",
+   "wk": "tSfa5dafe2p5ETZ9U+tlC2aQkRyufsuIqCwvM5siXllCQ8xuY3LORhZY/ulKLD/2"
+  },
+  "5bc44097653dc32883d244b4e6cc70b1": {
+   "label": "PB119",
+   "exp": "2026-12-09T23:59:59+08:00",
+   "tier": "premium",
+   "iv": "MCdq34KBuRwZ0Va5",
+   "wk": "82sfj+GFubtJLxDpbInDcH+1u2y56U+6NA0uib3gj5d1ucNRiNaeF7f0R6E/7D8t"
   }
  }
 }

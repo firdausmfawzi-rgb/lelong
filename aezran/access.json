@@ -1,42 +1,49 @@
 {
  "v": 2,
- "updated": "2026-12-01",
- "kid": "e47acd82",
- "akid": "d741b7d9",
+ "updated": "2026-12-02",
+ "kid": "3c8b0c3a",
+ "akid": "64025130",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "SSuJXxUQeeBIJztoLFk3FA=="
+  "salt": "mmTlg49FphxGSqN4+FFAVg=="
  },
  "codes": {
-  "978344f99d7b3a81bb3d2adfdbbd307a": {
+  "f8e2e8a3f6801380b60f7ec46acb55f3": {
    "label": "A15",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "tT2ZrBXenl+9XF8C",
-   "wk": "y58Isfw5VU9P344K9VaXUaHcwlDo1O/n/XPIhHqd6f/nEunw5szl9I35eWcXmhUy",
-   "iv2": "0UdYw5z2m1pSfUdt",
-   "wk2": "GjEfGd+Ju+F4vdH/IPn1NUzY7Xaw5VVgMWPMOFyvWvAaEX9IUEkoS5LMWOtuSg77",
-   "iv3": "iG6j3HJYIFxabQ08",
-   "wk3": "Pk6+2SorCMvFbjXLkzMuiB5USASGX+CppOQDxTHKfQCMINJOhsuJRKUzm8YLo69T"
+   "iv": "+BUOTQ6mtOXcFByC",
+   "wk": "oQ7y0xquK5wBL4C0IYd5DXhUqENX1+T0CixOiZh+lMBIoVRSvy5xyBT3pJYIVRjl",
+   "iv2": "xPUy65WkUdN59Fbl",
+   "wk2": "nYQ2GPTcmjmuS1nc0aHalNpgrdnnzFlSWh0LulrLX/yA8cye9EVsF20SCjcHvdeg",
+   "iv3": "aDHt0uxEersyfolq",
+   "wk3": "TtH09UyKNzh8OyQaSiYU7ey8sNUnR0HkT2qUeuHvBzw62MpZAaGT7IKLlTFDgcFl"
   },
-  "467ac64bf0edf02b456fa1a0d70e4c59": {
+  "d64641aa6160ce138dd6d3a3669b2fb8": {
    "label": "PB32",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "1b46f83faee71a040871f23a0f334852": {
+  "d1708cad0318e8619ef9cfd5ff6e8414": {
    "label": "PB50",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "3c7b2a475c8e284669b587be99896f67": {
+  "b7312c78a9336e00735b5c1ea07ee9bf": {
    "label": "PB65",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium",
-   "iv": "EEbp7PbGEcV4CS06",
-   "wk": "8G7XzHRLsQ49iniEGOQLLEGDSYbUnwURZintWHIo5e6XamP8H2wzhsh9c+jhBrHF"
+   "iv": "C2FKvC32PD4k5GSb",
+   "wk": "AgI8nphw+gViRVGG3tGrAruTU91ncAU17edPbPCh+07aJYVcXkXyoSsO8VzHdaHT"
+  },
+  "a63cdb338b0c4dc46db0ac1600250115": {
+   "label": "PB118",
+   "exp": "2026-12-09T23:59:59+08:00",
+   "tier": "premium",
+   "iv": "7RUPxUpzzdosFCqv",
+   "wk": "FDnutWbUxIIlzAbNgaer2paxPWwRAF36mwrZT3MU9c2zMMfYkX05D4Y3GJPO7ZOm"
   }
  }
 }

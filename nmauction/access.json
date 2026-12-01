@@ -1,42 +1,49 @@
 {
  "v": 2,
- "updated": "2026-12-01",
- "kid": "e47acd82",
- "akid": "d741b7d9",
+ "updated": "2026-12-02",
+ "kid": "3c8b0c3a",
+ "akid": "64025130",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "W8BzSlCxFed/C00NF62FQg=="
+  "salt": "VUBMkFaWl7/a8g9BH4fmeQ=="
  },
  "codes": {
-  "4646f8709ea1e3fc32a994305fede775": {
+  "15f113d5a037c9d4bde3d3d9fa0e332b": {
    "label": "NB37",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "sfBfGzXF3+WtRWgI",
-   "wk": "odtMG5+0HntkZNPrXOQtCnTEi9p5i5tz+wcaZqp77ayJyrgrVjbULW5WmmYTFOXP",
-   "iv2": "t8t1dobC332DswCi",
-   "wk2": "eca40Z93Ulu8GUC0lzfHb2Ab9uWKWmmGPKCe5r2MS0uuQSw78pnnvxZIB3gLCb+b",
-   "iv3": "5K1HfiHLzmde+e1U",
-   "wk3": "cvzZjwy1FMP9G2+/3VkswLK1vXV0KZUxqj1E5NPR39QbeFWp+0+VdAvbZT+KtCW3"
+   "iv": "qCSJOfp0puVM8zbf",
+   "wk": "PH2HyIsnd6wVTMsu0euWOvCvCHEGSxS6IVqVIOvWs9gEPa7E0Eh9vKzoi+fKmJX7",
+   "iv2": "0NW1UyasWEoHvd95",
+   "wk2": "uBRUBKCS6NHB8LlMlfKzFgmU1YPRmbda2eHa2l9qJCaglw+vlfKtr+2ddghYGles",
+   "iv3": "O4+DR1nx+4mWmQJY",
+   "wk3": "GPrwnavO1+HobmrWlgd1j/SpabNzQBy4RulqrPyiWs1sk5V5S/i+VZdA+x7pWOGF"
   },
-  "4d0fa8c450459cf46125c18deb521e77": {
+  "54d5c430f708381f46d67d0dc63ff634": {
    "label": "PB40",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "56d5fc46a629bf1678d93062b3e8693b": {
+  "4785e5f817b4e0232c68f901dbb9a583": {
    "label": "PB54",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "9195493f0a55aedd342488349dfbefd6": {
+  "69f7a63aa413652cfba28d12878e6b89": {
    "label": "PB59",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium",
-   "iv": "NMW39xWdV7Yo0U00",
-   "wk": "r2iR1LHTlA4sD/Wuf9Sss0akSuEUOyJ6uvKsreMALQjuFsv1adLsAlymYpOe8TFM"
+   "iv": "ejYA6tS1RuruGgql",
+   "wk": "J5rXgrQWjPxzOd0yA6RtFK4ZfRxYJtRfwSXhgMEJlbzFiM7IDxDKZNAbQ8WX7ePQ"
+  },
+  "457673fa69ef3fd49f5758b82491a454": {
+   "label": "PB110",
+   "exp": "2026-12-09T23:59:59+08:00",
+   "tier": "premium",
+   "iv": "VJ0cbbVmIOV2/E68",
+   "wk": "GSze/8Bm2yBjE1BwOW6UtVH7rHbkgNdkGzHbx/Oyn8nNu2wDryUmIM+wRi8In4mx"
   }
  }
 }

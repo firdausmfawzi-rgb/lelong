@@ -1,42 +1,49 @@
 {
  "v": 2,
- "updated": "2026-12-01",
- "kid": "e47acd82",
- "akid": "d741b7d9",
+ "updated": "2026-12-02",
+ "kid": "3c8b0c3a",
+ "akid": "64025130",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "Z1ZMOxuDzORxAIhrAmT7RA=="
+  "salt": "EmYYT3NHWnb+kXXgYWIWhQ=="
  },
  "codes": {
-  "490662f778abd5222c3f1edc63174bcf": {
+  "1c4c2982b284c0b7a7efecd82788f391": {
    "label": "KK08",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "BtrEEYWjamoNnEdo",
-   "wk": "zzMgQV9MAdOshebZ1/rJ/wQCgq7qGssmpRwklQNagu3pPhFcmdvYqVrKAcJlNXFR",
-   "iv2": "pEkl/1sSzA8I1SOQ",
-   "wk2": "e2iBx4g6VmU95id8P9eALZ4YEwY2+T4EBgnu0hH/F7ib/SyZKiOmnLxUaW6Ohb7X",
-   "iv3": "BVK9CEAPo0qVKWLm",
-   "wk3": "VfmKbzOaNZr3sb7NJnblWX/o3LGngQ30JsxiyHLl/3I3ti7D7sjbRWym6MGaJbZB"
+   "iv": "Uzu+WX93RakAoOas",
+   "wk": "gDUZ92tEWin/9T4bO609fbWX0xuWdWgiINYKkAbYpz70f4gZ/H1axnzGhNoHeV+5",
+   "iv2": "wtT9hk9E4FX7xOzG",
+   "wk2": "khZ+9yR9+deU/RlFvpS7l5XFD6gZnt0gWmJcT2Kts0WBjm/hPAyrpNg82xMtAKDD",
+   "iv3": "E8YgOIY+a45a6mbj",
+   "wk3": "wlKHf/BuozG+p9t92Q7LPkwWtoaAx1J1Tu509FhhMnCFSHBJoHu1+grA7GuGCu3w"
   },
-  "81f93f00adf1bed12113d5a10fd2f92f": {
+  "5492d2203a440fb24fa8556425ed47a3": {
    "label": "PB30",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "2e98a28a688105da1b218cd99c4c88c0": {
+  "7ea31a1086e8dc22a8e57512f63b578a": {
    "label": "PB47",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "ef0d7a3f3d849f025bf2a636e1df9850": {
+  "3fce7b99f422a4c357225c167719871b": {
    "label": "PB57",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium",
-   "iv": "lOEFE2fifhqsEsbp",
-   "wk": "V3E6Kmm0SR0WG1VGaZcg/gorKWAa1K1LfNnvV78cFw52vhPr6scB6vs8FZAvM9nG"
+   "iv": "tUh1rV0zX6Wr91FG",
+   "wk": "sa4K2DIZe7/CWEbE2cjpCLa+I/chFr3u1dBUjBYhola5lpjPW2u5ZWmXgNitMV62"
+  },
+  "183904bdb88a46ad2bd54584b7305dcb": {
+   "label": "PB116",
+   "exp": "2026-12-09T23:59:59+08:00",
+   "tier": "premium",
+   "iv": "74OEL0X7//KlH1yp",
+   "wk": "CCSFjVSou0cpACjiEmHwEUYdvyIXV01a3uSS4G/11K7qtqqpZxpZ4VmnkvvrgPw/"
   }
  }
 }
