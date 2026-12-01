@@ -3431,7 +3431,7 @@ const TRIAL_DATA='https://lelongbidgroup.com/trial/data2.json';   // the free pr
 function faOn(){return KP==='lelong.'&&REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL&&/^(www\.)?lelongbidgroup\.com$/.test(location.hostname)}   // For Admin: the agent view of the main site only
 // Bank commission filter on chosen partner pages (owner 12/11/2026: Khairul and Aezran only, Agent Specialist view): partner_sites.py
 // sets COMSITE on those builds; they load agent/com.json (the commission part only, never the For Admin data).
-var COMSITE=false;function comOn(){return COMSITE&&REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL}
+var COMSITE=true;function comOn(){return COMSITE&&REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL}
 // Admin Done Ads + Copy for Mudah Template on Khairul's page only (owner 23/11/2026). partner_sites.py turns KHADS on for Khairul's
 // build alone (never another agent, never a trial site); only his agent code opens it. Mudah only, its own ledger on the portal
 // (?site=khairul), no admin name, no agent/ads.json (the text is built from the listing).
