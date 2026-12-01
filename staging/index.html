@@ -1411,10 +1411,11 @@ function kiraView(){var K=KIRA,ms=(K.l||'')==='ms',p=Math.round(+K.p),mv=Math.ro
  setW(w);try{gtag('event','kira_open',{price:p})}catch(e){}}
 </script>
 <script>
-const FIELDS=["no", "address", "state", "district", "maps", "type", "bmv", "price", "market_value", "tenure", "land", "built_up", "auction_date", "auction_time", "auction_count", "restrictions", "bank", "laca","category","completion_year","id","_cat","first_seen","bedroom","bathroom","carpark","outcome","sold_price","kind","history","borrower","rental","photo","rental_ads","sid","pin","nb_unproven","was","photos"];   // pin (2/11/2026): an exact Google pin is known (data2 flag; paid rows: query_place_id in the maps link)
+const FIELDS=["no", "address", "state", "district", "maps", "type", "bmv", "price", "market_value", "tenure", "land", "built_up", "auction_date", "auction_time", "auction_count", "restrictions", "bank", "laca","category","completion_year","id","_cat","first_seen","bedroom","bathroom","carpark","outcome","sold_price","kind","history","borrower","rental","photo","rental_ads","sid","pin","nb_unproven","was","photos","restr_pos"];   // pin (2/11/2026): an exact Google pin is known (data2 flag; paid rows: query_place_id in the maps link)
 const NBU=FIELDS.indexOf('nb_unproven');   // 4/11/2026: a No bidder with no BidNow page behind it: labelled 'not confirmed'
 const PHS=FIELDS.indexOf('photos');   // 26/11/2026: the whole Telegram album of a unit photo, cover first
 const WAS=FIELDS.indexOf('was');   // 16/11/2026: the ids a card had before it was joined into one (old shared links, saved units)
+const RP=FIELDS.indexOf('restr_pos');   // Jay 1/12/2026: Bumi Lot / Malay Reserve / Native Land, only when the unit's POS says so (public_data.restr_of)
 const SID=FIELDS.indexOf('sid');   // share id (30/10/2026): a shared link carries this keyed hash, never the real id (the full address)
 const G=id=>document.getElementById(id);const gtrack=(n,p)=>{try{if(window.gtag)gtag('event',n,p||{})}catch(e){}};
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -2804,7 +2805,9 @@ function whenRows(r,ex,cn,cal,full){   // card: one line (date, time, days left)
  return main+(cn||cal?'<div class="when2">'+(cn?'<span class="cnt">'+cn+qb('count')+'</span>':'<span></span>')+(cal?'<a class="calbtn" href="'+esc(cal)+'" target="_blank" rel="noopener">'+tx('cal_add')+'</a>':'')+'</div>':'')+chips(r)}
 // Card front (2/11/2026): size, completion year and bank in one tidy block; free-preview values stay XX
 function specBox(r){const v=x=>locked(x)?XX:dash(x),c=(k,x)=>'<div><span>'+tx(k)+'</span><b>'+v(x)+'</b></div>',high=isHigh(r);
- return '<div class="specs'+(high?'':' three')+'">'+(high?'':c('land',r[10]))+c('built_up',r[11])+c('cy',r[19])+'<div class="sp-bank"><span>'+tx('bank')+'</span><b>'+v(r[16])+'</b></div>'+'<div class="sp-bank sp-bor"><span>'+tx('borrower')+'</span><b>'+v(r[30])+'</b></div>'+faSpecs(r)+'</div>'}   // 11/11/2026: borrower under the bank
+ return '<div class="specs'+(high?'':' three')+'">'+(high?'':c('land',r[10]))+c('built_up',r[11])+c('cy',r[19])+'<div class="sp-bank"><span>'+tx('bank')+'</span><b>'+v(r[16])+'</b></div>'+'<div class="sp-bank sp-bor"><span>'+tx('borrower')+'</span><b>'+v(r[30])+'</b></div>'+rsSpec(r)+faSpecs(r)+'</div>'}
+// Jay 1/12/2026: Premium and VIP see the restriction the unit's POS states (the owner's agent view has its own in faSpecs)
+function rsSpec(r){const l=r[RP];if(TRIAL||faOn()||!ok(l))return '';return '<div class="sp-bank sp-bor"><span>'+tx('fa_restr')+'</span><b class="sp-red">'+esc(l)+' <i class="sp-src">'+tx('fa_src_p')+'</i></b></div>'}   // 11/11/2026: borrower under the bank
 // the owner's agent view only (8/11/2026): rooms, car parks and the restriction, each with where it came from (POS first, else the listing), N/A when nothing says
 // 11/11/2026 room rental (owner): for a condo, the room-for-rent ads found in the same building on Mudah, iBilik and Roomz
 // (tools/room_rent.py, in agent/ads.json as rr): how many, the range and middle rent, and "Balcony room found" when one is offered.
