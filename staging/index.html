@@ -3342,6 +3342,8 @@ function priceLite(r,ex,bt){const p=num(r[7]),mv=ex||suspect(r)||locked(r[8])?0:
 function sizeRows(r){const hi=isHigh(r),land=r[21]===CATS[6];
  const row=(k,v)=>'<div class="cyl"><span>'+tx(k)+':</span><b>'+(locked(v)?XX:ok(v)?esc(v):'-')+'</b></div>';
  return (land?'':row('built_up',r[11]))+(hi?'':row('land',r[10]))}
+// Jay 2/12/2026: the client card (Premium / VIP) shows the restriction the unit's POS states, under the sizes
+function rsRow(r){const l=r[RP];if(TRIAL||faOn()||!ok(l))return '';return '<div class="cyl"><span>'+tx('fa_restr')+':</span><b style="color:#c62828">'+esc(l)+'</b></div>'}
 function cardLite(r,i,st,end,ex){QLOCK=true;try{
  const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
  const up=!ex&&dt(r[12])>=T0,cal=up?calUrl(r):'';   // Jay 24/11/2026: 'Add to calendar' is on the front of the card too
@@ -3352,7 +3354,7 @@ function cardLite(r,i,st,end,ex){QLOCK=true;try{
  return '<article class="card v2 lite'+(ex?' expired':'')+(sharedId?' hl':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'">'
  +(hz?'<div class="lt-ph">'+hz+sb+hb+'</div>':'')+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
  +kindLine(r,cn)+'<div class="head"><div class="addr">'+hlAddr(r[1])+'</div>'+(hz?'':sb+hb)+'</div>'
- +priceLite(r,ex,bt)+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+whenRows(r,ex,cn,'')+sizeRows(r)
+ +priceLite(r,ex,bt)+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+whenRows(r,ex,cn,'')+sizeRows(r)+rsRow(r)
  +(TRIAL?'<p class="lt-lock">'+LOCKI+'<span>'+tx('lt_lock')+'</span></p>':'')
  +'<div class="acts lt-acts'+(cal?' three':'')+'"><button type="button" class="detbtn" data-id="'+esc(r[20])+'">'+tx('detail_lite')+'\u00a0\u203A</button><a class="wa-unit sm" href="'+esc(waUnit(r,st))+'" target="_blank" rel="noopener">'+tx('wa_short')+'</a>'
  +(cal?'<a class="calbtn ic" href="'+esc(cal)+'" target="_blank" rel="noopener" aria-label="'+esc(tx('cal_add'))+'" title="'+esc(tx('cal_add'))+'">'+CALI+'<span>'+tx('cal_lite')+'</span></a>':'')+'</div>'
