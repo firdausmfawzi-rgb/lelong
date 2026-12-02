@@ -125,7 +125,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .lbox-nav:hover,.lbox-nav:focus-visible{background:rgba(0,0,0,.18)}.lbox-nav:active{transform:translateY(-50%) scale(.94)}
 .lbox-x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.25rem;cursor:pointer}
 /* 26/11/2026: on the Free view only (html.trial), the agent's own site name as a watermark over the full-size photo (See photo); the script below sets the name in --wm */
-html.trial .lbox::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--wm) 0 0/260px 140px repeat}
+html:not(.agv) .lbox::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--wm) 0 0/260px 140px repeat}
 .lbox-x,.lbox-nav{z-index:3}
 .hchip{position:absolute;top:10px;z-index:1;max-width:58%;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:800;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .hchip.gold{left:10px;background:var(--gold);color:var(--gold-fg)}.hchip.due{right:10px;background:#0f2a44;color:#fff}.hchip .cd,.hchip .cd.soon,.hchip .cd.now{all:unset}
