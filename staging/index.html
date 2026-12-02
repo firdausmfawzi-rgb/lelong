@@ -3506,12 +3506,12 @@ function openDetail(r){if(!r)return;openModal(tx('detail_t'),detailHtml(r),'<but
 // Search: every word must appear somewhere in the address, district, state, type or bank, in any order ("melaka hatten")
 // Jay 2/12/2026 (an admin pasted a full address and found nothing): the search forgives how an address is written. Short forms read
 // as the long word (Jln = Jalan, Tmn = Taman ...), "No." / "Lot" / "Unit" words are left out, and a house number the view hides
-// (the Free view shows "No. XX") does not stop a match: the rest of the address still has to be there.
+// (the Free view shows "No. X" / "No. XX") does not stop a match: the rest of the address still has to be there.
 const QABBR={jln:'jalan',tmn:'taman',bdr:'bandar',kg:'kampung',kpg:'kampung',sg:'sungai',bkt:'bukit',lrg:'lorong',ppr:'ppr',apt:'apartment',kdm:'kondominium',kondo:'kondominium',condo:'kondominium'};
 const QSTOP=new Set(['no','lot','unit','&','-','@']);
 const normQ=s=>String(s||'').toLowerCase().replace(/[,.()#]+/g,' ').replace(/\b[a-z]+\b/g,w=>QABBR[w]||w);
 const qToks=()=>normQ($('q').value).split(/\s+/).filter(w=>w&&!QSTOP.has(w));
-const qHit=(h,w)=>h.includes(w)||(/^\d{1,5}[a-z]?$/.test(w)&&/\bxx\b/.test(h));
+const qHit=(h,w)=>h.includes(w)||(/^\d{1,5}[a-z]?$/.test(w)&&/(^|\s)x+(\s|$)/.test(h));
 const HAY=new Map(),hay=r=>{let h=HAY.get(r);if(h==null){h=normQ([r[1],r[3],r[2],r[5],r[28],locked(r[16])?'':r[16]].join(' '));HAY.set(r,h)}return h};
 let QTOKS=[],QDEB=0,NEWONLY=false,AUTO=0,DAYN=null,SIMN=null;
 // the search words are marked in the address
