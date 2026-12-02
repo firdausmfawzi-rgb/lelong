@@ -1,49 +1,49 @@
 {
  "v": 2,
  "updated": "2026-12-02",
- "kid": "3c8b0c3a",
- "akid": "64025130",
+ "kid": "4dcfe58a",
+ "akid": "ae660d11",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "k2SljitI3o8Bylq7eiqjfA=="
+  "salt": "wUnsL1wOyHArq0NkXGOYHw=="
  },
  "codes": {
-  "6b04725e132783a8b15089119f1fa0c9": {
+  "5dc8820f70c9837c6226706b8fd77932": {
    "label": "LA20",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "DZt1zjimxzyHR2II",
-   "wk": "Psm+SKhJBGAnmIAIVPAUsKnEXMRvkr5jrfkwo+DvZFvVVXGZ4T/Kjxeo8DmvW0Lo",
-   "iv2": "ZRmVBbV4sKHGq1dg",
-   "wk2": "Vtr+7CzgyLR8wyYhKct3OBjmR/gWQx6xIJcaSYZLuUo5BMXqOpkqaxX71YzKCtKz",
-   "iv3": "LzlvYjPMY9wrijH4",
-   "wk3": "ostqQ3vS45BjJPi3SM1RGRTWhS78qXhlTK9X3t2U8KkFyygHtgl0XtScNRH2TP+s"
+   "iv": "hDpZb6t8dTaz5IQ3",
+   "wk": "K94B8kjQ7ecmXD4ZujpmNqjhwqE443fGFhJpaaMNQE6LoOYgph9VFrcPSSuDuE7H",
+   "iv2": "sYkmuEFNe/TfB4d2",
+   "wk2": "dLQS2LkJGx22N9rG8MpjIDqZOA1UzMxt7s6qoLMQL06cT5eB9lPODnO5UVVLq/+7",
+   "iv3": "w1c7EvkHMvRrUW+L",
+   "wk3": "r6ubx71esQUsZ9WgP/goSCC8k4ikxtosTZEyAGbRZnSa+01/mvHYMYN+rD1ybIKe"
   },
-  "8610503bc237fed7f53fc8848a0d6378": {
+  "d2efb636492c38dfeca37e65b8f411a7": {
    "label": "PB26",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "9af59ab6fc913b3229a14ad142e50b61": {
+  "e108a01129d1bcb87eb998de15aeaa6a": {
    "label": "PB53",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "a8d01b4d2a40062ced207ede204f7113": {
+  "cf975d65841c4cec496feabe97aeec57": {
    "label": "PB62",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium",
-   "iv": "7dM5PzXNO8T5T8Cd",
-   "wk": "IyOq1q6noK4y05eFIQUrSg5fS+wDXX5LRJXrZrZIzFJtgET74FYoQXwwMBDYaCaf"
+   "iv": "Rngt1S6e2CnutOhA",
+   "wk": "woceHOHsG574GJFy+FVs6LkTNt7lHEGa1n31caVCMEIxtKkN7O9YfSKCi6uRlxL4"
   },
-  "5483c0b6d4eec73177c1caf6498da8a9": {
+  "4dd14aaf99c517673d4fcba78a51d21d": {
    "label": "PB109",
    "exp": "2026-12-09T23:59:59+08:00",
    "tier": "premium",
-   "iv": "8jUgkuWtpzJtpNEk",
-   "wk": "IGfyg0lAkbJ36/FNIbJ+m0ITehDjmZ/B0OpKYmxjvnrz1jR6Np07AmA+EXZXJCkl"
+   "iv": "aqgae6A9pmyOjYCs",
+   "wk": "fHPelfIxeXpCvKnCPiJNp3LKD62IpdaYHT7sbXNJw39wdCqveysvaDX0cQJiRP2o"
   }
  }
 }
