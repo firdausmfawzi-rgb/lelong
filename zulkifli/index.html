@@ -2261,7 +2261,7 @@ function filtered(skip){
  if(favMode&&!skip)return DATA.filter(r=>FAV.has(r[20]));
  const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,bs=$('bankSel').value;
  const dadOwner=faOn()?$('dadOwner').value:'',dadState=faOn()?$('dadState').value:'';
- return DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&inPrice(r)&&(!qw.length||qw.every(w=>hay(r).includes(w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,$('impSel').value))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!railSelected()||listingTrain(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!$('cat').value||r[21]===$('cat').value)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):stOf(r)===status)));
+ return DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&inPrice(r)&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,$('impSel').value))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!railSelected()||listingTrain(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!$('cat').value||r[21]===$('cat').value)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):stOf(r)===status)));
 }
 // Budget: auction price between From and To (either may be empty). A unit with no price is left out while a range is set.
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
@@ -2760,8 +2760,14 @@ function unlockBox(){
 function openDetail(r){if(!r)return;openModal(tx('detail_t'),detailHtml(r),'<button class="btn primary" type="button" data-close>'+esc(tx('close'))+'</button>',{onClick:listClick,wide:true});track('detail_open',{unit_id:r[20]})}
 // ---- second round of improvements (28/10/2026) ----
 // Search: every word must appear somewhere in the address, district, state, type or bank, in any order ("melaka hatten")
-const normQ=s=>String(s||'').toLowerCase().replace(/[,.()]+/g,' ');
-const qToks=()=>normQ($('q').value).split(/\s+/).filter(Boolean);
+// owner 2/12/2026 (an admin pasted a full address and found nothing): the search forgives how an address is written. Short forms read
+// as the long word (Jln = Jalan, Tmn = Taman ...), "No." / "Lot" / "Unit" words are left out, and a house number the view hides
+// (the Free view shows "No. X" / "No. XX") does not stop a match: the rest of the address still has to be there.
+const QABBR={jln:'jalan',tmn:'taman',bdr:'bandar',kg:'kampung',kpg:'kampung',sg:'sungai',bkt:'bukit',lrg:'lorong',ppr:'ppr',apt:'apartment',kdm:'kondominium',kondo:'kondominium',condo:'kondominium'};
+const QSTOP=new Set(['no','lot','unit','&','-','@']);
+const normQ=s=>String(s||'').toLowerCase().replace(/[,.()#]+/g,' ').replace(/\b[a-z]+\b/g,w=>QABBR[w]||w);
+const qToks=()=>normQ($('q').value).split(/\s+/).filter(w=>w&&!QSTOP.has(w));
+const qHit=(h,w)=>h.includes(w)||(/^\d{1,5}[a-z]?$/.test(w)&&/(^|\s)x+(\s|$)/.test(h));
 const HAY=new Map(),hay=r=>{let h=HAY.get(r);if(h==null){h=normQ([r[1],r[3],r[2],r[5],r[28],locked(r[16])?'':r[16]].join(' '));HAY.set(r,h)}return h};
 let QTOKS=[],QDEB=0,NEWONLY=false,AUTO=0,DAYN=null,SIMN=null;
 // the search words are marked in the address
