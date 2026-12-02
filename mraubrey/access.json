@@ -1,49 +1,47 @@
 {
  "v": 2,
- "updated": "2026-12-02",
- "kid": "9bc38b30",
- "akid": "b2d88e5c",
+ "updated": "2026-12-03",
+ "kid": "132bd15b",
+ "akid": "0128503a",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "mzkNiFP8xioekRBsGYgdtA=="
+  "salt": "FwaB9YeuLAfGBMzSnoX6GA=="
  },
  "codes": {
-  "d892f958931a164c897f110b9b8e2faf": {
+  "c147451bc7e7b73af653048de08bfc10": {
    "label": "MA35",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "ioR611NM3bdrItWg",
-   "wk": "MzKD9MMz9DWExmCpao2vUe+r2m6g8tG9iRf7LBLE9Pz8U5DBLrl9gXKvNP+ZnDDM",
-   "iv2": "5lat95zWnsVJ65jh",
-   "wk2": "OuLCP0UtRPMga/7nxmDYelv8NAIaecLIfUUUp+NLO0MD/Q37tzJacGcaPk7EpFxH",
-   "iv3": "B54DD2LXFe7Jfaf1",
-   "wk3": "wBtDlx2EO2g41xwFvN8is+01BTL3gy3US8Y6MV+EKzhItt+58fWBdZRbOOH9HsNJ"
+   "iv": "IlwoLRFE2W+EXOJd",
+   "wk": "CqZnIB+mLpcjDP1GAzpCd2Hv1tcbgBNQjdTqw7HITVZXqDfF+CUMfxiwI5xBgkAE",
+   "iv2": "PtfBkqzlHgQHIi6a",
+   "wk2": "uiPU0yeJrEgCspc/ngtIQF1azVlHOrDGDSbFNtYeErePOakxfUnRxtLW8luTSdog",
+   "iv3": "5H4UpkrP1NvQzKP+",
+   "wk3": "NCbiyVR64G7UHbivmHuEl54Gqroobtn2UUNs6M6/8NFiiIX7oMbKCvr/oARgWQ2O"
   },
-  "c7aec0b49a144e1f9974648b3f2ca07c": {
+  "70e35976278f0ce77a2af3589ec837cc": {
    "label": "PB42",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "d0be37d3bf4af347c0562b090dcd7897": {
+  "8ae31d8587d623b86c758982546681e8": {
    "label": "PB52",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "be5a3df097c31d25c8e6f9bc8565d202": {
+  "ee9054165a9763e6ff9c3a8e161a1278": {
    "label": "PB58",
    "exp": "2026-12-02T23:59:59+08:00",
-   "tier": "premium",
-   "iv": "TOYsKrLxMxSZj7gm",
-   "wk": "c56ImLZl49Xq+ZXvX9Qq1mJ3yJapkKsYOpLi3tEQHZebAS9u7h5/1dE2ygcM9laD"
+   "tier": "premium"
   },
-  "1515be328d92d2391d56a84ab98b887e": {
+  "d962308272c3fa15f60aa42797977ccb": {
    "label": "PB107",
    "exp": "2026-12-09T23:59:59+08:00",
    "tier": "premium",
-   "iv": "6/504/Km1YpfzMQt",
-   "wk": "Dd+dfhN4bUf3WuYy2w0bTzmxHQfXIvSMlbfm9cgLfybtgNCtXkg0Dv/NYwiVBeUY"
+   "iv": "Uwp+zDI96VpUjLVk",
+   "wk": "wJndKWfAiM9AGpL3Byc/oZ8W4ke76NDDjQpVcjxBLv9GHqsZT/Zkj8aCq4EecqwS"
   }
  }
 }

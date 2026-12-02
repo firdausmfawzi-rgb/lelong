@@ -1,49 +1,47 @@
 {
  "v": 2,
- "updated": "2026-12-02",
- "kid": "9bc38b30",
- "akid": "b2d88e5c",
+ "updated": "2026-12-03",
+ "kid": "132bd15b",
+ "akid": "0128503a",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "9r7+vHQkn6dgtt/BOEqsXg=="
+  "salt": "IP7pkoU6MoPeulMtv1rdIA=="
  },
  "codes": {
-  "a998e4eeee965a8f414d0e5e87581ba4": {
+  "4cb6e32f0766d6ebdd30c78564366ce2": {
    "label": "AA23",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "A1xQbaw/mgR+qnYS",
-   "wk": "KNKAZUeALE8285cBlKq9UydgsM4qoA/AgIMnjiZt9pdZQ0/4ZbcwMG6zNW3Ss2qP",
-   "iv2": "SI7y47CJP7D5ZOUE",
-   "wk2": "XGnRsYtuHi1KtY20gjckaiPn6xpBq9BvSVFAlXmj0W+OjctxFyv5kQZtJwnHudE1",
-   "iv3": "zeUBrGDzSTXG5dpM",
-   "wk3": "vgcZ+HnkliO4YuuDQsKBYwNxOQ1zj/PDkCjWZUGXVKu0CIKjdIMLCDJ9bKLxGg79"
+   "iv": "KEM08zYaVIpQ1va8",
+   "wk": "SKCkulw9BtIDfDmnVLQJiAGU7c+92LdARkQab1dxcD2EBpSBCbsmWCUdRXT/DdkI",
+   "iv2": "QH/ZZTSLiWhZ+JXx",
+   "wk2": "dHAkCTm2WogQanrw7kuMTHKDNisTBDbRQos/PqrEIegIxaFsU+yH+6xtVETtjtoT",
+   "iv3": "OZfFoB30v1GQ6GYF",
+   "wk3": "MEGbzqIgsEKkQkXnR7Rrx0B2P/28167bE8mfIEV4oW3UOamofxE1ugcshu6/Y9Mc"
   },
-  "7a0d010e476d3c8df74b2302a006ebaa": {
+  "50b9f428a1ecbd7c5646f24f7368a049": {
    "label": "PB29",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "1c95b17e10c6bcf42e5af93c0140a933": {
+  "6891b58eb79b84d09867240b37288b8d": {
    "label": "PB44",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "3d6d14d0afc3f251103c3b1da4616812": {
+  "827442a17695a7648851e85c153c8257": {
    "label": "PB66",
    "exp": "2026-12-02T23:59:59+08:00",
-   "tier": "premium",
-   "iv": "RuGsOo7hSNk5/PKP",
-   "wk": "SsfJtCPmbv9c18i9ir2Vf6roAjW+/zwl87yyDWBmSyY7Yv7fyhErNPg0q4LFFYzJ"
+   "tier": "premium"
   },
-  "43363c6a077ad039585e89d50d1bbde5": {
+  "98233b18e774174628f8c89bf25d63d2": {
    "label": "PB114",
    "exp": "2026-12-09T23:59:59+08:00",
    "tier": "premium",
-   "iv": "VJLkN0o4wvB2OXaE",
-   "wk": "xZiECnv3d81dKHyxvQBHPcdRrcn2570kjwQErk57f/l6cR/nV5tKewyoSCqviuMD"
+   "iv": "4FgcA33qyYsIbh+m",
+   "wk": "BWuQIUj+Qsp9nAHUGtkmuqRRFu3d/PQQkzCERF4jNYa3T2uRe2ldZiwfOUXn0AaW"
   }
  }
 }
