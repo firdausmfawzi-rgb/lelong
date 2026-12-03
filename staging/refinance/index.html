@@ -19,7 +19,7 @@
 <script>(function(){var h=document.documentElement;h.className+=' js';try{var t=localStorage.getItem('refi.theme');if(t==='light'||t==='dark')h.setAttribute('data-theme',t);var l=localStorage.getItem('refi.lang');if((l==='en'||l==='ms')&&l!==h.lang)location.replace(h.lang==='ms'?'en/':'../')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Allura&display=swap">
-<link rel="stylesheet" href="assets/refi.css?v=20261204e">
+<link rel="stylesheet" href="assets/refi.css?v=20261204f">
 </head>
 <body>
 <div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#c62828;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:999px;pointer-events:none">STAGING · ujian, bukan laman live</div>
@@ -79,7 +79,7 @@
       <ul class="factors">
         <li><a href="#kalkulator" data-tab="tab-a"><span>01</span><b>Jimat</b><small>Ansuran bulanan lebih rendah</small></a></li>
         <li><a href="#kalkulator" data-tab="tab-b"><span>02</span><b>Tunai</b><small>Keluarkan ekuiti rumah</small></a></li>
-        <li><a href="#kos"><span>03</span><b>Kos</b><small>Tahu bila kos pulang</small></a></li>
+        <li><a href="#kos"><span>03</span><b>Kos</b><small>Boleh masuk pinjaman</small></a></li>
       <li class="go"><a href="#kalkulator" aria-label="Kira sekarang"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></a></li></ul>
       <div class="cta-row">
         <a class="btn btn-gold" href="#kalkulator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Kira sekarang</a>
@@ -142,9 +142,7 @@
           <div class="field" data-k="n2"><div class="lab"><label for="a-in-n2">Tempoh baharu</label></div>
             <div class="in"><input id="a-in-n2" type="number" inputmode="numeric" min="5" max="35" step="1" value="25"><span aria-hidden="true">tahun</span></div>
             <input type="range" min="5" max="35" step="1" value="25" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="cost"><div class="lab"><label for="a-in-cost">Anggaran kos refinance</label><button class="auto" type="button" aria-pressed="true">Auto</button></div>
-            <div class="in"><span aria-hidden="true">RM</span><input id="a-in-cost" type="number" inputmode="numeric" min="0" max="100000" step="100" value="7100"></div>
-            <p class="hint">Auto: duti setem 0.5% + yuran guaman (skala) + RM1,000 penilaian dan lain-lain. Tukar jika anda ada sebut harga atau penalti lock-in.</p></div>
+          <div class="cost-note full"><span class="cn-i" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Kos refinance? Jangan risau.</b><p>Semua kos refinance boleh dimasukkan dalam pinjaman. Kos hanya ada jika refinance diluluskan bank dan anda bersetuju.</p><a href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20tahu%20kos%20sebenar%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Nak tahu kos sebenar? WhatsApp Sarah</a></div></div>
           <div class="peek" aria-hidden="true"><span id="a-peek-l">Jimat ansuran</span><b id="a-peek">RM0</b></div>
         </form>
         <div class="board">
@@ -155,7 +153,7 @@
             <div class="cmp-row"><span>Ansuran baharu</span><b id="a-new">RM0</b></div><div class="track"><i class="g" id="a-bar-new"></i></div>
           </div>
           <dl class="stats">
-            <div><dt>Kos pulang dalam</dt><dd id="a-be">-</dd></div>
+            <div><dt>Jimat setahun</dt><dd id="a-yr">-</dd></div>
             <div><dt>Beza jumlah faedah</dt><dd id="a-int">-</dd></div>
           </dl>
           <p class="verdict" id="a-verdict" aria-live="polite"></p>
@@ -183,9 +181,7 @@
           <div class="field" data-k="n2"><div class="lab"><label for="b-in-n2">Tempoh baharu</label></div>
             <div class="in"><input id="b-in-n2" type="number" inputmode="numeric" min="5" max="35" step="1" value="30"><span aria-hidden="true">tahun</span></div>
             <input type="range" min="5" max="35" step="1" value="30" tabindex="-1" aria-hidden="true"></div>
-          <div class="field" data-k="cost"><div class="lab"><label for="b-in-cost">Anggaran kos refinance</label><button class="auto" type="button" aria-pressed="true">Auto</button></div>
-            <div class="in"><span aria-hidden="true">RM</span><input id="b-in-cost" type="number" inputmode="numeric" min="0" max="100000" step="100" value="8000"></div>
-            <p class="hint">Auto dikira daripada pinjaman baharu. Tukar jika anda ada sebut harga.</p></div>
+          <div class="cost-note full"><span class="cn-i" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><b>Kos refinance? Jangan risau.</b><p>Semua kos refinance boleh dimasukkan dalam pinjaman. Kos hanya ada jika refinance diluluskan bank dan anda bersetuju.</p><a href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20tahu%20kos%20sebenar%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Nak tahu kos sebenar? WhatsApp Sarah</a></div></div>
           <div class="peek" aria-hidden="true"><span>Anggaran tunai</span><b id="b-peek">RM0</b></div>
         </form>
         <div class="board">
@@ -193,12 +189,12 @@
           <p class="big gold"><span id="b-big">RM0</span></p>
           <div class="cmp">
             <div class="cmp-row"><span>Pinjaman baharu</span><b id="b-loan">RM0</b></div>
-            <div class="track"><i class="k" id="b-seg-bal"></i><i id="b-seg-cost"></i><i class="c" id="b-seg-cash"></i></div>
-            <ul class="legend"><li style="--c:#7d8da5">Selesaikan baki lama</li><li style="--c:#ff5a66">Kos</li><li style="--c:#34d399">Tunai kepada anda</li></ul>
+            <div class="track"><i class="k" id="b-seg-bal"></i><i class="c" id="b-seg-cash"></i></div>
+            <ul class="legend"><li style="--c:#7d8da5">Selesaikan baki lama</li><li style="--c:#34d399">Tunai kepada anda</li></ul>
           </div>
           <dl class="stats">
             <div><dt>Ansuran baharu</dt><dd id="b-pmt">-</dd></div>
-            <div><dt>Kos (anggaran)</dt><dd id="b-cost">-</dd></div>
+            <div><dt>Ekuiti rumah</dt><dd id="b-eq">-</dd></div>
           </dl>
           <p class="verdict" id="b-verdict" aria-live="polite"></p>
           <a class="btn btn-wa wide" id="b-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Hantar kiraan kepada Sarah</a>
@@ -224,7 +220,7 @@
 <section class="sec" id="kos" aria-labelledby="t4">
   <div class="wrap">
     <div class="sec-head rv"><span class="n">03</span><h2 id="t4">Kos refinance</h2><span class="line" aria-hidden="true"></span>
-      <p>Kalkulator di atas kira berapa bulan kos ini pulang.</p></div>
+      <p>Jangan risau: semua kos ini boleh dimasukkan dalam pinjaman, dan hanya dikenakan jika refinance diluluskan bank dan anda bersetuju. Nak tahu kos sebenar? <a href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20tahu%20kos%20sebenar%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener">WhatsApp Sarah</a>.</p></div>
     <dl class="ledger cut rv">
       <div><dt><svg class="li" aria-hidden="true"><use href="#i-stamp"/></svg>Duti setem</dt><dd><b>0.5%</b> daripada jumlah pinjaman baharu.</dd></div>
       <div><dt><svg class="li" aria-hidden="true"><use href="#i-doc"/></svg>Guaman &amp; penilaian</dt><dd>Ikut skala yuran. Ada bank yang menanggung atau membiayainya.</dd></div>
@@ -266,11 +262,11 @@
         <div class="au-row"><span>Harga beli</span><b id="au-o-buy">RM0</b></div><div class="track"><i class="k" id="au-bar-buy"></i></div>
         <div class="au-row"><span>Nilai bank</span><b id="au-o-val">RM0</b></div><div class="track"><i class="g" id="au-bar-val"></i></div>
         <div class="au-row"><span>Pinjaman baharu (80% nilai bank)</span><b id="au-o-loan">RM0</b></div>
-        <div class="track"><i class="k" id="au-seg-bal"></i><i id="au-seg-cost"></i><i class="c" id="au-seg-cash"></i></div>
-        <ul class="legend"><li style="--c:#7d8da5">Selesaikan baki</li><li style="--c:#ff5a66">Kos</li><li style="--c:#34d399">Tunai kepada anda</li></ul>
+        <div class="track"><i class="k" id="au-seg-bal"></i><i class="c" id="au-seg-cash"></i></div>
+        <ul class="legend"><li style="--c:#7d8da5">Selesaikan baki</li><li style="--c:#34d399">Tunai kepada anda</li></ul>
         <dl class="stats">
           <div><dt>Ekuiti rumah<small>Nilai bank tolak baki pinjaman</small></dt><dd id="au-eq">-</dd></div>
-          <div><dt>Anggaran tunai<small>Pinjaman baharu tolak baki dan kos</small></dt><dd id="au-cash">-</dd></div>
+          <div><dt>Anggaran tunai<small>Pinjaman baharu tolak baki pinjaman</small></dt><dd id="au-cash">-</dd></div>
         </dl>
         <p class="fine">Anggaran kasar sebelum penilaian bank, bukan tawaran bank. Kelayakan bergantung pada pendapatan anda (DSR).</p>
         <div class="cta-row">
@@ -333,7 +329,7 @@
     <div class="sec-head rv"><span class="n">06</span><h2 id="t8">Soalan lazim</h2><span class="line" aria-hidden="true"></span></div>
     <div class="faq rv">
       <details><summary>Berapa banyak tunai boleh dikeluarkan?</summary><div class="a"><p>Ia bergantung pada nilai penilaian rumah, margin pembiayaan bank, baki pinjaman dan kelayakan pendapatan anda (DSR: komitmen hutang bulanan dibahagi pendapatan bersih).</p></div></details>
-      <details><summary>Boleh refinance jika masih dalam lock-in?</summary><div class="a"><p>Boleh, tetapi bank lama mengenakan penalti. Masukkan penalti itu dalam kos di kalkulator untuk lihat sama ada masih berbaloi.</p></div></details>
+      <details><summary>Boleh refinance jika masih dalam lock-in?</summary><div class="a"><p>Boleh, tetapi bank lama mengenakan penalti lock-in. Sarah boleh semak sama ada refinance masih berbaloi selepas penalti itu.</p></div></details>
       <details><summary>Ada rekod lewat bayar dalam CCRIS. Masih boleh mohon?</summary><div class="a"><p>Bergantung pada bank dan rekod itu. Bayaran bulan-bulan terkini paling diberi perhatian. Sarah boleh cadangkan bank yang sesuai.</p></div></details>
       <details><summary>Boleh tukar ke pembiayaan Islamik?</summary><div class="a"><p>Boleh. Refinance ialah peluang untuk menukar daripada konvensional kepada Islamik, atau kepada pinjaman fleksi.</p></div></details>
       <details><summary>Adakah berbincang dengan Sarah mengikat saya?</summary><div class="a"><p>Tidak. Anda membuat keputusan selepas melihat tawaran bank.</p></div></details>
@@ -378,6 +374,6 @@
   <a class="btn btn-ghost" href="#kalkulator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Kira</a>
   <a class="btn btn-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
 </div>
-<script src="assets/refi.js?v=20261204e" defer></script>
+<script src="assets/refi.js?v=20261204f" defer></script>
 </body>
 </html>
