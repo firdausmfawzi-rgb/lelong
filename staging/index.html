@@ -3390,7 +3390,7 @@ function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn()||!(flip||reg))return 
   +(flip?'<button type="button" class="fa-opt ag-opt" data-k="flip" data-id="'+id+'">\u{1F9EE} '+esc(tx('fag_flip'))+'</button><button type="button" class="fa-opt ag-opt" data-k="flipa" data-id="'+id+'">\u{1F9EE} '+esc(tx('fag_flip_a'))+'</button>':'')   // Jay 4/12/2026: Client Aisyah, auction agent fee a flat RM2,000
   +(reg?'<button type="button" class="fa-opt ag-opt" data-k="reg" data-id="'+id+'">\uD83D\uDD17 '+esc(tx('regl_btn'))+'</button>':'')+'</div></div>'}
 // Share the flip link of this unit (fcLink and flipView are outside boot(), just before the boot line: the link opens with nothing else booted).
-async function flipShare(r,fee){const p=r?(stOf(r)==='sold'&&num(r[27])||num(r[7])):0;   // a Sold unit: the price it sold at (Jay 4/12/2026, Client Aisyah's B-3-4)if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]);
+async function flipShare(r,fee){const p=r?(stOf(r)==='sold'&&num(r[27])||num(r[7])):0;if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]);   // a Sold unit: the price it sold at (Jay 4/12/2026, Client Aisyah's B-3-4)
  const url=fcLink({a:String(r[1]||''),t:String(typeName(r)||''),w:[r[3],r[2]].filter(ok).join(', '),p:p,mv:mv,fee:+fee||0,n:ok(r[14])?String(r[14]):'',l:LANG});
  const text=[tx('fc_share_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4B0} '+tx('fc_res')+': '+pv(r[7]),''].join('\n');
  if(navigator.share){try{await navigator.share({title:tx('fc_t'),text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
