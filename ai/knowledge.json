@@ -2,34 +2,34 @@
   "updated": "2026-12-03",
   "built": "2026-12-03",
   "totals": {
-    "active": 4844,
-    "listed": 8096,
-    "bmv30": 821,
-    "next7": 1276,
-    "next30": 2052,
-    "new3": 378
+    "active": 4882,
+    "listed": 8136,
+    "bmv30": 827,
+    "next7": 1313,
+    "next30": 2086,
+    "new3": 416
   },
   "by_state": {
     "Selangor": {
-      "active": 1672,
-      "next7": 476,
+      "active": 1686,
+      "next7": 497,
       "median_price": 306000,
       "median_bmv": 20.0,
       "kinds": {
-        "Apartment": 453,
-        "Terrace House": 405,
-        "Serviced Apartment": 261,
-        "Condominium": 182,
-        "Semi-D / Bungalow": 59,
-        "SOHO / SOFO": 57,
+        "Apartment": 458,
+        "Terrace House": 410,
+        "Serviced Apartment": 262,
+        "Condominium": 185,
+        "Semi-D / Bungalow": 60,
+        "SOHO / SOFO": 55,
         "Office": 52,
         "Flat": 36,
         "Shop Lot": 35,
         "Semi-Detached House": 31,
         "Townhouse": 26,
         "Bungalow": 22,
+        "Land": 16,
         "Retail Lot": 16,
-        "Land": 15,
         "Shop Office": 8,
         "Cluster House": 4,
         "Factory": 4,
@@ -39,20 +39,20 @@
       }
     },
     "Kuala Lumpur": {
-      "active": 607,
-      "next7": 182,
+      "active": 611,
+      "next7": 187,
       "median_price": 405000,
       "median_bmv": 19.0,
       "kinds": {
-        "Condominium": 169,
+        "Condominium": 171,
         "Serviced Apartment": 149,
         "Apartment": 136,
         "Office": 37,
-        "Terrace House": 35,
+        "Terrace House": 36,
         "SOHO / SOFO": 25,
         "Retail Lot": 11,
         "Shop Lot": 11,
-        "Flat": 8,
+        "Flat": 9,
         "Semi-D / Bungalow": 6,
         "Shop Office": 6,
         "Commercial": 5,
@@ -63,12 +63,12 @@
       }
     },
     "Johor": {
-      "active": 472,
-      "next7": 121,
-      "median_price": 387000,
+      "active": 474,
+      "next7": 123,
+      "median_price": 383850,
       "median_bmv": 19.0,
       "kinds": {
-        "Terrace House": 209,
+        "Terrace House": 211,
         "Apartment": 106,
         "Serviced Apartment": 72,
         "Condominium": 29,
@@ -86,16 +86,16 @@
       }
     },
     "Perak": {
-      "active": 407,
+      "active": 410,
       "next7": 85,
       "median_price": 195000,
       "median_bmv": 19.0,
       "kinds": {
-        "Terrace House": 255,
+        "Terrace House": 257,
         "Apartment": 33,
         "Serviced Apartment": 19,
+        "Semi-D / Bungalow": 15,
         "Shop Lot": 15,
-        "Semi-D / Bungalow": 14,
         "Townhouse": 12,
         "Land": 11,
         "Semi-Detached House": 11,
@@ -112,9 +112,9 @@
     },
     "Sabah": {
       "active": 289,
-      "next7": 45,
+      "next7": 46,
       "median_price": 196830,
-      "median_bmv": 28.0,
+      "median_bmv": 27.5,
       "kinds": {
         "Apartment": 113,
         "Terrace House": 68,
@@ -136,15 +136,15 @@
       }
     },
     "Negeri Sembilan": {
-      "active": 256,
-      "next7": 62,
-      "median_price": 290000,
+      "active": 258,
+      "next7": 65,
+      "median_price": 289000,
       "median_bmv": 19.0,
       "kinds": {
-        "Terrace House": 156,
-        "Apartment": 24,
+        "Terrace House": 158,
+        "Apartment": 25,
         "Semi-D / Bungalow": 16,
-        "Condominium": 13,
+        "Condominium": 12,
         "Land": 7,
         "Semi-Detached House": 7,
         "Retail Lot": 6,
@@ -161,21 +161,21 @@
       }
     },
     "Penang": {
-      "active": 249,
+      "active": 254,
       "next7": 90,
-      "median_price": 307800,
+      "median_price": 303900,
       "median_bmv": 20.0,
       "kinds": {
-        "Apartment": 66,
-        "Flat": 52,
+        "Apartment": 67,
+        "Flat": 55,
         "Terrace House": 49,
         "Condominium": 35,
-        "Semi-D / Bungalow": 11,
+        "Semi-D / Bungalow": 12,
         "Serviced Apartment": 8,
+        "Shop Lot": 6,
         "Semi-Detached House": 5,
-        "Shop Lot": 5,
-        "Shop Office": 4,
         "Retail Lot": 3,
+        "Shop Office": 3,
         "Hotel": 2,
         "Office": 2,
         "Townhouse": 2,
@@ -209,15 +209,15 @@
       }
     },
     "Kelantan": {
-      "active": 170,
+      "active": 174,
       "next7": 51,
       "median_price": 150000,
       "median_bmv": 27.0,
       "kinds": {
         "Terrace House": 56,
-        "Land": 45,
+        "Land": 47,
+        "Retail Lot": 17,
         "Shop Lot": 16,
-        "Retail Lot": 15,
         "Semi-D / Bungalow": 13,
         "Bungalow": 9,
         "Shop Office": 6,
@@ -229,12 +229,12 @@
       }
     },
     "Melaka": {
-      "active": 165,
+      "active": 166,
       "next7": 31,
-      "median_price": 247860,
+      "median_price": 248930,
       "median_bmv": 20.0,
       "kinds": {
-        "Terrace House": 64,
+        "Terrace House": 65,
         "Serviced Apartment": 27,
         "Apartment": 24,
         "Retail Lot": 10,
@@ -275,7 +275,7 @@
     },
     "Sarawak": {
       "active": 109,
-      "next7": 18,
+      "next7": 23,
       "median_price": 364500,
       "median_bmv": 19.0,
       "kinds": {
@@ -293,14 +293,14 @@
       }
     },
     "Terengganu": {
-      "active": 58,
+      "active": 61,
       "next7": 7,
-      "median_price": 257175,
+      "median_price": 255150,
       "median_bmv": 27.0,
       "kinds": {
-        "Land": 15,
-        "Terrace House": 15,
-        "Semi-D / Bungalow": 14,
+        "Land": 16,
+        "Terrace House": 16,
+        "Semi-D / Bungalow": 15,
         "Semi-Detached House": 4,
         "Factory": 3,
         "Shop Lot": 3,
@@ -348,48 +348,48 @@
   },
   "by_kind": {
     "Terrace House": {
-      "active": 1554,
-      "median_price": 317950,
+      "active": 1568,
+      "median_price": 315900,
       "median_bmv": 19.0
     },
     "Apartment": {
-      "active": 979,
+      "active": 986,
       "median_price": 216000,
       "median_bmv": 26.0
     },
     "Serviced Apartment": {
-      "active": 559,
+      "active": 560,
       "median_price": 320000,
       "median_bmv": 23.0
     },
     "Condominium": {
-      "active": 507,
+      "active": 511,
       "median_price": 370000,
       "median_bmv": 19.0
     },
     "Semi-D / Bungalow": {
-      "active": 226,
-      "median_price": 497500,
+      "active": 230,
+      "median_price": 500000,
       "median_bmv": 19.0
     },
     "Shop Lot": {
-      "active": 135,
-      "median_price": 342000,
+      "active": 136,
+      "median_price": 345150,
       "median_bmv": 34.0
     },
     "Land": {
-      "active": 128,
-      "median_price": 167550,
+      "active": 132,
+      "median_price": 155400,
+      "median_bmv": 27.0
+    },
+    "Flat": {
+      "active": 127,
+      "median_price": 138766,
       "median_bmv": 27.0
     },
     "Office": {
       "active": 125,
-      "median_price": 300000,
-      "median_bmv": 27.0
-    },
-    "Flat": {
-      "active": 123,
-      "median_price": 138000,
+      "median_price": 291960,
       "median_bmv": 27.0
     },
     "Semi-Detached House": {
@@ -398,12 +398,12 @@
       "median_bmv": 19.0
     },
     "Retail Lot": {
-      "active": 97,
-      "median_price": 385000,
+      "active": 99,
+      "median_price": 377900,
       "median_bmv": 41.0
     },
     "SOHO / SOFO": {
-      "active": 87,
+      "active": 85,
       "median_price": 231000,
       "median_bmv": 27.5
     },
@@ -418,8 +418,8 @@
       "median_bmv": 33.0
     },
     "Shop Office": {
-      "active": 39,
-      "median_price": 648000,
+      "active": 38,
+      "median_price": 632367,
       "median_bmv": 27.0
     },
     "Cluster House": {
@@ -466,19 +466,19 @@
   "by_bank": [
     {
       "bank": "Ambank(M) Berhad",
-      "active": 313
+      "active": 309
     },
     {
       "bank": "Hong Leong Bank Berhad",
       "active": 307
     },
     {
-      "bank": "Public Bank Berhad",
+      "bank": "CIMB Bank Berhad",
       "active": 294
     },
     {
-      "bank": "CIMB Bank Berhad",
-      "active": 291
+      "bank": "Public Bank Berhad",
+      "active": 294
     },
     {
       "bank": "Lembaga Pembiayaan Perumahan Sektor Awam",
@@ -490,49 +490,49 @@
     },
     {
       "bank": "United Overseas Bank (Malaysia) Berhad",
-      "active": 239
+      "active": 240
     },
     {
       "bank": "RHB Bank Berhad",
-      "active": 209
+      "active": 214
     },
     {
       "bank": "CIMB Islamic Bank",
-      "active": 206
+      "active": 205
     },
     {
       "bank": "Bank Simpanan Nasional",
-      "active": 200
+      "active": 201
     },
     {
       "bank": "Alliance Bank Malaysia Berhad",
-      "active": 194
+      "active": 196
     },
     {
       "bank": "Maybank Islamic Berhad",
-      "active": 187
+      "active": 193
     }
   ],
   "price_bands": {
-    "<200k": 1273,
-    "200k-400k": 2001,
+    "<200k": 1284,
+    "200k-400k": 2021,
     "400k-700k": 1067,
-    "700k-1M": 241,
-    ">1M": 262
+    "700k-1M": 244,
+    ">1M": 266
   },
   "rounds": {
-    "1st": 1394,
-    "2nd": 957,
-    "3rd+": 2493
+    "1st": 1400,
+    "2nd": 960,
+    "3rd+": 2522
   },
   "outcomes_28d": {
     "sold": 378,
-    "unsold": 1496,
+    "unsold": 1465,
     "calloff": 749
   },
   "laca": {
     "laca": 2453,
-    "non_laca": 2386
+    "non_laca": 2424
   },
   "market": {}
 }
