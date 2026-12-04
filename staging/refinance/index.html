@@ -19,7 +19,7 @@
 <script>(function(){var h=document.documentElement;h.className+=' js';try{var t=localStorage.getItem('refi.theme');if(t==='light'||t==='dark')h.setAttribute('data-theme',t);var l=localStorage.getItem('refi.lang');if((l==='en'||l==='ms')&&l!==h.lang)location.replace(h.lang==='ms'?'en/':'../')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Allura&display=swap">
-<link rel="stylesheet" href="assets/refi.css?v=20261204g">
+<link rel="stylesheet" href="assets/refi.css?v=20261205b">
 </head>
 <body>
 <div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#c62828;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:999px;pointer-events:none">STAGING · ujian, bukan laman live</div>
@@ -75,6 +75,7 @@
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Refinance rumah · Malaysia</p>
       <h1 id="h1"><span>Refinance</span> <span class="g">rumah?</span></h1>
       <p class="lead">Bayar ansuran lebih murah, atau keluarkan duit daripada rumah anda.</p>
+      <div class="qc" id="qc"><p class="qc-t"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Kira cepat: berapa anda boleh jimat?</p><div class="qc-in"><label class="qc-f"><span>Baki pinjaman</span><span class="qc-box"><i aria-hidden="true">RM</i><input id="qc-bal" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="350000"></span></label><label class="qc-f"><span>Kadar sekarang</span><span class="qc-box"><input id="qc-r1" type="number" inputmode="decimal" min="2" max="8" step="0.05" value="4.6"><i aria-hidden="true">%</i></span></label></div><div class="qc-out" id="qc-out" aria-live="polite"><span id="qc-label">Anggaran jimat</span><b><span id="qc-big">RM0</span><small>/bulan</small></b><small class="qc-yr" id="qc-yr">-</small></div><p class="qc-note"><span id="qc-as">Andaian contoh, bukan tawaran bank: baki 25 tahun lagi, kadar baharu 4.00%.</span> <a href="#kalkulator" data-tab="tab-a">Ubah dalam kalkulator penuh</a></p></div>
       <p class="sub">Refinance maksudnya tukar pinjaman rumah anda kepada pinjaman baharu, selalunya dengan bank lain, yang lebih sesuai untuk anda. Kira dulu dalam 30 saat, lepas tu Sarah dari Team Mortgage Jay tolong semak dengan bank. Tak terikat langsung.</p>
       <ul class="factors">
         <li><a href="#kalkulator" data-tab="tab-a"><span>01</span><b>Jimat</b><small>Bayar kurang setiap bulan</small></a></li>
@@ -82,8 +83,8 @@
         <li><a href="#kos"><span>03</span><b>Kos</b><small>Boleh masuk pinjaman</small></a></li>
       <li class="go"><a href="#kalkulator" aria-label="Kira sekarang"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></a></li></ul>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#kalkulator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Kira sekarang</a>
-        <a class="btn btn-ghost" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+        <a class="btn btn-gold" href="#kalkulator" data-tab="tab-a"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Kiraan penuh</a>
+        <a class="btn btn-ghost" id="hero-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><img class="wa-face" src="images/sarah-320.webp" width="28" height="28" alt="">WhatsApp Sarah</a>
       </div>
       <ul class="trust" aria-label="Kelebihan"><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Semak dulu, tak terikat</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Konvensional &amp; Islamik</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg><span>Sarah bandingkan tawaran bank</span></li></ul>
     </div>
@@ -214,6 +215,7 @@
       <article class="card cut rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Berbaloi kalau</h3><ul class="ticks"><li>Kadar faedah pinjaman anda sekarang lebih tinggi daripada yang bank tawarkan hari ni.</li><li>Anda nak ansuran bulanan lebih rendah, atau nak habiskan pinjaman lebih cepat.</li><li>Harga rumah anda dah naik, dan anda perlukan duit untuk renovate, buka bisnes atau beli rumah kedua.</li><li>Anda nak satukan hutang kad kredit atau pinjaman peribadi yang faedahnya tinggi jadi satu bayaran yang lebih murah.</li></ul></article>
       <article class="card cut no rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-pause"/></svg></span>Tunggu dulu kalau</h3><ul class="ticks x"><li>Pinjaman lama masih dalam tempoh lock-in (tempoh awal yang bank kenakan penalti kalau anda tukar). Penalti tu boleh makan semua penjimatan.</li><li>Anda nak jual rumah tak lama lagi.</li><li>Baki pinjaman dah sikit, jadi penjimatannya terlalu kecil untuk berbaloi.</li><li>Rekod CCRIS atau CTOS anda (rekod bayaran hutang yang bank semak) ada masalah. Betulkan dulu, baru mohon.</li></ul></article>
     </div>
+    <div class="elig rv" id="elig"><div class="elig-h"><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>Semak kelayakan dalam 30 saat</h3><p>Jawab 4 soalan ringkas. Jawapan anda tak dihantar ke mana-mana kecuali anda tekan butang WhatsApp.</p></div></div><ol class="elig-q"><li><fieldset><legend>Rumah dah siap dan atas nama anda?</legend><div class="yn"><label><input type="radio" name="eq1" value="1"><span>Ya</span></label><label><input type="radio" name="eq1" value="0"><span>Tidak</span></label></div></fieldset></li><li><fieldset><legend>Pinjaman sekarang dah lepas tempoh lock-in?<small>Tempohnya ada dalam surat tawaran pinjaman anda.</small></legend><div class="yn"><label><input type="radio" name="eq2" value="1"><span>Ya</span></label><label><input type="radio" name="eq2" value="0"><span>Tidak</span></label><label><input type="radio" name="eq2" value="2"><span>Tak pasti</span></label></div></fieldset></li><li><fieldset><legend>Semua bayaran hutang (pinjaman, kad kredit) 6 bulan terakhir dibayar ikut masa?</legend><div class="yn"><label><input type="radio" name="eq3" value="1"><span>Ya</span></label><label><input type="radio" name="eq3" value="0"><span>Tidak</span></label></div></fieldset></li><li><fieldset><legend>Ada bukti pendapatan (slip gaji atau penyata bank)?</legend><div class="yn"><label><input type="radio" name="eq4" value="1"><span>Ya</span></label><label><input type="radio" name="eq4" value="0"><span>Tidak</span></label></div></fieldset></li></ol><p class="elig-p" id="elig-p">0 daripada 4 dijawab</p><div class="elig-r" id="elig-r" hidden><p class="verdict" id="elig-v" aria-live="polite"></p><ul class="elig-n" id="elig-n"></ul><a class="btn btn-wa wide" id="elig-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20buat%20semakan%20kelayakan%20refinance%20di%20refinance.lelongbidgroup.com.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Hantar jawapan kepada Sarah</a><p class="fine">Ini semakan awal je, bukan keputusan bank. Kelulusan tetap ikut bank.</p></div></div>
   </div>
 </section>
 
@@ -374,6 +376,6 @@
   <a class="btn btn-ghost" href="#kalkulator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Kira</a>
   <a class="btn btn-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
 </div>
-<script src="assets/refi.js?v=20261204g" defer></script>
+<script src="assets/refi.js?v=20261205b" defer></script>
 </body>
 </html>

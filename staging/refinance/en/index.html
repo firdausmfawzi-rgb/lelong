@@ -19,7 +19,7 @@
 <script>(function(){var h=document.documentElement;h.className+=' js';try{var t=localStorage.getItem('refi.theme');if(t==='light'||t==='dark')h.setAttribute('data-theme',t);var l=localStorage.getItem('refi.lang');if((l==='en'||l==='ms')&&l!==h.lang)location.replace(h.lang==='ms'?'en/':'../')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Allura&display=swap">
-<link rel="stylesheet" href="../assets/refi.css?v=20261204g">
+<link rel="stylesheet" href="../assets/refi.css?v=20261205b">
 </head>
 <body>
 <div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#c62828;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:999px;pointer-events:none">STAGING · ujian, bukan laman live</div>
@@ -75,6 +75,7 @@
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Home refinancing · Malaysia</p>
       <h1 id="h1"><span>Refinance</span> <span class="g">your home?</span></h1>
       <p class="lead">Pay less each month, or take cash out of your home.</p>
+      <div class="qc" id="qc"><p class="qc-t"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Quick check: how much could you save?</p><div class="qc-in"><label class="qc-f"><span>Loan balance</span><span class="qc-box"><i aria-hidden="true">RM</i><input id="qc-bal" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="350000"></span></label><label class="qc-f"><span>Current rate</span><span class="qc-box"><input id="qc-r1" type="number" inputmode="decimal" min="2" max="8" step="0.05" value="4.6"><i aria-hidden="true">%</i></span></label></div><div class="qc-out" id="qc-out" aria-live="polite"><span id="qc-label">Estimated saving</span><b><span id="qc-big">RM0</span><small>/month</small></b><small class="qc-yr" id="qc-yr">-</small></div><p class="qc-note"><span id="qc-as">Example assumption, not a bank offer: 25 years left, new rate 4.00%.</span> <a href="#calculator" data-tab="tab-a">Change them in the full calculator</a></p></div>
       <p class="sub">Refinancing means swapping your home loan for a new one, often with another bank, that suits you better. Do the maths in 30 seconds, then Sarah from Team Mortgage Jay checks it with the banks. No strings attached.</p>
       <ul class="factors">
         <li><a href="#calculator" data-tab="tab-a"><span>01</span><b>Save</b><small>Pay less every month</small></a></li>
@@ -82,8 +83,8 @@
         <li><a href="#costs"><span>03</span><b>Costs</b><small>Can go into the loan</small></a></li>
       <li class="go"><a href="#calculator" aria-label="Calculate now"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></a></li></ul>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate now</a>
-        <a class="btn btn-ghost" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+        <a class="btn btn-gold" href="#calculator" data-tab="tab-a"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Full calculator</a>
+        <a class="btn btn-ghost" id="hero-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><img class="wa-face" src="../images/sarah-320.webp" width="28" height="28" alt="">WhatsApp Sarah</a>
       </div>
       <ul class="trust" aria-label="Why talk to us"><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Check first, no strings</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Conventional &amp; Islamic</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg><span>Sarah compares bank offers</span></li></ul>
     </div>
@@ -214,6 +215,7 @@
       <article class="card cut rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Worth it if</h3><ul class="ticks"><li>The interest rate on your loan is higher than what banks offer today.</li><li>You want a lower monthly instalment, or to pay off the loan sooner.</li><li>Your home is worth more now, and you need money to renovate, start a business or buy a second home.</li><li>You want to roll high-interest credit card or personal loan debt into one cheaper payment.</li></ul></article>
       <article class="card cut no rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-pause"/></svg></span>Hold off if</h3><ul class="ticks x"><li>Your old loan is still in its lock-in period (the early years when the bank charges a penalty if you switch). That penalty can eat up all the savings.</li><li>You plan to sell the home soon.</li><li>Your loan balance is already small, so the saving is too small to be worth it.</li><li>Your CCRIS or CTOS record (the debt payment record banks check) has problems. Sort it out first, then apply.</li></ul></article>
     </div>
+    <div class="elig rv" id="elig"><div class="elig-h"><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>Check if you qualify in 30 seconds</h3><p>Answer 4 quick questions. Your answers aren't sent anywhere unless you tap the WhatsApp button.</p></div></div><ol class="elig-q"><li><fieldset><legend>Is the home finished and in your name?</legend><div class="yn"><label><input type="radio" name="eq1" value="1"><span>Yes</span></label><label><input type="radio" name="eq1" value="0"><span>No</span></label></div></fieldset></li><li><fieldset><legend>Is your current loan past its lock-in period?<small>You'll find the period in your loan's letter of offer.</small></legend><div class="yn"><label><input type="radio" name="eq2" value="1"><span>Yes</span></label><label><input type="radio" name="eq2" value="0"><span>No</span></label><label><input type="radio" name="eq2" value="2"><span>Not sure</span></label></div></fieldset></li><li><fieldset><legend>Have all your debt payments (loans, credit cards) been on time for the last 6 months?</legend><div class="yn"><label><input type="radio" name="eq3" value="1"><span>Yes</span></label><label><input type="radio" name="eq3" value="0"><span>No</span></label></div></fieldset></li><li><fieldset><legend>Can you show proof of income (payslips or bank statements)?</legend><div class="yn"><label><input type="radio" name="eq4" value="1"><span>Yes</span></label><label><input type="radio" name="eq4" value="0"><span>No</span></label></div></fieldset></li></ol><p class="elig-p" id="elig-p">0 of 4 answered</p><div class="elig-r" id="elig-r" hidden><p class="verdict" id="elig-v" aria-live="polite"></p><ul class="elig-n" id="elig-n"></ul><a class="btn btn-wa wide" id="elig-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%20did%20the%20refinance%20eligibility%20check%20on%20refinance.lelongbidgroup.com.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Send my answers to Sarah</a><p class="fine">This is only a first check, not a bank decision. Approval is always up to the bank.</p></div></div>
   </div>
 </section>
 
@@ -374,6 +376,6 @@
   <a class="btn btn-ghost" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate</a>
   <a class="btn btn-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
 </div>
-<script src="../assets/refi.js?v=20261204g" defer></script>
+<script src="../assets/refi.js?v=20261205b" defer></script>
 </body>
 </html>

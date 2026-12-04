@@ -20,6 +20,17 @@
       save: 'Jimat ansuran', more: 'Ansuran naik',
       intSave: 'Jimat {x}', intMore: 'Naik {x}',
       beNone: 'Tiada',
+      qcSave: 'Anggaran jimat', qcNone: 'Ansuran tak turun', qcYr: 'Lebih kurang {x} setahun', qcTry: 'Cuba kadar lain dalam kalkulator penuh',
+      qcAs: 'Andaian contoh, bukan tawaran bank: baki {n} tahun lagi, kadar baharu {r}%.',
+      eDone: '{a} daripada 4 dijawab', yes: 'Ya', no: 'Tidak', unsure: 'Tak pasti',
+      eOk: 'Nampak sesuai untuk refinance! Hantar jawapan ni kepada Sarah supaya dia boleh cadangkan bank yang sesuai.',
+      eWarn: 'Masih boleh cuba. Ada beberapa perkara untuk Sarah semak dulu:',
+      eNo: 'Belum sesuai buat masa ni. Refinance biasanya untuk rumah yang dah siap dan atas nama anda. Sarah boleh terangkan pilihan lain.',
+      eLock: 'Lock-in: masih boleh refinance, tapi ada penalti. Sarah boleh kira sama ada masih berbaloi.',
+      eLockU: 'Lock-in: tempohnya ada dalam surat tawaran pinjaman anda. Sarah boleh tolong semak.',
+      eRec: 'Rekod bayaran: setiap bank tengok rekod dengan cara berbeza. Sarah boleh cadangkan bank yang lebih sesuai.',
+      eInc: 'Pendapatan: bank perlu bukti pendapatan. Kalau anda bekerja sendiri, penyata bank dan Borang B boleh membantu.',
+      msgElig: 'Salam Sarah, saya buat semakan kelayakan refinance di refinance.lelongbidgroup.com:\n- Rumah siap dan atas nama saya: {a1}\n- Lepas tempoh lock-in: {a2}\n- Bayaran hutang 6 bulan ikut masa: {a3}\n- Ada bukti pendapatan: {a4}\nBoleh bantu semak? Kod: ' + CODE,
       ok: 'Bagus! Ansuran turun dan jumlah faedah pun turun. Langkah seterusnya: tanya Sarah kos sebenar dan semak sama ada pinjaman lama masih dalam lock-in.',
       longer: 'Ansuran turun, tapi sebab tempoh lebih panjang, jumlah faedah yang anda bayar naik {x}.',
       bad: 'Dengan angka ni, ansuran tak turun. Cuba kadar atau tempoh lain, atau tanya Sarah.',
@@ -37,6 +48,17 @@
       save: 'Monthly saving', more: 'Instalment goes up',
       intSave: 'Save {x}', intMore: 'Up {x}',
       beNone: 'None',
+      qcSave: 'Estimated saving', qcNone: 'Instalment doesn\'t go down', qcYr: 'About {x} a year', qcTry: 'Try another rate in the full calculator',
+      qcAs: 'Example assumption, not a bank offer: {n} years left, new rate {r}%.',
+      eDone: '{a} of 4 answered', yes: 'Yes', no: 'No', unsure: 'Not sure',
+      eOk: 'Looks like a good fit for a refinance! Send your answers to Sarah so she can suggest the right bank.',
+      eWarn: 'You can still try. A few things for Sarah to check first:',
+      eNo: 'Not a fit just yet. A refinance is usually for a home that is finished and in your name. Sarah can explain other options.',
+      eLock: 'Lock-in: you can still refinance, but there is a penalty. Sarah can work out whether it is still worth it.',
+      eLockU: 'Lock-in: the period is in your loan\'s letter of offer. Sarah can help check.',
+      eRec: 'Payment record: every bank reads it differently. Sarah can suggest a bank that suits you better.',
+      eInc: 'Income: banks need proof of income. If you are self-employed, bank statements and Form B help.',
+      msgElig: 'Hi Sarah, I did the refinance eligibility check on refinance.lelongbidgroup.com:\n- Home finished and in my name: {a1}\n- Past the lock-in period: {a2}\n- Debt payments on time for 6 months: {a3}\n- Proof of income: {a4}\nCould you help me check? Code: ' + CODE,
       ok: 'Nice! Your instalment and total interest both go down. Next step: ask Sarah for the real costs and check whether the old loan is still in its lock-in.',
       longer: 'Your instalment goes down, but because the loan is longer, the total interest you pay goes up by {x}.',
       bad: 'With these numbers, the instalment doesn\'t go down. Try another rate or loan length, or ask Sarah.',
@@ -162,6 +184,7 @@
       el('bar-old').style.width = (oldP / mx * 100).toFixed(1) + '%';
       el('bar-new').style.width = (newP / mx * 100).toFixed(1) + '%';
       el('yr').textContent = diff > 0 ? rm(diff * 12) : T.beNone;
+      this.res = { B: B, r1: r1, n1: n1, r2: r2, n2: n2, diff: diff };
       var ii = el('int'); ii.textContent = fill(intSave >= 0 ? T.intSave : T.intMore, { x: rm(Math.abs(intSave)) });
       ii.className = intSave >= 0 ? 'pos' : 'neg';
       peek(el, diff < 0 ? T.more : T.save, rm(Math.abs(diff)) + T.per, diff < 0 ? 'neg' : '');
@@ -171,6 +194,7 @@
       wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(fill(T.msgSave, {
         b: rm(B), r1: r1.toFixed(2), n1: n1, r2: r2.toFixed(2), n2: n2, d: rm(diff)
       }));
+      if (this.onCalc) this.onCalc(this.res);
     } else {
       var MV = this.v('mv'), m = this.v('m'), Bc = this.v('bal'), rr = this.v('r2'), nn = this.v('n2');
       var loan = MV * m / 100, cash = loan - Bc, np = pmt(loan, rr, nn);
@@ -211,6 +235,67 @@
   });
 
   /* ---------------------------------------------------------------- auction equity (section 04) */
+  /* ---------------------------------------------------------------- hero quick calculator
+     Two numbers (loan balance, current rate) feed the "Jimat" panel, so both always show the same result. The hero
+     WhatsApp button carries the visitor's numbers only after they have typed their own. */
+  (function () {
+    var qb = $('qc-bal'), qr = $('qc-r1'), A = panels['pan-a'], hw = $('hero-wa'), out = $('qc-out');
+    if (!qb || !qr || !A) return;
+    var touched = false;
+    function render(s) {
+      if (D.activeElement !== qb) qb.value = s.B;
+      if (D.activeElement !== qr) qr.value = s.r1;
+      var up = s.diff <= 0;
+      out.classList.toggle('neg', up);
+      $('qc-label').textContent = up ? T.qcNone : T.qcSave;
+      tween($('qc-big'), Math.max(0, s.diff), rm);
+      $('qc-yr').textContent = up ? T.qcTry : fill(T.qcYr, { x: rm(s.diff * 12) });
+      $('qc-as').textContent = fill(T.qcAs, { n: s.n1, r: s.r2.toFixed(2) });
+      if (hw && touched) hw.href = $('a-wa').href;
+    }
+    function wire(el, k) {
+      el.addEventListener('input', function () {
+        var v = parseFloat(el.value); touched = true;
+        if (!isNaN(v)) { A.f[k].set(v); A.calc(); }
+      });
+      el.addEventListener('change', function () {
+        var v = parseFloat(el.value), lo = +el.min, hi = +el.max;
+        v = isNaN(v) ? lo : Math.min(hi, Math.max(lo, v));
+        el.value = v; A.f[k].set(v); A.calc();
+      });
+    }
+    wire(qb, 'bal'); wire(qr, 'r1');
+    A.onCalc = render;
+    if (A.res) render(A.res);
+  })();
+
+  /* ---------------------------------------------------------------- 30-second eligibility check (section 02)
+     Four questions answered in the browser. No promise of approval: the result only says what Sarah would check. */
+  (function () {
+    var box = $('elig'); if (!box) return;
+    var names = ['eq1', 'eq2', 'eq3', 'eq4'], res = $('elig-r'), v = $('elig-v'), notes = $('elig-n'), wa = $('elig-wa');
+    function val(n) { var x = box.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : null; }
+    function word(x) { return x === '1' ? T.yes : x === '2' ? T.unsure : T.no; }
+    function upd() {
+      var a = names.map(val), done = a.filter(function (x) { return x !== null; }).length;
+      $('elig-p').textContent = fill(T.eDone, { a: done });
+      if (done < 4) { res.hidden = true; return; }
+      var list = [];
+      if (a[1] === '0') list.push(T.eLock); else if (a[1] === '2') list.push(T.eLockU);
+      if (a[2] === '0') list.push(T.eRec);
+      if (a[3] === '0') list.push(T.eInc);
+      if (a[0] === '0') { v.className = 'verdict bad'; v.textContent = T.eNo; list = []; }
+      else if (list.length) { v.className = 'verdict warn'; v.textContent = T.eWarn; }
+      else { v.className = 'verdict ok'; v.textContent = T.eOk; }
+      notes.innerHTML = '';
+      list.forEach(function (t) { var li = D.createElement('li'); li.textContent = t; notes.appendChild(li); });
+      notes.hidden = !list.length;
+      wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(fill(T.msgElig, { a1: word(a[0]), a2: word(a[1]), a3: word(a[2]), a4: word(a[3]) }));
+      res.hidden = false;
+    }
+    box.addEventListener('change', upd);
+  })();
+
   if ($('au-buy')) (function () {
     var F = {};
     ['buy', 'val', 'bal'].forEach(function (k) {

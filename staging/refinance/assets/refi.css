@@ -545,3 +545,48 @@ h1,h2,h3{margin:0}
 .cost-note a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;color:#fff;background:linear-gradient(100deg,#27b866,#178a4a)}
 .cost-note a .ic{width:18px;height:18px}
 .sec-head p a{color:var(--gold-ink);font-weight:700}
+/* Redesign phase 1 (Jay 5/12/2026): hero quick calculator + 30-second eligibility check. The final look follows Codex's
+   mockups in phase 3; until then they wear the current Skyline + Find Your Stay style. */
+.qc{max-width:600px;margin:0 0 18px;padding:16px 18px 14px;background:rgba(255,255,255,.97);color:#0b1730;border-radius:24px;box-shadow:0 24px 50px -22px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.4)}
+.qc-t{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 1.02rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#8a6610}
+.qc-t .ic{flex:none;width:18px;height:18px}
+.qc-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qc-f{display:block;min-width:0}
+.qc-f>span:first-child{display:block;margin-bottom:4px;font-size:.8rem;font-weight:600;color:#44556d}
+.qc-box{display:flex;align-items:center;min-width:0;height:48px;padding:0 12px;border:1.5px solid rgba(11,23,48,.16);border-radius:14px;background:#f3f5fa;transition:border-color .2s,background .2s}
+.qc-box:focus-within{border-color:#d7b35c;background:#fff}
+.qc-box i{font:500 .85rem/1 var(--f-mono);font-style:normal;color:#5f6f86}
+.qc-box input{flex:1;width:100%;min-width:0;height:100%;padding:0 6px;border:0;background:none;outline:0;font:700 1.15rem/1 var(--f-body);color:#0b1730;-moz-appearance:textfield}
+.qc-box input::-webkit-outer-spin-button,.qc-box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qc-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:12px 0 2px}
+.qc-out>span{width:100%;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#44556d}
+.qc-out b{font:800 clamp(2.1rem,10vw,2.7rem)/1 var(--f-display);color:#13804a;font-variant-numeric:tabular-nums}
+.qc-out b small{margin-left:3px;font-size:.45em;color:#44556d}
+.qc-out .qc-yr{font-size:.9rem;font-weight:600;color:#44556d}
+.qc-out.neg b{color:#c62828}
+.qc-note{margin:6px 0 0;font-size:.78rem;line-height:1.45;color:#5f6f86}
+.qc-note a{color:#8a6610;font-weight:700}
+.wa-face{flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.elig{margin-top:24px;padding:24px 22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--surface2),var(--surface))}
+.elig-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.elig-h .hb{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#062a1c;background:#34d399}
+.elig-h .hb svg{width:22px;height:22px}
+.elig-h h3{font:800 1.5rem/1.1 var(--f-display);letter-spacing:.03em;text-transform:uppercase}
+.elig-h p{margin:6px 0 0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.elig-q{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:q}
+@media(min-width:900px){.elig-q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.elig-q li{min-width:0;counter-increment:q}
+.elig-q fieldset{height:100%;min-width:0;margin:0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.elig-q legend{float:left;width:100%;margin:0 0 10px;padding:0;font-weight:600;line-height:1.4}
+.elig-q legend::before{content:counter(q,decimal-leading-zero);margin-right:8px;font:600 .8rem/1 var(--f-mono);color:var(--gold-ink)}
+.elig-q legend small{display:block;margin-top:3px;font-size:.8rem;font-weight:400;color:var(--dim)}
+.yn{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.yn label{position:relative;flex:1 1 auto;min-width:72px}
+.yn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.yn span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;font-weight:700;font-size:.95rem;transition:background .2s,border-color .2s}
+.yn input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
+.yn input:checked+span{border-color:var(--gold);background:rgba(215,179,92,.18)}
+.elig-p{margin:14px 0 0;font:500 .82rem/1 var(--f-mono);color:var(--dim)}
+.elig-r .verdict{margin-top:14px}
+.elig-n{margin:0 0 14px;padding-left:1.1em;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.elig-n li{margin:5px 0}
