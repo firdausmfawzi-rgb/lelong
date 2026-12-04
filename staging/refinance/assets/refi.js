@@ -80,8 +80,7 @@
   if (themeBtn) themeBtn.addEventListener('click', function () {
     var t = H.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     H.setAttribute('data-theme', t); store('refi.theme', t); syncTheme();
-    var m = D.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? '#f3f5fa' : '#050b16');
-    if (hero.recolor) hero.recolor();
+    var m = D.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? '#f7f4ec' : '#102d28');
   });
   Array.prototype.forEach.call(D.querySelectorAll('.lang a[data-lang]'), function (a) {
     a.addEventListener('click', function () { store('refi.lang', a.getAttribute('data-lang')); });
@@ -136,7 +135,7 @@
   function tween(el, to, show) {
     if (!el) return;
     if (RM || el._v === undefined) { el._v = to; el.textContent = show(to); return; }
-    var from = el._v, t0 = performance.now(), dur = 420;
+    var from = el._v, t0 = performance.now(), dur = 240;
     cancelAnimationFrame(el._raf);
     (function step(t) {
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
@@ -205,12 +204,6 @@
       el('seg-bal').style.width = (Math.min(Bc, tot) / tot * 100).toFixed(1) + '%';
       el('seg-cash').style.width = (Math.max(0, cash) / tot * 100).toFixed(1) + '%';
       peek(el, null, rm(Math.max(0, cash)), cash > 0 ? 'gold' : 'neg');
-      // hero equity card follows the cash calculator
-      var mc = $('m-cash');
-      if (mc) {
-        $('m-mv').textContent = rm(MV); $('m-bal').textContent = rm(Bc); mc.textContent = rm(Math.max(0, cash));
-        $('m-bar-bal').style.setProperty('--w', (MV ? Math.min(100, Bc / MV * 100) : 0).toFixed(1) + '%');
-      }
       Array.prototype.forEach.call(D.querySelectorAll('.presets button[data-v]'), function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === MV); });
       verdict.className = cash > 0 ? 'verdict ok' : 'verdict bad';
       verdict.textContent = cash > 0 ? T.cashOk : T.noCash;
@@ -362,7 +355,7 @@
     tabs(docTabs, count); count();
   }
 
-  /* ---------------------------------------------------------------- reveal, rail highlight, phone dock */
+  /* ---------------------------------------------------------------- reveal, phone dock */
   var rvs = D.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !RM) {
     var io = new IntersectionObserver(function (es) {
@@ -371,84 +364,8 @@
     Array.prototype.forEach.call(rvs, function (r) { io.observe(r); });
   } else Array.prototype.forEach.call(rvs, function (r) { r.classList.add('in'); });
 
-  var rail = D.querySelector('.rail .wrap');
-  if (rail && 'IntersectionObserver' in window) {
-    var links = {}, current = null;
-    Array.prototype.forEach.call(rail.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var so = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var a = links[e.target.id]; if (!a || a === current) return;
-        if (current) current.classList.remove('on');
-        a.classList.add('on'); current = a;
-        rail.scrollTo({ left: a.offsetLeft - 24, behavior: RM ? 'auto' : 'smooth' });
-      });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    Object.keys(links).forEach(function (id) { var s = $(id); if (s) so.observe(s); });
-  }
-
   var dock = $('dock'), heroEl = D.querySelector('.hero');
   if (dock && heroEl && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { dock.classList.toggle('show', !es[0].isIntersecting); }).observe(heroEl);
   } else if (dock) dock.classList.add('show');
-
-  /* ---------------------------------------------------------------- hero canvas: grid, two payoff curves, drifting triangles */
-  var hero = {};
-  (function () {
-    var cv = $('hero-cv'); if (!cv || !cv.getContext || !heroEl) return;
-    var cx = cv.getContext('2d'), W = 0, Hh = 0, dpr = Math.min(2, window.devicePixelRatio || 1), P = [], raf = 0, on = true, t0 = 0, C = {};
-    hero.recolor = function () {
-      var light = H.getAttribute('data-theme') === 'light';
-      C = light ? { grid: 'rgba(11,23,48,.05)', old: 'rgba(198,40,40,.28)', neu: 'rgba(138,102,16,.5)', tri: ['rgba(138,102,16,', 'rgba(14,116,144,'] }
-                : { grid: 'rgba(215,179,92,.05)', old: 'rgba(255,90,102,.32)', neu: 'rgba(243,215,120,.55)', tri: ['rgba(243,215,120,', 'rgba(63,216,240,'] };
-      if (RM) draw(performance.now());
-    };
-    function size() {
-      var r = heroEl.getBoundingClientRect(); W = r.width; Hh = r.height;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(24, W / 48)); P = [];
-      for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * Hh, s: 4 + Math.random() * 8, a: Math.random() * 6.28,
-        va: (Math.random() - 0.5) * 0.012, vy: 0.12 + Math.random() * 0.32, c: Math.random() < 0.72 ? 0 : 1, o: 0.14 + Math.random() * 0.3 });
-    }
-    function curve(x0, x1, yTop, yBot, k, prog, color, dash) {
-      cx.beginPath(); cx.setLineDash(dash || []); cx.strokeStyle = color; cx.lineWidth = 2;
-      var steps = 60, last = Math.max(1, Math.round(steps * prog));
-      for (var i = 0; i <= last; i++) {
-        var u = i / steps, bal = 1 - (Math.pow(k, u) - 1) / (k - 1);  // amortising balance: slow at first, fast at the end
-        var x = x0 + (x1 - x0) * u, y = yBot - (yBot - yTop) * bal;
-        if (i === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
-      }
-      cx.stroke(); cx.setLineDash([]);
-    }
-    function draw(t) {
-      if (!t0) t0 = t;
-      cx.clearRect(0, 0, W, Hh);
-      cx.strokeStyle = C.grid; cx.lineWidth = 1; cx.beginPath();
-      for (var gx = 0; gx < W; gx += 48) { cx.moveTo(gx + 0.5, 0); cx.lineTo(gx + 0.5, Hh); }
-      for (var gy = 0; gy < Hh; gy += 48) { cx.moveTo(0, gy + 0.5); cx.lineTo(W, gy + 0.5); }
-      cx.stroke();
-      var prog = RM ? 1 : Math.min(1, (t - t0) / 2200), wide = W >= 960;
-      // wide: behind the avatar stage; phone: only the lower part (the stage), away from the headline and copy
-      var x0 = wide ? W * 0.5 : W * 0.04, top = Hh * (wide ? 0.2 : 0.66), bot = Hh * (wide ? 0.92 : 0.98);
-      cx.globalAlpha = wide ? 1 : 0.6;
-      curve(x0, W * 0.97, top, bot, 3.2, prog, C.old, [6, 6]);
-      curve(x0, x0 + (W * 0.97 - x0) * 0.74, top, bot, 3.2, prog, C.neu);
-      cx.globalAlpha = 1;
-      for (var i = 0; i < P.length; i++) {
-        var p = P[i];
-        if (!RM) { p.y -= p.vy; p.a += p.va; if (p.y < -20) { p.y = Hh + 20; p.x = Math.random() * W; } }
-        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = C.tri[p.c] + p.o + ')';
-        cx.beginPath(); cx.moveTo(0, -p.s); cx.lineTo(p.s * 0.9, p.s * 0.7); cx.lineTo(-p.s * 0.9, p.s * 0.7); cx.closePath(); cx.fill(); cx.restore();
-      }
-      if (on && !RM) raf = requestAnimationFrame(draw);
-    }
-    hero.recolor(); size();
-    window.addEventListener('resize', function () { size(); if (RM) draw(performance.now()); });
-    if (RM) { draw(performance.now()); return; }
-    var inView = true;
-    function run() { on = inView && !D.hidden; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw); }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; run(); }).observe(heroEl);
-    else run();
-    D.addEventListener('visibilitychange', run);
-  })();
 })();

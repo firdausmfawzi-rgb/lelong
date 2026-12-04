@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
@@ -13,13 +13,13 @@
 <meta property="og:description" content="Refinance calculator, cost list, when it is not worth it and a document checklist. Talk to Sarah from Team Mortgage Jay.">
 <meta property="og:image" content="https://refinance.lelongbidgroup.com/images/og-jay.jpg"><meta property="og:image:alt" content="Firdaus Jay, illustrated avatar">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050b16">
+<meta name="theme-color" content="#102d28">
 <link rel="icon" href="https://lelongbidgroup.com/img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="https://lelongbidgroup.com/img/icon-180.png">
 <script>(function(){var h=document.documentElement;h.className+=' js';try{var t=localStorage.getItem('refi.theme');if(t==='light'||t==='dark')h.setAttribute('data-theme',t);var l=localStorage.getItem('refi.lang');if((l==='en'||l==='ms')&&l!==h.lang)location.replace(h.lang==='ms'?'en/':'../')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Allura&display=swap">
-<link rel="stylesheet" href="../assets/refi.css?v=20261205b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Manrope:wght@700;800&display=swap">
+<link rel="stylesheet" href="../assets/refi.css?v=20261205c">
 </head>
 <body>
 <div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#c62828;color:#fff;font:700 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:999px;pointer-events:none">STAGING · ujian, bukan laman live</div>
@@ -47,79 +47,82 @@
 <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6.5v18h11V6.5L14 3z"/><path d="M14 3v3.5h3.5M9 11h6M9 14.5h6M9 18h3.5"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="14.5" r="4"/><path d="M10.5 11.5L20 2M16.5 5.5L19 8M14 8l2 2"/></symbol>
-<symbol id="i-sky" viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="currentColor" d="M0 90V70h40V52h26v18h20V34h34v36h18V58h22v12h30V22l26-14 26 14v48h16V46h40v24h22V60h30v10h18V30h46v40h20V52l30-18 30 18v18h26V40h22V16h36v24h20v30h24V54h44v16h18V36h30v34h22V62h26v8h30V26l28-16 28 16v44h18V50h40v20h20V58h24v12h30V38h38v32h22V56h30v14h40V90z"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </svg>
 
-<p class="stripe">Home refinance guide · Do the maths first, decide later</p>
-
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Firdaus Jay, Home refinance">
-      <span class="mono" aria-hidden="true">FJ</span>
-      <span><b>Firdaus Jay</b><small>Home refinance</small></span>
-    </a>
+    <a class="brand" href="./" aria-label="Firdaus Jay, Home refinance"><b>Firdaus Jay</b><span class="sep" aria-hidden="true"></span><small>Home refinance</small></a>
     <nav class="lang" aria-label="Bahasa / Language"><a href="../" hreflang="ms" lang="ms" data-lang="ms">BM</a><a class="active" href="./" aria-current="page" data-lang="en">EN</a></nav>
     <button class="icon-btn" id="theme" type="button" aria-label="Light theme" aria-pressed="false"><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
-    <a class="btn btn-gold btn-s" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+    <a class="btn btn-wa btn-s" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" aria-labelledby="h1">
-  <canvas id="hero-cv" aria-hidden="true"></canvas>
-  <div class="sky-art" aria-hidden="true"><span class="sky-word">REFINANCE</span><svg class="sky-svg" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" focusable="false"><defs><radialGradient id="sky-halo"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".75"/><stop offset=".55" stop-color="#ff9fb1" stop-opacity=".22"/><stop offset="1" stop-color="#ff9fb1" stop-opacity="0"/></radialGradient><radialGradient id="sky-bea"><stop offset="0" stop-color="#fff7d6"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="sky-tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2a6e"/><stop offset="1" stop-color="#0c0f26"/></linearGradient><pattern id="sky-win" width="48" height="30" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="5" height="7" fill="#ffd48a"/><rect x="18" y="5" width="5" height="7" fill="#ffd48a" opacity=".45"/><rect x="32" y="20" width="5" height="7" fill="#ffd48a"/><rect x="11" y="20" width="5" height="7" fill="#ffe7b8" opacity=".6"/><rect x="40" y="5" width="5" height="7" fill="#ffe7b8" opacity=".35"/></pattern><pattern id="sky-tws" width="10" height="12" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="4" height="6" fill="#ffe2a8"/></pattern></defs><ellipse cx="720" cy="150" rx="260" ry="170" fill="url(#sky-halo)"/><path d="M-10 206h54v54h-54zM52 212h75v48h-75zM130 209h68v51h-68zM205 212h71v48h-71zM286 213h47v47h-47zM336 189h61v71h-61zM400 210h49v50h-49zM459 173h61v87h-61zM523 173h48v87h-48zM579 152h37v108h-37zM618 86h69v174h-69zM691 114h52v146h-52zM747 133h68v127h-68zM821 157h69v103h-69zM893 156h71v104h-71zM971 110h40v150h-40zM1014 173h70v87h-70zM1089 112h65v148h-65zM1162 161h54v99h-54zM1225 171h57v89h-57zM1287 146h45v114h-45zM1337 154h39v106h-39zM1382 159h67v101h-67z" fill="#5a4a96" opacity=".5"/><path d="M-10 210h86v50h-86zM78 234h78v26h-78zM156 212h72v48h-72zM229 217h88v43h-88zM318 212h71v48h-71zM389 234h82v26h-82zM475 155h76v105h-76zM553 161h61v99h-61zM616 137h78v123h-78zM698 206h91v54h-91zM789 189h93v71h-93zM884 192h70v68h-70zM954 161h86v99h-86zM1044 143h83v117h-83zM1129 151h85v109h-85zM1216 186h41v74h-41zM1259 176h50v84h-50zM1309 212h71v48h-71zM1381 197h89v63h-89zM583 161h2v-15h-2zM655 137h2v-15h-2zM997 161h2v-12h-2z" fill="#11122e"/><path d="M-10 210h86v50h-86zM78 234h78v26h-78zM156 212h72v48h-72zM229 217h88v43h-88zM318 212h71v48h-71zM389 234h82v26h-82zM475 155h76v105h-76zM553 161h61v99h-61zM616 137h78v123h-78zM698 206h91v54h-91zM789 189h93v71h-93zM884 192h70v68h-70zM954 161h86v99h-86zM1044 143h83v117h-83zM1129 151h85v109h-85zM1216 186h41v74h-41zM1259 176h50v84h-50zM1309 212h71v48h-71zM1381 197h89v63h-89z" fill="url(#sky-win)" opacity=".4"/><path d="M694 260V58h52v202zM702 58V34h36v24zM712 34V18h16v16zM718.5 18V3h3v15zM586 260V96h44v164zM594 96V84h28v12zM808 260V82h40v178zM814 82V72h28v10z" fill="url(#sky-tw)"/><path d="M694 260V58h52v202zM702 58V34h36v24zM712 34V18h16v16zM718.5 18V3h3v15zM586 260V96h44v164zM594 96V84h28v12zM808 260V82h40v178zM814 82V72h28v10z" fill="url(#sky-tws)" opacity=".7"/><path d="M694 58v202" stroke="#ffcf9a" stroke-opacity=".35" stroke-width="1.5"/><circle class="sky-bea" cx="720" cy="4" r="22" fill="url(#sky-bea)"/><circle cx="720" cy="4" r="3" fill="#fff"/></svg></div>
+  <div class="wrap hero-grid">
+    <div class="h-text"><p class="pill">Home refinance</p><h1 id="h1">Pay less every month</h1><p class="h-sub">Do the maths first. Sarah helps you check your options.</p></div>
+    <figure class="h-photo"><img src="../images/hero-d-640.webp" srcset="../images/hero-d-640.webp 640w, ../images/hero-d-1280.webp 1280w" sizes="(min-width:900px) 56vw, 100vw" width="1280" height="1114" alt="A family in their living room, smiling at a phone" fetchpriority="high"></figure>
+    <div class="h-card"><div class="qc" id="qc"><div class="qc-in"><label class="qc-f"><span>Loan balance</span><span class="qc-box"><i aria-hidden="true">RM</i><input id="qc-bal" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="350000"></span></label><label class="qc-f"><span>Current rate</span><span class="qc-box"><input id="qc-r1" type="number" inputmode="decimal" min="2" max="8" step="0.05" value="4.6"><i aria-hidden="true">%</i></span></label></div><div class="qc-out" id="qc-out" aria-live="polite"><span id="qc-label">Estimated saving</span><b><span id="qc-big">RM0</span><small>/month</small></b><small class="qc-yr" id="qc-yr">-</small></div><p class="qc-note"><span id="qc-as">Example assumption, not a bank offer: 25 years left, new rate 4.00%.</span> <a href="#calculator" data-tab="tab-a">Change them in the full calculator</a></p><a class="btn btn-wa wide" id="hero-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a></div></div>
+    <div class="h-sarah"><img class="face" src="../images/sarah-320.webp" width="52" height="52" alt="Sarah, Team Mortgage Jay"><p><b>Sarah checks it for you</b><small>Subject to bank approval</small></p></div>
+  </div>
+</section>
+
+<section class="sec" id="why" aria-labelledby="t-why">
   <div class="wrap">
-    <div>
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Home refinancing · Malaysia</p>
-      <h1 id="h1"><span>Refinance</span> <span class="g">your home?</span></h1>
-      <p class="lead">Pay less each month, or take cash out of your home.</p>
-      <div class="qc" id="qc"><p class="qc-t"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Quick check: how much could you save?</p><div class="qc-in"><label class="qc-f"><span>Loan balance</span><span class="qc-box"><i aria-hidden="true">RM</i><input id="qc-bal" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="350000"></span></label><label class="qc-f"><span>Current rate</span><span class="qc-box"><input id="qc-r1" type="number" inputmode="decimal" min="2" max="8" step="0.05" value="4.6"><i aria-hidden="true">%</i></span></label></div><div class="qc-out" id="qc-out" aria-live="polite"><span id="qc-label">Estimated saving</span><b><span id="qc-big">RM0</span><small>/month</small></b><small class="qc-yr" id="qc-yr">-</small></div><p class="qc-note"><span id="qc-as">Example assumption, not a bank offer: 25 years left, new rate 4.00%.</span> <a href="#calculator" data-tab="tab-a">Change them in the full calculator</a></p></div>
-      <p class="sub">Refinancing means swapping your home loan for a new one, often with another bank, that suits you better. Do the maths in 30 seconds, then Sarah from Team Mortgage Jay checks it with the banks. No strings attached.</p>
-      <ul class="factors">
-        <li><a href="#calculator" data-tab="tab-a"><span>01</span><b>Save</b><small>Pay less every month</small></a></li>
-        <li><a href="#calculator" data-tab="tab-b"><span>02</span><b>Cash</b><small>Turn home value into cash</small></a></li>
-        <li><a href="#costs"><span>03</span><b>Costs</b><small>Can go into the loan</small></a></li>
-      <li class="go"><a href="#calculator" aria-label="Calculate now"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></a></li></ul>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="#calculator" data-tab="tab-a"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Full calculator</a>
-        <a class="btn btn-ghost" id="hero-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><img class="wa-face" src="../images/sarah-320.webp" width="28" height="28" alt="">WhatsApp Sarah</a>
-      </div>
-      <ul class="trust" aria-label="Why talk to us"><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Check first, no strings</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Conventional &amp; Islamic</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-bank"/></svg><span>Sarah compares bank offers</span></li></ul>
-    </div>
-    <div class="stage">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <svg class="arc" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d778"/><stop offset="1" stop-color="#d7b35c" stop-opacity="0"/></linearGradient></defs><circle cx="100" cy="100" r="92" fill="none" stroke="url(#ga)" stroke-width="1.6" stroke-dasharray="380 200"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(215,179,92,.22)" stroke-width="1" stroke-dasharray="2 6"/></svg>
-      <svg class="house" viewBox="0 0 400 140" fill="none" stroke="#d7b35c" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M0 139h400"/><path d="M40 139V78l60-44 60 44v61"/><path d="M28 87l72-53 72 53"/><path d="M84 139v-34h32v34"/><path d="M240 139V60h120v79"/><path d="M228 66l72-40 72 40"/><path d="M262 84h24v22h-24zM314 84h24v22h-24z"/><path d="M292 139v-22h16v22"/></svg>
-      <img src="../images/jay-avatar-560.webp" srcset="../images/jay-avatar-560.webp 560w, ../images/jay-avatar-900.webp 900w" sizes="(min-width:960px) 420px, 72vw" width="560" height="840" alt="Firdaus Jay, illustrated avatar" fetchpriority="high">
-      <span class="tag">Jay · Illustrated avatar</span>
-      <div class="mini" aria-hidden="true">
-        <b>Home equity</b>
-        <div class="row"><span>Home value</span><span id="m-mv">RM0</span></div><div class="bar"><i style="--w:100%"></i></div>
-        <div class="row"><span>Loan balance</span><span id="m-bal">RM0</span></div><div class="bar"><i class="old" id="m-bar-bal" style="--w:50%"></i></div>
-        <div class="row cash"><span>Estimated cash</span><span id="m-cash">RM0</span></div>
-        <small>Numbers follow the calculator below.</small>
-      </div>
+    <div class="sec-head rv"><p class="pill">Why refinance?</p><h2 id="t-why">More room to live</h2><p>Refinancing means swapping your home loan for a new one, often with another bank, that suits you better. Here are three reasons people do it:</p></div>
+    <div class="why">
+      <a class="why-c rv" href="#calculator" data-tab="tab-a"><span class="why-i"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span><span><b>Save</b><small>A lighter monthly instalment when the new rate is lower.</small><em>Work out savings</em></span></a>
+      <a class="why-c rv" href="#calculator" data-tab="tab-b"><span class="why-i"><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg></span><span><b>Cash</b><small>Use the value your home has gained for a renovation, a business or family plans.</small><em>Work out cash</em></span></a>
+      <a class="why-c rv" href="#check"><span class="why-i"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><span><b>Combine debts</b><small>Roll high-interest credit card or personal loan debt into one tidier payment.</small><em>Check if you qualify</em></span></a>
     </div>
   </div>
 </section>
 
-<nav class="rail" aria-label="Topics">
+<section class="sec" id="steps" aria-labelledby="t-steps">
   <div class="wrap">
-    <a href="#calculator"><span>01</span>Calculator</a>
-    <a href="#fit"><span>02</span>Right for you?</a>
-    <a href="#costs"><span>03</span>Costs</a>
-    <a href="#auction"><span>04</span>Auction homes</a>
-    <a href="#process"><span>05</span>Process</a>
-    <a href="#faq"><span>06</span>FAQ</a>
+    <div class="sec-head rv"><p class="pill">Process</p><h2 id="t-steps">3 easy steps</h2><p>It usually takes 1 to 3 months, depending on the bank and lawyer.</p></div>
+    <ol class="steps3">
+      <li class="rv"><span class="st-i"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><h3><span>1.</span>WhatsApp Sarah</h3><p>Tell her your loan balance, rough home value and income. Sarah checks first whether you qualify.</p></li>
+      <li class="rv"><span class="st-i"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><h3><span>2.</span>Send documents</h3><p>IC, proof of income and your current loan statement. The full list is below.</p></li>
+      <li class="rv"><span class="st-i"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><h3><span>3.</span>Check the offer &amp; sign</h3><p>The bank values your home and gives you a letter of offer. Read the rate, loan length, lock-in and costs first. Once you agree, sign at the lawyer's office: the new bank pays off the old loan, and any cash left over is paid to you.</p></li>
+    </ol>
+    <details class="doc-more rv"><summary class="btn btn-ghost">Document checklist</summary>
+    <div class="docs cut">
+      <div class="tabs" role="tablist" aria-label="Type of employment" id="doc-tabs">
+        <button class="tab" role="tab" type="button" id="tab-g" aria-selected="true" aria-controls="pan-g">Salaried</button>
+        <button class="tab" role="tab" type="button" id="tab-s" aria-selected="false" aria-controls="pan-s" tabindex="-1">Self-employed</button>
+      </div>
+      <div class="progress"><span id="d-count">0 of 7 done</span><span class="track" aria-hidden="true"><i id="d-bar"></i></span></div>
+      <div role="tabpanel" id="pan-g" aria-labelledby="tab-g"><ul class="check">
+        <li><label><input type="checkbox" data-id="g1"><span>Copy of IC (front and back)</span></label></li>
+        <li><label><input type="checkbox" data-id="g2"><span>Latest 3 months' payslips</span></label></li>
+        <li><label><input type="checkbox" data-id="g3"><span>3 to 6 months' bank statements showing salary credits</span></label></li>
+        <li><label><input type="checkbox" data-id="g4"><span>Latest EA form, or BE form and LHDN receipt</span></label></li>
+        <li><label><input type="checkbox" data-id="g5"><span>Latest EPF (KWSP) statement</span></label></li>
+        <li><label><input type="checkbox" data-id="g6"><span>Current housing loan statement (last 12 months)</span></label></li>
+        <li><label><input type="checkbox" data-id="g7"><span>Copy of the title or the sale and purchase agreement (SPA)</span></label></li>
+      </ul></div>
+      <div role="tabpanel" id="pan-s" aria-labelledby="tab-s" hidden><ul class="check">
+        <li><label><input type="checkbox" data-id="s1"><span>Copy of IC (front and back)</span></label></li>
+        <li><label><input type="checkbox" data-id="s2"><span>SSM registration, and company documents (for example Superform) for a Sdn Bhd</span></label></li>
+        <li><label><input type="checkbox" data-id="s3"><span>Latest 6 months' business bank statements</span></label></li>
+        <li><label><input type="checkbox" data-id="s4"><span>Form B and LHDN receipts for the last 2 years</span></label></li>
+        <li><label><input type="checkbox" data-id="s5"><span>Financial statements or audited accounts (Sdn Bhd)</span></label></li>
+        <li><label><input type="checkbox" data-id="s6"><span>Current housing loan statement (last 12 months)</span></label></li>
+        <li><label><input type="checkbox" data-id="s7"><span>Copy of the title or the sale and purchase agreement (SPA)</span></label></li>
+      </ul></div>
+      <p class="fine">Some banks ask for other documents too. Sarah will let you know.</p>
+    </div>
+    </details>
   </div>
-</nav>
+</section>
 
 <section class="sec" id="calculator" aria-labelledby="t2">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n">01</span><h2 id="t2">Refinance calculator</h2><span class="line" aria-hidden="true"></span>
-      <p>The numbers already there are just examples. Change them to yours and the result shows straight away.</p></div>
+    <div class="sec-head rv"><p class="pill">Full calculator</p><h2 id="t2">Work it out with your numbers</h2><p>The numbers already there are just examples. Change them to yours and the result shows straight away.</p></div>
     <div class="calc cut rv">
       <div class="tabs" role="tablist" aria-label="Type of calculation" id="calc-tabs">
         <button class="tab" role="tab" type="button" id="tab-a" aria-selected="false" aria-controls="pan-a" tabindex="-1">Lower instalment</button>
@@ -207,22 +210,20 @@
   </div>
 </section>
 
-<section class="sec" id="fit" aria-labelledby="t3">
+<section class="sec" id="check" aria-labelledby="t3">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n">02</span><h2 id="t3">Is it right for you?</h2><span class="line" aria-hidden="true"></span></div>
-    <ul class="ptypes rv" aria-label="Property types"><li><svg class="ic" aria-hidden="true"><use href="#i-condo"/></svg><span>Condo &amp; apartment</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-terrace"/></svg><span>Terrace house</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-villa"/></svg><span>Semi-D &amp; bungalow</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg><span>Auction home</span></li></ul>
+    <div class="sec-head rv"><p class="pill">Check in 30 seconds</p><h2 id="t3">Check if you qualify in 30 seconds</h2><p>Answer 4 quick questions. Your answers aren't sent anywhere unless you tap the WhatsApp button.</p></div>
+    <div class="elig rv" id="elig"><ol class="elig-q"><li><fieldset><legend>Is the home finished and in your name?</legend><div class="yn"><label><input type="radio" name="eq1" value="1"><span>Yes</span></label><label><input type="radio" name="eq1" value="0"><span>No</span></label></div></fieldset></li><li><fieldset><legend>Is your current loan past its lock-in period?<small>You'll find the period in your loan's letter of offer.</small></legend><div class="yn"><label><input type="radio" name="eq2" value="1"><span>Yes</span></label><label><input type="radio" name="eq2" value="0"><span>No</span></label><label><input type="radio" name="eq2" value="2"><span>Not sure</span></label></div></fieldset></li><li><fieldset><legend>Have all your debt payments (loans, credit cards) been on time for the last 6 months?</legend><div class="yn"><label><input type="radio" name="eq3" value="1"><span>Yes</span></label><label><input type="radio" name="eq3" value="0"><span>No</span></label></div></fieldset></li><li><fieldset><legend>Can you show proof of income (payslips or bank statements)?</legend><div class="yn"><label><input type="radio" name="eq4" value="1"><span>Yes</span></label><label><input type="radio" name="eq4" value="0"><span>No</span></label></div></fieldset></li></ol><p class="elig-p" id="elig-p">0 of 4 answered</p><div class="elig-r" id="elig-r" hidden><p class="verdict" id="elig-v" aria-live="polite"></p><ul class="elig-n" id="elig-n"></ul><a class="btn btn-wa wide" id="elig-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%20did%20the%20refinance%20eligibility%20check%20on%20refinance.lelongbidgroup.com.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Send my answers to Sarah</a><p class="fine">This is only a first check, not a bank decision. Approval is always up to the bank.</p></div></div>
     <div class="grid3 fit">
       <article class="card cut rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Worth it if</h3><ul class="ticks"><li>The interest rate on your loan is higher than what banks offer today.</li><li>You want a lower monthly instalment, or to pay off the loan sooner.</li><li>Your home is worth more now, and you need money to renovate, start a business or buy a second home.</li><li>You want to roll high-interest credit card or personal loan debt into one cheaper payment.</li></ul></article>
       <article class="card cut no rv"><h3><span class="hb" aria-hidden="true"><svg><use href="#i-pause"/></svg></span>Hold off if</h3><ul class="ticks x"><li>Your old loan is still in its lock-in period (the early years when the bank charges a penalty if you switch). That penalty can eat up all the savings.</li><li>You plan to sell the home soon.</li><li>Your loan balance is already small, so the saving is too small to be worth it.</li><li>Your CCRIS or CTOS record (the debt payment record banks check) has problems. Sort it out first, then apply.</li></ul></article>
     </div>
-    <div class="elig rv" id="elig"><div class="elig-h"><span class="hb" aria-hidden="true"><svg><use href="#i-check"/></svg></span><div><h3>Check if you qualify in 30 seconds</h3><p>Answer 4 quick questions. Your answers aren't sent anywhere unless you tap the WhatsApp button.</p></div></div><ol class="elig-q"><li><fieldset><legend>Is the home finished and in your name?</legend><div class="yn"><label><input type="radio" name="eq1" value="1"><span>Yes</span></label><label><input type="radio" name="eq1" value="0"><span>No</span></label></div></fieldset></li><li><fieldset><legend>Is your current loan past its lock-in period?<small>You'll find the period in your loan's letter of offer.</small></legend><div class="yn"><label><input type="radio" name="eq2" value="1"><span>Yes</span></label><label><input type="radio" name="eq2" value="0"><span>No</span></label><label><input type="radio" name="eq2" value="2"><span>Not sure</span></label></div></fieldset></li><li><fieldset><legend>Have all your debt payments (loans, credit cards) been on time for the last 6 months?</legend><div class="yn"><label><input type="radio" name="eq3" value="1"><span>Yes</span></label><label><input type="radio" name="eq3" value="0"><span>No</span></label></div></fieldset></li><li><fieldset><legend>Can you show proof of income (payslips or bank statements)?</legend><div class="yn"><label><input type="radio" name="eq4" value="1"><span>Yes</span></label><label><input type="radio" name="eq4" value="0"><span>No</span></label></div></fieldset></li></ol><p class="elig-p" id="elig-p">0 of 4 answered</p><div class="elig-r" id="elig-r" hidden><p class="verdict" id="elig-v" aria-live="polite"></p><ul class="elig-n" id="elig-n"></ul><a class="btn btn-wa wide" id="elig-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%20did%20the%20refinance%20eligibility%20check%20on%20refinance.lelongbidgroup.com.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Send my answers to Sarah</a><p class="fine">This is only a first check, not a bank decision. Approval is always up to the bank.</p></div></div>
   </div>
 </section>
 
 <section class="sec" id="costs" aria-labelledby="t4">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n">03</span><h2 id="t4">Refinance costs</h2><span class="line" aria-hidden="true"></span>
-      <p>There are a few costs when you refinance, but don't worry: they can all go into the loan, and you only pay them if the bank approves the refinance and you say yes. Want the real cost? <a href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20know%20the%20real%20cost%20of%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener">WhatsApp Sarah</a>.</p></div>
+    <div class="kos-card rv"><span class="cn-i" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><div><h2 id="t4">Costs? Don't worry</h2><p>There are a few costs when you refinance, but don't worry: they can all go into the loan, and you only pay them if the bank approves the refinance and you say yes. Want the real cost? <a href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20know%20the%20real%20cost%20of%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener">WhatsApp Sarah</a>.</p></div></div>
     <dl class="ledger cut rv">
       <div><dt><svg class="li" aria-hidden="true"><use href="#i-stamp"/></svg>Stamp duty</dt><dd><b>0.5%</b> of the new loan amount. A government tax on the loan papers.</dd></div>
       <div><dt><svg class="li" aria-hidden="true"><use href="#i-doc"/></svg>Legal &amp; valuation</dt><dd>Paying the lawyer (handles the papers) and the valuer (values your home). Some banks pay for these, or add them to the loan.</dd></div>
@@ -234,8 +235,7 @@
 
 <section class="sec" id="auction" aria-labelledby="t5">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n">04</span><h2 id="t5">Bought at auction?</h2><span class="line" aria-hidden="true"></span>
-      <p>Auction homes are usually cheaper than the market price. Once the home is in your name, a bank can value it again at today's price. If it's worth more, part of the money you put in can come back to you through a refinance.</p></div>
+    <div class="sec-head rv"><p class="pill">Auction homes</p><h2 id="t5">Bought at auction?</h2><p>Auction homes are usually cheaper than the market price. Once the home is in your name, a bank can value it again at today's price. If it's worth more, part of the money you put in can come back to you through a refinance.</p></div>
     <p class="auc-sub rv">How it works</p>
     <ol class="auc-steps rv" aria-label="The auction buyer's path">
       <li><span class="as-i"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg></span><span class="as-n">01</span><b>Win the bid</b><small>Buy for less than the market price.</small></li>
@@ -285,51 +285,11 @@
   </div>
 </section>
 
-<section class="sec" id="process" aria-labelledby="t6">
-  <div class="wrap">
-    <div class="sec-head rv"><span class="n">05</span><h2 id="t6">How it works</h2><span class="line" aria-hidden="true"></span>
-      <p>It usually takes 1 to 3 months, depending on the bank and lawyer. Here are the steps:</p></div>
-    <ol class="steps">
-      <li class="rv"><span class="n">1</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</h3><p>Tell her your loan balance, rough home value and income. Sarah checks first whether you qualify.</p></div></li>
-      <li class="rv"><span class="n">2</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-doc"/></svg>Send documents</h3><p>IC, proof of income and your current loan statement. The full list is below.</p></div></li>
-      <li class="rv"><span class="n">3</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-bank"/></svg>Valuation &amp; offer</h3><p>The bank sends a valuer to value your home, then gives you a letter of offer. Read the rate, loan length, lock-in and costs before you say yes.</p></div></li>
-      <li class="rv"><span class="n">4</span><div><h3><svg class="si" aria-hidden="true"><use href="#i-key"/></svg>Sign &amp; settle</h3><p>Sign the papers at the lawyer's office. The new bank pays off the old loan, and any cash left over is paid to you.</p></div></li>
-    </ol>
-    <details class="doc-more rv"><summary class="btn btn-ghost">Document checklist</summary>
-    <div class="docs cut">
-      <div class="tabs" role="tablist" aria-label="Type of employment" id="doc-tabs">
-        <button class="tab" role="tab" type="button" id="tab-g" aria-selected="true" aria-controls="pan-g">Salaried</button>
-        <button class="tab" role="tab" type="button" id="tab-s" aria-selected="false" aria-controls="pan-s" tabindex="-1">Self-employed</button>
-      </div>
-      <div class="progress"><span id="d-count">0 of 7 done</span><span class="track" aria-hidden="true"><i id="d-bar"></i></span></div>
-      <div role="tabpanel" id="pan-g" aria-labelledby="tab-g"><ul class="check">
-        <li><label><input type="checkbox" data-id="g1"><span>Copy of IC (front and back)</span></label></li>
-        <li><label><input type="checkbox" data-id="g2"><span>Latest 3 months' payslips</span></label></li>
-        <li><label><input type="checkbox" data-id="g3"><span>3 to 6 months' bank statements showing salary credits</span></label></li>
-        <li><label><input type="checkbox" data-id="g4"><span>Latest EA form, or BE form and LHDN receipt</span></label></li>
-        <li><label><input type="checkbox" data-id="g5"><span>Latest EPF (KWSP) statement</span></label></li>
-        <li><label><input type="checkbox" data-id="g6"><span>Current housing loan statement (last 12 months)</span></label></li>
-        <li><label><input type="checkbox" data-id="g7"><span>Copy of the title or the sale and purchase agreement (SPA)</span></label></li>
-      </ul></div>
-      <div role="tabpanel" id="pan-s" aria-labelledby="tab-s" hidden><ul class="check">
-        <li><label><input type="checkbox" data-id="s1"><span>Copy of IC (front and back)</span></label></li>
-        <li><label><input type="checkbox" data-id="s2"><span>SSM registration, and company documents (for example Superform) for a Sdn Bhd</span></label></li>
-        <li><label><input type="checkbox" data-id="s3"><span>Latest 6 months' business bank statements</span></label></li>
-        <li><label><input type="checkbox" data-id="s4"><span>Form B and LHDN receipts for the last 2 years</span></label></li>
-        <li><label><input type="checkbox" data-id="s5"><span>Financial statements or audited accounts (Sdn Bhd)</span></label></li>
-        <li><label><input type="checkbox" data-id="s6"><span>Current housing loan statement (last 12 months)</span></label></li>
-        <li><label><input type="checkbox" data-id="s7"><span>Copy of the title or the sale and purchase agreement (SPA)</span></label></li>
-      </ul></div>
-      <p class="fine">Some banks ask for other documents too. Sarah will let you know.</p>
-    </div>
-    </details>
-  </div>
-</section>
-
 <section class="sec" id="faq" aria-labelledby="t8">
   <div class="wrap">
-    <div class="sec-head rv"><span class="n">06</span><h2 id="t8">Questions</h2><span class="line" aria-hidden="true"></span></div>
+    <div class="sec-head rv"><p class="pill">Questions</p><h2 id="t8">Got questions?</h2></div>
     <div class="faq rv">
+      <details><summary>What is a refinance?</summary><div class="a"><p>Refinancing means swapping your home loan for a new one, often with another bank. The aim is a lower rate, a lighter instalment, or cash out of your home's value.</p></div></details>
       <details><summary>How much cash can I take out?</summary><div class="a"><p>It comes down to 4 things: the bank's value of your home, the margin (how much of that value the bank will lend), your loan balance, and your income (DSR: how much of your take-home pay already goes to debt repayments each month).</p></div></details>
       <details><summary>Can I refinance during the lock-in period?</summary><div class="a"><p>Yes, but the old bank will charge a lock-in penalty. Sarah can work out whether the refinance is still worth it after that penalty.</p></div></details>
       <details><summary>I have late payments in CCRIS. Can I still apply?</summary><div class="a"><p>It depends on the bank and the record. Banks look hardest at your last few months of payments. Sarah can suggest a bank that suits you better.</p></div></details>
@@ -339,10 +299,9 @@
   </div>
 </section>
 
-<section class="sec" id="contact" aria-labelledby="t9">
+<section class="sec cta-end" id="contact" aria-labelledby="t9">
   <div class="wrap">
-    <svg class="skyline" aria-hidden="true"><use href="#i-sky"/></svg>
-    <div class="contact cut rv">
+    <div class="contact rv">
       <figure class="sarah"><img src="../images/sarah-320.webp" srcset="../images/sarah-320.webp 320w, ../images/sarah-640.webp 640w" sizes="(min-width:900px) 220px, 180px" width="320" height="399" alt="Sarah, Team Mortgage Jay" loading="lazy" decoding="async"></figure>
       <div>
         <p class="who">Sarah · Team Mortgage Jay</p>
@@ -352,7 +311,7 @@
         <p class="prep-k">Have these 3 things ready:</p>
         <ul class="prep"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Loan balance</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Rough home value</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monthly income</li></ul>
         <div class="cta-row">
-          <a class="btn btn-wa glow" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+          <a class="btn btn-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
           <a class="btn btn-ghost" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate first</a>
         </div>
         <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Nothing is sent until you tap Send. Please keep the reference code JAY-WEB-RF in your message.</span></p>
@@ -363,8 +322,6 @@
 </main>
 
 <footer class="foot">
-  <svg class="skyline" aria-hidden="true"><use href="#i-sky"/></svg>
-
   <div class="wrap">
     <p class="disc">Subject to bank approval. Terms &amp; conditions apply. The information on this page is a general guide, not financial advice or an offer of financing. All calculations are estimates.</p>
     <p><b>Firdaus Jay</b> · Team Mortgage Jay · Sarah <a href="tel:+60108380535">010-838 0535</a><br>Auction process guide: <a href="https://proses.lelongbidgroup.com/en/">proses.lelongbidgroup.com</a> · Auction list: <a href="https://client.lelongbidgroup.com/">client.lelongbidgroup.com</a> · <a href="https://lelongbidgroup.com/">lelongbidgroup.com</a></p>
@@ -373,9 +330,8 @@
 </footer>
 
 <div class="dock" id="dock">
-  <a class="btn btn-ghost" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate</a>
   <a class="btn btn-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
 </div>
-<script src="../assets/refi.js?v=20261205b" defer></script>
+<script src="../assets/refi.js?v=20261205c" defer></script>
 </body>
 </html>
