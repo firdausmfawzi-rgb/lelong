@@ -1,11 +1,11 @@
 /* refinance.lelongbidgroup.com page script, shared by / (BM) and /en/ (EN). No libraries, nothing sent anywhere:
-   the calculator runs in the browser, the WhatsApp buttons only open a prefilled chat to Sarah (Team Mortgage Jay),
+   the calculator runs in the browser, the WhatsApp buttons only open a prefilled chat to Firdaus Jay (Team Mortgage Jay),
    and the document checklist / theme / language live in this browser's localStorage. */
 (function () {
   'use strict';
   var D = document, H = D.documentElement, LANG = H.lang === 'en' ? 'en' : 'ms';
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var WA = '60108380535', CODE = 'JAY-WEB-RF';
+  var WA = '60196522361', CODE = 'JAY-WEB-RF';
 
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
@@ -23,26 +23,26 @@
       qcSave: 'Anggaran jimat', qcNone: 'Ansuran tak turun', qcYr: 'Lebih kurang {x} setahun', qcTry: 'Cuba kadar lain dalam kalkulator penuh',
       qcAs: 'Bukan tawaran bank. Baki {n} tahun lagi, kadar baharu {r}%.',
       eDone: '{a} daripada 4 dijawab', yes: 'Ya', no: 'Tidak', unsure: 'Tak pasti',
-      eOk: 'Nampak sesuai untuk refinance! Hantar jawapan ni kepada Sarah supaya dia boleh cadangkan bank yang sesuai.',
-      eWarn: 'Masih boleh cuba. Ada beberapa perkara untuk Sarah semak dulu:',
-      eNo: 'Belum sesuai buat masa ni. Refinance biasanya untuk rumah yang dah siap dibina dan atas nama anda. Sarah boleh terangkan pilihan lain.',
-      eLock: 'Lock-in: masih boleh refinance, tapi ada penalti. Sarah boleh kira sama ada masih berbaloi.',
-      eLockU: 'Lock-in: tempohnya ada dalam surat tawaran pinjaman anda. Sarah boleh tolong semak.',
-      eRec: 'Rekod bayaran: setiap bank tengok rekod dengan cara berbeza. Sarah boleh cadangkan bank yang lebih sesuai.',
+      eOk: 'Nampak sesuai untuk refinance! Hantar jawapan ni kepada Firdaus Jay supaya dia boleh cadangkan bank yang sesuai.',
+      eWarn: 'Masih boleh cuba. Ada beberapa perkara untuk Firdaus Jay semak dulu:',
+      eNo: 'Belum sesuai buat masa ni. Refinance biasanya untuk rumah yang dah siap dibina dan atas nama anda. Firdaus Jay boleh terangkan pilihan lain.',
+      eLock: 'Lock-in: masih boleh refinance, tapi ada penalti. Firdaus Jay boleh kira sama ada masih berbaloi.',
+      eLockU: 'Lock-in: tempohnya ada dalam surat tawaran pinjaman anda. Firdaus Jay boleh tolong semak.',
+      eRec: 'Rekod bayaran: setiap bank tengok rekod dengan cara berbeza. Firdaus Jay boleh cadangkan bank yang lebih sesuai.',
       eInc: 'Pendapatan: bank perlu bukti pendapatan. Kalau anda bekerja sendiri, penyata bank dan Borang B boleh membantu.',
-      msgElig: 'Salam Sarah, saya buat semakan kelayakan refinance di refinance.lelongbidgroup.com:\n- Rumah siap dibina dan atas nama saya: {a1}\n- Lepas tempoh lock-in: {a2}\n- Bayaran hutang 6 bulan ikut masa: {a3}\n- Ada bukti pendapatan: {a4}\nBoleh bantu semak? Kod: ' + CODE,
-      ok: 'Bagus! Ansuran turun dan jumlah faedah pun turun. Langkah seterusnya: tanya Sarah kos sebenar dan semak sama ada pinjaman lama masih dalam lock-in.',
+      msgElig: 'Salam Firdaus Jay, saya buat semakan kelayakan refinance di refinance.lelongbidgroup.com:\n- Rumah siap dibina dan atas nama saya: {a1}\n- Lepas tempoh lock-in: {a2}\n- Bayaran hutang 6 bulan ikut masa: {a3}\n- Ada bukti pendapatan: {a4}\nBoleh bantu semak? Kod: ' + CODE,
+      ok: 'Bagus! Ansuran turun dan jumlah faedah pun turun. Langkah seterusnya: tanya Firdaus Jay kos sebenar dan semak sama ada pinjaman lama masih dalam lock-in.',
       longer: 'Ansuran turun, tapi sebab tempoh lebih panjang, jumlah faedah yang anda bayar naik {x}.',
-      bad: 'Dengan angka ni, ansuran tak turun. Cuba kadar atau tempoh lain, atau tanya Sarah.',
+      bad: 'Dengan angka ni, ansuran tak turun. Cuba kadar atau tempoh lain, atau tanya Firdaus Jay.',
       cashOk: 'Ini anggaran kasar sebelum bank nilai rumah. Nilai bank boleh lain daripada harga pasaran, dan berapa anda layak ikut pendapatan anda (DSR).',
       noCash: 'Dengan angka ni tak ada tunai: baki pinjaman dah lebih daripada had yang bank boleh pinjamkan.',
-      msgSave: 'Salam Sarah, saya dah kira refinance di refinance.lelongbidgroup.com:\n- Baki pinjaman: {b}\n- Kadar sekarang: {r1}%, baki {n1} tahun\n- Kadar sasaran: {r2}%, {n2} tahun\n- Anggaran beza ansuran: {d}/bulan\nBoleh bantu semak? Kod: ' + CODE,
-      msgCash: 'Salam Sarah, saya nak semak refinance untuk keluarkan tunai (kiraan di refinance.lelongbidgroup.com):\n- Nilai rumah: {mv}\n- Baki pinjaman: {b}\n- Margin: {m}%\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
+      msgSave: 'Salam Firdaus Jay, saya dah kira refinance di refinance.lelongbidgroup.com:\n- Baki pinjaman: {b}\n- Kadar sekarang: {r1}%, baki {n1} tahun\n- Kadar sasaran: {r2}%, {n2} tahun\n- Anggaran beza ansuran: {d}/bulan\nBoleh bantu semak? Kod: ' + CODE,
+      msgCash: 'Salam Firdaus Jay, saya nak semak refinance untuk keluarkan tunai (kiraan di refinance.lelongbidgroup.com):\n- Nilai rumah: {mv}\n- Baki pinjaman: {b}\n- Margin: {m}%\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
       done: '{a} daripada {b} siap',
-      msgStory: 'Salam Sarah, saya dari refinance.lelongbidgroup.com dan nak semak refinance rumah saya.\nSituasi saya: {s}\nKod: ' + CODE,
+      msgStory: 'Salam Firdaus Jay, saya dari refinance.lelongbidgroup.com dan nak semak refinance rumah saya.\nSituasi saya: {s}\nKod: ' + CODE,
       disc: '{p}% bawah nilai bank', noDisc: 'Tiada diskaun',
-      msgAuc: 'Salam Sarah, saya beli rumah lelong dan nak semak refinance (kiraan di refinance.lelongbidgroup.com):\n- Harga beli: {b}\n- Anggaran nilai bank: {v}\n- Baki pinjaman: {l}\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
-      typed: ['semak kadar, tempoh & kos dahulu', 'kira ansuran baharu dalam 30 saat', 'tahu bila refinance tak berbaloi', 'bincang dengan Sarah, tiada komitmen']
+      msgAuc: 'Salam Firdaus Jay, saya beli rumah lelong dan nak semak refinance (kiraan di refinance.lelongbidgroup.com):\n- Harga beli: {b}\n- Anggaran nilai bank: {v}\n- Baki pinjaman: {l}\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
+      typed: ['semak kadar, tempoh & kos dahulu', 'kira ansuran baharu dalam 30 saat', 'tahu bila refinance tak berbaloi', 'bincang dengan Firdaus Jay, tiada komitmen']
     },
     en: {
       per: '/month', months: 'months',
@@ -52,26 +52,26 @@
       qcSave: 'Estimated saving', qcNone: 'Instalment doesn\'t go down', qcYr: 'About {x} a year', qcTry: 'Try another rate in the full calculator',
       qcAs: 'Not a bank offer. {n} years left, new rate {r}%.',
       eDone: '{a} of 4 answered', yes: 'Yes', no: 'No', unsure: 'Not sure',
-      eOk: 'Looks like a good fit for a refinance! Send your answers to Sarah so she can suggest the right bank.',
-      eWarn: 'You can still try. A few things for Sarah to check first:',
-      eNo: 'Not a fit just yet. A refinance is usually for a home that is fully built and in your name. Sarah can explain other options.',
-      eLock: 'Lock-in: you can still refinance, but there is a penalty. Sarah can work out whether it is still worth it.',
-      eLockU: 'Lock-in: the period is in your loan\'s letter of offer. Sarah can help check.',
-      eRec: 'Payment record: every bank reads it differently. Sarah can suggest a bank that suits you better.',
+      eOk: 'Looks like a good fit for a refinance! Send your answers to Firdaus Jay so he can suggest the right bank.',
+      eWarn: 'You can still try. A few things for Firdaus Jay to check first:',
+      eNo: 'Not a fit just yet. A refinance is usually for a home that is fully built and in your name. Firdaus Jay can explain other options.',
+      eLock: 'Lock-in: you can still refinance, but there is a penalty. Firdaus Jay can work out whether it is still worth it.',
+      eLockU: 'Lock-in: the period is in your loan\'s letter of offer. Firdaus Jay can help check.',
+      eRec: 'Payment record: every bank reads it differently. Firdaus Jay can suggest a bank that suits you better.',
       eInc: 'Income: banks need proof of income. If you are self-employed, bank statements and Form B help.',
-      msgElig: 'Hi Sarah, I did the refinance eligibility check on refinance.lelongbidgroup.com:\n- Home fully built and in my name: {a1}\n- Past the lock-in period: {a2}\n- Debt payments on time for 6 months: {a3}\n- Proof of income: {a4}\nCould you help me check? Code: ' + CODE,
-      ok: 'Nice! Your instalment and total interest both go down. Next step: ask Sarah for the real costs and check whether the old loan is still in its lock-in.',
+      msgElig: 'Hi Firdaus Jay, I did the refinance eligibility check on refinance.lelongbidgroup.com:\n- Home fully built and in my name: {a1}\n- Past the lock-in period: {a2}\n- Debt payments on time for 6 months: {a3}\n- Proof of income: {a4}\nCould you help me check? Code: ' + CODE,
+      ok: 'Nice! Your instalment and total interest both go down. Next step: ask Firdaus Jay for the real costs and check whether the old loan is still in its lock-in.',
       longer: 'Your instalment goes down, but because the loan is longer, the total interest you pay goes up by {x}.',
-      bad: 'With these numbers, the instalment doesn\'t go down. Try another rate or loan length, or ask Sarah.',
+      bad: 'With these numbers, the instalment doesn\'t go down. Try another rate or loan length, or ask Firdaus Jay.',
       cashOk: 'A rough estimate before the bank values the home. The bank\'s value can differ from the market price, and how much you qualify for depends on your income (DSR).',
       noCash: 'No cash with these numbers: the loan balance is already above what the bank will lend.',
-      msgSave: 'Hi Sarah, I did a refinance calculation on refinance.lelongbidgroup.com:\n- Loan balance: {b}\n- Current rate: {r1}%, {n1} years left\n- Target rate: {r2}%, {n2} years\n- Estimated difference: {d}/month\nCould you help me check? Code: ' + CODE,
-      msgCash: 'Hi Sarah, I\'d like to check a cash-out refinance (calculated on refinance.lelongbidgroup.com):\n- House value: {mv}\n- Loan balance: {b}\n- Margin: {m}%\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
+      msgSave: 'Hi Firdaus Jay, I did a refinance calculation on refinance.lelongbidgroup.com:\n- Loan balance: {b}\n- Current rate: {r1}%, {n1} years left\n- Target rate: {r2}%, {n2} years\n- Estimated difference: {d}/month\nCould you help me check? Code: ' + CODE,
+      msgCash: 'Hi Firdaus Jay, I\'d like to check a cash-out refinance (calculated on refinance.lelongbidgroup.com):\n- House value: {mv}\n- Loan balance: {b}\n- Margin: {m}%\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
       done: '{a} of {b} done',
-      msgStory: 'Hi Sarah, I\'m on refinance.lelongbidgroup.com and would like to check refinancing my home.\nMy situation: {s}\nCode: ' + CODE,
+      msgStory: 'Hi Firdaus Jay, I\'m on refinance.lelongbidgroup.com and would like to check refinancing my home.\nMy situation: {s}\nCode: ' + CODE,
       disc: '{p}% below bank value', noDisc: 'No discount',
-      msgAuc: 'Hi Sarah, I bought an auction home and would like to check a refinance (calculated on refinance.lelongbidgroup.com):\n- Price paid: {b}\n- Estimated bank value: {v}\n- Loan balance: {l}\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
-      typed: ['check the rate, tenure & costs first', 'work out a new instalment in 30 seconds', 'know when refinancing is not worth it', 'talk to Sarah, no commitment']
+      msgAuc: 'Hi Firdaus Jay, I bought an auction home and would like to check a refinance (calculated on refinance.lelongbidgroup.com):\n- Price paid: {b}\n- Estimated bank value: {v}\n- Loan balance: {l}\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
+      typed: ['check the rate, tenure & costs first', 'work out a new instalment in 30 seconds', 'know when refinancing is not worth it', 'talk to Firdaus Jay, no commitment']
     }
   }[LANG];
 
@@ -265,7 +265,7 @@
   })();
 
   /* ---------------------------------------------------------------- 30-second eligibility check (section 02)
-     Four questions answered in the browser. No promise of approval: the result only says what Sarah would check. */
+     Four questions answered in the browser. No promise of approval: the result only says what Firdaus Jay would check. */
   (function () {
     var box = $('elig'); if (!box) return;
     var names = ['eq1', 'eq2', 'eq3', 'eq4'], res = $('elig-r'), v = $('elig-v'), notes = $('elig-n'), wa = $('elig-wa');
@@ -357,8 +357,8 @@
     tabs(docTabs, count); count();
   }
 
-  /* ---------------------------------------------------------------- the visitor's situation, for Sarah */
-  // Sarah's first check starts from the visitor's own words (Sarah, 6/12/2026). The text is not stored and not sent
+  /* ---------------------------------------------------------------- the visitor's situation, for Firdaus Jay */
+  // Firdaus Jay's first check starts from the visitor's own words (Sarah, 6/12/2026). The text is not stored and not sent
   // anywhere by this page: it is only placed into the WhatsApp message the closing button opens.
   var story = $('story'), storyWa = $('story-wa');
   if (story && storyWa) {
