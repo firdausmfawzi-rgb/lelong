@@ -39,6 +39,7 @@
       msgSave: 'Salam Sarah, saya dah kira refinance di refinance.lelongbidgroup.com:\n- Baki pinjaman: {b}\n- Kadar sekarang: {r1}%, baki {n1} tahun\n- Kadar sasaran: {r2}%, {n2} tahun\n- Anggaran beza ansuran: {d}/bulan\nBoleh bantu semak? Kod: ' + CODE,
       msgCash: 'Salam Sarah, saya nak semak refinance untuk keluarkan tunai (kiraan di refinance.lelongbidgroup.com):\n- Nilai rumah: {mv}\n- Baki pinjaman: {b}\n- Margin: {m}%\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
       done: '{a} daripada {b} siap',
+      msgStory: 'Salam Sarah, saya dari refinance.lelongbidgroup.com dan nak semak refinance rumah saya.\nSituasi saya: {s}\nKod: ' + CODE,
       disc: '{p}% bawah nilai bank', noDisc: 'Tiada diskaun',
       msgAuc: 'Salam Sarah, saya beli rumah lelong dan nak semak refinance (kiraan di refinance.lelongbidgroup.com):\n- Harga beli: {b}\n- Anggaran nilai bank: {v}\n- Baki pinjaman: {l}\n- Anggaran tunai: {c}\nBoleh bantu semak? Kod: ' + CODE,
       typed: ['semak kadar, tempoh & kos dahulu', 'kira ansuran baharu dalam 30 saat', 'tahu bila refinance tak berbaloi', 'bincang dengan Sarah, tiada komitmen']
@@ -67,6 +68,7 @@
       msgSave: 'Hi Sarah, I did a refinance calculation on refinance.lelongbidgroup.com:\n- Loan balance: {b}\n- Current rate: {r1}%, {n1} years left\n- Target rate: {r2}%, {n2} years\n- Estimated difference: {d}/month\nCould you help me check? Code: ' + CODE,
       msgCash: 'Hi Sarah, I\'d like to check a cash-out refinance (calculated on refinance.lelongbidgroup.com):\n- House value: {mv}\n- Loan balance: {b}\n- Margin: {m}%\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
       done: '{a} of {b} done',
+      msgStory: 'Hi Sarah, I\'m on refinance.lelongbidgroup.com and would like to check refinancing my home.\nMy situation: {s}\nCode: ' + CODE,
       disc: '{p}% below bank value', noDisc: 'No discount',
       msgAuc: 'Hi Sarah, I bought an auction home and would like to check a refinance (calculated on refinance.lelongbidgroup.com):\n- Price paid: {b}\n- Estimated bank value: {v}\n- Loan balance: {l}\n- Estimated cash: {c}\nCould you help me check? Code: ' + CODE,
       typed: ['check the rate, tenure & costs first', 'work out a new instalment in 30 seconds', 'know when refinancing is not worth it', 'talk to Sarah, no commitment']
@@ -353,6 +355,18 @@
       $('d-bar').style.width = (all.length ? on.length / all.length * 100 : 0) + '%';
     };
     tabs(docTabs, count); count();
+  }
+
+  /* ---------------------------------------------------------------- the visitor's situation, for Sarah */
+  // Sarah's first check starts from the visitor's own words (Sarah, 6/12/2026). The text is not stored and not sent
+  // anywhere by this page: it is only placed into the WhatsApp message the closing button opens.
+  var story = $('story'), storyWa = $('story-wa');
+  if (story && storyWa) {
+    var storyBase = storyWa.href;
+    story.addEventListener('input', function () {
+      var s = story.value.replace(/\s+/g, ' ').trim();
+      storyWa.href = s ? 'https://wa.me/' + WA + '?text=' + encodeURIComponent(fill(T.msgStory, { s: s })) : storyBase;
+    });
   }
 
   /* ---------------------------------------------------------------- figures that fit their tile */

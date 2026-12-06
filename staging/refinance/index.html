@@ -19,7 +19,7 @@
 <script>(function(){var h=document.documentElement;h.className+=' js';try{var t=localStorage.getItem('refi.theme');if(t==='light'||t==='dark')h.setAttribute('data-theme',t);var l=localStorage.getItem('refi.lang');if((l==='en'||l==='ms')&&l!==h.lang)location.replace(h.lang==='ms'?'en/':'../')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Manrope:wght@700;800&display=swap">
-<link rel="stylesheet" href="assets/refi.css?v=20261206e">
+<link rel="stylesheet" href="assets/refi.css?v=20261206f">
 </head>
 <body>
 <div style="position:fixed;right:0;top:40%;z-index:9999;writing-mode:vertical-rl;background:#c62828;color:#fff;font:700 10px/1 system-ui,sans-serif;padding:8px 3px;border-radius:6px 0 0 6px;pointer-events:none;opacity:.9">STAGING · ujian</div>
@@ -87,36 +87,27 @@
   <div class="wrap">
     <div class="sec-head rv"><p class="pill">Proses</p><h2 id="t-steps">3 langkah mudah</h2><p>Biasanya ambil 1 hingga 3 bulan, ikut bank dan peguam.</p></div>
     <ol class="steps3">
-      <li class="rv"><span class="st-i"><img src="images/langkah-1-160.webp" srcset="images/langkah-1-160.webp 160w, images/langkah-1-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>1.</span>WhatsApp Sarah</h3><p>Bagi tahu baki pinjaman, anggaran harga rumah dan gaji anda. Sarah semak dulu sama ada anda layak.</p></li>
-      <li class="rv"><span class="st-i"><img src="images/langkah-2-160.webp" srcset="images/langkah-2-160.webp 160w, images/langkah-2-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>2.</span>Hantar dokumen</h3><p>IC, bukti gaji dan penyata pinjaman sekarang. Senarai penuh ada di bawah.</p></li>
+      <li class="rv"><span class="st-i"><img src="images/langkah-1-160.webp" srcset="images/langkah-1-160.webp 160w, images/langkah-1-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>1.</span>WhatsApp Sarah</h3><p>Ceritakan sedikit situasi anda dan apa yang anda harapkan daripada refinance. Sarah semak dulu sama ada anda layak.</p></li>
+      <li class="rv"><span class="st-i"><img src="images/langkah-2-160.webp" srcset="images/langkah-2-160.webp 160w, images/langkah-2-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>2.</span>Hantar dokumen asas</h3><p>Untuk semakan awal, cukup slip gaji dan laporan skor CTOS. Kalau layak, baru Sarah minta butiran rumah dan dokumen lain.</p></li>
       <li class="rv"><span class="st-i"><img src="images/langkah-3-160.webp" srcset="images/langkah-3-160.webp 160w, images/langkah-3-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>3.</span>Semak tawaran &amp; tandatangan</h3><p>Bank nilai rumah dan bagi surat tawaran. Baca dulu kadar, tempoh, lock-in dan kos. Bila anda setuju, sain di peguam: bank baharu bayar habis pinjaman lama, dan lebihan tunai (jika ada) diberi kepada anda.</p></li>
     </ol>
-    <details class="doc-more rv"><summary class="btn btn-ghost">Senarai dokumen</summary>
+    <details class="doc-more rv"><summary class="btn btn-ghost">Dokumen semakan awal</summary>
     <div class="docs cut">
-      <div class="tabs" role="tablist" aria-label="Jenis pekerjaan" id="doc-tabs">
-        <button class="tab" role="tab" type="button" id="tab-g" aria-selected="true" aria-controls="pan-g">Makan gaji</button>
-        <button class="tab" role="tab" type="button" id="tab-s" aria-selected="false" aria-controls="pan-s" tabindex="-1">Bekerja sendiri</button>
+      <div class="tabs" role="tablist" aria-label="Jenis pendapatan" id="doc-tabs">
+        <button class="tab" role="tab" type="button" id="tab-g" aria-selected="true" aria-controls="pan-g">Gaji tetap</button>
+        <button class="tab" role="tab" type="button" id="tab-s" aria-selected="false" aria-controls="pan-s" tabindex="-1">Gaji tak tetap</button>
       </div>
-      <div class="progress"><span id="d-count">0 daripada 7 siap</span><span class="track" aria-hidden="true"><i id="d-bar"></i></span></div>
+      <div class="progress"><span id="d-count">0 daripada 2 siap</span><span class="track" aria-hidden="true"><i id="d-bar"></i></span></div>
       <div role="tabpanel" id="pan-g" aria-labelledby="tab-g"><ul class="check">
-        <li><label><input type="checkbox" data-id="g1"><span>Salinan IC (depan dan belakang)</span></label></li>
-        <li><label><input type="checkbox" data-id="g2"><span>Slip gaji 3 bulan terkini</span></label></li>
-        <li><label><input type="checkbox" data-id="g3"><span>Penyata bank 3 hingga 6 bulan yang menunjukkan gaji masuk</span></label></li>
-        <li><label><input type="checkbox" data-id="g4"><span>Borang EA terkini, atau Borang BE dan resit LHDN</span></label></li>
-        <li><label><input type="checkbox" data-id="g5"><span>Penyata KWSP terkini</span></label></li>
-        <li><label><input type="checkbox" data-id="g6"><span>Penyata pinjaman perumahan semasa (12 bulan terkini)</span></label></li>
-        <li><label><input type="checkbox" data-id="g7"><span>Salinan geran / hakmilik atau perjanjian jual beli (SPA)</span></label></li>
+        <li><label><input type="checkbox" data-id="f1"><span>Slip gaji 1 bulan terkini</span></label></li>
+        <li><label><input type="checkbox" data-id="f2"><span>Laporan skor CTOS (CTOS Score Report)</span></label></li>
       </ul></div>
       <div role="tabpanel" id="pan-s" aria-labelledby="tab-s" hidden><ul class="check">
-        <li><label><input type="checkbox" data-id="s1"><span>Salinan IC (depan dan belakang)</span></label></li>
-        <li><label><input type="checkbox" data-id="s2"><span>Pendaftaran SSM, dan dokumen syarikat (contoh Superform) untuk Sdn Bhd</span></label></li>
-        <li><label><input type="checkbox" data-id="s3"><span>Penyata bank perniagaan 6 bulan terkini</span></label></li>
-        <li><label><input type="checkbox" data-id="s4"><span>Borang B dan resit LHDN 2 tahun terkini</span></label></li>
-        <li><label><input type="checkbox" data-id="s5"><span>Penyata kewangan atau akaun beraudit (Sdn Bhd)</span></label></li>
-        <li><label><input type="checkbox" data-id="s6"><span>Penyata pinjaman perumahan semasa (12 bulan terkini)</span></label></li>
-        <li><label><input type="checkbox" data-id="s7"><span>Salinan geran / hakmilik atau perjanjian jual beli (SPA)</span></label></li>
+        <li><label><input type="checkbox" data-id="v1"><span>Slip gaji 6 bulan terkini (pendapatan yang berubah-ubah, contohnya elaun atau kerja lebih masa)</span></label></li>
+        <li><label><input type="checkbox" data-id="v2"><span>Laporan skor CTOS (CTOS Score Report)</span></label></li>
       </ul></div>
-      <p class="fine">Ada bank yang minta dokumen lain juga. Sarah akan bagi tahu.</p>
+      <p class="fine">Tak dapat muat turun laporan CTOS? Dengan izin anda, kongsi salinan IC kepada Sarah dan dia akan semak untuk anda.</p>
+      <p class="fine">Semua dokumen anda sulit. Kalau anda layak, baru Sarah minta butiran rumah dan dokumen tambahan.</p>
     </div>
     </details>
   </div>
@@ -310,13 +301,14 @@
         <h2 id="t9">Bincang dengan Sarah</h2>
         <p>Hantar mesej je, kod rujukan dah siap dalam mesej. Sarah akan semak angka anda, terangkan pilihan dengan bahasa mudah dan bandingkan tawaran bank untuk anda.</p>
         <p class="phone"><a href="tel:+60108380535">010-838 0535</a></p>
-        <p class="prep-k">Sediakan 3 benda ni:</p>
-        <ul class="prep"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Baki pinjaman</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Anggaran nilai rumah</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pendapatan bulanan</li></ul>
+        <p class="prep-k">Untuk semakan awal, sediakan:</p>
+        <ul class="prep"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Slip gaji terkini</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Laporan skor CTOS</li></ul>
+        <label class="story" for="story"><span>Ceritakan sedikit situasi anda <small>(pilihan)</small></span><textarea id="story" rows="3" maxlength="600" placeholder="Contoh: ansuran sekarang terasa berat, nak kurangkan bayaran bulanan."></textarea></label>
         <div class="cta-row">
-          <a class="btn btn-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+          <a class="btn btn-wa" id="story-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
           <a class="btn btn-ghost" href="#kalkulator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Kira dahulu</a>
         </div>
-        <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Mesej cuma dihantar bila anda tekan Send. Jangan buang kod rujukan JAY-WEB-RF dalam mesej ya.</span></p>
+        <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Cerita anda tak disimpan di laman ni, ia cuma dimasukkan ke dalam mesej WhatsApp. Mesej cuma dihantar bila anda tekan Send. Jangan buang kod rujukan JAY-WEB-RF dalam mesej ya.</span></p>
       </div>
     </div>
   </div>
@@ -347,6 +339,6 @@
 <div class="dock" id="dock">
   <a class="btn btn-wa" href="https://wa.me/60108380535?text=Salam%20Sarah%2C%20saya%20dari%20refinance.lelongbidgroup.com%20dan%20nak%20semak%20refinance%20rumah%20saya.%20Kod%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
 </div>
-<script src="assets/refi.js?v=20261206e" defer></script>
+<script src="assets/refi.js?v=20261206f" defer></script>
 </body>
 </html>

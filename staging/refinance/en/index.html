@@ -19,7 +19,7 @@
 <script>(function(){var h=document.documentElement;h.className+=' js';try{var t=localStorage.getItem('refi.theme');if(t==='light'||t==='dark')h.setAttribute('data-theme',t);var l=localStorage.getItem('refi.lang');if((l==='en'||l==='ms')&&l!==h.lang)location.replace(h.lang==='ms'?'en/':'../')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Manrope:wght@700;800&display=swap">
-<link rel="stylesheet" href="../assets/refi.css?v=20261206e">
+<link rel="stylesheet" href="../assets/refi.css?v=20261206f">
 </head>
 <body>
 <div style="position:fixed;right:0;top:40%;z-index:9999;writing-mode:vertical-rl;background:#c62828;color:#fff;font:700 10px/1 system-ui,sans-serif;padding:8px 3px;border-radius:6px 0 0 6px;pointer-events:none;opacity:.9">STAGING · ujian</div>
@@ -87,36 +87,27 @@
   <div class="wrap">
     <div class="sec-head rv"><p class="pill">Process</p><h2 id="t-steps">3 easy steps</h2><p>It usually takes 1 to 3 months, depending on the bank and lawyer.</p></div>
     <ol class="steps3">
-      <li class="rv"><span class="st-i"><img src="../images/langkah-1-160.webp" srcset="../images/langkah-1-160.webp 160w, ../images/langkah-1-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>1.</span>WhatsApp Sarah</h3><p>Tell her your loan balance, rough home value and income. Sarah checks first whether you qualify.</p></li>
-      <li class="rv"><span class="st-i"><img src="../images/langkah-2-160.webp" srcset="../images/langkah-2-160.webp 160w, ../images/langkah-2-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>2.</span>Send documents</h3><p>IC, proof of income and your current loan statement. The full list is below.</p></li>
+      <li class="rv"><span class="st-i"><img src="../images/langkah-1-160.webp" srcset="../images/langkah-1-160.webp 160w, ../images/langkah-1-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>1.</span>WhatsApp Sarah</h3><p>Tell her a little about your situation and what you hope to get from refinancing. Sarah checks first whether you qualify.</p></li>
+      <li class="rv"><span class="st-i"><img src="../images/langkah-2-160.webp" srcset="../images/langkah-2-160.webp 160w, ../images/langkah-2-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>2.</span>Send basic documents</h3><p>For the first check, a payslip and your CTOS score report are enough. If you qualify, Sarah then asks for property details and other documents.</p></li>
       <li class="rv"><span class="st-i"><img src="../images/langkah-3-160.webp" srcset="../images/langkah-3-160.webp 160w, ../images/langkah-3-320.webp 320w" sizes="(min-width:900px) 112px, 72px" width="320" height="320" alt="" loading="lazy" decoding="async"></span><h3><span>3.</span>Check the offer &amp; sign</h3><p>The bank values your home and gives you a letter of offer. Read the rate, loan length, lock-in and costs first. Once you agree, sign at the lawyer's office: the new bank pays off the old loan, and any cash left over is paid to you.</p></li>
     </ol>
-    <details class="doc-more rv"><summary class="btn btn-ghost">Document checklist</summary>
+    <details class="doc-more rv"><summary class="btn btn-ghost">Documents for the first check</summary>
     <div class="docs cut">
-      <div class="tabs" role="tablist" aria-label="Type of employment" id="doc-tabs">
-        <button class="tab" role="tab" type="button" id="tab-g" aria-selected="true" aria-controls="pan-g">Salaried</button>
-        <button class="tab" role="tab" type="button" id="tab-s" aria-selected="false" aria-controls="pan-s" tabindex="-1">Self-employed</button>
+      <div class="tabs" role="tablist" aria-label="Type of income" id="doc-tabs">
+        <button class="tab" role="tab" type="button" id="tab-g" aria-selected="true" aria-controls="pan-g">Fixed income</button>
+        <button class="tab" role="tab" type="button" id="tab-s" aria-selected="false" aria-controls="pan-s" tabindex="-1">Variable income</button>
       </div>
-      <div class="progress"><span id="d-count">0 of 7 done</span><span class="track" aria-hidden="true"><i id="d-bar"></i></span></div>
+      <div class="progress"><span id="d-count">0 of 2 done</span><span class="track" aria-hidden="true"><i id="d-bar"></i></span></div>
       <div role="tabpanel" id="pan-g" aria-labelledby="tab-g"><ul class="check">
-        <li><label><input type="checkbox" data-id="g1"><span>Copy of IC (front and back)</span></label></li>
-        <li><label><input type="checkbox" data-id="g2"><span>Latest 3 months' payslips</span></label></li>
-        <li><label><input type="checkbox" data-id="g3"><span>3 to 6 months' bank statements showing salary credits</span></label></li>
-        <li><label><input type="checkbox" data-id="g4"><span>Latest EA form, or BE form and LHDN receipt</span></label></li>
-        <li><label><input type="checkbox" data-id="g5"><span>Latest EPF (KWSP) statement</span></label></li>
-        <li><label><input type="checkbox" data-id="g6"><span>Current housing loan statement (last 12 months)</span></label></li>
-        <li><label><input type="checkbox" data-id="g7"><span>Copy of the title or the sale and purchase agreement (SPA)</span></label></li>
+        <li><label><input type="checkbox" data-id="f1"><span>Latest 1 month's payslip</span></label></li>
+        <li><label><input type="checkbox" data-id="f2"><span>CTOS Score Report</span></label></li>
       </ul></div>
       <div role="tabpanel" id="pan-s" aria-labelledby="tab-s" hidden><ul class="check">
-        <li><label><input type="checkbox" data-id="s1"><span>Copy of IC (front and back)</span></label></li>
-        <li><label><input type="checkbox" data-id="s2"><span>SSM registration, and company documents (for example Superform) for a Sdn Bhd</span></label></li>
-        <li><label><input type="checkbox" data-id="s3"><span>Latest 6 months' business bank statements</span></label></li>
-        <li><label><input type="checkbox" data-id="s4"><span>Form B and LHDN receipts for the last 2 years</span></label></li>
-        <li><label><input type="checkbox" data-id="s5"><span>Financial statements or audited accounts (Sdn Bhd)</span></label></li>
-        <li><label><input type="checkbox" data-id="s6"><span>Current housing loan statement (last 12 months)</span></label></li>
-        <li><label><input type="checkbox" data-id="s7"><span>Copy of the title or the sale and purchase agreement (SPA)</span></label></li>
+        <li><label><input type="checkbox" data-id="v1"><span>Latest 6 months' payslips (income that changes, such as allowances or overtime)</span></label></li>
+        <li><label><input type="checkbox" data-id="v2"><span>CTOS Score Report</span></label></li>
       </ul></div>
-      <p class="fine">Some banks ask for other documents too. Sarah will let you know.</p>
+      <p class="fine">Can't download your CTOS report? With your consent, share a copy of your IC with Sarah and she will check it for you.</p>
+      <p class="fine">All your documents are kept private and confidential. Only if you qualify does Sarah ask for property details and more documents.</p>
     </div>
     </details>
   </div>
@@ -310,13 +301,14 @@
         <h2 id="t9">Talk to Sarah</h2>
         <p>Just send a message, the reference code is already in it. Sarah checks your numbers, explains your options in plain words and compares bank offers for you.</p>
         <p class="phone"><a href="tel:+60108380535">010-838 0535</a></p>
-        <p class="prep-k">Have these 3 things ready:</p>
-        <ul class="prep"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Loan balance</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Rough home value</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monthly income</li></ul>
+        <p class="prep-k">For the first check, have these ready:</p>
+        <ul class="prep"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Latest payslip</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>CTOS score report</li></ul>
+        <label class="story" for="story"><span>Tell Sarah a little about your situation <small>(optional)</small></span><textarea id="story" rows="3" maxlength="600" placeholder="Example: my instalment feels heavy and I want a lower monthly payment."></textarea></label>
         <div class="cta-row">
-          <a class="btn btn-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
+          <a class="btn btn-wa" id="story-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
           <a class="btn btn-ghost" href="#calculator"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Calculate first</a>
         </div>
-        <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Nothing is sent until you tap Send. Please keep the reference code JAY-WEB-RF in your message.</span></p>
+        <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>What you write is not saved on this site, it only goes into the WhatsApp message. Nothing is sent until you tap Send. Please keep the reference code JAY-WEB-RF in your message.</span></p>
       </div>
     </div>
   </div>
@@ -347,6 +339,6 @@
 <div class="dock" id="dock">
   <a class="btn btn-wa" href="https://wa.me/60108380535?text=Hi%20Sarah%2C%20I%27m%20on%20refinance.lelongbidgroup.com%20and%20would%20like%20to%20check%20refinancing%20my%20home.%20Code%3A%20JAY-WEB-RF" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp Sarah</a>
 </div>
-<script src="../assets/refi.js?v=20261206e" defer></script>
+<script src="../assets/refi.js?v=20261206f" defer></script>
 </body>
 </html>
