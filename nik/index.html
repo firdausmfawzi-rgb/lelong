@@ -2283,7 +2283,7 @@ function cdChip(s){const d=dt(s);if(!d)return '';const n=Math.round((d-T0)/864e5
  return '<span class="cd">'+(n===-1?tx('cd_yest'):tx('cd_ago',{n:-n}))+'</span>'}
 // WhatsApp to the agent with the unit already written in (ended units: ask for similar ones)
 // 'Request POS from agent' (26/10/2026): members WhatsApp the agent for the Proclamation of Sale; the free preview shows the Premium lock
-function waPos(r){const L=[tx('wa_pos'),'',pv(typeName(r))+', '+pv(r[1]),tx('wa_price',{p:pv(r[7])}),tx('wa_date',{d:fmtDay(r[12])+(ok(r[13])?' '+r[13]:'')}),BASE+'#'+r[20]];return AGENT.wa+'?text='+encodeURIComponent(L.join('\n'))}
+function waPos(r){const L=[tx('wa_pos'),'',pv(typeName(r))+', '+pv(r[1]),tx('wa_price',{p:pv(r[7])}),tx('wa_date',{d:fmtDay(r[12])+(ok(r[13])?' '+r[13]:'')}),(PAID_SITE||BASE)+'#'+r[20]];return AGENT.wa+'?text='+encodeURIComponent(L.join('\n'))}
 // 'Download POS' (agents only, 28/10/2026): the agent's own code goes to the portal, which sends the POS PDF from the public source (no login)
 const PORTAL='https://agent.lelongbidgroup.com';
 const PDFI='<svg class="pdfi" viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><path d="M3 1h12l7 7v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#d93025"/><path d="M15 1v6a1 1 0 0 0 1 1h6z" fill="#f6aea9"/><text x="12" y="21.5" text-anchor="middle" font-size="7.6" font-weight="800" font-family="Arial,sans-serif" fill="#fff">PDF</text></svg>';
@@ -2291,8 +2291,8 @@ function posDownload(id){const f=document.createElement('form');f.method='POST';
  const i=document.createElement('input');i.type='hidden';i.name='c';i.value=ACODE;f.appendChild(i);document.body.appendChild(f);f.submit();f.remove();toast(tx('pos_wait'))}
 function posBtn(r){if(ISAGENT&&ACODE&&!TRIAL)return '<div class="posrow"><button type="button" class="posdl" data-id="'+esc(r[20])+'">'+PDFI+'<span><b>'+tx('pos_dl')+'</b></span></button><div class="agflag">'+tx('pos_only')+'</div></div>';
  return '<div class="posrow">'+(TRIAL?'<span class="pos-lbl">'+PDFI+tx('pos_btn')+'</span>'+(QLOCK?lkq():lockLink()):'<a class="posbtn" href="'+esc(waPos(r))+'" target="_blank" rel="noopener">'+PDFI+tx('pos_btn')+'</a>')+'</div>'}
-function waUnit(r,st){const end=st==='sold'||st==='calloff';
- const L=[st==='nonlaca'?tx('wa_unit_nl'):end?tx('wa_unit_end',{st:stName(st)}):tx('wa_unit'),'',pv(typeName(r))+', '+pv(r[1]),tx('wa_price',{p:pv(r[7])}),tx('wa_date',{d:fmtDay(r[12])+(ok(r[13])?' '+r[13]:'')}),BASE+'#'+r[20]];
+function waUnit(r,st){const end=st==='sold'||st==='calloff';   // 6/12/2026 (Aizat, iPhone): a message to the agent links the agent's own site (PAID_SITE on a trial page), where the agent's code is saved
+ const L=[st==='nonlaca'?tx('wa_unit_nl'):end?tx('wa_unit_end',{st:stName(st)}):tx('wa_unit'),'',pv(typeName(r))+', '+pv(r[1]),tx('wa_price',{p:pv(r[7])}),tx('wa_date',{d:fmtDay(r[12])+(ok(r[13])?' '+r[13]:'')}),(PAID_SITE||BASE)+'#'+r[20]];
  return AGENT.wa+'?text='+encodeURIComponent(L.join('\n'))}
 const nthTxt=r=>{if(!ok(r[14]))return '';const v=String(r[14]);return esc(tx('nth',{v:LANG==='ms'?((v.match(/\d+/)||[v])[0]):v}))};
 function facts(r,condo){const f=[];
@@ -2890,7 +2890,7 @@ function drawList(){$('list').innerHTML=cardsHtml(0,SHOWN);
  unitCounter.refresh();
  setTimeout(()=>document.querySelectorAll('.hero img:not(.ok)').forEach(i=>{if(i.complete)i.classList.add('ok')}),1500)}
 function favMsg(fr){const rs=fr.slice(0,15),L=[tx('fav_wa'),''];
- rs.forEach((r,i)=>{L.push((i+1)+'. '+pv(typeName(r))+', '+pv(r[1]));L.push('   '+pv(r[7])+' · '+fmtDay(r[12])+(ok(r[13])?' '+r[13]:''));L.push('   '+BASE+'#'+r[20]);L.push('')});
+ rs.forEach((r,i)=>{L.push((i+1)+'. '+pv(typeName(r))+', '+pv(r[1]));L.push('   '+pv(r[7])+' · '+fmtDay(r[12])+(ok(r[13])?' '+r[13]:''));L.push('   '+(PAID_SITE||BASE)+'#'+r[20]);L.push('')});
  if(fr.length>rs.length)L.push(tx('fav_more',{n:fr.length-rs.length}));return L.join('\n')}
 function favUI(){const fr=DATA.filter(r=>FAV.has(r[20])),n=fr.length;
  $('favBtn').textContent=tx('fav_btn',{n});$('favBtn').setAttribute('aria-pressed',String(favMode));
