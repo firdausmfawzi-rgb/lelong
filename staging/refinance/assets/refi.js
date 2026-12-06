@@ -25,12 +25,12 @@
       eDone: '{a} daripada 4 dijawab', yes: 'Ya', no: 'Tidak', unsure: 'Tak pasti',
       eOk: 'Nampak sesuai untuk refinance! Hantar jawapan ni kepada Sarah supaya dia boleh cadangkan bank yang sesuai.',
       eWarn: 'Masih boleh cuba. Ada beberapa perkara untuk Sarah semak dulu:',
-      eNo: 'Belum sesuai buat masa ni. Refinance biasanya untuk rumah yang dah siap dan atas nama anda. Sarah boleh terangkan pilihan lain.',
+      eNo: 'Belum sesuai buat masa ni. Refinance biasanya untuk rumah yang dah siap dibina dan atas nama anda. Sarah boleh terangkan pilihan lain.',
       eLock: 'Lock-in: masih boleh refinance, tapi ada penalti. Sarah boleh kira sama ada masih berbaloi.',
       eLockU: 'Lock-in: tempohnya ada dalam surat tawaran pinjaman anda. Sarah boleh tolong semak.',
       eRec: 'Rekod bayaran: setiap bank tengok rekod dengan cara berbeza. Sarah boleh cadangkan bank yang lebih sesuai.',
       eInc: 'Pendapatan: bank perlu bukti pendapatan. Kalau anda bekerja sendiri, penyata bank dan Borang B boleh membantu.',
-      msgElig: 'Salam Sarah, saya buat semakan kelayakan refinance di refinance.lelongbidgroup.com:\n- Rumah siap dan atas nama saya: {a1}\n- Lepas tempoh lock-in: {a2}\n- Bayaran hutang 6 bulan ikut masa: {a3}\n- Ada bukti pendapatan: {a4}\nBoleh bantu semak? Kod: ' + CODE,
+      msgElig: 'Salam Sarah, saya buat semakan kelayakan refinance di refinance.lelongbidgroup.com:\n- Rumah siap dibina dan atas nama saya: {a1}\n- Lepas tempoh lock-in: {a2}\n- Bayaran hutang 6 bulan ikut masa: {a3}\n- Ada bukti pendapatan: {a4}\nBoleh bantu semak? Kod: ' + CODE,
       ok: 'Bagus! Ansuran turun dan jumlah faedah pun turun. Langkah seterusnya: tanya Sarah kos sebenar dan semak sama ada pinjaman lama masih dalam lock-in.',
       longer: 'Ansuran turun, tapi sebab tempoh lebih panjang, jumlah faedah yang anda bayar naik {x}.',
       bad: 'Dengan angka ni, ansuran tak turun. Cuba kadar atau tempoh lain, atau tanya Sarah.',
@@ -53,12 +53,12 @@
       eDone: '{a} of 4 answered', yes: 'Yes', no: 'No', unsure: 'Not sure',
       eOk: 'Looks like a good fit for a refinance! Send your answers to Sarah so she can suggest the right bank.',
       eWarn: 'You can still try. A few things for Sarah to check first:',
-      eNo: 'Not a fit just yet. A refinance is usually for a home that is finished and in your name. Sarah can explain other options.',
+      eNo: 'Not a fit just yet. A refinance is usually for a home that is fully built and in your name. Sarah can explain other options.',
       eLock: 'Lock-in: you can still refinance, but there is a penalty. Sarah can work out whether it is still worth it.',
       eLockU: 'Lock-in: the period is in your loan\'s letter of offer. Sarah can help check.',
       eRec: 'Payment record: every bank reads it differently. Sarah can suggest a bank that suits you better.',
       eInc: 'Income: banks need proof of income. If you are self-employed, bank statements and Form B help.',
-      msgElig: 'Hi Sarah, I did the refinance eligibility check on refinance.lelongbidgroup.com:\n- Home finished and in my name: {a1}\n- Past the lock-in period: {a2}\n- Debt payments on time for 6 months: {a3}\n- Proof of income: {a4}\nCould you help me check? Code: ' + CODE,
+      msgElig: 'Hi Sarah, I did the refinance eligibility check on refinance.lelongbidgroup.com:\n- Home fully built and in my name: {a1}\n- Past the lock-in period: {a2}\n- Debt payments on time for 6 months: {a3}\n- Proof of income: {a4}\nCould you help me check? Code: ' + CODE,
       ok: 'Nice! Your instalment and total interest both go down. Next step: ask Sarah for the real costs and check whether the old loan is still in its lock-in.',
       longer: 'Your instalment goes down, but because the loan is longer, the total interest you pay goes up by {x}.',
       bad: 'With these numbers, the instalment doesn\'t go down. Try another rate or loan length, or ask Sarah.',
@@ -354,6 +354,85 @@
     };
     tabs(docTabs, count); count();
   }
+
+  /* ---------------------------------------------------------------- figures that fit their tile */
+  // A long figure (RM1,000,000 in a half-width tile on a phone) used to break in the middle of the number. Each figure
+  // now stays on one line: when it is wider than its tile, the type is scaled down to fit, never below 11 px.
+  (function () {
+    var dds = D.querySelectorAll('.stats dd');
+    function fit(d) {
+      d.style.whiteSpace = 'nowrap'; d.style.fontSize = '';
+      var w = d.clientWidth, s = d.scrollWidth;
+      if (w > 0 && s > w) d.style.fontSize = Math.max(11, Math.floor(parseFloat(getComputedStyle(d).fontSize) * w / s * 10) / 10) + 'px';
+    }
+    Array.prototype.forEach.call(dds, function (d) {
+      if ('MutationObserver' in window) new MutationObserver(function () { fit(d); }).observe(d, { childList: true, characterData: true, subtree: true });
+      if ('ResizeObserver' in window) new ResizeObserver(function () { fit(d); }).observe(d.parentNode);   // also when its tab is shown
+      fit(d);
+    });
+  })();
+
+  /* ---------------------------------------------------------------- testimonial slideshow */
+  // The cards sit in a sideways scroll-snap list, so swiping and the keyboard work without this script. It adds the
+  // dots, previous / next and the automatic advance. The slides never move on their own under reduced motion, while
+  // the pointer or focus is on them, off screen, in a hidden tab, or once the visitor has pressed pause.
+  var tmTrack = $('tm-track');
+  if (tmTrack && tmTrack.children.length > 1) (function () {
+    var cards = tmTrack.children, dots = $('tm-dots'), play = $('tm-play'), ctl = $('tm-ctl');
+    var paused = RM, hold = false, seen = !('IntersectionObserver' in window), timer = 0, max = 0, cur = 0, rz = 0, st = 0, aim = -1, at = 0;
+    function step() { return cards[1].offsetLeft - cards[0].offsetLeft || 1; }
+    function paint() {
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    // the slide is counted from the button press, not from where a smooth scroll has got to, so quick presses add up
+    function go(i) {
+      cur = i < 0 ? max : i > max ? 0 : i;
+      paint();
+      aim = cur * step();
+      clearTimeout(at); at = setTimeout(function () { aim = -1; }, 1500);
+      tmTrack.scrollTo({ left: aim, behavior: RM ? 'auto' : 'smooth' });
+    }
+    function mark() {   // after a swipe or a keyboard scroll has settled
+      cur = Math.min(max, Math.max(0, Math.round(tmTrack.scrollLeft / step())));
+      paint();
+    }
+    function run() {
+      clearInterval(timer); timer = 0;
+      if (!paused && !hold && seen && max > 0 && !D.hidden) timer = setInterval(function () { go(cur + 1); }, 5000);
+      play.classList.toggle('off', paused);
+      play.setAttribute('aria-label', play.getAttribute(paused ? 'data-play' : 'data-pause'));
+    }
+    function build() {
+      max = Math.max(0, cards.length - Math.max(1, Math.round((tmTrack.clientWidth + 14) / step())));
+      dots.textContent = '';
+      for (var i = 0; i <= max; i++) {
+        var b = D.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', dots.getAttribute('data-label') + ' ' + (i + 1));
+        b.addEventListener('click', (function (n) { return function () { go(n); }; })(i));
+        dots.appendChild(b);
+      }
+      ctl.hidden = max === 0;
+      mark(); run();
+    }
+    $('tm-prev').addEventListener('click', function () { go(cur - 1); });
+    $('tm-next').addEventListener('click', function () { go(cur + 1); });
+    play.addEventListener('click', function () { paused = !paused; run(); });
+    tmTrack.addEventListener('scroll', function () {
+      if (aim >= 0) { if (Math.abs(tmTrack.scrollLeft - aim) < 2) aim = -1; return; }   // our own move, still on its way
+      clearTimeout(st); st = setTimeout(mark, 140);
+    }, { passive: true });
+    var tm = $('tm');
+    [['pointerenter', true], ['pointerleave', false], ['focusin', true], ['focusout', false]].forEach(function (p) {
+      tm.addEventListener(p[0], function () { hold = p[1]; run(); });
+    });
+    D.addEventListener('visibilitychange', run);
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(build, 150); });
+    if (!seen) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: .4 }).observe(tm);
+    build();
+  })();
 
   /* ---------------------------------------------------------------- reveal, phone dock */
   var rvs = D.querySelectorAll('.rv');

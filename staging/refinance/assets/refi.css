@@ -220,6 +220,7 @@ input[type=range]{width:100%;height:28px;margin:8px 0 0;accent-color:#174c3c}
 .stats div{min-width:0;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .stats dt{font-size:.84rem;font-weight:600;color:var(--muted);line-height:1.3}
 .stats dt small{display:block;font-weight:400;color:var(--dim)}
+/* refi.js shrinks a figure that is too long for its tile (RM1,000,000 on a phone), so it stays on one line */
 .stats dd{margin:4px 0 0;font:800 1.3rem/1.2 var(--f-head);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .stats dd.pos{color:var(--pos)}.stats dd.neg{color:var(--red)}
 .verdict{margin:0 0 14px;padding:12px 14px;border-radius:14px;font-size:.94rem;line-height:1.5;background:var(--soft);border:1px solid var(--line)}
@@ -372,6 +373,32 @@ input[type=range]{width:100%;height:28px;margin:8px 0 0;accent-color:#174c3c}
 .foot p{margin:0 0 10px}
 .foot b,.foot a{color:var(--cream)}
 .foot .disc{padding-bottom:12px;border-bottom:1px solid rgba(247,244,236,.14);color:var(--cream)}
+/* testimonials: a sideways scroll-snap list, so swiping and the keyboard work without script; refi.js adds the
+   dots, previous / next and the automatic advance (with a pause button) */
+.tm-track{display:flex;gap:14px;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-card)}
+.tm-track::-webkit-scrollbar{display:none}
+.tm-card{flex:0 0 100%;min-width:0;display:flex;scroll-snap-align:start}
+.tm-card figure{display:flex;flex-direction:column;gap:14px;width:100%;margin:0;padding:22px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line)}
+.tm-stars{display:flex;gap:3px;margin:0;color:var(--amber)}
+.tm-stars svg{width:20px;height:20px}
+.tm-card blockquote{flex:1;margin:0}
+.tm-card blockquote p{margin:0;font-size:1.02rem;line-height:1.6}
+.tm-card figcaption{display:grid;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
+.tm-card figcaption b{font:800 1rem/1.3 var(--f-head)}
+.tm-card figcaption span{font-size:.88rem;color:var(--muted)}
+.tm-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.tm-ctl[hidden]{display:none}
+.tm-b{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--fg);cursor:pointer}
+.tm-b svg{width:18px;height:18px}
+.tm-b.prev svg{transform:rotate(180deg)}
+.tm-b .ic-play,.tm-b.off .ic-pause{display:none}
+.tm-b.off .ic-play{display:block}
+.tm-dots{display:flex;align-items:center;gap:2px;margin:0 4px}
+.tm-dots button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.tm-dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--line2);transition:width .2s,background .2s}
+.tm-dots button[aria-current]::before{width:20px;background:var(--primary)}
+@media(min-width:700px){.tm-card{flex-basis:calc((100% - 14px)/2)}}
+@media(min-width:1000px){.tm-card{flex-basis:calc((100% - 28px)/3)}}
 .foot :focus-visible{outline-color:var(--mint)}
 .ft{display:grid;gap:22px;padding:14px 0 22px}
 .ft-id{display:grid;gap:14px}
