@@ -150,7 +150,8 @@ h1,h2,h3{margin:0;font-family:var(--f-head);letter-spacing:-.015em}
 :root[data-theme=dark] .st-i{background:rgba(203,232,155,.12)}
 .st-i .ic{width:28px;height:28px}
 .st-i img{width:100%;height:100%;object-fit:cover}
-.st-i:has(img),:root[data-theme=dark] .st-i:has(img){width:72px;height:72px;background:#f8f2eb}
+.st-i:has(img){width:72px;height:72px;background:#f8f2eb}
+:root[data-theme=dark] .st-i:has(img){background:#f8f2eb}
 .steps3 h3{align-self:end;font-size:1.12rem;line-height:1.25;font-weight:800}
 .steps3 h3 span{margin-right:6px;color:var(--primary)}
 .steps3 p{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted)}
