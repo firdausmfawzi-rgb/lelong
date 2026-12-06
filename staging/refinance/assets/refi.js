@@ -21,7 +21,7 @@
       intSave: 'Jimat {x}', intMore: 'Naik {x}',
       beNone: 'Tiada',
       qcSave: 'Anggaran jimat', qcNone: 'Ansuran tak turun', qcYr: 'Lebih kurang {x} setahun', qcTry: 'Cuba kadar lain dalam kalkulator penuh',
-      qcAs: 'Andaian contoh, bukan tawaran bank: baki {n} tahun lagi, kadar baharu {r}%.',
+      qcAs: 'Bukan tawaran bank. Baki {n} tahun lagi, kadar baharu {r}%.',
       eDone: '{a} daripada 4 dijawab', yes: 'Ya', no: 'Tidak', unsure: 'Tak pasti',
       eOk: 'Nampak sesuai untuk refinance! Hantar jawapan ni kepada Sarah supaya dia boleh cadangkan bank yang sesuai.',
       eWarn: 'Masih boleh cuba. Ada beberapa perkara untuk Sarah semak dulu:',
@@ -49,7 +49,7 @@
       intSave: 'Save {x}', intMore: 'Up {x}',
       beNone: 'None',
       qcSave: 'Estimated saving', qcNone: 'Instalment doesn\'t go down', qcYr: 'About {x} a year', qcTry: 'Try another rate in the full calculator',
-      qcAs: 'Example assumption, not a bank offer: {n} years left, new rate {r}%.',
+      qcAs: 'Not a bank offer. {n} years left, new rate {r}%.',
       eDone: '{a} of 4 answered', yes: 'Yes', no: 'No', unsure: 'Not sure',
       eOk: 'Looks like a good fit for a refinance! Send your answers to Sarah so she can suggest the right bank.',
       eWarn: 'You can still try. A few things for Sarah to check first:',
@@ -364,8 +364,18 @@
     Array.prototype.forEach.call(rvs, function (r) { io.observe(r); });
   } else Array.prototype.forEach.call(rvs, function (r) { r.classList.add('in'); });
 
-  var dock = $('dock'), heroEl = D.querySelector('.hero');
-  if (dock && heroEl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { dock.classList.toggle('show', !es[0].isIntersecting); }).observe(heroEl);
+  // phones: the fit / wait cards start folded (open in the HTML, so desktop and no-script keep them open)
+  if (window.matchMedia && !window.matchMedia('(min-width:900px)').matches) {
+    Array.prototype.forEach.call(D.querySelectorAll('details.fold'), function (d) { d.open = false; });
+  }
+
+  // phone dock: shows once the hero WhatsApp button is off screen, and steps aside while the full calculator is on
+  // screen, where its own result bar sits at the bottom instead (Codex staging review, 6/12/2026: one bar at a time)
+  var dock = $('dock'), heroCta = $('hero-wa') || D.querySelector('.hero'), calcEl = D.querySelector('.calc');
+  if (dock && heroCta && 'IntersectionObserver' in window) {
+    var ctaOff = false, inCalc = false;
+    var dockUpd = function () { dock.classList.toggle('show', ctaOff && !inCalc); };
+    new IntersectionObserver(function (es) { ctaOff = !es[0].isIntersecting; dockUpd(); }).observe(heroCta);
+    if (calcEl) new IntersectionObserver(function (es) { inCalc = es[0].isIntersecting; dockUpd(); }).observe(calcEl);
   } else if (dock) dock.classList.add('show');
 })();
