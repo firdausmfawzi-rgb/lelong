@@ -339,10 +339,22 @@ body.tbox-open{overflow:hidden}
 .ticks li{display:flex;gap:10px;align-items:flex-start}
 .ticks .ic{color:var(--ok);margin-top:5px}
 .ticks a{color:var(--gold);font-weight:700}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
-.tile{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
-.tile b{display:block;font:600 1.7rem/1.1 var(--display);color:var(--gold)}
-.tile span{display:block;color:var(--muted);font-size:1rem;line-height:1.35;margin-top:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tile{position:relative;overflow:hidden;display:grid;row-gap:10px;align-content:start;
+ padding:16px;border-radius:18px;border:1px solid var(--line);border-color:color-mix(in srgb,var(--gold) 30%,var(--line));
+ background:var(--bg2);background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 12%,var(--bg2)) 0%,var(--bg2) 60%)}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.tile-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--gold);
+ background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.tile-ic .ic{width:22px;height:22px}
+.tile b{display:block;font:600 2rem/1.05 var(--display);color:var(--gold)}
+.tile b.tile-date{font-size:1.25rem;line-height:1.2;white-space:nowrap}
+.tile span:not(.tile-ic){display:block;color:var(--muted);font-size:1rem;line-height:1.35;margin-top:-4px}
+#tile-upd:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+#tile-upd .tile-ic{grid-row:1 / span 2}
+@media (min-width:640px){#tile-upd:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr)}#tile-upd .tile-ic{grid-row:auto}}
+#tile-upd{grid-column:1 / -1}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#tile-upd{grid-column:auto}}
 .contact{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:14px}
 .ask b{display:block;font:600 1.25rem/1.3 var(--display)}
 .ask p{margin:6px 0 12px;color:var(--muted)}
@@ -648,9 +660,9 @@ footer a{color:var(--fg);white-space:nowrap}
      <li><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><span>Akses VIP percuma 1 bulan: <a href="https://wa.me/60196522361?text=VIP" target="_blank" rel="noopener">WhatsApp saya dengan kod “VIP”</a>.</span></li>
     </ul>
     <div class="tiles" id="tiles" hidden>
-     <div class="tile" id="tile-bmv" hidden><b class="num" id="t-bmv"></b><span>unit 30% atau lebih di bawah harga pasaran</span></div>
-     <div class="tile" id="tile-next" hidden><b class="num" id="t-next"></b><span>lelongan dalam 7 hari akan datang</span></div>
-     <div class="tile" id="tile-upd" hidden><b id="t-upd" style="font-size:1.15rem"></b><span>tarikh kemas kini senarai</span></div>
+     <div class="tile" id="tile-bmv" hidden><span class="tile-ic"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-rm"/></svg></span><b class="num" id="t-bmv"></b><span>unit 30% atau lebih di bawah harga pasaran</span></div>
+     <div class="tile" id="tile-next" hidden><span class="tile-ic"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-gavel"/></svg></span><b class="num" id="t-next"></b><span>lelongan dalam 7 hari akan datang</span></div>
+     <div class="tile" id="tile-upd" hidden><span class="tile-ic"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-cal"/></svg></span><b id="t-upd" class="tile-date"></b><span>tarikh kemas kini senarai</span></div>
     </div>
     <div class="contact">
      <div class="ask"><b>Ada soalan tentang rumah tertentu?</b><p>WhatsApp saya terus. Saya bantu semak POS dan tunggakan sebelum anda membida.</p><a class="btn btn-wa" href="https://wa.me/60196522361?text=Hai%20Firdaus%20Jay%2C%20saya%20jumpa%20satu%20unit%20di%20client.lelongbidgroup.com%20dan%20nak%20minta%20semak%20POS." target="_blank" rel="noopener"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp saya: 019-6522361</a></div>
