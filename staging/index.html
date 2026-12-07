@@ -1856,7 +1856,7 @@ async function sharePhotos(r,text,url){const urls=unitPhotoUrls(r);if(!urls.leng
  openModal(tx('sh_ph_t'),'<p>'+tx('sh_ph_ready',{n:files.length})+'</p>','<button class="btn primary" type="button" id="shPhGo">'+tx('sh_ph_go',{n:files.length})+'</button>');
  G('shPhGo').onclick=()=>{go().then(()=>closeModal()).catch(()=>{})};return true}
 async function doShare(kind,r){
- const url=BASE+'?utm_source=share&utm_medium='+(r?'unit':'list')+'&utm_campaign=client_share'+(r?'#'+(r[SID]||r[20]):'');
+ const url=shcUrl(BASE+'?utm_source=share&utm_medium='+(r?'unit':'list')+'&utm_campaign=client_share'+(r?'#'+(r[SID]||r[20]):''));
  const b=r?bmvTxt(r):'';
  const text=r?shareUnitText(r,b):tx('share_list');
  track('share_click',{share_type:kind,unit_id:r?r[20]:'list',category:r?(r[21]||''):''});
@@ -2417,7 +2417,7 @@ function scoreCanvas(r){const S=scoreRows(r);if(!S)return null;
   return y+P-10};
  c.width=W;c.height=10;c.height=draw(true);draw(false);return c}
 async function scoreShare(r){const c=scoreCanvas(r);if(!c)return;
- const url=BASE+'?utm_source=share&utm_medium=unit&utm_campaign=score_share#'+(r[SID]||r[20]);
+ const url=shcUrl(BASE+'?utm_source=share&utm_medium=unit&utm_campaign=score_share#'+(r[SID]||r[20]));
  track('share_click',{share_type:'score',unit_id:r[20],category:r[21]||''});
  const bl=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));if(!bl){toast(tx('sb_share_err'));return}
  const urls=unitPhotoUrls(r);if(urls.length)toast(tx('sh_ph_wait',{n:urls.length}));
@@ -3391,7 +3391,7 @@ function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn()||!(flip||reg))return 
   +(reg?'<button type="button" class="fa-opt ag-opt" data-k="reg" data-id="'+id+'">\uD83D\uDD17 '+esc(tx('regl_btn'))+'</button>':'')+'</div></div>'}
 // Share the flip link of this unit (fcLink and flipView are outside boot(), just before the boot line: the link opens with nothing else booted).
 async function flipShare(r,fee){const p=r?(stOf(r)==='sold'&&num(r[27])||num(r[7])):0;if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]);   // a Sold unit: the price it sold at (Jay 4/12/2026, Client Aisyah's B-3-4)
- const url=fcLink({a:String(r[1]||''),t:String(typeName(r)||''),w:[r[3],r[2]].filter(ok).join(', '),p:p,mv:mv,fee:+fee||0,n:ok(r[14])?String(r[14]):'',l:LANG});
+ const url=shcUrl(fcLink({a:String(r[1]||''),t:String(typeName(r)||''),w:[r[3],r[2]].filter(ok).join(', '),p:p,mv:mv,fee:+fee||0,n:ok(r[14])?String(r[14]):'',l:LANG}));
  const text=[tx('fc_share_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4B0} '+tx('fc_res')+': '+pv(r[7]),''].join('\n');
  if(navigator.share){try{await navigator.share({title:tx('fc_t'),text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
@@ -3508,7 +3508,7 @@ function regOpen(r){if(!r)return;REG.f=REG.b=null;
 const regNext=r=>stOf(r)==='unsold'&&!(dt(r[12])>=T0);
 const regWhen=r=>{const d=fmtDay(r[12])+(ok(r[13])?' '+r[13]:'');return regNext(r)?tx('reg_next',{d:fmtDay(r[12])}):tx('wa_date',{d})};
 // Jay 26/11/2026 (Agent Specialist view): the link a client opens to land on this unit with Register Bidding already open (?reg=1, see the end of the page script)
-async function regShare(r){if(!r)return;const url=BASE+'?reg=1&utm_source=share&utm_medium=register&utm_campaign=register_link#'+(r[SID]||r[20]);
+async function regShare(r){if(!r)return;const url=shcUrl(BASE+'?reg=1&utm_source=share&utm_medium=register&utm_campaign=register_link#'+(r[SID]||r[20]));
  const text=[tx('regl_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4C6} '+regWhen(r),''].join('\n');
  if(navigator.share){try{await navigator.share({title:tx('reg_t'),text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
@@ -3890,7 +3890,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.matches||!el.mat
   m.querySelectorAll('select[data-loan]').forEach(x=>{if(x!==el)x.value=String(LOAN[x.dataset.loan])})});document.querySelectorAll('.wcalc').forEach(winPaint)});
 // Share the winning price calculator of one unit (owner 15/11/2026, his agent view only): ?kira=1#k=<data>, see kiraView()
 async function kiraShare(r,w){const p=num(r[7]);if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]),o={a:String(r[1]||''),p:p,mv:mv,h:HOME_CATS().includes(r[21])?1:0,w:w||p,m:LOAN.m,y:LOAN.y,r:LOAN.r,l:LANG};
- const url=location.origin+location.pathname+'?kira=1#k='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const url=shcUrl(location.origin+location.pathname+'?kira=1#k='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
  const text=(LANG==='ms'?'Kalkulator harga bida untuk unit lelong ini: ':'Bid price calculator for this auction unit: ')+o.a;track('kira_share',{unit_id:r[20]});
  if(navigator.share){try{await navigator.share({title:text,text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
@@ -4214,9 +4214,15 @@ async function access(){
  try{ACCESS=await fetch('../access.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch(e){ACCESS=null}
  if(!ACCESS||!ACCESS.codes||!Object.keys(ACCESS.codes).length){openGate('');gtrack('access_gate',{});return false}   // no codes published = locked (nothing can open the listings)
  const code=LINK_CODE;let stored='';try{stored=localStorage.getItem('stg.code')||''}catch(e){}
- let expired=false;
- for(const c of [code,stored]){if(!c)continue;const e=await checkCode(c);if(e&&e!=='expired'){CLIENT=e.label||'';TIER=e.tier==='sip'?'sip':'premium';ISAGENT=!!e.agent;ACODE=normCode(c);try{gtag('set','user_properties',{client:CLIENT,tier:TIER})}catch(x){}try{localStorage.setItem('stg.code',normCode(c));localStorage.setItem('lelong.hadcode','1')}catch(x){}gtrack('access_ok',{client:CLIENT});return true}
+ let expired=false;const good=[];
+ // 7/12/2026 (Jay): a link code no longer replaces a better code saved on the phone: an agent code first, then VIP, then the later end
+ // (Jay opening his own share link keeps his agent view; a VIP client opening a one-month share link keeps a longer code).
+ const rank=e=>(e.agent?3:e.tier==='sip'?2:1)*1e13+(e.exp?(Date.parse(e.exp)||0):9e12);
+ for(const c of [code,stored]){if(!c||good.some(x=>normCode(x.c)===normCode(c)))continue;const e=await checkCode(c);if(e&&e!=='expired'){good.push({c,e});continue}
   if(e==='expired')expired=true;if(!e&&!LIVE_ERR&&c===stored&&c!==code){try{localStorage.removeItem('stg.code')}catch(x){}}}   // an expired link code still lets a valid saved code in; a saved code nobody knows any more is forgotten
+ good.sort((a,b)=>rank(b.e)-rank(a.e));
+ for(const g of good){const c=g.c;let e=g.e;if(good.length>1){e=await checkCode(c);if(!e||e==='expired')continue}   // two good codes: load the keys of the one chosen
+  CLIENT=e.label||'';TIER=e.tier==='sip'?'sip':'premium';ISAGENT=!!e.agent;ACODE=normCode(c);try{gtag('set','user_properties',{client:CLIENT,tier:TIER})}catch(x){}try{localStorage.setItem('stg.code',normCode(c));localStorage.setItem('lelong.hadcode','1')}catch(x){}gtrack('access_ok',{client:CLIENT});return true}
  if(expired){openGate('gate_exp');renewMode();return false}
  // no code in the link and none saved on this phone (1/11/2026): the free preview, with 'I have an access code' at hand, never the
  // code screen first. A shared list link (Share button) opens like a shared unit link; a wrong code in the link still says so.
@@ -4415,7 +4421,7 @@ function agentSwitch(t){const k=AVIEW;t.className='tier-tag aview '+k;
  const s=document.createElement('select');s.id='aviewSel';s.dataset.i18nAl='aview_al';s.setAttribute('aria-label',tx('aview_al'));
  ['agent'].concat(RTIER==='sip'?['vip']:[],['prem','free']).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=TAG[v][0];o.selected=v===k;s.appendChild(o)});
  s.onchange=()=>{try{sessionStorage.setItem(KP+'aview',s.value)}catch(e){}try{gtrack('agent_view',{view:s.value})}catch(e){}location.reload()};
- t.appendChild(s);t.hidden=false;const ib=G('atInfo');if(ib){ib.hidden=false;ib.onclick=atReplay;if(k!=='agent')clInfo();else agentHelp()}apInit();agGuard();const n=G('aviewNote');n.className=k==='agent'?'agflag':'aview-note';n.dataset.i18n=k==='agent'?'aview_agent':'aview_note';n.textContent=tx(n.dataset.i18n);n.hidden=false}
+ t.appendChild(s);t.hidden=false;const ib=G('atInfo');if(ib){ib.hidden=false;ib.onclick=atReplay;if(k!=='agent')clInfo();else agentHelp()}apInit();agGuard();shcGet('');const n=G('aviewNote');n.className=k==='agent'?'agflag':'aview-note';n.dataset.i18n=k==='agent'?'aview_agent':'aview_note';n.textContent=tx(n.dataset.i18n);n.hidden=false}
 function showTierBadge(){addScoreSort();const t=G('tierTag');if(!t)return;if(REALAGENT){agentSwitch(t);return}clInfo();if(TRIAL||!TIER){t.hidden=true;const ft=G('freeTag');if(ft)ft.hidden=!TRIAL;return}
  const k=ISAGENT?'agent':TIER==='sip'?'vip':'prem';t.className='tier-tag '+k;
  t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+TAG[k][1]+'</svg><span>'+TAG[k][0]+'</span>';t.hidden=false}   // the cyberpunk "Agentic AI Powered Data" tag (#aiTag) shows on every tier, the free preview included (29/10/2026)
@@ -4660,6 +4666,19 @@ function agGuard(){if(!REALAGENT||!ACODE||agGuard.done)return;agGuard.done=1;
   .then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
    if(o.blocked){try{localStorage.removeItem('stg.code');sessionStorage.removeItem(KP+'aview');sessionStorage.setItem('lelong.gdev','1')}catch(e){}location.replace(location.pathname);return}
    agMark(o.name)}).catch(()=>{})}   // the portal unreachable: nothing is closed
+// Share links with a VIP code (owner 7/12/2026, by name, for his own agent view only): in the owner's own agent view
+// (faOn) every share link carries ?c=<a one-month VIP code>. The portal keeps one ready code per phone (POST /api/share-code, portal/
+// sharecode.py); putting it in a link gives it out (its month starts that day) and fetches the next one. The client opens the VIP view
+// with nothing to type and the page keeps the code there until its date. Any other view shares the plain link: no code, Free view.
+var SHC='';
+function shcPend(){try{return localStorage.getItem(KP+'shpend')||''}catch(e){return ''}}
+function shcGet(used){if(!faOn())return;const u=used||shcPend();
+ fetch('https://agent.lelongbidgroup.com/api/share-code',{method:'POST',headers:{'Content-Type':'text/plain'},cache:'no-store',keepalive:true,body:JSON.stringify({c:ACODE,d:agDevice(),u:u})})
+  .then(r=>r.ok?r.json():null).then(o=>{if(!o||!o.ok||!o.code)return;if(u&&shcPend()===u){try{localStorage.removeItem(KP+'shpend')}catch(e){}}if(o.code!==u)SHC=o.code}).catch(()=>{})}   // text/plain: a simple request (no preflight), so keepalive holds while WhatsApp opens; unreachable: the link goes without a code, the given one is sent again next time
+function shcUrl(url){if(!faOn())return url;const c=SHC||shcPend();if(!c)return url;SHC='';try{localStorage.setItem(KP+'shpend',c)}catch(e){}shcGet(c);
+ const i=url.indexOf('#'),b=i<0?url:url.slice(0,i),h=i<0?'':url.slice(i);return b+(b.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(c)+h}
+// a calculator link (?kira=1, ?resell-calculator) opens without the listing, so its code is kept for the next open (checked then)
+function keepLinkCode(){if(!LINK_CODE)return;try{if(!localStorage.getItem('stg.code'))localStorage.setItem('stg.code',normCode(LINK_CODE))}catch(e){}}
 function agentHelp(){const l=G('atInfoLbl');if(l){l.hidden=false;l.onclick=atReplay}const g=document.querySelector('.tgrp.ts');if(g)g.hidden=true;
  if(document.documentElement.hasAttribute('data-size')){document.documentElement.removeAttribute('data-size');try{ls.set('size','')}catch(e){}}}
 function clInfo(){const b=G('atInfo'),l=G('atInfoLbl');if(!b)return;b.hidden=false;b.onclick=clGuide;b.dataset.i18nAl='c_info_al';b.setAttribute('aria-label',tx('c_info_al'));if(l){l.hidden=false;l.onclick=clGuide}}
@@ -4811,7 +4830,7 @@ function flipView(){const K=FLIP;if(K.l==='ms'||K.l==='en')LANG=K.l;
   if(e.target.closest('.fcv-theme')){const t=dark()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(KP+'theme',t)}catch(_){}
    const bt=d.querySelector('.fcv-theme');if(bt){bt.textContent=t==='dark'?'\u2600\uFE0F':'\uD83C\uDF19';bt.setAttribute('aria-label',tx(t==='dark'?'fc_light':'fc_dark'));bt.title=bt.getAttribute('aria-label')}}});
  document.body.appendChild(d);document.documentElement.style.overflow='hidden';draw();try{gtrack('flip_calc_open',{})}catch(e){}}
-if(TRIAL){G('trialBar').hidden=false;G('haveCode').hidden=false;G('haveCode').onclick=goCode;trialLocks();start()}else if(KIRA){kiraView()}else if(FLIP){flipView()}else access().then(ok=>{if(ok==='free'){freeShare();shareGate()}else if(ok)start()}).catch(()=>openGate('gate_err'));
+if(TRIAL){G('trialBar').hidden=false;G('haveCode').hidden=false;G('haveCode').onclick=goCode;trialLocks();start()}else if(KIRA){keepLinkCode();kiraView()}else if(FLIP){keepLinkCode();flipView()}else access().then(ok=>{if(ok==='free'){freeShare();shareGate()}else if(ok)start()}).catch(()=>openGate('gate_err'));
 </script>
 
 <script id="agenticJs">
