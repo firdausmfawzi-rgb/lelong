@@ -37,13 +37,13 @@
 :root{
   --bg:#101F24;--bg2:#162a2f;--surface:#1B3035;--fg:#FAF7F0;--muted:#C5D1CA;--line:#39534E;--soft:rgba(231,189,115,.09);
   --accent:#E7BD73;--accent-fg:#14262A;--gold:#E7BD73;--gold2:#f0cf94;--neon:#E7BD73;
-  --ok:#8fd3b0;--ok-bg:rgba(143,211,176,.1);--warn-bg:rgba(231,189,115,.1);--red:#ffaa9c;--red-bg:rgba(255,170,156,.09);--wa:#17753f;--tg:#7fbde9;
+  --ok:#8fd3b0;--ok-bg:rgba(143,211,176,.1);--warn-bg:rgba(231,189,115,.1);--verm:#FF6A4D;--verm-fg:#14262A;--verm-bg:rgba(255,106,77,.1);--wa:#17753f;--tg:#7fbde9;
   --display:'Lora',Georgia,'Times New Roman',serif;--sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
   --shadow:0 18px 40px -30px rgba(0,0,0,.85);--top:60px;--rail:58px;color-scheme:dark}
 :root[data-theme="light"]{
   --bg:#F7F3EA;--bg2:#efe9db;--surface:#FFFFFF;--fg:#18312F;--muted:#4F625C;--line:#C6D1CA;--soft:rgba(33,107,94,.07);
   --accent:#216B5E;--accent-fg:#FFFFFF;--gold:#8a5a12;--gold2:#8a5a12;--neon:#216B5E;
-  --ok:#1d6b4a;--ok-bg:#e4f1ea;--warn-bg:#f6ecd8;--red:#a93226;--red-bg:#fbe9e6;--tg:#1f6fa8;
+  --ok:#1d6b4a;--ok-bg:#e4f1ea;--warn-bg:#f6ecd8;--verm:#BB341C;--verm-fg:#FFFFFF;--verm-bg:#FBE7E2;--tg:#1f6fa8;
   --shadow:0 14px 32px -26px rgba(24,49,47,.45);color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 12px)}
@@ -190,11 +190,18 @@ section{padding:44px 0;position:relative}
 .nums.tight>li{border:0;border-radius:0;background:none;padding:14px 16px;grid-template-columns:30px minmax(0,1fr);gap:12px}
 .nums.tight>li+li{border-top:1px solid var(--line)}
 .nums.tight>li::before{width:30px;height:30px;font-size:1rem}
+/* red vermilion (Jay 7/12/2026) marks only what can cost the buyer money: the "do not bid yet" line in Step 1, the deposit
+   warning under it, and the five risks in Step 2. Gold stays for value and money, green for the way forward. */
+#pinjaman+.lead b{color:var(--verm)}
+#risiko+.jsub{display:flex;align-items:center;gap:10px}
+#risiko+.jsub::before{content:"";flex:none;width:6px;height:1.1em;border-radius:3px;background:var(--verm)}
+#risiko+.jsub+.nums.tight{border-color:var(--verm);border-color:color-mix(in srgb,var(--verm) 45%,transparent)}
+#risiko+.jsub+.nums.tight>li::before{background:var(--verm);color:var(--verm-fg)}
 .note,.tip{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;margin-top:16px;border:1px solid var(--line);background:var(--surface)}
 .note .ic,.tip .ic{margin-top:4px}
 .note b{display:block}
-.note.red{background:var(--red-bg);border-color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
-.note.red .ic{color:var(--red)}
+.note.red{background:var(--verm-bg);border-color:var(--verm);border-color:color-mix(in srgb,var(--verm) 45%,transparent);border-left:4px solid var(--verm)}
+.note.red .ic{color:var(--verm)}
 .note.ok,.tip{background:var(--ok-bg);border-color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 .note.ok .ic,.tip .ic{color:var(--ok)}
 .note.gold{background:var(--warn-bg);border-color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
