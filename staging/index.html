@@ -4810,7 +4810,7 @@ function trialLocks(){const so=G('sort');so.value='rich';   // the free preview 
 function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
  // Jay 9/12/2026: design by Codex (design/deposit-visual-2026-12-09/codex/SPEC.md), drawn on canvas 2D with live figures, 1080 px wide, height follows the content
  const S={ms:{pt:'Struktur Deposit',sub:'Tekan butang untuk muat turun gambar ini, kemudian kongsi dengan klien.',tag:'HARTANAH LELONG',h:'Struktur Wang Tunai & Proses Lelong',price:'Harga rizab',date:'Tarikh lelong',
-  cash:'Wang tunai yang anda perlukan',tot:'Jumlah wang tunai',totm:'Pinjaman {m}%',loan:'Selebihnya {v} melalui pinjaman bank ({n}%), tertakluk kelulusan bank.',loan100:'Pinjaman bank 100% ({v}) bayar baki harga. Deposit {d} dikembalikan kepada anda selepas pinjaman dikeluarkan, tertakluk kelulusan bank.',ch:'Pilih margin pinjaman',chs:'Struktur deposit dikira ikut margin pinjaman yang anda pilih.',c70:'Anda sediakan 30% harga',c90:'Anda sediakan 10% harga',c100:'Bank biayai penuh. Deposit dikembalikan selepas pinjaman dikeluarkan.',mg:'Margin pinjaman',
+  cash:'Wang tunai yang anda perlukan',tot:'Jumlah wang tunai',totm:'Pinjaman {m}%',loan:'Selebihnya {v} melalui pinjaman bank ({n}%), tertakluk kelulusan bank.',loan100:'Pinjaman bank 100% ({v}) bayar baki harga. Deposit {d} dikembalikan kepada anda selepas pinjaman dikeluarkan, tertakluk kelulusan bank.',ch:'Pilih margin pinjaman',chs:'Struktur deposit dikira ikut margin pinjaman yang anda pilih.',c70:'Anda sediakan 30% harga',c90:'Anda sediakan 10% harga',c100:'Bank biayai penuh. Deposit dikembalikan selepas pinjaman dikeluarkan.',mg:'Margin pinjaman',cash:'Tunai',c0:'Beli tanpa pinjaman bank. Anda bayar harga penuh sendiri.',cashm:'Tunai penuh',loan0:'Tiada pinjaman bank. Anda bayar harga penuh {v} sendiri.',bal:'Baki harga',balS:'Dibayar dalam tempoh POS, biasanya 90 hari.',s0tc:'Sediakan dana tunai',s0sc:'Pastikan dana {v} tersedia sebelum masuk bida.',bwc:'Menang bida: teruskan ke langkah 3, lantik peguam.',s5tc:'Bayar baki harga',s5sc:'Kepada bank penjual, sebelum tarikh akhir dalam POS.',
   dep:'Deposit {r}',depE:'Deposit {r} (anggaran)',depS:'Dibayar pada hari lelong.',depSv:'Amaun ikut POS. Dibayar pada hari lelong.',top:'Baki wang pendahuluan {r}',topS:'Cukupkan {n}% harga rizab, jika bank meluluskan pinjaman {m}%.',depS100:'Dibayar pada hari lelong. Dikembalikan kepada anda selepas pinjaman 100% dikeluarkan.',pos:'Amaun ikut POS. ',
   legal:'Fi guaman & duti setem',legalS:'Anggaran 5% harga rizab.',arr:'Tunggakan',arrS:'Anggaran 3%: maintenance, cukai tanah, cukai pintu, IWK, air.',
   it:{m:'maintenance',q:'cukai tanah',a:'cukai pintu'},and:' & ',cly:'{i} boleh claim balik dari bank (ikut POS). Item lain: tanya ejen.',cln:'Ditanggung pembeli (ikut POS).',clu:'Tanya ejen sama ada boleh claim balik.',
@@ -4821,7 +4821,7 @@ function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
   note:'Anggaran sahaja. Tempoh dan pinjaman bergantung kepada bank dan POS. Angka tepat ikut POS dan sebut harga peguam.',am:'pagi',pm:'petang',noon:'tengah hari',
   png:'Muat turun PNG',jpg:'Muat turun JPEG',share:'Kongsi gambar',wal:'Hantar pautan di WhatsApp',walm:'Struktur wang tunai dan proses untuk hartanah lelong ini \u{1F447}',ask:'Tanya {name}',askm:'Hi {name}, saya nak tanya tentang struktur deposit hartanah lelong ini: ',file:'Struktur Deposit'},
  en:{pt:'Deposit Structure',sub:'Tap a button to download this picture, then share it with your client.',tag:'AUCTION PROPERTY',h:'Cash Structure & Auction Process',price:'Reserve price',date:'Auction date',
-  cash:'The cash you need',tot:'Total cash',totm:'{m}% loan',loan:'The other {v} comes from a bank loan ({n}%), subject to the bank\'s approval.',loan100:'A 100% bank loan ({v}) pays the balance. The deposit of {d} comes back to you once the loan is released, subject to the bank\'s approval.',ch:'Choose the loan margin',chs:'The deposit structure is worked out for the loan margin you choose.',c70:'You put in 30% of the price',c90:'You put in 10% of the price',c100:'The bank finances it in full. The deposit comes back once the loan is released.',mg:'Loan margin',
+  cash:'The cash you need',tot:'Total cash',totm:'{m}% loan',loan:'The other {v} comes from a bank loan ({n}%), subject to the bank\'s approval.',loan100:'A 100% bank loan ({v}) pays the balance. The deposit of {d} comes back to you once the loan is released, subject to the bank\'s approval.',ch:'Choose the loan margin',chs:'The deposit structure is worked out for the loan margin you choose.',c70:'You put in 30% of the price',c90:'You put in 10% of the price',c100:'The bank finances it in full. The deposit comes back once the loan is released.',mg:'Loan margin',cash:'Cash',c0:'Buy without a bank loan. You pay the full price yourself.',cashm:'Full cash',loan0:'No bank loan. You pay the full price of {v} yourself.',bal:'Balance of the price',balS:'Paid within the POS period, usually 90 days.',s0tc:'Get the cash ready',s0sc:'Make sure {v} is ready before you bid.',bwc:'Won the bid: go on to step 3 and appoint a lawyer.',s5tc:'Pay the balance of the price',s5sc:'To the selling bank, before the POS deadline.',
   dep:'Deposit {r}',depE:'Deposit {r} (estimate)',depS:'Paid on auction day.',depSv:'Amount as in the POS. Paid on auction day.',top:'Rest of the down payment {r}',topS:'Makes up {n}% of the reserve price, if the bank approves a {m}% loan.',depS100:'Paid on auction day. Comes back to you once the 100% loan is released.',pos:'Amount as in the POS. ',
   legal:'Legal fee & stamp duty',legalS:'Estimated at 5% of the reserve price.',arr:'Arrears',arrS:'Estimated at 3%: maintenance, quit rent, assessment, IWK, water.',
   it:{m:'maintenance',q:'quit rent',a:'assessment'},and:' & ',cly:'{i} can be claimed back from the bank (per POS). Other items: ask the agent.',cln:'Borne by the buyer (per POS).',clu:'Ask the agent whether it is claimable.',
@@ -4832,9 +4832,9 @@ function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
   note:'Estimate only. Timing and the loan depend on the bank and the POS. Exact figures follow the POS and the lawyer\'s quote.',am:'AM',pm:'PM',noon:'PM',
   png:'Download PNG',jpg:'Download JPEG',share:'Share picture',wal:'Send the link on WhatsApp',walm:'Cash structure and process for this auction property \u{1F447}',ask:'Ask {name}',askm:'Hi {name}, I would like to ask about the deposit structure of this auction property: ',file:'Deposit Structure'}};
  // figures: a POS amount (K.v) wins over a rate (K.r); the % shown is always worked out from the deposit actually used, so label, amount and top-up agree
- const MG=[70,90,100],p=Math.round(+K.p),dep=Math.round(K.v>0?+K.v:p*(K.r>0?+K.r:10)/100),rate=dep/p*100,legal=Math.round(p*.05),arr=Math.round(p*.03);
+ const MG=[70,90,100,0],p=Math.round(+K.p),dep=Math.round(K.v>0?+K.v:p*(K.r>0?+K.r:10)/100),rate=dep/p*100,legal=Math.round(p*.05),arr=Math.round(p*.03);
  // Jay 9/12/2026: margin chosen first (70 / 90 / 100%). Own share = (100-m)% of the reserve price; top-up = own share - deposit; the bank pays the rest of the price to the seller. At 100% the loan is the whole price, so the deposit paid on auction day comes back once the loan is released.
- let m=0,top=0,tot=0,loan=0,lpc=0;const calc=()=>{top=Math.max(0,Math.round(p*(100-m)/100)-dep);tot=dep+legal+arr+top;loan=Math.max(0,p-dep-top);lpc=m===100?100:Math.round(loan/p*100)};
+ let m=0,cash=false,top=0,tot=0,loan=0,lpc=0;const calc=()=>{top=Math.max(0,Math.round(p*(100-m)/100)-dep);tot=dep+legal+arr+top;loan=Math.max(0,p-dep-top);lpc=m===100?100:Math.round(loan/p*100)};
  const cl=String(K.c||'').split('|'),cy=cl[0]==='y',cn=cl[0]==='n',days=/^\d+$/.test(cl[2]||'')?+cl[2]:0,cap=(cl[3]||'').match(/^(\d+(?:\.\d+)?)([rp]?)$/),tier=(cl[3]||'').match(/^(\d+)([rp]?),(\d+)([rp]?)$/),yrs=/^\d+$/.test(cl[4]||'')?+cl[4]:0,its=String(cl[1]||'').split('').filter(c=>'mqa'.indexOf(c)>=0);
  const rm=v=>'RM'+Math.round(v).toLocaleString('en-US'),pc=v=>(Math.round(v*10)/10)+'%',f=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o&&k in o?o[k]:k==='name'?AGENT.name:k==='phone'?AGENT.phone:'');
  const when=T=>{let d1='',d2='';const m=String(K.dd||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -4882,10 +4882,10 @@ function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
    y+=ch;
    // B. cash
    y+=32;y+=sect(T.cash,y);y+=16;
-   const lt=m===100?f(T.loan100,{v:rm(p),d:rm(dep)}):f(T.loan,{v:rm(loan),n:lpc}),lh=wrap(lt,904,40,600).length*50,ph=28+54+8+140+12+lh+28;
-   box(M,y,984,ph,32,C.fo);para(T.tot+' \u00B7 '+f(T.totm,{m:m}),540,y+28,904,44,700,54,'#FFFFFF','center');para(rm(tot),540,y+90,904,120,700,140,'#FFFFFF','center');para(lt,540,y+242,904,40,600,50,'#FFFFFF','center');y+=ph+18;
+   const lt=cash?f(T.loan0,{v:rm(p)}):m===100?f(T.loan100,{v:rm(p),d:rm(dep)}):f(T.loan,{v:rm(loan),n:lpc}),lh=wrap(lt,904,40,600).length*50,ph=28+54+8+140+12+lh+28;
+   box(M,y,984,ph,32,C.fo);para(T.tot+' \u00B7 '+(cash?T.cashm:f(T.totm,{m:m})),540,y+28,904,44,700,54,'#FFFFFF','center');para(rm(tot),540,y+90,904,120,700,140,'#FFFFFF','center');para(lt,540,y+242,904,40,600,50,'#FFFFFF','center');y+=ph+18;
    const rows=[{k:'money',l:f(K.e?T.depE:T.dep,{r:pc(rate)}),s:(K.v>0?T.pos:'')+(m===100?T.depS100:T.depS),v:dep}];
-   if(top>0)rows.push({k:'money',l:f(T.top,{r:pc(100-m-rate)}),s:f(T.topS,{n:100-m,m:m}),v:top});
+   if(top>0)rows.push(cash?{k:'money',l:T.bal,s:T.balS,v:top}:{k:'money',l:f(T.top,{r:pc(100-m-rate)}),s:f(T.topS,{n:100-m,m:m}),v:top});
    rows.push({k:'law',l:T.legal,s:T.legalS,v:legal},{k:'doc',l:T.arr,s:T.arrS,v:arr,cl:1});
    y+=card(y,y0=>{let y=y0+16;rows.forEach((o,i)=>{if(i)line(80,y,1000,y,C.bd,2);const t0=y;y+=16;
      font(48,700);const aw=c.measureText(rm(o.v)).width,lw=1000-176-aw-24,own=lw<360;
@@ -4899,8 +4899,10 @@ function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
    // C. steps
    y+=32;y+=sect(T.proc,y);y+=16;
    const bs=b=>b==='p'?T.capp:b==='r'?T.capr:'';   // cap basis as the POS says it (reserve / purchase price / not stated)
-   const ST=[{w:T.s0w,t:T.s0t,s:f(T.s0s,{m:m})},{w:T.s1w,t:T.s1t,v:rm(dep),br:1},{w:T.s2w,t:T.s2t,s:f(T.s2s,{m:m})},{w:T.s3w,t:top>0?T.s3tt:T.s3t,s:T.s3s,v:rm(legal+top)},
-    {w:cy?(days?f(T.s4wy,{n:days}):T.s4w0):cn?T.s4wn:T.s4wu,t:T.s4t,s:cy?f(T.s4sy,{x:tier?f(T.capt,{c:tier[1],cb:bs(tier[2]),h:tier[3],hb:bs(tier[4])}):cap?f(T.cap,{n:cap[1],b:bs(cap[2])}):''})+(yrs?f(T.yrs,{n:yrs}):''):cn?T.s4sn:T.s4su,v:'≈ '+rm(arr)},
+   const S4={w:cy?(days?f(T.s4wy,{n:days}):T.s4w0):cn?T.s4wn:T.s4wu,t:T.s4t,s:cy?f(T.s4sy,{x:tier?f(T.capt,{c:tier[1],cb:bs(tier[2]),h:tier[3],hb:bs(tier[4])}):cap?f(T.cap,{n:cap[1],b:bs(cap[2])}):''})+(yrs?f(T.yrs,{n:yrs}):''):cn?T.s4sn:T.s4su,v:'≈ '+rm(arr)};
+   const ST=cash?[{w:T.s0w,t:T.s0tc,s:f(T.s0sc,{v:rm(tot)})},{w:T.s1w,t:T.s1t,v:rm(dep),br:1},{w:T.s3w,t:T.s3t,s:T.s3s,v:rm(legal)},S4,{w:T.s5w,t:T.s5tc,s:T.s5sc,v:rm(top)},{w:T.s6w,t:T.s6t,s:T.s6s,key:1}]
+   :[{w:T.s0w,t:T.s0t,s:f(T.s0s,{m:m})},{w:T.s1w,t:T.s1t,v:rm(dep),br:1},{w:T.s2w,t:T.s2t,s:f(T.s2s,{m:m})},{w:T.s3w,t:top>0?T.s3tt:T.s3t,s:T.s3s,v:rm(legal+top)},
+    S4,
     {w:T.s5w,t:T.s5t,s:m===100?f(T.s5s100,{d:rm(dep)}):T.s5s,v:T.bank+' '+rm(loan)},{w:T.s6w,t:T.s6t,s:T.s6s,key:1}];
    const cen=[];y+=card(y,y0=>{let y=y0+20;if(!dry&&cen.length)line(116,cen[0],116,cen[cen.length-1],C.fo,5);const keep=dry;if(keep)cen.length=0;
     ST.forEach((o,i)=>{if(i)line(176,y,1000,y,C.bd,2);y+=16;const t0=y,cy0=y+36;if(keep)cen.push(cy0);
@@ -4908,7 +4910,7 @@ function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
      const kw=o.key?Math.max(widest(o.w.toUpperCase(),792,34,700),widest(o.t,792,44,700),widest(o.s,792,36,400)):0,kr=o.key&&208+kw+12+64<=1000;
      y+=para(o.w.toUpperCase(),208,y,792,34,700,42,C.yt)+4;y+=para(o.t,208,y,792,44,700,52,C.ink);
      if(o.v){font(48,700);const bw=Math.min(792,c.measureText(o.v).width+32);y+=8;box(208,y,bw,66,16,null,C.yt);para(o.v,224,y+4,bw-32,48,700,58,C.fo);y+=66}
-     if(o.br)[['lose',T.bl,C.ub,C.ut],['yes',T.bw,C.yb,C.yt]].forEach(b=>{const bh=32+Math.max(48,wrap(b[1],696,36,700).length*44);y+=10;box(208,y,792,bh,20,b[2]);ico(b[0],224,y+16,48,b[3]);para(b[1],288,y+16,696,36,700,44,b[3]);y+=bh});
+     if(o.br)[['lose',T.bl,C.ub,C.ut],['yes',cash?T.bwc:T.bw,C.yb,C.yt]].forEach(b=>{const bh=32+Math.max(48,wrap(b[1],696,36,700).length*44);y+=10;box(208,y,792,bh,20,b[2]);ico(b[0],224,y+16,48,b[3]);para(b[1],288,y+16,696,36,700,44,b[3]);y+=bh});
      else{y+=8;y+=para(o.s,208,y,792,36,400,44,C.se)}
      if(o.key){if(kr)ico('key',936,t0+8,64,C.gold);else{y+=12;ico('key',208,y,64,C.gold);y+=64}}
      y+=16});return y+20-y0});
@@ -4923,15 +4925,15 @@ function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
  const pick=v=>{K.m=v;try{history.replaceState(null,'',location.pathname+location.search+'#d='+enc(K))}catch(e){}draw()};
  const langs=()=>'<div class="dv-l" role="group" aria-label="Language / Bahasa">'+['en','ms'].map(l=>'<button type="button" data-dl="'+l+'" lang="'+l+'" aria-pressed="'+(LANG===l)+'">'+(l==='en'?'EN':'BM')+'</button>').join('')+'</div>';
  const draw=()=>{const T=S[LANG==='ms'?'ms':'en'];try{document.documentElement.lang=LANG;document.title=T.h}catch(e){}
-  m=MG.indexOf(+K.m)>=0?+K.m:0;
-  if(!m){d.innerHTML='<div class="dv"><div class="dv-top"><h1>'+esc(T.pt)+'</h1>'+langs()+'</div><div class="dv-ch"><h2>'+esc(T.ch)+'</h2><p>'+esc(T.chs)+'</p>'+MG.map(v=>'<button type="button" data-mg="'+v+'"><b>'+v+'%</b><span>'+esc(T['c'+v])+'</span></button>').join('')+'</div></div>';
+  const has=K.m!=null&&K.m!==''&&MG.indexOf(+K.m)>=0;m=has?+K.m:0;cash=has&&m===0;   // Jay 9/12/2026: 0 = cash, no loan
+  if(!has){d.innerHTML='<div class="dv"><div class="dv-top"><h1>'+esc(T.pt)+'</h1>'+langs()+'</div><div class="dv-ch"><h2>'+esc(T.ch)+'</h2><p>'+esc(T.chs)+'</p>'+MG.map(v=>'<button type="button" data-mg="'+v+'"><b>'+(v?v+'%':esc(T.cash))+'</b><span>'+esc(T['c'+v])+'</span></button>').join('')+'</div></div>';
    d.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();LANG=b.dataset.dl;draw()});d.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>pick(+b.dataset.mg));return}
   calc();
   const cv=paint(T),png=cv.toDataURL('image/png'),jpg=cv.toDataURL('image/jpeg',.92),nm=(T.file+' - '+K.a).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').slice(0,90).trim();
   let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))}catch(e){}
   const url=location.href,wal='https://wa.me/?text='+encodeURIComponent(T.walm+'\n'+url),ask=AGENT.wa+'?text='+encodeURIComponent(f(T.askm)+K.a+'\n'+url);
   d.innerHTML='<div class="dv"><div class="dv-top"><h1>'+esc(T.pt)+'</h1>'+langs()+'</div>'
-   +'<div class="dv-m" role="group" aria-label="'+esc(T.mg)+'"><span>'+esc(T.mg)+'</span>'+MG.map(v=>'<button type="button" data-mg="'+v+'" aria-pressed="'+(m===v)+'">'+v+'%</button>').join('')+'</div>'
+   +'<div class="dv-m" role="group" aria-label="'+esc(T.mg)+'"><span>'+esc(T.mg)+'</span>'+MG.map(v=>'<button type="button" data-mg="'+v+'" aria-pressed="'+(m===v)+'">'+(v?v+'%':esc(T.cash))+'</button>').join('')+'</div>'
    +'<p>'+esc(T.sub)+'</p><img alt="'+esc(T.h+' - '+K.a)+'" src="'+png+'">'
    +'<div class="dv-b"><a href="'+png+'" download="'+esc(nm)+'.png">⬇️ '+esc(T.png)+'</a><a class="s" href="'+jpg+'" download="'+esc(nm)+'.jpg">⬇️ '+esc(T.jpg)+'</a>'
    +(can?'<button type="button" class="s f" data-sh>\u{1F4E4} '+esc(T.share)+'</button>':'')
