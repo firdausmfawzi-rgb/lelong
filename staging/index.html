@@ -99,8 +99,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 /* 1/12/2026 (Jay, his agent view only): to the right of the unit counter, how many of the listed units have a real photo */
 #countPh{display:inline-flex;align-items:center;gap:6px;margin-right:auto;padding:8px 13px;border:1px solid #d4b45f;border-radius:14px;background:linear-gradient(135deg,#123453,#091e34);color:#d7e3ed;font-size:.78rem;line-height:1.15;box-shadow:0 4px 16px #162e4326}
 #countPh[hidden]{display:none}
+/* 9/12/2026 (owner): the units whose only photo is a watermarked BidNow one (agent/bnwm.json, not on Free / Premium / VIP); a button that lists them. One row: #count, #countPh, #countWm never wrap; below 560px the two photo pills drop their words (the aria-label keeps them). */
+#countWm{display:inline-flex;align-items:center;gap:6px;margin-right:auto;min-height:0;min-width:0;padding:8px 13px;border:1px solid #d4b45f;border-radius:14px;background:linear-gradient(135deg,#123453,#091e34);color:#d7e3ed;font:inherit;font-size:.78rem;line-height:1.15;box-shadow:0 4px 16px #162e4326;pointer-events:auto;cursor:pointer;white-space:nowrap}
+#countWm[hidden]{display:none}#countWm b{font-size:1.15rem;font-weight:800;color:#ffe49b;font-variant-numeric:tabular-nums}
+#countWm[aria-pressed=true]{background:linear-gradient(135deg,#d4b45f,#b8913a);color:#091e34;border-color:#ffe49b}#countWm[aria-pressed=true] b{color:#091e34}
+#countWm:focus-visible{outline:2px solid #ffe49b;outline-offset:2px}
+.count-status:has(#countWm:not([hidden])){flex-wrap:nowrap}.count-status:has(#countWm:not([hidden])) #countPh{margin-right:0;white-space:nowrap}
+@media(max-width:560px){.count-status:has(#countWm:not([hidden])) #countPh>span:last-child,#countWm>span:last-child{display:none}.count-status:has(#countWm:not([hidden])){gap:5px}}
 #countPh b{font-size:1.15rem;font-weight:800;color:#ffe49b;font-variant-numeric:tabular-nums}
-@media(max-width:420px){#countPh{padding:6px 9px;gap:4px;border-radius:11px}#countPh b{font-size:1rem}}
+@media(max-width:420px){#countPh,#countWm{padding:6px 9px;gap:4px;border-radius:11px}#countPh b,#countWm b{font-size:1rem}}
 .count-status.is-stuck #count{box-shadow:0 7px 22px #091e3440,0 0 22px #d6b55259;transform:translateY(0) scale(.98);transform-origin:left center}
 @keyframes countGlow{50%{opacity:1}}
 @media(max-width:420px){#count.count-ready{gap:7px;padding:10px 13px}.count-value{font-size:1.4rem}.count-total{font-size:1.1rem}}
@@ -1161,7 +1168,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <div class="lbox" id="lbox" hidden role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="lbox-x" id="lboxX" aria-label="Close" data-i18n-al="lbox_close">✕</button><button type="button" class="lbox-nav lbox-p" id="lboxP" aria-label="Previous photo" data-i18n-al="lbox_prev" hidden>‹</button><img id="lboxImg" alt=""><button type="button" class="lbox-nav lbox-n" id="lboxN" aria-label="Next photo" data-i18n-al="lbox_next" hidden>›</button><small id="lboxCap"></small></div>
 <div class="seg-row"><div class="stdd" id="stDd"><button type="button" class="st-btn" id="stBtn" aria-haspopup="true" aria-expanded="false" aria-controls="statusSeg"></button><div class="seg" id="statusSeg" role="group" aria-label="Listing status" data-i18n-al="status_al" hidden></div></div><button type="button" class="q" data-h="status" aria-label="What does this mean?" data-i18n-al="what">?</button></div>
 <div class="vip-note" id="vipNote" hidden></div>
-<div class="status count-status" id="countStatus"><span id="count">Loading listings…</span><span id="countPh" hidden></span><span class="st-r"><button class="reset-inline" id="resetInline" type="button" hidden data-i18n="reset">Reset</button></span></div>
+<div class="status count-status" id="countStatus"><span id="count">Loading listings…</span><span id="countPh" hidden></span><button id="countWm" type="button" hidden aria-pressed="false"></button><span class="st-r"><button class="reset-inline" id="resetInline" type="button" hidden data-i18n="reset">Reset</button></span></div>
 <div class="status"><div class="tgrp vseg" id="viewSeg" hidden role="group" aria-label="View" data-i18n-al="view_al"><button type="button" data-v="simple" data-i18n="view_simple">Simple</button><button type="button" data-v="detailed" data-i18n="view_detailed">Detailed</button></div><button type="button" class="favbtn" id="favBtn" aria-pressed="false" data-i18n="fav_lbl">♥ My list</button></div>
 <div class="consent" id="consent" hidden><span data-i18n="consent_msg">This site keeps your preferences on this device and uses anonymous Google Analytics to improve the page. By continuing to browse you agree.</span><button class="btn primary" id="consentOk" type="button" data-i18n="consent_ok">OK</button><button class="btn" id="consentNo" type="button" data-i18n="consent_no">Decline analytics</button><button type="button" class="lnk" data-legal="privacy" data-i18n="lg_privacy">Privacy Notice</button></div>
 <div class="list" id="list"><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div></div><button type="button" class="loadmore" id="more" hidden>Show more</button><button type="button" class="totop" id="toTop" aria-label="Back to top" data-i18n-al="totop">↑</button>
@@ -1504,7 +1511,7 @@ fav_empty:'Your list is empty. Tap <b>♡ Save</b> on a unit to keep it here.',f
 fav_added:'Saved to My list',fav_removed:'Removed from My list',save:'♡ Save',saved:'♥ Saved',
 view_al:'View',view_simple:'Simple',view_detailed:'Detailed',last_t:'Showing your last search',start_over:'Start over',
 sort_al:'Sort',s_new:'Newest listing',s_bmv:'Biggest discount',s_date:'Nearest auction date',s_lo:'Lowest price',s_hi:'Highest price',s_lbmv:'Smallest discount',
-reset:'Reset',reset_all:'Reset all',reset_all_f:'Reset all filters',show_n:'Show {n} units',close:'Close',ok:'OK',count:'{n} / {t} units',count_left:'units left',count_ph:'with photo',count_ph_read:'{n} of {t} units have a photo',count_read:'{n} of {t} units remaining in this list',
+reset:'Reset',reset_all:'Reset all',reset_all_f:'Reset all filters',show_n:'Show {n} units',close:'Close',ok:'OK',count:'{n} / {t} units',count_left:'units left',count_ph:'with photo',count_ph_read:'{n} of {t} units have a photo',count_wm:'watermark',count_wm_read:'{n} units with a watermarked photo only on your agent view (not on Free, Premium or VIP). Tap to list them.',count_read:'{n} of {t} units remaining in this list',
 empty1:'No {s} units match your filters',empty2:'There are {n} {s} units in total. Reset the filters to see them.',
 empty3:'No bidder, Cancelled and Sold units have auction dates that have already passed, so an Auction Date filter for upcoming dates hides them.',
 f_search:'Search',f_state:'State',f_district:'District',f_cat:'Property Category',f_type:'Type',f_date:'Auction Date',vs_t:'Page visitors',vs_live:'Live · {t}',vs_today_all:'visits today',vs_vis:'visits today',vs_d7:'7 days',vs_on:'now',vs_how:'How is this counted?',vs_none:'No visits yet today',vs_sub:'Every opening of the page is one visit. Agents and clients are counted apart; a free visitor who used an agent code on the same phone or network counts as an agent.',vs_pg:'Page',vs_today:'Today',vs_7:'7 days',vs_now:'Now',vs_ag:'Agents',vs_cl:'Clients',vs_err:'Visitor counts could not be loaded.',f_imp:'Imported',fl_imp:'Listing Import Date',all_imp:'All import dates ({n})',imp_today:'Today',imp_yday:'Yesterday',imp_last:'Last {n} days',imp_g:'By date',f_cy:'Completion Year',f_price:'Auction Price',f_bmv:'Discount',
@@ -1600,7 +1607,7 @@ fav_empty:'Senarai anda kosong. Tekan <b>♡ Simpan</b> pada unit untuk menyimpa
 fav_added:'Disimpan dalam Senarai saya',fav_removed:'Dibuang dari Senarai saya',save:'♡ Simpan',saved:'♥ Disimpan',
 view_al:'Paparan',view_simple:'Ringkas',view_detailed:'Terperinci',last_t:'Menunjukkan carian terakhir anda',start_over:'Mula semula',
 sort_al:'Susunan',s_new:'Senarai terbaru',s_bmv:'Diskaun paling besar',s_date:'Tarikh lelong paling dekat',s_lo:'Harga paling rendah',s_hi:'Harga paling tinggi',s_lbmv:'Diskaun paling kecil',
-reset:'Set semula',reset_all:'Set semula semua',reset_all_f:'Set semula semua penapis',show_n:'Tunjuk {n} unit',close:'Tutup',ok:'OK',count:'{n} / {t} unit',count_left:'unit lagi',count_ph:'ada gambar',count_ph_read:'{n} daripada {t} unit ada gambar',count_read:'{n} daripada {t} unit berbaki dalam senarai ini',
+reset:'Set semula',reset_all:'Set semula semua',reset_all_f:'Set semula semua penapis',show_n:'Tunjuk {n} unit',close:'Tutup',ok:'OK',count:'{n} / {t} unit',count_left:'unit lagi',count_ph:'ada gambar',count_ph_read:'{n} daripada {t} unit ada gambar',count_wm:'watermark',count_wm_read:'{n} unit dengan gambar watermark, hanya di paparan ejen anda (tiada di Free, Premium dan VIP). Tekan untuk senaraikan.',count_read:'{n} daripada {t} unit berbaki dalam senarai ini',
 empty1:'Tiada unit {s} yang sepadan dengan penapis anda',empty2:'Ada {n} unit {s} kesemuanya. Set semula penapis untuk melihatnya.',
 empty3:'Unit Tiada pembida, Dibatalkan dan Terjual mempunyai tarikh lelong yang sudah lepas, jadi penapis Tarikh Lelong untuk tarikh akan datang menyembunyikannya.',
 f_search:'Carian',f_state:'Negeri',f_district:'Daerah',f_cat:'Kategori Hartanah',f_type:'Jenis',f_date:'Tarikh Lelong',vs_t:'Pelawat laman',vs_live:'Live · {t}',vs_today_all:'lawatan hari ini',vs_vis:'lawatan hari ini',vs_d7:'7 hari',vs_on:'sekarang',vs_how:'Bagaimana dikira?',vs_none:'Belum ada lawatan hari ini',vs_sub:'Setiap kali laman dibuka = satu lawatan. Ejen dan klien dikira berasingan; pelawat Free yang pernah guna kod ejen di telefon atau rangkaian yang sama dikira ejen.',vs_pg:'Laman',vs_today:'Hari ini',vs_7:'7 hari',vs_now:'Sekarang',vs_ag:'Ejen',vs_cl:'Klien',vs_err:'Kiraan pelawat tidak dapat dimuatkan.',f_imp:'Dimasukkan',fl_imp:'Tarikh Listing Dimasukkan',all_imp:'Semua tarikh masuk ({n})',imp_today:'Hari ini',imp_yday:'Semalam',imp_last:'{n} hari lepas',imp_g:'Ikut tarikh',f_cy:'Tahun Siap',f_price:'Harga Lelong',f_bmv:'Diskaun',
@@ -3664,7 +3671,7 @@ function cmpHtml(){const rs=ROWS.slice(0,4),cdo=r=>r[21]===CATS[0]||r[21]===CATS
   if(v){const xs=rs.map(v).filter(x=>x>0);if(xs.length>1&&new Set(xs).size>1)best=dir<0?Math.min(...xs):Math.max(...xs)}
   return '<tr><th scope="row">'+esc(lab)+'</th>'+rs.map((r,k)=>{const b=best!=null&&v(r)===best;return '<td'+(b?' class="best"':'')+'>'+(b?'★ ':'')+cells[k]+'</td>'}).join('')+'</tr>'}).join('');
  return '<div class="cmpw"><table class="cmp"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div><p class="cmp-note">'+esc(tx('cmp_best'))+(ROWS.length>4?' '+esc(tx('cmp_more')):'')+'</p>'}
-let ROWS=[],SHOWN=0;const PAGE=60;
+let ROWS=[],SHOWN=0,wmOnly=false;const PAGE=60;   // wmOnly: the watermark pill (owner's agent view, 9/12/2026) lists only BW units
 // Remaining filtered units: keep the current card included, even at the end of a loaded batch.
 const unitCounter=(()=>{
  const badge=$('count'),bar=$('countStatus'),top=document.querySelector('.top'),list=$('list'),dock=document.querySelector('.dock');
@@ -3708,6 +3715,8 @@ const unitCounter=(()=>{
   // of the units listed now (the same filters as the counter), how many have a real photo of the unit or its building; an illustration is not one.
   const ph=$('countPh');if(ph){const on=ISAGENT&&!TRIAL;ph.hidden=!on;if(on){const n=ROWS.filter(hasPhoto).length;
    ph.innerHTML='<span aria-hidden="true">\uD83D\uDCF7</span><b>'+n.toLocaleString('en-US')+'</b><span>'+tx('count_ph')+'</span>';ph.setAttribute('aria-label',tx('count_ph_read',{n,t:total}))}}
+  const wm=$('countWm');if(wm){const on=!!BW&&ISAGENT&&!TRIAL&&faOn();wm.hidden=!on;if(!on)wmOnly=false;else{const n=ROWS.filter(r=>BW.has(r[SID])).length;
+   wm.innerHTML='<span aria-hidden="true">\uD83D\uDCA7</span><b>'+n.toLocaleString('en-US')+'</b><span>'+tx('count_wm')+'</span>';wm.setAttribute('aria-pressed',String(wmOnly));wm.setAttribute('aria-label',tx('count_wm_read',{n}))}}
   show(total,false);refresh();
  }
  addEventListener('scroll',schedule,{passive:true});
@@ -3746,7 +3755,7 @@ function restoreLast(){let s=null;try{s=JSON.parse(ls.get('last')||'null')}catch
  if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
  return true}
 function render(){facetOpts();
- let rows=filtered();const s=$('sort').value;
+ let rows=filtered();if(wmOnly&&BW)rows=rows.filter(r=>BW.has(r[SID]));const s=$('sort').value;
  rows=rows.slice().sort((a,b)=>s==='komisen'?((faAmt(b)-faAmt(a))||(dkey(a)-dkey(b))):s==='rich'?((richK(a)-richK(b))||(dkey(a)-dkey(b))):s==='score'?(invScore(b)??-1)-(invScore(a)??-1):s==='bmv'?bmvv(b)-bmvv(a):s==='lbmv'?bmvv(a)-bmvv(b):s==='harga'?num(a[7])-num(b[7]):s==='psf'?psfK(a)-psfK(b):s==='hharga'?num(b[7])-num(a[7]):s==='new'?((b[22]||'').localeCompare(a[22]||'')||POS.get(b)-POS.get(a)):dkey(a)-dkey(b));
  ROWS=rows;SHOWN=favMode?rows.length:Math.min(PAGE,rows.length);QTOKS=favMode||sharedId?[]:qToks();DAYN=grpOn()?dayCounts(rows):null;AUTO=0;drawList();moreBtn();fchipsUI();
  unitCounter.reset();
@@ -3817,6 +3826,7 @@ $('agToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agOnly
 $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=false;railOnly=!railOnly;paint();render();track('filter_rail',{on:railOnly})};
 document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>reset());
 $('resetInline').onclick=()=>reset();
+$('countWm').onclick=()=>{if(!BW)return;wmOnly=!wmOnly;render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};   // 9/12/2026: the watermark pill lists only those units; a second tap brings the full list back
 $('resetBar').onclick=()=>{reset(true);$('sort').value=faOn()&&ADS&&ADS.units?'komisen':'rich';paint();render();sheet(false);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}track('reset_top',{})};   // dock: everything back to the defaults, back to the top
 $('startOver').onclick=()=>{track('start_over');reset()};
 function toggleFav(id,btn){const on=!FAV.has(id);on?FAV.add(id):FAV.delete(id);saveFav();
