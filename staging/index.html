@@ -99,6 +99,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 /* 1/12/2026 (Jay, his agent view only): to the right of the unit counter, how many of the listed units have a real photo */
 #countPh{display:inline-flex;align-items:center;gap:6px;margin-right:auto;padding:8px 13px;border:1px solid #d4b45f;border-radius:14px;background:linear-gradient(135deg,#123453,#091e34);color:#d7e3ed;font-size:.78rem;line-height:1.15;box-shadow:0 4px 16px #162e4326}
 #countPh[hidden]{display:none}
+/* 9/12/2026 (owner): the photo pill is a button too: it lists the units with a photo; the two pills take turns, each keeps the count of the whole list */
+button#countPh{font:inherit;font-size:.78rem;line-height:1.15;min-height:0;min-width:0;pointer-events:auto;cursor:pointer;white-space:nowrap}
+#countPh[aria-pressed=true]{background:linear-gradient(135deg,#d4b45f,#b8913a);color:#091e34;border-color:#ffe49b}#countPh[aria-pressed=true] b{color:#091e34}
+#countPh:focus-visible{outline:2px solid #ffe49b;outline-offset:2px}
 /* 9/12/2026 (owner): the units whose only photo is a watermarked BidNow one (agent/bnwm.json, not on Free / Premium / VIP); a button that lists them. One row: #count, #countPh, #countWm never wrap; below 560px the two photo pills drop their words (the aria-label keeps them). */
 #countWm{display:inline-flex;align-items:center;gap:6px;margin-right:auto;min-height:0;min-width:0;padding:8px 13px;border:1px solid #d4b45f;border-radius:14px;background:linear-gradient(135deg,#123453,#091e34);color:#d7e3ed;font:inherit;font-size:.78rem;line-height:1.15;box-shadow:0 4px 16px #162e4326;pointer-events:auto;cursor:pointer;white-space:nowrap}
 #countWm[hidden]{display:none}#countWm b{font-size:1.15rem;font-weight:800;color:#ffe49b;font-variant-numeric:tabular-nums}
@@ -1168,7 +1172,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <div class="lbox" id="lbox" hidden role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="lbox-x" id="lboxX" aria-label="Close" data-i18n-al="lbox_close">✕</button><button type="button" class="lbox-nav lbox-p" id="lboxP" aria-label="Previous photo" data-i18n-al="lbox_prev" hidden>‹</button><img id="lboxImg" alt=""><button type="button" class="lbox-nav lbox-n" id="lboxN" aria-label="Next photo" data-i18n-al="lbox_next" hidden>›</button><small id="lboxCap"></small></div>
 <div class="seg-row"><div class="stdd" id="stDd"><button type="button" class="st-btn" id="stBtn" aria-haspopup="true" aria-expanded="false" aria-controls="statusSeg"></button><div class="seg" id="statusSeg" role="group" aria-label="Listing status" data-i18n-al="status_al" hidden></div></div><button type="button" class="q" data-h="status" aria-label="What does this mean?" data-i18n-al="what">?</button></div>
 <div class="vip-note" id="vipNote" hidden></div>
-<div class="status count-status" id="countStatus"><span id="count">Loading listings…</span><span id="countPh" hidden></span><button id="countWm" type="button" hidden aria-pressed="false"></button><span class="st-r"><button class="reset-inline" id="resetInline" type="button" hidden data-i18n="reset">Reset</button></span></div>
+<div class="status count-status" id="countStatus"><span id="count">Loading listings…</span><button id="countPh" type="button" hidden aria-pressed="false"></button><button id="countWm" type="button" hidden aria-pressed="false"></button><span class="st-r"><button class="reset-inline" id="resetInline" type="button" hidden data-i18n="reset">Reset</button></span></div>
 <div class="status"><div class="tgrp vseg" id="viewSeg" hidden role="group" aria-label="View" data-i18n-al="view_al"><button type="button" data-v="simple" data-i18n="view_simple">Simple</button><button type="button" data-v="detailed" data-i18n="view_detailed">Detailed</button></div><button type="button" class="favbtn" id="favBtn" aria-pressed="false" data-i18n="fav_lbl">♥ My list</button></div>
 <div class="consent" id="consent" hidden><span data-i18n="consent_msg">This site keeps your preferences on this device and uses anonymous Google Analytics to improve the page. By continuing to browse you agree.</span><button class="btn primary" id="consentOk" type="button" data-i18n="consent_ok">OK</button><button class="btn" id="consentNo" type="button" data-i18n="consent_no">Decline analytics</button><button type="button" class="lnk" data-legal="privacy" data-i18n="lg_privacy">Privacy Notice</button></div>
 <div class="list" id="list"><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div></div><button type="button" class="loadmore" id="more" hidden>Show more</button><button type="button" class="totop" id="toTop" aria-label="Back to top" data-i18n-al="totop">↑</button>
@@ -3684,7 +3688,7 @@ function cmpHtml(){const rs=ROWS.slice(0,4),cdo=r=>r[21]===CATS[0]||r[21]===CATS
   if(v){const xs=rs.map(v).filter(x=>x>0);if(xs.length>1&&new Set(xs).size>1)best=dir<0?Math.min(...xs):Math.max(...xs)}
   return '<tr><th scope="row">'+esc(lab)+'</th>'+rs.map((r,k)=>{const b=best!=null&&v(r)===best;return '<td'+(b?' class="best"':'')+'>'+(b?'★ ':'')+cells[k]+'</td>'}).join('')+'</tr>'}).join('');
  return '<div class="cmpw"><table class="cmp"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div><p class="cmp-note">'+esc(tx('cmp_best'))+(ROWS.length>4?' '+esc(tx('cmp_more')):'')+'</p>'}
-let ROWS=[],SHOWN=0,wmOnly=false;const PAGE=60;   // wmOnly: the watermark pill (owner's agent view, 9/12/2026) lists only BW units
+let ROWS=[],SHOWN=0,wmOnly=false,phOnly=false,PBASE=[];const PAGE=60;   // phOnly: the photo pill lists only units with a photo; PBASE: the list before either pill, which both counts read   // wmOnly: the watermark pill (owner's agent view, 9/12/2026) lists only BW units
 // Remaining filtered units: keep the current card included, even at the end of a loaded batch.
 const unitCounter=(()=>{
  const badge=$('count'),bar=$('countStatus'),top=document.querySelector('.top'),list=$('list'),dock=document.querySelector('.dock');
@@ -3726,9 +3730,9 @@ const unitCounter=(()=>{
   badge.querySelector('.count-total').textContent=String(total);badge.querySelector('.count-label').textContent=tx('count_left');
   // 1/12/2026 (Jay: "Dekat sebelah kanan total unit ni letak sekali berapa gambar yang ada photo. Buat untuk page Agent Firdaus Jay sahaja"):
   // of the units listed now (the same filters as the counter), how many have a real photo of the unit or its building; an illustration is not one.
-  const ph=$('countPh');if(ph){const on=ISAGENT&&!TRIAL;ph.hidden=!on;if(on){const n=ROWS.filter(hasPhoto).length;
-   ph.innerHTML='<span aria-hidden="true">\uD83D\uDCF7</span><b>'+n.toLocaleString('en-US')+'</b><span>'+tx('count_ph')+'</span>';ph.setAttribute('aria-label',tx('count_ph_read',{n,t:total}))}}
-  const wm=$('countWm');if(wm){const on=!!BW&&ISAGENT&&!TRIAL&&faOn();wm.hidden=!on;if(!on)wmOnly=false;else{const n=ROWS.filter(r=>BW.has(r[SID])).length;
+  const ph=$('countPh');if(ph){const on=ISAGENT&&!TRIAL;ph.hidden=!on;if(!on)phOnly=false;else{const n=PBASE.filter(hasPhoto).length;ph.setAttribute('aria-pressed',String(phOnly));
+   ph.innerHTML='<span aria-hidden="true">\uD83D\uDCF7</span><b>'+n.toLocaleString('en-US')+'</b><span>'+tx('count_ph')+'</span>';ph.setAttribute('aria-label',tx('count_ph_read',{n,t:PBASE.length}))}}
+  const wm=$('countWm');if(wm){const on=!!BW&&ISAGENT&&!TRIAL&&faOn();wm.hidden=!on;if(!on)wmOnly=false;else{const n=PBASE.filter(r=>BW.has(r[SID])).length;
    wm.innerHTML='<span aria-hidden="true">\uD83D\uDCA7</span><b>'+n.toLocaleString('en-US')+'</b><span>'+tx('count_wm')+'</span>';wm.setAttribute('aria-pressed',String(wmOnly));wm.setAttribute('aria-label',tx('count_wm_read',{n}))}}
   show(total,false);refresh();
  }
@@ -3768,7 +3772,7 @@ function restoreLast(){let s=null;try{s=JSON.parse(ls.get('last')||'null')}catch
  if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
  return true}
 function render(){facetOpts();
- let rows=filtered();if(wmOnly&&BW)rows=rows.filter(r=>BW.has(r[SID]));const s=$('sort').value;
+ let rows=filtered();PBASE=rows;if(wmOnly&&BW)rows=rows.filter(r=>BW.has(r[SID]));else if(phOnly)rows=rows.filter(hasPhoto);const s=$('sort').value;
  rows=rows.slice().sort((a,b)=>s==='komisen'?((faAmt(b)-faAmt(a))||(dkey(a)-dkey(b))):s==='rich'?((richK(a)-richK(b))||(dkey(a)-dkey(b))):s==='score'?(invScore(b)??-1)-(invScore(a)??-1):s==='bmv'?bmvv(b)-bmvv(a):s==='lbmv'?bmvv(a)-bmvv(b):s==='harga'?num(a[7])-num(b[7]):s==='psf'?psfK(a)-psfK(b):s==='hharga'?num(b[7])-num(a[7]):s==='new'?((b[22]||'').localeCompare(a[22]||'')||POS.get(b)-POS.get(a)):dkey(a)-dkey(b));
  ROWS=rows;SHOWN=favMode?rows.length:Math.min(PAGE,rows.length);QTOKS=favMode||sharedId?[]:qToks();DAYN=grpOn()?dayCounts(rows):null;AUTO=0;drawList();moreBtn();fchipsUI();
  unitCounter.reset();
@@ -3839,7 +3843,8 @@ $('agToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agOnly
 $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=false;railOnly=!railOnly;paint();render();track('filter_rail',{on:railOnly})};
 document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>reset());
 $('resetInline').onclick=()=>reset();
-$('countWm').onclick=()=>{if(!BW)return;wmOnly=!wmOnly;render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};   // 9/12/2026: the watermark pill lists only those units; a second tap brings the full list back
+$('countPh').onclick=()=>{phOnly=!phOnly;if(phOnly)wmOnly=false;render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
+$('countWm').onclick=()=>{if(!BW)return;wmOnly=!wmOnly;if(wmOnly)phOnly=false;render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};   // 9/12/2026: the watermark pill lists only those units; a second tap brings the full list back
 $('resetBar').onclick=()=>{reset(true);$('sort').value=faOn()&&ADS&&ADS.units?'komisen':'rich';paint();render();sheet(false);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}track('reset_top',{})};   // dock: everything back to the defaults, back to the top
 $('startOver').onclick=()=>{track('start_over');reset()};
 function toggleFav(id,btn){const on=!FAV.has(id);on?FAV.add(id):FAV.delete(id);saveFav();
