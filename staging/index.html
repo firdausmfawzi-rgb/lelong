@@ -3447,7 +3447,8 @@ function depText(r){const p=num(r[7]);if(!p)return '';
 function depData(r){const p=num(r[7]);if(!p)return null;
  const a=AGINFO&&AGINFO.get(String(r[SID]))||{},ds=String(a.ag_deposit||''),est=!ds||/anggaran|lepas/i.test(ds);
  const pm=ds.match(/(\d+(?:\.\d+)?)\s*%/),am=!pm&&/RM/i.test(ds)?num(ds):0;
- return {a:pv(r[1]),t:String(typeName(r)||''),p:Math.round(p),d:fmtDay(r[12])+(ok(r[13])?', '+r[13]:''),r:pm?+pm[1]:0,v:am?Math.round(am):0,e:est?1:0,c:String(a.ag_claim||''),l:LANG}}
+ const ty=String(typeName(r)||'');   // dd/tm raw, so the picture writes the day in its own language; d kept for links made before 9/12 05:30
+ return {a:pv(r[1]),t:ty,tms:CAT_MS[ty]||'',p:Math.round(p),dd:String(r[12]||''),tm:ok(r[13])?String(r[13]):'',r:pm?+pm[1]:0,v:am?Math.round(am):0,e:est?1:0,c:String(a.ag_claim||''),l:LANG}}
 const depLink=o=>location.origin+location.pathname+'?deposit-structure#d='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 function depShare(r){const o=depData(r);if(!o)return;window.open(depLink(o),'_blank','noopener')}
 function calBtn(cal){return cal?'<a class="calbtn ic" href="'+esc(cal)+'" target="_blank" rel="noopener">'+CALI+tx('cal_short')+'</a>':''}
@@ -4807,101 +4808,125 @@ function trialLocks(){const so=G('sort');so.value='rich';   // the free preview 
 // (address, type, place, reserve price, market value, round, language), so the client needs no access code and the page boots nothing else (flipView).
 // depView is outside boot(), like flipView: the link opens with nothing else booted.
 function depView(){const K=DEPV;if(K.l==='ms'||K.l==='en')LANG=K.l;
- const S={ms:{pt:'Struktur Deposit',sub:'Tekan butang untuk muat turun gambar ini, kemudian kongsi dengan klien.',tag:'\u{1F3E0} RUMAH LELONG',h:'Struktur Wang Tunai & Proses Lelong',price:'Harga rizab',date:'Tarikh lelong',
-  cash:'Wang tunai yang anda perlukan',dep:'Deposit {r}',depE:'Deposit {r} (anggaran)',depS:'Dibayar pada hari lelong',top:'Baki wang pendahuluan {r}',topS:'Cukupkan 10% supaya bank beri pinjaman 90%',legal:'Fi guaman & duti setem',legalS:'Anggaran 5% harga rizab',arr:'Tunggakan',arrS:'Anggaran 3%: maintenance, cukai tanah, cukai pintu, IWK, air',
-  cly:'↩️ Boleh claim balik dari bank \u{1F44D}',cln:'Ditanggung pembeli (ikut POS)',clu:'Tanya ejen sama ada boleh claim balik',tot:'Jumlah wang tunai',loan:'Selebihnya {v} dibayar oleh pinjaman bank (90%)',
-  proc:'Proses lelong: dari bida ke kunci',s1w:'Hari lelong',s1t:'Bayar deposit',s1s:'Kalah bida? Deposit dipulangkan penuh',s2w:'Minggu 1 hingga 2',s2t:'Mohon pinjaman bank',s2s:'Bank nilai rumah dan luluskan pinjaman',s3w:'Minggu 2 hingga 6',s3t:'Bayar fi guaman',s3tt:'Bayar fi guaman + baki pendahuluan',s3s:'Peguam sediakan dokumen pindah milik',
-  s4wy:'Dalam {n} hari',s4wn:'Sebelum baki dibayar',s4wu:'Dalam 90 hari',s4t:'Jelaskan tunggakan',s4sy:'Hantar resit kepada bank untuk claim balik{x}',s4sn:'Maintenance & cukai ditanggung pembeli',s4su:'Tanya ejen sama ada boleh claim balik dari bank',cap:' (had {n}% {b})',capr:'harga rizab',capp:'harga belian',
-  s5w:'Dalam 90 hari',s5t:'Bank bayar baki harga',s5s:'Terus kepada bank penjual',s6w:'Lebih kurang 3 hingga 6 bulan',s6t:'Ambil kunci rumah',s6s:'Tahniah! Rumah ini milik anda \u{1F389}',bank:'Bank',
-  note:'Anggaran sahaja. Angka tepat ikut POS dan sebut harga peguam.',png:'Muat turun PNG',jpg:'Muat turun JPEG',share:'Kongsi gambar',wal:'Hantar pautan di WhatsApp',walm:'Struktur wang tunai dan proses untuk rumah lelong ini \u{1F447}',ask:'Tanya {name}',askm:'Hi {name}, saya nak tanya tentang struktur deposit rumah lelong ini: ',file:'Struktur Deposit'},
- en:{pt:'Deposit Structure',sub:'Tap a button to download this picture, then share it with your client.',tag:'\u{1F3E0} AUCTION HOUSE',h:'Cash Structure & Auction Process',price:'Reserve price',date:'Auction date',
-  cash:'The cash you need',dep:'Deposit {r}',depE:'Deposit {r} (estimate)',depS:'Paid on auction day',top:'Rest of the downpayment {r}',topS:'Makes up 10% so the bank lends 90%',legal:'Legal fee & stamp duty',legalS:'Estimate 5% of the reserve price',arr:'Arrears',arrS:'Estimate 3%: maintenance, quit rent, assessment, IWK, water',
-  cly:'↩️ Claimable back from the bank \u{1F44D}',cln:'Borne by the buyer (per POS)',clu:'Ask the agent whether it is claimable',tot:'Total cash',loan:'The other {v} is paid by your bank loan (90%)',
-  proc:'Auction process: from the bid to the keys',s1w:'Auction day',s1t:'Pay the deposit',s1s:'Lost the bid? The deposit comes back in full',s2w:'Week 1 to 2',s2t:'Apply for a bank loan',s2s:'The bank values the house and approves the loan',s3w:'Week 2 to 6',s3t:'Pay the legal fee',s3tt:'Pay the legal fee + rest of the downpayment',s3s:'The lawyer prepares the transfer papers',
-  s4wy:'Within {n} days',s4wn:'Before the balance is paid',s4wu:'Within 90 days',s4t:'Settle the arrears',s4sy:'Send the receipts to the bank to claim it back{x}',s4sn:'Maintenance & taxes are borne by the buyer',s4su:'Ask the agent whether the bank pays it back',cap:' (up to {n}% of the {b})',capr:'reserve price',capp:'purchase price',
-  s5w:'Within 90 days',s5t:'Your bank pays the balance',s5s:'Straight to the selling bank',s6w:'About 3 to 6 months',s6t:'Collect the keys',s6s:'Congratulations! The house is yours \u{1F389}',bank:'Bank',
-  note:'Estimate only. Exact figures follow the POS and the lawyer\'s quote.',png:'Download PNG',jpg:'Download JPEG',share:'Share picture',wal:'Send the link on WhatsApp',walm:'Cash structure and process for this auction house \u{1F447}',ask:'Ask {name}',askm:'Hi {name}, I would like to ask about the deposit structure of this auction house: ',file:'Deposit Structure'}};
- const p=+K.p,rate=K.r>0?+K.r:K.v>0?K.v/p*100:10,dep=K.v>0?+K.v:p*rate/100,legal=p*.05,arr=p*.03,top=Math.max(0,p*.10-dep),tot=dep+legal+arr+top,loan=p-dep-top;
- const cl=String(K.c||'').split('|'),cy=cl[0]==='y',cn=cl[0]==='n',days=+cl[2]||90,cap=(cl[3]||'').match(/^(\d+)([rp]?)$/);
+ // Jay 9/12/2026: design by Codex (design/deposit-visual-2026-12-09/codex/SPEC.md), drawn on canvas 2D with live figures, 1080 px wide, height follows the content
+ const S={ms:{pt:'Struktur Deposit',sub:'Tekan butang untuk muat turun gambar ini, kemudian kongsi dengan klien.',tag:'RUMAH LELONG',h:'Struktur Wang Tunai & Proses Lelong',price:'Harga rizab',date:'Tarikh lelong',
+  cash:'Wang tunai yang anda perlukan',tot:'Jumlah wang tunai',loan:'Selebihnya {v} melalui pinjaman bank ({n}%), tertakluk kelulusan bank.',
+  dep:'Deposit {r}',depE:'Deposit {r} (anggaran)',depS:'Dibayar pada hari lelong.',depSv:'Amaun ikut POS. Dibayar pada hari lelong.',top:'Baki wang pendahuluan {r}',topS:'Cukupkan 10% harga rizab, jika bank meluluskan pinjaman 90%.',
+  legal:'Fi guaman & duti setem',legalS:'Anggaran 5% harga rizab.',arr:'Tunggakan',arrS:'Anggaran 3%: maintenance, cukai tanah, cukai pintu, IWK, air.',
+  it:{m:'maintenance',q:'cukai tanah',a:'cukai pintu'},and:' & ',cly:'{i} boleh claim balik dari bank (ikut POS). Item lain: tanya ejen.',cln:'Ditanggung pembeli (ikut POS).',clu:'Tanya ejen sama ada boleh claim balik.',
+  proc:'Proses lelong: dari bida ke kunci',s1w:'Hari lelong',s1t:'Bayar deposit',s1s:'Kalah bida? Deposit dipulangkan penuh.',s2w:'Minggu 1 hingga 2',s2t:'Mohon pinjaman bank',s2s:'Bank nilai rumah dan pertimbangkan permohonan anda.',
+  s3w:'Minggu 2 hingga 6',s3t:'Bayar fi guaman',s3tt:'Bayar fi guaman + baki pendahuluan',s3s:'Peguam sediakan dokumen pindah milik.',
+  s4wy:'Dalam {n} hari',s4w0:'Ikut tempoh dalam POS',s4wn:'Sebelum baki dibayar',s4wu:'Biasanya dalam 90 hari',s4t:'Jelaskan tunggakan',s4sy:'Hantar resit kepada bank untuk claim balik{x}.',cap:' (had {n}%{b})',capr:' harga rizab',capp:' harga belian',s4sn:'Maintenance & cukai ditanggung pembeli.',s4su:'Tanya ejen sama ada boleh claim balik dari bank.',
+  s5w:'Biasanya dalam 90 hari (ikut POS)',s5t:'Bank bayar baki harga',s5s:'Terus kepada bank penjual.',s6w:'Lebih kurang 3 hingga 6 bulan',s6t:'Ambil kunci rumah',s6s:'Tahniah! Rumah ini milik anda.',bank:'Bank',
+  note:'Anggaran sahaja. Tempoh dan pinjaman bergantung kepada bank dan POS. Angka tepat ikut POS dan sebut harga peguam.',am:'pagi',pm:'petang',noon:'tengah hari',
+  png:'Muat turun PNG',jpg:'Muat turun JPEG',share:'Kongsi gambar',wal:'Hantar pautan di WhatsApp',walm:'Struktur wang tunai dan proses untuk rumah lelong ini \u{1F447}',ask:'Tanya {name}',askm:'Hi {name}, saya nak tanya tentang struktur deposit rumah lelong ini: ',file:'Struktur Deposit'},
+ en:{pt:'Deposit Structure',sub:'Tap a button to download this picture, then share it with your client.',tag:'AUCTION HOUSE',h:'Cash Structure & Auction Process',price:'Reserve price',date:'Auction date',
+  cash:'The cash you need',tot:'Total cash',loan:'The other {v} comes from a bank loan ({n}%), subject to the bank\'s approval.',
+  dep:'Deposit {r}',depE:'Deposit {r} (estimate)',depS:'Paid on auction day.',depSv:'Amount as in the POS. Paid on auction day.',top:'Rest of the down payment {r}',topS:'Makes up 10% of the reserve price, if the bank approves a 90% loan.',
+  legal:'Legal fee & stamp duty',legalS:'Estimated at 5% of the reserve price.',arr:'Arrears',arrS:'Estimated at 3%: maintenance, quit rent, assessment, IWK, water.',
+  it:{m:'maintenance',q:'quit rent',a:'assessment'},and:' & ',cly:'{i} can be claimed back from the bank (per POS). Other items: ask the agent.',cln:'Borne by the buyer (per POS).',clu:'Ask the agent whether it is claimable.',
+  proc:'Auction process: from the bid to the keys',s1w:'Auction day',s1t:'Pay the deposit',s1s:'Lost the bid? The deposit comes back in full.',s2w:'Week 1 to 2',s2t:'Apply for a bank loan',s2s:'The bank values the house and decides on your application.',
+  s3w:'Week 2 to 6',s3t:'Pay the legal fee',s3tt:'Pay the legal fee + rest of the down payment',s3s:'The lawyer prepares the transfer papers.',
+  s4wy:'Within {n} days',s4w0:'Within the POS deadline',s4wn:'Before the balance is paid',s4wu:'Usually within 90 days',s4t:'Settle the arrears',s4sy:'Send the receipts to the bank to claim it back{x}.',cap:' (up to {n}%{b})',capr:' of the reserve price',capp:' of the purchase price',s4sn:'Maintenance & taxes are borne by the buyer.',s4su:'Ask the agent whether the bank pays it back.',
+  s5w:'Usually within 90 days (per POS)',s5t:'Your bank pays the balance',s5s:'Straight to the selling bank.',s6w:'About 3 to 6 months',s6t:'Collect the keys',s6s:'Congratulations! The house is yours.',bank:'Bank',
+  note:'Estimate only. Timing and the loan depend on the bank and the POS. Exact figures follow the POS and the lawyer\'s quote.',am:'AM',pm:'PM',noon:'PM',
+  png:'Download PNG',jpg:'Download JPEG',share:'Share picture',wal:'Send the link on WhatsApp',walm:'Cash structure and process for this auction house \u{1F447}',ask:'Ask {name}',askm:'Hi {name}, I would like to ask about the deposit structure of this auction house: ',file:'Deposit Structure'}};
+ // figures: a POS amount (K.v) wins over a rate (K.r); the % shown is always worked out from the deposit actually used, so label, amount and top-up agree
+ const p=Math.round(+K.p),dep=Math.round(K.v>0?+K.v:p*(K.r>0?+K.r:10)/100),rate=dep/p*100,top=Math.max(0,Math.round(p*.10)-dep),legal=Math.round(p*.05),arr=Math.round(p*.03),tot=dep+legal+arr+top,loan=Math.max(0,p-dep-top),lpc=Math.round(loan/p*100);
+ const cl=String(K.c||'').split('|'),cy=cl[0]==='y',cn=cl[0]==='n',days=/^\d+$/.test(cl[2]||'')?+cl[2]:0,cap=(cl[3]||'').match(/^(\d+(?:\.\d+)?)([rp]?)$/),its=String(cl[1]||'').split('').filter(c=>'mqa'.indexOf(c)>=0);
  const rm=v=>'RM'+Math.round(v).toLocaleString('en-US'),pc=v=>(Math.round(v*10)/10)+'%',f=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o&&k in o?o[k]:k==='name'?AGENT.name:k==='phone'?AGENT.phone:'');
- const F='system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+ const when=T=>{let d1='',d2='';const m=String(K.dd||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const pd=m?0:Date.parse(String(K.dd||''));   // ISO from the site, or 'Dec 17, 2026' (an_hist12m / Auctionnetwork)
+  if(m||pd){const D=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(pd),loc=LANG==='ms'?'ms-MY':'en-GB';try{d1=D.toLocaleDateString(loc,{weekday:LANG==='ms'?'long':'short'})+', '+D.toLocaleDateString(loc,{day:'numeric',month:'short',year:'numeric'})}catch(e){d1=String(K.dd)}}
+  else d1=String(K.d||K.dd||'-');
+  const t=String(K.tm||'').trim(),q=t.match(/^(\d{1,2})[:.](\d{2})\s*(am|a\.m\.|pagi|pm|p\.m\.|petang|tengah hari|malam)?$/i);
+  if(q){let h=+q[1];const s=(q[3]||'').toLowerCase(),pmz=/^(pm|p\.m\.|petang|tengah hari|malam)$/.test(s)||(!s&&h>=12);if(!s&&h>12)h-=12;d2=h+':'+q[2]+' '+(pmz?(h===12?T.noon:T.pm):T.am)}else d2=t;
+  return [d1,d2].filter(Boolean)};
+ const F='"Segoe UI",Roboto,Arial,system-ui,sans-serif',C={bg:'#F6F3EC',sf:'#FFFFFF',fo:'#123D33',ink:'#203B34',se:'#51635D',gold:'#B79B58',bd:'#DDDCCF',yb:'#E5F1E8',yt:'#145C39',nb:'#FFF0C7',nt:'#72500A',ub:'#E8ECEB',ut:'#465550'};
  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
- function paint(T){const W=1080,P=56,cv=document.createElement('canvas');cv.width=W;cv.height=5000;const c=cv.getContext('2d');let dry=false;
-  const font=(sz,wt)=>{c.font=(wt||400)+' '+sz+'px '+F};
-  const put=(s,x,y,sz,wt,col,al)=>{font(sz,wt);if(!dry){c.fillStyle=col;c.textAlign=al||'left';c.textBaseline='alphabetic';c.fillText(s,x,y)}return c.measureText(s).width};
-  const wrap=(s,w)=>{const out=[];String(s).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const t=line?line+' '+wd:wd;if(line&&c.measureText(t).width>w){out.push(line);line=wd}else line=t});out.push(line)});return out};
-  const para=(s,x,y,w,sz,wt,col,lh,al)=>{font(sz,wt);const ls=wrap(s,w);ls.forEach((l,i)=>put(l,x,y+sz+i*lh,sz,wt,col,al));return (ls.length-1)*lh+Math.round(sz*1.3)};
-  const fit=(s,w,sz,wt)=>{font(sz,wt);while(sz>18&&c.measureText(s).width>w){sz-=2;font(sz,wt)}return sz};
-  const blob=(x,y,rad,col)=>{if(dry)return;c.fillStyle=col;c.beginPath();c.arc(x,y,rad,0,Math.PI*2);c.fill()};
-  c.fillStyle='#e8efeb';c.fillRect(0,0,W,cv.height);
-  // header
-  const head=y0=>{let y=y0+P;font(24,800);const pw=c.measureText(T.tag).width+44;if(!dry){c.fillStyle='rgba(255,255,255,.16)';rr(c,P,y,pw,48,24);c.fill()}put(T.tag,P+22,y+33,24,800,'#ffd166');y+=48+24;
-   y+=para(T.h,P,y,W-2*P,56,800,'#ffffff',64)+14;
-   y+=para('\u{1F4CD} '+K.a,P,y,W-2*P,28,500,'rgba(255,255,255,.93)',38);
-   if(K.t)y+=para('\u{1F3E2} '+K.t,P,y+4,W-2*P,24,500,'rgba(255,255,255,.75)',32)+4;
-   y+=26;const bw=(W-2*P-20)/2;
-   [[T.price,rm(p)],[T.date,K.d||'-']].forEach((b,i)=>{const x=P+i*(bw+20);if(!dry){c.fillStyle='rgba(255,255,255,.13)';rr(c,x,y,bw,124,22);c.fill()}
-    put(b[0],x+26,y+42,22,600,'rgba(255,255,255,.8)');const sz=fit(b[1],bw-52,i?30:42,800);put(b[1],x+26,y+(i?92:98),sz,800,i?'#ffffff':'#ffd166')});
-   return y+124+P+40-y0};
-  dry=true;const hh=head(0);dry=false;
-  const g=c.createLinearGradient(0,0,W,hh);g.addColorStop(0,'#0a4d32');g.addColorStop(1,'#13865a');c.fillStyle=g;c.fillRect(0,0,W,hh);
-  blob(W-90,70,170,'rgba(255,255,255,.06)');blob(W-30,hh-40,110,'rgba(255,209,102,.10)');
-  font(150,400);c.globalAlpha=.22;c.textAlign='right';c.fillText('\u{1F3E1}',W-P+10,190);c.globalAlpha=1;
-  head(0);let y=hh-40;
-  const card=fn=>{dry=true;const h=fn(y);dry=false;c.save();c.shadowColor='rgba(10,60,40,.14)';c.shadowBlur=34;c.shadowOffsetY=10;c.fillStyle='#ffffff';rr(c,P,y,W-2*P,h,32);c.fill();c.restore();fn(y);y+=h+30};
-  const X=P+40,R=W-P-40;
-  // card 1: the cash
-  const rows=[{e:'\u{1F4B0}',bg:'#fde7d6',l:f(K.e?T.depE:T.dep,{r:pc(rate)}),s:T.depS,v:dep}];
-  if(top>0)rows.push({e:'\u{1F4B5}',bg:'#fff1c9',l:f(T.top,{r:pc(10-rate)}),s:T.topS,v:top});
-  rows.push({e:'⚖️',bg:'#ece3fb',l:T.legal,s:T.legalS,v:legal},{e:'\u{1F9FE}',bg:'#fde2ea',l:T.arr,s:T.arrS,v:arr,cl:1});
-  const cash=y0=>{let y=y0+38;y+=para('\u{1F4B5} '+T.cash,X,y,R-X,34,800,'#0a4d32',42)+20;
-   rows.forEach((o,i)=>{if(i){if(!dry){c.fillStyle='#e6ece9';c.fillRect(X,y,R-X,2)}y+=22}const t0=y;
-    blob(X+34,y+34,34,o.bg);put(o.e,X+34,y+45,32,400,'#000','center');
-    const vw=put(rm(o.v),R,y+40,34,800,'#15302a','right'),tw=R-X-90-vw-24;
-    let h=para(o.l,X+90,y,tw,28,700,'#15302a',36);h+=para(o.s,X+90,y+h,tw,22,400,'#5b6b66',30);y=t0+Math.max(70,h);
-    if(o.cl){const ct=cy?T.cly:cn?T.cln:T.clu,bg=cy?'#dcf3e5':cn?'#fff1cc':'#eef1f0',col=cy?'#0b6b3a':cn?'#8a5a00':'#4a5a55';y+=12;font(22,700);const w=Math.min(c.measureText(ct).width+40,R-X-90);if(!dry){c.fillStyle=bg;rr(c,X+90,y,w,46,23);c.fill()}put(ct,X+110,y+31,22,700,col);y+=46}
-    y+=22});
-   y+=4;if(!dry){const g2=c.createLinearGradient(X,y,R,y);g2.addColorStop(0,'#0a4d32');g2.addColorStop(1,'#13865a');c.fillStyle=g2;rr(c,X,y,R-X,116,24);c.fill()}
-   put('\u{1F7F0} '+T.tot,X+30,y+70,30,800,'#ffffff');put(rm(tot),R-30,y+76,48,800,'#ffd166','right');y+=116+22;
-   y+=para('\u{1F3E6} '+f(T.loan,{v:rm(loan)}),X,y,R-X,24,600,'#2c4a40',32);return y+36-y0};
-  card(cash);
-  // card 2: the steps
-  const ST=[{e:'\u{1F528}',col:'#e85d04',bg:'#fde7d6',w:T.s1w,t:T.s1t,s:T.s1s,v:rm(dep)},{e:'\u{1F3E6}',col:'#1d70b8',bg:'#dcebf8',w:T.s2w,t:T.s2t,s:T.s2s},
-   {e:'✍️',col:'#7b2cbf',bg:'#ece3fb',w:T.s3w,t:top>0?T.s3tt:T.s3t,s:T.s3s,v:rm(legal+top)},
-   {e:'\u{1F9FE}',col:'#c9184a',bg:'#fde2ea',w:f(cy?T.s4wy:cn?T.s4wn:T.s4wu,{n:days}),t:T.s4t,s:cy?f(T.s4sy,{x:cap?f(T.cap,{n:cap[1],b:cap[2]==='p'?T.capp:T.capr}):''}):cn?T.s4sn:T.s4su,v:'≈ '+rm(arr)},
-   {e:'\u{1F4B8}',col:'#0f9d58',bg:'#dcf3e5',w:T.s5w,t:T.s5t,s:T.s5s,v:T.bank+' '+rm(loan)},{e:'\u{1F511}',col:'#c48a00',bg:'#fff1c9',w:T.s6w,t:T.s6t,s:T.s6s}];
-  const steps=y0=>{let y=y0+38;y+=para('\u{1F5D3}️ '+T.proc,X,y,R-X,34,800,'#0a4d32',42)+26;let prev=0;const cx=X+40;
-   ST.forEach((o,i)=>{const t0=y,cyy=y+40;
-    if(prev&&!dry){c.strokeStyle='#cfe0d7';c.lineWidth=6;c.setLineDash([2,12]);c.lineCap='round';c.beginPath();c.moveTo(cx,prev+46);c.lineTo(cx,cyy-46);c.stroke();c.setLineDash([])}
-    blob(cx,cyy,40,o.bg);if(!dry){c.strokeStyle=o.col;c.lineWidth=4;c.beginPath();c.arc(cx,cyy,40,0,Math.PI*2);c.stroke()}put(o.e,cx,cyy+12,34,400,'#000','center');
-    blob(cx+30,cyy-30,17,o.col);put(String(i+1),cx+30,cyy-23,20,800,'#ffffff','center');
-    let cw=0;if(o.v){font(24,800);cw=c.measureText(o.v).width+36}
-    const tx0=X+104,tw=R-tx0-(cw?cw+16:0);
-    let h=para(o.w.toUpperCase(),tx0,y,tw,21,800,o.col,28);h+=para(o.t,tx0,y+h,tw,30,800,'#15302a',38);h+=para(o.s,tx0,y+h,tw,22,400,'#5b6b66',30);
-    if(cw){if(!dry){c.fillStyle=o.bg;rr(c,R-cw,y+20,cw,48,24);c.fill()}put(o.v,R-cw/2,y+53,24,800,o.col,'center')}
-    prev=cyy;y=t0+Math.max(86,h)+30});
-   return y+8-y0};
-  card(steps);
-  // footer
-  y+=para(T.note,W/2,y,W-2*P,22,500,'#5b6b66',30,'center')+18;
-  if(!dry){c.fillStyle='#0a4d32';rr(c,P,y,W-2*P,100,50);c.fill()}
-  const ag='\u{1F4F2} '+AGENT.name+'  ·  '+AGENT.phone;put(ag,W/2,y+62,fit(ag,W-2*P-60,32,800),800,'#ffffff','center');y+=100+16;
-  put('lelongbidgroup.com',W/2,y+28,22,700,'#13865a','center');y+=28+P;
-  const out=document.createElement('canvas');out.width=W;out.height=y;out.getContext('2d').drawImage(cv,0,0);return out}
+ function paint(T){const W=1080,M=48;let cv=document.createElement('canvas');cv.width=W;cv.height=10;let c=cv.getContext('2d'),dry=0;
+  const font=(sz,wt)=>{c.font=wt+' '+sz+'px '+F};
+  const wrap=(s,w,sz,wt)=>{font(sz,wt);const out=[];String(s).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const t=line?line+' '+wd:wd;if(line&&c.measureText(t).width>w){out.push(line);line=wd}else line=t});out.push(line)});return out};
+  // text block, top-left (or centre / right) aligned, textBaseline top; returns its height
+  const para=(s,x,y,w,sz,wt,lh,col,al)=>{const ls=wrap(s,w,sz,wt);if(!dry){font(sz,wt);c.fillStyle=col;c.textAlign=al||'left';c.textBaseline='top';ls.forEach((l,i)=>c.fillText(l,x,y+i*lh+(lh-sz)/2))}return ls.length*lh};
+  const widest=(s,w,sz,wt)=>{const ls=wrap(s,w,sz,wt);font(sz,wt);return Math.max(...ls.map(l=>c.measureText(l).width))};
+  const ico=(k,x,y,sz,col)=>{if(dry)return;const s=sz/64;c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=4;c.lineCap='round';c.lineJoin='round';c.beginPath();
+   if(k==='house'){c.moveTo(8,30);c.lineTo(32,8);c.lineTo(56,30);c.moveTo(16,26);c.lineTo(16,56);c.lineTo(48,56);c.lineTo(48,26);c.stroke();c.beginPath();c.rect(26,36,12,20);c.stroke()}
+   else if(k==='key'){c.arc(44,20,12,0,Math.PI*2);c.moveTo(47,20);c.arc(44,20,3,0,Math.PI*2);c.moveTo(36,28);c.lineTo(12,52);c.moveTo(20,44);c.lineTo(26,50);c.moveTo(14,50);c.lineTo(19,55);c.stroke()}
+   else if(k==='money'){[[14,48],[14,40],[14,32],[42,48],[42,40]].forEach(a=>{c.moveTo(a[0]+14,a[1]);c.ellipse(a[0],a[1],14,6,0,0,Math.PI*2)});c.stroke()}
+   else if(k==='law'){c.moveTo(32,10);c.lineTo(32,54);c.moveTo(20,54);c.lineTo(44,54);c.moveTo(10,18);c.lineTo(54,18);c.moveTo(14,18);c.lineTo(6,36);c.lineTo(22,36);c.closePath();c.moveTo(50,18);c.lineTo(42,36);c.lineTo(58,36);c.closePath();c.stroke()}
+   else if(k==='doc'){c.moveTo(12,8);c.lineTo(42,8);c.lineTo(52,18);c.lineTo(52,56);c.lineTo(12,56);c.closePath();c.moveTo(42,8);c.lineTo(42,18);c.lineTo(52,18);c.moveTo(20,28);c.lineTo(44,28);c.moveTo(20,38);c.lineTo(44,38);c.moveTo(20,48);c.lineTo(36,48);c.stroke()}
+   else if(k==='pin'){c.moveTo(32,58);c.bezierCurveTo(14,38,10,30,10,24);c.arc(32,24,22,Math.PI,0);c.bezierCurveTo(54,30,50,38,32,58);c.stroke();c.beginPath();c.arc(32,24,7,0,Math.PI*2);c.stroke()}
+   else if(k==='bldg'){c.rect(8,30,14,26);c.rect(25,12,14,44);c.rect(42,22,14,34);c.moveTo(4,56);c.lineTo(60,56);c.stroke()}
+   else{c.arc(32,32,26,0,Math.PI*2);c.stroke();c.beginPath();if(k==='yes'){c.moveTo(20,33);c.lineTo(29,42);c.lineTo(45,24);c.stroke()}
+    else if(k==='no'){c.moveTo(32,18);c.lineTo(32,36);c.stroke();c.beginPath();c.arc(32,45,3,0,Math.PI*2);c.fill()}
+    else{c.font='700 34px '+F;c.textAlign='center';c.textBaseline='middle';c.fillText('?',32,34)}}
+   c.restore()};
+  const box=(x,y,w,h,r,fill,stroke)=>{if(dry)return;rr(c,x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}};
+  const line=(x1,y1,x2,y2,col,lw)=>{if(dry)return;c.strokeStyle=col;c.lineWidth=lw;c.lineCap='butt';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()};
+  const sect=(s,y)=>{const h=para(s,M,y,984,46,700,56,C.fo),ls=wrap(s,984,46,700);if(ls.length===1){font(46,700);const e=M+c.measureText(s).width+24;if(1032-e>=80)line(e,y+28,1032,y+28,C.gold,3)}return h};
+  const card=(y,fn)=>{dry++;const h=fn(y);dry--;box(M,y,984,h,28,C.sf,C.bd);fn(y);return h};
+  const all=()=>{let y=36;
+   // A. header
+   ico('house',48,36,48,C.gold);para(T.tag,112,40,700,34,700,42,C.fo);font(34,700);const le=112+c.measureText(T.tag).width+24;if(le<866)line(le,61,866,61,C.gold,3);
+   ico('house',920,24,112,C.gold);
+   y=110;y+=para(T.h,M,y,850,68,700,76,C.fo);
+   y+=24;ico('pin',64,y,44,C.fo);y+=Math.max(48,para(K.a,152,y,880,38,400,48,C.ink));
+   const ty=LANG==='ms'&&K.tms?K.tms:K.t;if(ty){y+=12;ico('bldg',64,y,44,C.fo);y+=Math.max(48,para(ty,152,y,880,38,400,48,C.ink))}
+   y+=28;const dl=when(T),dls=dl.reduce((n,s)=>n+wrap(s,422,40,700).length,0),ch=56+42+10+Math.max(74,dls*50);
+   [[T.price],[T.date]].forEach((b,i)=>{const x=M+i*506;box(x,y,478,ch,24,null,C.gold);para(b[0],x+28,y+28,422,34,600,42,C.se);let vy=y+28+42+10;
+    if(i)dl.forEach(s=>{vy+=para(s,x+28,vy,422,40,700,50,C.fo)});else para(rm(p),x+28,vy,422,62,700,74,C.fo)});
+   y+=ch;
+   // B. cash
+   y+=32;y+=sect(T.cash,y);y+=16;
+   const lt=f(T.loan,{v:rm(loan),n:lpc}),lh=wrap(lt,904,40,600).length*50,ph=28+54+8+140+12+lh+28;
+   box(M,y,984,ph,32,C.fo);para(T.tot,540,y+28,904,44,700,54,'#FFFFFF','center');para(rm(tot),540,y+90,904,120,700,140,'#FFFFFF','center');para(lt,540,y+242,904,40,600,50,'#FFFFFF','center');y+=ph+18;
+   const rows=[{k:'money',l:f(K.e?T.depE:T.dep,{r:pc(rate)}),s:K.v>0?T.depSv:T.depS,v:dep}];
+   if(top>0)rows.push({k:'money',l:f(T.top,{r:pc(10-rate)}),s:T.topS,v:top});
+   rows.push({k:'law',l:T.legal,s:T.legalS,v:legal},{k:'doc',l:T.arr,s:T.arrS,v:arr,cl:1});
+   y+=card(y,y0=>{let y=y0+16;rows.forEach((o,i)=>{if(i)line(80,y,1000,y,C.bd,2);const t0=y;y+=16;
+     font(48,700);const aw=c.measureText(rm(o.v)).width,lw=1000-176-aw-24,own=lw<360;
+     ico(o.k,80,y,64,C.fo);line(160,y+4,160,y+60,C.gold,2);
+     let lh=para(o.l,176,y,own?824:lw,40,700,48,C.ink);if(own){para(rm(o.v),176,y+lh,824,48,700,58,C.fo);lh+=58}else para(rm(o.v),1000,y,aw+2,48,700,58,C.fo,'right');
+     y+=Math.max(64,lh,own?0:58)+8;y+=para(o.s,176,y,824,36,400,44,C.se);
+     if(o.cl){const k=cy?'yes':cn?'no':'ask',bg=cy?C.yb:cn?C.nb:C.ub,col=cy?C.yt:cn?C.nt:C.ut,it=its.map(x=>T.it[x]),
+       tx2=cy?f(T.cly,{i:(it.length?(it.length>1?it.slice(0,-1).join(', ')+T.and+it[it.length-1]:it[0]):T.it.m)}).replace(/^./,x=>x.toUpperCase()):cn?T.cln:T.clu,
+       bh=40+Math.max(48,wrap(tx2,832,36,700).length*44);y+=12;box(72,y,936,bh,20,bg);ico(k,92,y+20,48,col);para(tx2,156,y+20,832,36,700,44,col);y+=bh}
+     y+=16});return y+16-y0});
+   // C. steps
+   y+=32;y+=sect(T.proc,y);y+=16;
+   const ST=[{w:T.s1w,t:T.s1t,s:T.s1s,v:rm(dep)},{w:T.s2w,t:T.s2t,s:T.s2s},{w:T.s3w,t:top>0?T.s3tt:T.s3t,s:T.s3s,v:rm(legal+top)},
+    {w:cy?(days?f(T.s4wy,{n:days}):T.s4w0):cn?T.s4wn:T.s4wu,t:T.s4t,s:cy?f(T.s4sy,{x:cap?f(T.cap,{n:cap[1],b:cap[2]==='p'?T.capp:cap[2]==='r'?T.capr:''}):''}):cn?T.s4sn:T.s4su,v:'≈ '+rm(arr)},
+    {w:T.s5w,t:T.s5t,s:T.s5s,v:T.bank+' '+rm(loan)},{w:T.s6w,t:T.s6t,s:T.s6s,key:1}];
+   const cen=[];y+=card(y,y0=>{let y=y0+20;if(!dry&&cen.length)line(116,cen[0],116,cen[cen.length-1],C.fo,5);const keep=dry;if(keep)cen.length=0;
+    ST.forEach((o,i)=>{if(i)line(176,y,1000,y,C.bd,2);y+=16;const t0=y,cy0=y+36;if(keep)cen.push(cy0);
+     if(!dry){c.fillStyle=C.fo;c.beginPath();c.arc(116,cy0,36,0,Math.PI*2);c.fill()}para(String(i+1),116,cy0-28,72,46,700,56,'#FFFFFF','center');
+     const kw=o.key?Math.max(widest(o.w.toUpperCase(),792,34,700),widest(o.t,792,44,700),widest(o.s,792,36,400)):0,kr=o.key&&208+kw+12+64<=1000;
+     y+=para(o.w.toUpperCase(),208,y,792,34,700,42,C.yt)+4;y+=para(o.t,208,y,792,44,700,52,C.ink);
+     if(o.v){font(48,700);const bw=Math.min(792,c.measureText(o.v).width+32);y+=8;box(208,y,bw,66,16,null,C.yt);para(o.v,224,y+4,bw-32,48,700,58,C.fo);y+=66}
+     y+=8;y+=para(o.s,208,y,792,36,400,44,C.se);
+     if(o.key){if(kr)ico('key',936,t0+8,64,C.gold);else{y+=12;ico('key',208,y,64,C.gold);y+=64}}
+     y+=16});return y+20-y0});
+   // D. footer
+   y+=24;y+=para(T.note,540,y,952,36,400,46,C.se,'center');y+=20;
+   const ag=AGENT.name+' · '+AGENT.phone,ah=40+wrap(ag,920,52,700).length*64;box(M,y,984,ah,32,C.fo);para(ag,540,y+20,920,52,700,64,'#FFFFFF','center');y+=ah+12;
+   y+=para('lelongbidgroup.com',540,y,984,40,700,50,C.fo,'center');return y+32};
+  dry=1;const H=all();dry=0;cv.width=W;cv.height=Math.ceil(H);c=cv.getContext('2d');c.fillStyle=C.bg;c.fillRect(0,0,W,cv.height);all();return cv}
  const d=document.createElement('div');d.id='depv';d.setAttribute('role','main');
- const st=document.createElement('style');st.textContent='#depv{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#e8efeb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#15302a;-webkit-text-size-adjust:100%}#depv .dv{max-width:560px;margin:0 auto;padding:16px 14px 40px}#depv .dv-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}#depv h1{font-size:19px;margin:0}#depv .dv-l{display:flex;gap:6px}#depv .dv-l button{border:1px solid #0a4d32;background:#fff;color:#0a4d32;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}#depv .dv-l button[aria-pressed=true]{background:#0a4d32;color:#fff}#depv p{margin:0 0 12px;font-size:14px;color:#456}#depv img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.12);background:#fff}#depv .dv-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}#depv .dv-b a,#depv .dv-b button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 10px;border-radius:12px;border:2px solid #0a4d32;font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;background:#0a4d32;color:#fff;text-align:center}#depv .dv-b .s{background:#fff;color:#0a4d32}#depv .dv-b .w{background:#25d366;border-color:#25d366;color:#fff;grid-column:1/-1}#depv .dv-b .f{grid-column:1/-1}';
+ const st=document.createElement('style');st.textContent='#depv{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#F6F3EC;font-family:"Segoe UI",Roboto,Arial,system-ui,sans-serif;color:#203B34;-webkit-text-size-adjust:100%}#depv .dv{max-width:560px;margin:0 auto;padding:16px 12px 40px}#depv .dv-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}#depv h1{font-size:19px;margin:0;color:#123D33}#depv .dv-l{display:flex;gap:6px}#depv .dv-l button{border:2px solid #123D33;background:#fff;color:#123D33;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}#depv .dv-l button[aria-pressed=true]{background:#123D33;color:#fff}#depv p{margin:0 0 12px;font-size:15px;color:#51635D}#depv img{width:100%;max-width:1080px;height:auto;display:block;border-radius:14px;border:2px solid #DDDCCF;background:#fff}#depv .dv-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}#depv .dv-b a,#depv .dv-b button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 10px;border-radius:12px;border:2px solid #123D33;font:700 16px "Segoe UI",Roboto,Arial,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#123D33;color:#fff;text-align:center}#depv .dv-b .s{background:#fff;color:#123D33}#depv .dv-b .w{background:#25d366;border-color:#25d366;color:#fff;grid-column:1/-1}#depv .dv-b .f{grid-column:1/-1}';
  const draw=()=>{const T=S[LANG==='ms'?'ms':'en'];try{document.documentElement.lang=LANG;document.title=T.h}catch(e){}
   const cv=paint(T),png=cv.toDataURL('image/png'),jpg=cv.toDataURL('image/jpeg',.92),nm=(T.file+' - '+K.a).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').slice(0,90).trim();
   let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))}catch(e){}
   const url=location.href,wal='https://wa.me/?text='+encodeURIComponent(T.walm+'\n'+url),ask=AGENT.wa+'?text='+encodeURIComponent(f(T.askm)+K.a+'\n'+url);
-  d.innerHTML='<div class="dv"><div class="dv-top"><h1>\u{1F4B5} '+esc(T.pt)+'</h1><div class="dv-l" role="group" aria-label="Language / Bahasa">'+['en','ms'].map(l=>'<button type="button" data-l="'+l+'" aria-pressed="'+(LANG===l)+'">'+(l==='en'?'EN':'BM')+'</button>').join('')+'</div></div>'
-   +'<p>'+esc(T.sub)+'</p><img alt="'+esc(T.h)+'" src="'+png+'">'
+  d.innerHTML='<div class="dv"><div class="dv-top"><h1>'+esc(T.pt)+'</h1><div class="dv-l" role="group" aria-label="Language / Bahasa">'+['en','ms'].map(l=>'<button type="button" data-dl="'+l+'" lang="'+l+'" aria-pressed="'+(LANG===l)+'">'+(l==='en'?'EN':'BM')+'</button>').join('')+'</div></div>'
+   +'<p>'+esc(T.sub)+'</p><img alt="'+esc(T.h+' - '+K.a)+'" src="'+png+'">'
    +'<div class="dv-b"><a href="'+png+'" download="'+esc(nm)+'.png">⬇️ '+esc(T.png)+'</a><a class="s" href="'+jpg+'" download="'+esc(nm)+'.jpg">⬇️ '+esc(T.jpg)+'</a>'
    +(can?'<button type="button" class="s f" data-sh>\u{1F4E4} '+esc(T.share)+'</button>':'')
    +'<a class="w" href="'+esc(wal)+'" target="_blank" rel="noopener">\u{1F4AC} '+esc(T.wal)+'</a><a class="s f" href="'+esc(ask)+'" target="_blank" rel="noopener">\u{1F4F2} '+esc(f(T.ask))+'</a></div></div>';
-  d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;draw()});
+  d.querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();LANG=b.dataset.dl;draw()});
   const sb=d.querySelector('[data-sh]');if(sb)sb.onclick=()=>cv.toBlob(b=>{if(b)navigator.share({files:[new File([b],nm+'.png',{type:'image/png'})],title:T.h}).catch(()=>{})},'image/png')};
- document.head.appendChild(st);document.body.appendChild(d);draw()}
+ document.head.appendChild(st);document.body.appendChild(d);
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(draw,draw)}
 const DEPV=(()=>{try{if(!new URLSearchParams(location.search).has('deposit-structure'))return null;const m=(location.hash||'').match(/^#d=([A-Za-z0-9_-]+)$/);if(!m)return null;const s=m[1].replace(/-/g,'+').replace(/_/g,'/'),o=JSON.parse(decodeURIComponent(escape(atob(s+'==='.slice((s.length+3)%4)))));return o&&+o.p>0&&typeof o.a==='string'?o:null}catch(e){return null}})();
 const FLIP=(()=>{try{if(new URLSearchParams(location.search).has('resell-calculator')){const q=new URLSearchParams((location.hash||'').slice(1)),g=k=>(q.get(k)||'').trim(),d=k=>+g(k).replace(/\D/g,''),o={a:g('address'),t:g('type'),w:'',p:d('price'),mv:d('value'),fee:d('fee'),n:g('auction'),l:g('lang')};return o.p>0?o:null}   // Jay 3/12/2026: a readable link, Resell Calculator, then price, then address
  const h=(location.hash||'').match(/^#f=([A-Za-z0-9_-]+)$/);if(new URLSearchParams(location.search).get('flip')!=='1'||!h)return null;   // the first links (3/12/2026, 23:24 to the readable link) still open
