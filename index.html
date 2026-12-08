@@ -1838,7 +1838,7 @@ function shareUnitText(r,b){const ms=LANG==='ms',L=[],has=v=>ok(v)&&!locked(v)&&
 // Jay 26/11/2026 (his Agent Specialist view only): Share sends every photo of the listing (the Telegram album, else the cover) with the text.
 // The photos go as JPEG so WhatsApp shows them as photos (a .webp can arrive as a sticker). If the phone needs a fresh tap after the
 // download, a small window offers one button that shares them.
-function unitPhotoUrls(r){const o2=PH2&&PH2.get(r[SID]),p0=o2?o2[0]:r[32],a0=o2?o2[1]:r[PHS];   // 29/11/2026: a photo of the second channel group is never shared, the unit's first-group photo is
+function unitPhotoUrls(r){const o2=(PH2&&PH2.get(r[SID]))||(BW&&BW.get(r[SID])),p0=o2?o2[0]:r[32],a0=o2?o2[1]:r[PHS];   // 29/11/2026: a photo of the second channel group is never shared, the unit's first-group photo is
  const ph=/^[ub]:[0-9a-f]{20}$/.test(p0||'')?p0:'';if(!ph)return [];
  const alb=ph[0]==='u'&&PHS>=0&&Array.isArray(a0)?a0.filter(h=>/^[0-9a-f]{20}$/.test(h)):[];
  return (alb.length?alb:[ph.slice(2)]).map(h=>IMG+'tg/'+h+'.webp')}
@@ -4174,7 +4174,7 @@ try{aiBoot()}catch(e){try{console.error('assistant',e)}catch(x){}}
 // so the listings cannot be read without one. The slow PBKDF2 step is remembered on the device: a returning client waits only once.
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const ub64=a=>btoa(String.fromCharCode(...a));
 const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-let ACCESS=null,CLIENT='',DKEY=null,DKEY2=null,DKEY3=null,AGINFO=null,ADS=null,PH2=null,CX=null,ACODE='';   // DKEY3 / AGINFO: the agent key and the agent-only contacts by share id (agent codes only, 1/11/2026)   // ACODE: the code that opened the page (agents send it with Download POS)   // DKEY2: the VIP history key (sip codes only)
+let ACCESS=null,CLIENT='',DKEY=null,DKEY2=null,DKEY3=null,AGINFO=null,ADS=null,PH2=null,CX=null,BW=null,ACODE='';   // DKEY3 / AGINFO: the agent key and the agent-only contacts by share id (agent codes only, 1/11/2026)   // ACODE: the code that opened the page (agents send it with Download POS)   // DKEY2: the VIP history key (sip codes only)
 // instant codes (11/11/2026): a code made a moment ago is not in the published access.json yet; the portal wraps the key for it with
 // this page's salt and key id. LIVE_ERR: the portal could not be reached (the gate then waits for the published file instead).
 let LIVE_ERR=false;
@@ -4294,6 +4294,15 @@ async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f
   for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok)||cur.startsWith('u:')||(e.k!=='u'&&cur))continue;
    M.set(o.sid,[o.photo,o.photos,e.w,e.d]);o.photo=(e.k==='u'?'u:':'b:')+e.p[0];o.photos=e.p.length>1?e.p:undefined}
   PH2=M;CX=new Map(Object.entries(P.codex||{}).filter(e=>typeof e[1]==='string'))}}catch(x){}}
+ // 8/12/2026 (owner: "gambar yang gagal untuk dibuang watermark tu ... upload terus dalam page agent Firdaus Jay sahaja. Free, Premium dan VIP
+ // tak perlu"): the BidNow photos Codex could not clean, as BidNow shows them (agent/bnwm.json, pipeline/tools/bn_wm.py), the owner's agent
+ // view on the main site only. One fills a unit with no unit photo of its own (a building photo gives way) and no second-group set; BW keeps
+ // what the unit had, so a share still sends that.
+ BW=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/bnwm.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&a.kid===ACCESS.akid){
+  const U=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},DKEY3,b64(a.ct)))).units||{},M=new Map();
+  for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||!Array.isArray(e.p)||!/^[0-9a-f]{20}$/.test(e.p[0]||'')||cur.startsWith('u:')||(PH2&&PH2.has(o.sid)))continue;
+   M.set(o.sid,[o.photo,o.photos,e.d]);o.photo='u:'+e.p[0];o.photos=undefined}
+  BW=M}}catch(x){}}
  return j}
 // visitor counter (11/11/2026, the owner's page and its free preview only): 'in' when the page opens, a beat each minute while it is on
 // screen, 'out' with the seconds when it is left; a random browser id (none after the visitor declined analytics) and a random visit id.
