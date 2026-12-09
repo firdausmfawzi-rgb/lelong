@@ -1,54 +1,52 @@
 {
  "v": 2,
- "updated": "2026-12-09",
- "kid": "9e4b81be",
- "akid": "05b24527",
+ "updated": "2026-12-10",
+ "kid": "95f4e7d7",
+ "akid": "dbe7a874",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "zLrbjGInQ864wi6EemqG6Q=="
+  "salt": "hNbaAu9awHb0nYajCO5DNg=="
  },
  "codes": {
-  "c6729d8755b4f063f9ffcaf310a09954": {
+  "c12fe64bf62ff9247e87eabdef905bd7": {
    "label": "KK08",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "330vvQOFKmuK+a0L",
-   "wk": "c+LQPVg3msjEtfdNbUy/sUOZXOIsKqfVwKlTD9hhoSu5shF4GvMar4Z5xL/ZI1H/",
-   "iv2": "cK06+lyp2/EnzJ75",
-   "wk2": "nQMoGJTB5Tl2sskRR+TJretddlh68gTQUsz1JmPbGy9IObKvP6C7NEnqlX8v5q/1",
-   "iv3": "QdHzz/qcSo6TOZ6f",
-   "wk3": "clMPuK0klnAfeyU3U4BOvg9ljIuvBiAopvGG7xmyD3iTwQN5bpzyQAOxkH37zSh2"
+   "iv": "0ilUc+CPo4JJpSWm",
+   "wk": "JOq170D/Sqi3FisWSwUmV10JEHj9xyCITzHSQveaXh/G4Mq785YFtw5Oh5unjC6V",
+   "iv2": "U4ic8/rY6ERDYLPi",
+   "wk2": "jkQZUDqtV7+Attzx1jo851AFKa4QTPD4DB7e+DErs0s/dTBKUkub6O769Df8S6TB",
+   "iv3": "BS2afJy2Qp6nfbZq",
+   "wk3": "NwdYbh7j/sacPtpdgtHQv5+5pRU8b4KlKWsb5wPRNpJg1l4a0IvQDAZIo7JRkSV1"
   },
-  "3917b27037a4bd52381de9d180a69318": {
+  "ca12862193c998105d9af62f125d6807": {
    "label": "PB30",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "bf46ae838c3f10e9f240b2f732722d0c": {
+  "6f7f22e76a2ecc49ee025f08d4cb046a": {
    "label": "PB47",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "0246bd2e5dbca58d6a7e6d163983e11f": {
+  "5db118ff0ed067a132c77ff10eafe1e4": {
    "label": "PB57",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium"
   },
-  "32a10a0b615e301a1ee19c0c61b2987f": {
+  "b8b7d9d0f04d1ac1293615e60da962c5": {
    "label": "PB116",
    "exp": "2026-12-09T23:59:59+08:00",
-   "tier": "premium",
-   "iv": "/QifQfdwdwX2M1tc",
-   "wk": "N6LOwD1UwLoB3/Sf+eDsnQRJ04ieyeZSjfjybdht7E96rSsbGpvXmuDMU89Dr0OM"
+   "tier": "premium"
   },
-  "27f110894417cda3a1cf109dfb7246d8": {
+  "2dc0647ae513147c0f12ceafca9d2197": {
    "label": "PB151",
    "exp": "2026-12-16T23:59:59+08:00",
    "tier": "premium",
-   "iv": "jCGTRAt5F1Dz0dL3",
-   "wk": "GNqWn0WeTjRgbXjAiUHdlrQvkSs8QzYxT/no3rX2IjVtzXwPyYkH/XUVQ/dTpIPS"
+   "iv": "gRngotNb/KpjlAn3",
+   "wk": "BHoF7WbDYE1jKL/DfTtY1ABiK8Os4PsFTr2AIH/koQTLTi52t6hcQQs7deVz7Mqw"
   }
  }
 }
