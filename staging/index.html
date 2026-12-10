@@ -3825,7 +3825,10 @@ function restoreLast(){let s=null;try{s=JSON.parse(ls.get('last')||'null')}catch
  return true}
 function render(){facetOpts();
  let rows=filtered();PBASE=rows;if(wmOnly&&BW)rows=rows.filter(r=>BW.has(r[SID]));else if(phOnly)rows=rows.filter(hasPhoto);const s=$('sort').value;
- rows=rows.slice().sort((a,b)=>s==='komisen'?((faAmt(b)-faAmt(a))||(dkey(a)-dkey(b))):s==='rich'?((richK(a)-richK(b))||(dkey(a)-dkey(b))):s==='score'?(invScore(b)??-1)-(invScore(a)??-1):s==='bmv'?bmvv(b)-bmvv(a):s==='lbmv'?bmvv(a)-bmvv(b):s==='harga'?num(a[7])-num(b[7]):s==='psf'?psfK(a)-psfK(b):s==='hharga'?num(b[7])-num(a[7]):s==='new'?((b[22]||'').localeCompare(a[22]||'')||POS.get(b)-POS.get(a)):dkey(a)-dkey(b));
+ // Jay 10/12/2026, his Agent Firdaus Jay view only (faOn): with a search typed, the units his admins advertised come first (ads done, partly done,
+ // back at auction, ads expired), then the rest; the chosen sort orders each group
+ const AK={done:0,part:1,relist:2,exp:3},akm=faOn()&&String($('q').value||'').trim()?new Map(rows.map(r=>{const x=adsState(r[SID]);return [r,x?AK[x.st]??4:4]})):null;
+ rows=rows.slice().sort((a,b)=>(akm?akm.get(a)-akm.get(b):0)||(s==='komisen'?((faAmt(b)-faAmt(a))||(dkey(a)-dkey(b))):s==='rich'?((richK(a)-richK(b))||(dkey(a)-dkey(b))):s==='score'?(invScore(b)??-1)-(invScore(a)??-1):s==='bmv'?bmvv(b)-bmvv(a):s==='lbmv'?bmvv(a)-bmvv(b):s==='harga'?num(a[7])-num(b[7]):s==='psf'?psfK(a)-psfK(b):s==='hharga'?num(b[7])-num(a[7]):s==='new'?((b[22]||'').localeCompare(a[22]||'')||POS.get(b)-POS.get(a)):dkey(a)-dkey(b)));
  ROWS=rows;SHOWN=favMode?rows.length:Math.min(PAGE,rows.length);QTOKS=favMode||sharedId?[]:qToks();DAYN=grpOn()?dayCounts(rows):null;AUTO=0;drawList();moreBtn();fchipsUI();
  unitCounter.reset();
  const a=activeN();
