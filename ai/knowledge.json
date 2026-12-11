@@ -4,7 +4,7 @@
   "totals": {
     "active": 4936,
     "listed": 8436,
-    "bmv30": 836,
+    "bmv30": 861,
     "next7": 887,
     "next30": 2043,
     "new3": 542
@@ -164,7 +164,7 @@
       "active": 237,
       "next7": 37,
       "median_price": 315000,
-      "median_bmv": 19.0,
+      "median_bmv": 15.0,
       "kinds": {
         "Apartment": 66,
         "Flat": 49,
@@ -323,7 +323,7 @@
       "active": 9,
       "next7": 1,
       "median_price": 450000,
-      "median_bmv": 20.0,
+      "median_bmv": 16.0,
       "kinds": {
         "Apartment": 4,
         "Condominium": 2,
@@ -342,17 +342,17 @@
     "Apartment": {
       "active": 995,
       "median_price": 211410,
-      "median_bmv": 21.5
+      "median_bmv": 20.0
     },
     "Serviced Apartment": {
       "active": 555,
       "median_price": 324000,
-      "median_bmv": 27.0
+      "median_bmv": 23.0
     },
     "Condominium": {
       "active": 496,
       "median_price": 350000,
-      "median_bmv": 20.0
+      "median_bmv": 19.0
     },
     "Semi-D / Bungalow": {
       "active": 238,
@@ -372,7 +372,7 @@
     "Flat": {
       "active": 126,
       "median_price": 133043,
-      "median_bmv": 27.0
+      "median_bmv": 22.0
     },
     "Office": {
       "active": 126,
@@ -382,7 +382,7 @@
     "SOHO / SOFO": {
       "active": 114,
       "median_price": 273500,
-      "median_bmv": 23.0
+      "median_bmv": 23.5
     },
     "Retail Lot": {
       "active": 102,
@@ -508,9 +508,9 @@
     ">1M": 270
   },
   "rounds": {
-    "1st": 1391,
-    "2nd": 1002,
-    "3rd+": 2543
+    "1st": 1403,
+    "2nd": 998,
+    "3rd+": 2535
   },
   "outcomes_28d": {
     "sold": 414,
