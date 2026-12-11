@@ -1905,12 +1905,15 @@ const impOk=(r,v)=>{if(!v)return true;const a=impAge(r);if(a<0||a>29)return fals
 function heroChips(r){const s=stOf(r);if(s!=='active'&&s!=='unsold'&&!soldOpen(s))return '';const b=bmvTxt(r,1),d=dt(r[12]),c=d>=T0?cdChip(r[12]):'',n=Math.round((d-T0)/864e5);
  return (b?'<span class="hchip gold">'+esc(b)+'</span>':'')+(c?'<span class="hchip due'+(n<=1?' soon':n<=7?' week':'')+'">'+c+'</span>':'')
   +(isNew(r)?'<span class="hchip new">'+tx('new_tag')+'</span>':'')}
+// the past rounds of a unit (12/12/2026, Jay: the table and 'Price cut n times' agree with 'Lelong ke-N'): the publish step marks a
+// history row that is no round with a third value (public_data.hist_rows: a postponed date, a year before 2015, one auction written twice)
+const histOf=r=>Array.isArray(r[29])?r[29].filter(x=>Array.isArray(x)&&!x[2]):[];
 // price per sq ft (built-up known) and how many times the reserve price was cut since the first recorded auction (members only);
 // the % is shown only when it differs from the below-market-value % (the first round is usually at market value)
 // price per sq ft of the building: none for Land (its size field is the land area, often inconsistent); under RM 15 = a wrong size or price
 const psfOf=r=>{if(r[21]===CATS[6])return 0;const p=num(r[7]),q=sqftOf(r),v=p&&q?p/q:0;return v>=15?v:0};
 function psfDrop(r,ex){const p=num(r[7]),ps=psfOf(r);let o='';if(ps)o+='<span class="psf">'+tx('psf',{v:Math.round(ps).toLocaleString('en-MY')})+'</span>';
- const h=!TRIAL&&!ex&&Array.isArray(r[29])?r[29].filter(x=>Array.isArray(x)&&num(x[1])>0):[],f=h[h.length-1];
+ const h=!TRIAL&&!ex?histOf(r).filter(x=>num(x[1])>0):[],f=h[h.length-1];
  if(f&&p&&num(f[1])>p*1.02){const d=new Date(String(f[0]).slice(0,10)+'T00:00:00'),seq=h.map(x=>num(x[1])).reverse().concat(p);let n=0;
   for(let j=1;j<seq.length;j++)if(seq[j]<seq[j-1]*.995)n++;
   const pc=Math.round((1-p/num(f[1]))*100),mv=suspect(r)?0:num(r[8]),bm=mv>p?Math.round((1-p/mv)*100):-99;
@@ -2068,7 +2071,7 @@ function aucOf(r){if(!AGINFO)return '';const k=String(r[SID]);if(!AUCN.has(k)){c
 function agHtml(r){if(!ISAGENT||!AGINFO||TRIAL)return '';const a=AGINFO.get(String(r[SID]));if(!a)return '';
  const row=(k,v)=>v?'<div><span>'+tx(k)+'</span><b>'+tel(v)+'</b></div>':'';
  return '<div style="grid-column:1/-1" class="agbox"><dt>'+tx('ag_t')+'</dt><dd><div class="agflag">'+tx('ag_note')+'</div><div class="agl">'+row('ag_auct',a.ag_auctioneer)+row('ag_law',a.ag_lawyer)+row('ag_venue',a.ag_venue)+row('ag_dep',a.ag_deposit)+row('ag_bank',a.ag_plaintiff)+'</div></dd></div>'}
-function histHtml(r){const h=Array.isArray(r[29])?r[29].filter(x=>Array.isArray(x)&&(x[0]||x[0]===0)):[];if(!h.length)return '';
+function histHtml(r){const h=histOf(r).filter(x=>x[0]||x[0]===0);if(!h.length)return '';
  const rm=p=>p?'RM '+Number(p).toLocaleString('en-US'):'-';
  const rows=[['now',r[12],r[7]]].concat(h.map(x=>['',x[0],x[1]]));
  return '<div style="grid-column:1/-1"><details class="hist"><summary>'+tx('hist')+' <span class="hist-n">'+h.length+'</span></summary><div class="hist-sub">'+tx('hist_sub')+'</div><table>'
@@ -2894,7 +2897,7 @@ function lockRows(kind,r,ex,noBank){   // what a lower plan sees of the Premium 
  const v=x=>ok(x)?XX:'-';
  const mvOpen=!locked(r[8]);   // the free file carries the market value since 4/11/2026: it then sits under the price, not here
  if(kind==='prem')return '<div class="xxbox"><div class="xxl">'+(mvOpen?'':xxRow('market_value',suspect(r)?'-':v(r[8])))+(noBank?'':xxRow('bank',v(r[16]))+xxRow('borrower',v(r[30])))+(mvOpen?'':xxRow('save_t',ok(r[8])&&num(r[7])?XX:'-'))+'</div>'+(QLOCK?'':lockLink())+'</div>';
- return '<div class="xxbox"><div class="xxl">'+(ex?'':xxRow('score_t',(TRIAL?num(r[7])>0:invScore(r)!=null)?XX+'<small>/100</small>':'-'))+xxRow('hist',Array.isArray(r[29])&&r[29].length?XX:'-')+xxRow('rental_t',v(r[31]))+'</div>'+(QLOCK?'':lockLink2())+'</div>'}
+ return '<div class="xxbox"><div class="xxl">'+(ex?'':xxRow('score_t',(TRIAL?num(r[7])>0:invScore(r)!=null)?XX+'<small>/100</small>':'-'))+xxRow('hist',histOf(r).length?XX:'-')+xxRow('rental_t',v(r[31]))+'</div>'+(QLOCK?'':lockLink2())+'</div>'}
 function premRows(r,ex,noBank){   // Premium values (also VIP, agents): market value, savings and instalment, price per sq ft and cuts, bank, borrower
  if(TRIAL)return lockRows('prem',r,ex,noBank);
  return (!ex&&!suspect(r)&&num(r[7])&&num(r[8])?'':'<div class="mv"><small>'+tx('market_value')+'</small> <b>'+(suspect(r)?'N/A':dash(r[8]))+'</b>'+qb('bmv')+'</div>')+psfDrop(r,ex)+saveRow(r,ex)
