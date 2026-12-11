@@ -2,21 +2,21 @@
   "updated": "2026-12-11",
   "built": "2026-12-11",
   "totals": {
-    "active": 4872,
-    "listed": 8550,
-    "bmv30": 823,
-    "next7": 931,
-    "next30": 1824,
-    "new3": 723
+    "active": 4880,
+    "listed": 8562,
+    "bmv30": 826,
+    "next7": 905,
+    "next30": 1827,
+    "new3": 735
   },
   "by_state": {
     "Selangor": {
-      "active": 1673,
-      "next7": 353,
+      "active": 1674,
+      "next7": 334,
       "median_price": 307800,
       "median_bmv": 20.0,
       "kinds": {
-        "Apartment": 445,
+        "Apartment": 446,
         "Terrace House": 398,
         "Serviced Apartment": 242,
         "Condominium": 186,
@@ -39,14 +39,14 @@
       }
     },
     "Kuala Lumpur": {
-      "active": 584,
-      "next7": 112,
+      "active": 582,
+      "next7": 107,
       "median_price": 407500,
       "median_bmv": 19.0,
       "kinds": {
         "Condominium": 157,
         "Serviced Apartment": 140,
-        "Apartment": 128,
+        "Apartment": 126,
         "Office": 37,
         "Terrace House": 31,
         "SOHO / SOFO": 28,
@@ -63,14 +63,14 @@
       }
     },
     "Johor": {
-      "active": 477,
+      "active": 479,
       "next7": 89,
       "median_price": 393660,
       "median_bmv": 19.0,
       "kinds": {
         "Terrace House": 211,
         "Apartment": 105,
-        "Serviced Apartment": 69,
+        "Serviced Apartment": 71,
         "Condominium": 28,
         "Semi-D / Bungalow": 15,
         "SOHO / SOFO": 10,
@@ -115,8 +115,8 @@
     },
     "Negeri Sembilan": {
       "active": 299,
-      "next7": 45,
-      "median_price": 307800,
+      "next7": 44,
+      "median_price": 306000,
       "median_bmv": 19.0,
       "kinds": {
         "Terrace House": 192,
@@ -161,24 +161,24 @@
       }
     },
     "Penang": {
-      "active": 223,
+      "active": 230,
       "next7": 37,
-      "median_price": 306180,
+      "median_price": 310000,
       "median_bmv": 19.0,
       "kinds": {
-        "Apartment": 69,
+        "Apartment": 70,
         "Flat": 43,
         "Terrace House": 39,
-        "Condominium": 28,
+        "Condominium": 30,
+        "Serviced Apartment": 12,
         "Semi-D / Bungalow": 11,
-        "Serviced Apartment": 9,
         "Shop Lot": 5,
         "Semi-Detached House": 4,
         "Office": 3,
+        "Townhouse": 3,
         "Hotel": 2,
         "Retail Lot": 2,
         "Shop Office": 2,
-        "Townhouse": 2,
         "Cluster House": 1,
         "Commercial": 1,
         "Factory": 1,
@@ -248,7 +248,7 @@
     },
     "Pahang": {
       "active": 137,
-      "next7": 28,
+      "next7": 27,
       "median_price": 260000,
       "median_bmv": 27.0,
       "kinds": {
@@ -341,16 +341,16 @@
     },
     "Apartment": {
       "active": 993,
-      "median_price": 211500,
+      "median_price": 210600,
       "median_bmv": 22.0
     },
     "Serviced Apartment": {
-      "active": 527,
-      "median_price": 322000,
+      "active": 532,
+      "median_price": 324000,
       "median_bmv": 27.0
     },
     "Condominium": {
-      "active": 486,
+      "active": 488,
       "median_price": 350000,
       "median_bmv": 20.0
     },
@@ -371,8 +371,8 @@
     },
     "Office": {
       "active": 125,
-      "median_price": 297000,
-      "median_bmv": 27.0
+      "median_price": 291600,
+      "median_bmv": 28.0
     },
     "Flat": {
       "active": 119,
@@ -395,8 +395,8 @@
       "median_bmv": 20.0
     },
     "Townhouse": {
-      "active": 48,
-      "median_price": 222642,
+      "active": 49,
+      "median_price": 218483,
       "median_bmv": 29.5
     },
     "Bungalow": {
@@ -453,11 +453,11 @@
   "by_bank": [
     {
       "bank": "Hong Leong Bank Berhad",
-      "active": 428
+      "active": 432
     },
     {
       "bank": "Ambank(M) Berhad",
-      "active": 295
+      "active": 296
     },
     {
       "bank": "Lembaga Pembiayaan Perumahan Sektor Awam",
@@ -465,7 +465,7 @@
     },
     {
       "bank": "Ambank (M) Berhad",
-      "active": 286
+      "active": 284
     },
     {
       "bank": "Public Bank Berhad",
@@ -481,7 +481,7 @@
     },
     {
       "bank": "Maybank Islamic Berhad",
-      "active": 191
+      "active": 192
     },
     {
       "bank": "Bank Simpanan Nasional",
@@ -501,25 +501,25 @@
     }
   ],
   "price_bands": {
-    "<200k": 1317,
-    "200k-400k": 1981,
-    "400k-700k": 1064,
-    "700k-1M": 245,
+    "<200k": 1320,
+    "200k-400k": 1983,
+    "400k-700k": 1069,
+    "700k-1M": 243,
     ">1M": 265
   },
   "rounds": {
-    "1st": 1363,
-    "2nd": 1001,
-    "3rd+": 2508
+    "1st": 1368,
+    "2nd": 993,
+    "3rd+": 2519
   },
   "outcomes_28d": {
-    "sold": 420,
-    "unsold": 1382,
-    "calloff": 824
+    "sold": 422,
+    "unsold": 1387,
+    "calloff": 826
   },
   "laca": {
-    "laca": 2447,
-    "non_laca": 2419
+    "laca": 2454,
+    "non_laca": 2420
   },
   "market": {}
 }
