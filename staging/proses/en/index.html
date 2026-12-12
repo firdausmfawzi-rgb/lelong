@@ -129,8 +129,10 @@ section{padding:44px 0;position:relative}
 @keyframes cBack{from{transform:scale(1.045)}to{transform:none}}
 @keyframes cHead{from{transform:translateY(6%)}to{transform:none}}
 
-/* Jay's name card, front and back, above the closing question (12/12/2026); a tap opens it full size */
-.ncards{display:grid;gap:14px;margin:0 0 24px}
+/* Jay's name card, front and back, above the closing question (12/12/2026); watermarked, never a link to the file (13/12/2026) */
+.ncards{display:grid;gap:14px;margin:0}
+.nsah{margin:12px 0 24px;font-size:1rem;color:var(--muted)}
+.nsah b{color:var(--fg);white-space:nowrap}
 @media (min-width:700px){.ncards{grid-template-columns:1fr 1fr}}
 .ncard{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
 .ncard img{display:block;width:100%;height:auto}
@@ -387,6 +389,17 @@ footer a{color:var(--fg);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}
  .cine .cine-word>span,.cine .cine-kick,.cine .cine-shade{opacity:1!important;transform:none!important}}
 @media print{.bar,.top,.jrail,.jnext,.cine,.hero .btns{display:none!important}body{padding:0}}
+/* jaga: the screenshot guard (ops/page_guard.py, Jay 13/12/2026) */
+img{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.jaga{display:none}
+.jaga b,.jaga span{display:block}
+.jaga b{font:600 1.5rem/1.3 var(--display);color:var(--fg)}
+.jaga .cetak{display:none}
+html.tutup body>*:not(.jaga){opacity:0!important;transition:none!important;pointer-events:none!important}
+html.tutup dialog::backdrop{background:transparent!important}
+html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:6px;padding:24px;text-align:center;background:var(--bg);color:var(--muted);cursor:pointer}
+@media print{body>*:not(.jaga){display:none!important}.jaga,html.tutup .jaga{display:block!important;position:static;padding:24px 0;background:none;color:#000}.jaga .skrin{display:none}.jaga .cetak{display:block}}
+/* /jaga */
 </style>
 </head>
 <body>
@@ -657,7 +670,7 @@ footer a{color:var(--fg);white-space:nowrap}
  <section id="seterusnya">
   <div class="wrap">
    <div class="cta">
-    <div class="ncards"><a class="ncard" href="../images/namecard-firdaus-front.webp" target="_blank" rel="noopener"><img src="../images/namecard-firdaus-front.webp" srcset="../images/namecard-firdaus-front-640.webp 640w, ../images/namecard-firdaus-front.webp 1280w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="1280" height="782" loading="lazy" decoding="async" alt="Name card of Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), phone 019-652 2361"></a><a class="ncard" href="../images/namecard-firdaus-back.webp" target="_blank" rel="noopener"><img src="../images/namecard-firdaus-back.webp" srcset="../images/namecard-firdaus-back-640.webp 640w, ../images/namecard-firdaus-back.webp 1280w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="1280" height="782" loading="lazy" decoding="async" alt="Back of the name card: Bank Panel Estate Agent, bank logos, Penang, Kuala Lumpur, Johor, Sabah and Sarawak"></a></div>
+    <div class="ncards"><div class="ncard"><img src="../images/namecard-firdaus-front.webp" srcset="../images/namecard-firdaus-front-640.webp 640w, ../images/namecard-firdaus-front.webp 960w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="960" height="586" loading="lazy" decoding="async" alt="Name card of Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), phone 019-652 2361"></div><div class="ncard"><img src="../images/namecard-firdaus-back.webp" srcset="../images/namecard-firdaus-back-640.webp 640w, ../images/namecard-firdaus-back.webp 960w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="960" height="586" loading="lazy" decoding="async" alt="Back of the name card: Bank Panel Estate Agent, bank logos, Penang, Kuala Lumpur, Johor, Sabah and Sarawak"></div></div><p class="nsah">If someone uses this card from another number, check with Jay first at <b>019-6522361</b>.</p>
     <span class="eyebrow" style="color:var(--gold2)">Start here</span>
     <h2>Looking for the latest auction properties?</h2>
     <p class="lead">This guide gives you the process. Now you need a list of auction properties that are still active, complete with the reserve price, the auction date and area information.</p>
@@ -800,6 +813,31 @@ footer a{color:var(--fg);white-space:nowrap}
 (function(){   // Jay 29/11/2026: the last button goes straight to the list's free view (no code pop-up), in this guide's language
  var c=document.getElementById('cta');if(c)c.href='https://client.lelongbidgroup.com/?lang=en';
 })();
+</script>
+<div class="jaga" aria-hidden="true"><b class="skrin">Content hidden</b><span class="skrin">Click here to keep reading.</span><span class="cetak">This page is protected and cannot be printed. Read it at proses.lelongbidgroup.com</span></div>
+<script>
+(function(){   // the screenshot guard (ops/page_guard.py): blank while the window is not in use or a screenshot key is down
+ var D=document,H=D.documentElement,t=0,w=0,mac=/Mac/.test(navigator.platform||''),
+  desk=!!window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+ function show(){clearTimeout(t);H.classList.remove('tutup')}
+ function back(){if(!D.hidden&&(!desk||D.hasFocus()))show()}
+ function hide(ms){clearTimeout(t);H.classList.add('tutup');if(ms)t=setTimeout(back,ms)}
+ function video(){return !!D.activeElement&&D.activeElement.tagName==='IFRAME'}
+ D.addEventListener('keydown',function(e){var k=e.key||'',c=e.code||'',m=e.ctrlKey||e.metaKey;
+  if(k==='Meta'||k==='OS')hide();
+  else if(k==='PrintScreen')hide(3000);
+  else if(m&&e.shiftKey&&/^(Digit[3-6]|KeyS)$/.test(c)){hide(3000);if(c==='KeyS')e.preventDefault()}
+  else if(m&&c==='KeyS')e.preventDefault();
+  else if(mac&&e.metaKey&&!/^(Shift|Control|Alt)$/.test(k))show();   // Command+C and the like on a Mac
+  else if(!m&&!e.altKey&&!/^(Shift|Control|Alt)$/.test(k))back()},true);   // any ordinary key brings the page back too
+ D.addEventListener('keyup',function(e){if(e.key==='Meta'||e.key==='OS')hide(1500);
+  if(e.key==='PrintScreen'){hide(3000);setTimeout(function(){try{navigator.clipboard.writeText(location.host).catch(function(){})}catch(x){}},150)}},true);
+ addEventListener('blur',function(){if(!desk)return;if(!video())hide();
+  setTimeout(function(){if(!video())return;back();   // a press on the video moves the focus into its frame: the page stays; from there only a look at the focus tells
+   w=w||setInterval(function(){if(video()){if(D.hasFocus())back();else hide()}},400)},0)});
+ addEventListener('focus',show);addEventListener('pageshow',back);addEventListener('pointerdown',show,true);
+ D.addEventListener('visibilitychange',function(){if(D.hidden)hide();else back()});
+ ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture,.ncard'))e.preventDefault()},true)})})();
 </script>
 </body>
 </html>
