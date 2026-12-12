@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <style>
 /* lelongbidgroup.com/firdaus-jay/ (14/11/2026): Jay's profile page, so a search for his name finds his own site.
-   Plain HTML, no script. Same palette and type as his other pages (navy + gold on ivory, Fraunces + IBM Plex Sans).
+   Plain HTML; the only script is the screenshot guard at the end. Same palette and type as his other pages (navy + gold on ivory, Fraunces + IBM Plex Sans).
    It carries his own name and phone, so it is Jay's page only and never goes near an agent repo. */
 :root{
   --bg:#f6f4ef;--surface:#ffffff;--fg:#13212e;--muted:#56636f;--line:#e4dfd3;--soft:#efeadf;
@@ -49,7 +49,8 @@ h1{font-family:var(--display);font-size:2rem;line-height:1.15;margin:2px 0 4px;t
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:var(--wa-fg)}
-.ncard{display:grid;gap:14px}.ncard a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}.ncard img{display:block;width:100%;height:auto}
+.ncard{display:grid;gap:14px}.ncard img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.nsah{margin:10px 0 0;color:var(--muted);font-size:.95rem}.nsah b{color:var(--fg);white-space:nowrap}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-fg)}
 section{margin-top:28px}
 h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0 0 10px;text-wrap:balance}
@@ -66,6 +67,17 @@ h3{font-size:1.05rem;line-height:1.35;margin:18px 0 4px}
 footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;line-height:1.55}
 footer p{margin:0 0 8px}
 @media (max-width:420px){h1{font-size:1.7rem}.av{width:56px;height:56px;font-size:1.15rem}.row{grid-template-columns:1fr}.btn{flex:1 1 100%}}
+/* jaga: the screenshot guard (ops/page_guard.py, Jay 13/12/2026) */
+img{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.jaga{display:none}
+.jaga b,.jaga span{display:block}
+.jaga b{font:600 1.5rem/1.3 var(--display);color:var(--fg)}
+.jaga .cetak{display:none}
+html.tutup body>*:not(.jaga){opacity:0!important;transition:none!important;pointer-events:none!important}
+html.tutup dialog::backdrop{background:transparent!important}
+html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:6px;padding:24px;text-align:center;background:var(--bg);color:var(--muted);cursor:pointer}
+@media print{body>*:not(.jaga){display:none!important}.jaga,html.tutup .jaga{display:block!important;position:static;padding:24px 0;background:none;color:#000}.jaga .skrin{display:none}.jaga .cetak{display:block}}
+/* /jaga */
 </style>
 </head>
 <body>
@@ -78,8 +90,9 @@ footer p{margin:0 0 8px}
 </div>
 
 <section aria-label="Name card">
-<div class="ncard"><a href="https://lelongbidgroup.com/img/namecard-firdaus-front.webp" target="_blank" rel="noopener"><img src="https://lelongbidgroup.com/img/namecard-firdaus-front.webp" width="1280" height="782" alt="Name card of Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), phone 019-652 2361"></a>
-<a href="https://lelongbidgroup.com/img/namecard-firdaus-back.webp" target="_blank" rel="noopener"><img src="https://lelongbidgroup.com/img/namecard-firdaus-back.webp" width="1280" height="782" alt="Back of the name card: Bank Panel Estate Agent, bank logos, Penang, Kuala Lumpur, Johor, Sabah and Sarawak"></a></div>
+<div class="ncard"><img src="https://lelongbidgroup.com/img/namecard-firdaus-front.webp" width="960" height="586" alt="Name card of Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), phone 019-652 2361">
+<img src="https://lelongbidgroup.com/img/namecard-firdaus-back.webp" width="960" height="586" alt="Back of the name card: Bank Panel Estate Agent, bank logos, Penang, Kuala Lumpur, Johor, Sabah and Sarawak"></div>
+<p class="nsah">If someone uses this card from another number, check with Jay first at <b>019-6522361</b>.</p>
 </section>
 
 <section>
@@ -131,5 +144,30 @@ footer p{margin:0 0 8px}
 <p><a href="../">Auction property list</a> · <a href="../lelong/">Auction properties by state</a> · <a href="https://proses.lelongbidgroup.com/en/">Guide to the auction process</a></p>
 </footer>
 </div>
+<div class="jaga" aria-hidden="true"><b class="skrin">Content hidden</b><span class="skrin">Click here to keep reading.</span><span class="cetak">This page is protected and cannot be printed. Read it at lelongbidgroup.com/firdaus-jay</span></div>
+<script>
+(function(){   // the screenshot guard (ops/page_guard.py): blank while the window is not in use or a screenshot key is down
+ var D=document,H=D.documentElement,t=0,w=0,mac=/Mac/.test(navigator.platform||''),
+  desk=!!window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+ function show(){clearTimeout(t);H.classList.remove('tutup')}
+ function back(){if(!D.hidden&&(!desk||D.hasFocus()))show()}
+ function hide(ms){clearTimeout(t);H.classList.add('tutup');if(ms)t=setTimeout(back,ms)}
+ function video(){return !!D.activeElement&&D.activeElement.tagName==='IFRAME'}
+ D.addEventListener('keydown',function(e){var k=e.key||'',c=e.code||'',m=e.ctrlKey||e.metaKey;
+  if(k==='Meta'||k==='OS')hide();
+  else if(k==='PrintScreen')hide(3000);
+  else if(m&&e.shiftKey&&/^(Digit[3-6]|KeyS)$/.test(c)){hide(3000);if(c==='KeyS')e.preventDefault()}
+  else if(m&&c==='KeyS')e.preventDefault();
+  else if(mac&&e.metaKey&&!/^(Shift|Control|Alt)$/.test(k))show();   // Command+C and the like on a Mac
+  else if(!m&&!e.altKey&&!/^(Shift|Control|Alt)$/.test(k))back()},true);   // any ordinary key brings the page back too
+ D.addEventListener('keyup',function(e){if(e.key==='Meta'||e.key==='OS')hide(1500);
+  if(e.key==='PrintScreen'){hide(3000);setTimeout(function(){try{navigator.clipboard.writeText(location.host).catch(function(){})}catch(x){}},150)}},true);
+ addEventListener('blur',function(){if(!desk)return;if(!video())hide();
+  setTimeout(function(){if(!video())return;back();   // a press on the video moves the focus into its frame: the page stays; from there only a look at the focus tells
+   w=w||setInterval(function(){if(video()){if(D.hasFocus())back();else hide()}},400)},0)});
+ addEventListener('focus',show);addEventListener('pageshow',back);addEventListener('pointerdown',show,true);
+ D.addEventListener('visibilitychange',function(){if(D.hidden)hide();else back()});
+ ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture,.ncard'))e.preventDefault()},true)})})();
+</script>
 </body>
 </html>
