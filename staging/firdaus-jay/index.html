@@ -49,8 +49,6 @@ h1{font-family:var(--display);font-size:2rem;line-height:1.15;margin:2px 0 4px;t
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35);color:#fff;background:transparent}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:var(--wa-fg)}
-.ncard{display:grid;gap:14px}.ncard img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
-.nsah{margin:10px 0 0;color:var(--muted);font-size:.95rem}.nsah b{color:var(--fg);white-space:nowrap}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-fg)}
 section{margin-top:28px}
 h2{font-family:var(--display);font-size:1.35rem;line-height:1.25;margin:0 0 10px;text-wrap:balance}
@@ -89,12 +87,6 @@ html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-co
 <div class="who"><span class="av" aria-hidden="true">FJ</span><div><span class="eyebrow">Profile</span><h1>Firdaus Jay</h1><p>Firdaus Bin Mohamad Fawzi · Auction property agent, Malaysia</p></div></div>
 <div class="acts"><a class="btn wa" href="https://wa.me/60196522361?text=Hi%2C%20I%20read%20your%20profile%20at%20lelongbidgroup.com%20and%20would%20like%20to%20ask%20about%20an%20auction%20property." target="_blank" rel="noopener">WhatsApp 019-6522361</a><a class="btn" href="tel:+60196522361">Call</a><a class="btn gold" href="../">View the auction list</a></div>
 </div>
-
-<section aria-label="Name card">
-<div class="ncard"><img src="https://lelongbidgroup.com/img/namecard-firdaus-front.webp" width="960" height="586" alt="Name card of Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), phone 019-652 2361">
-<img src="https://lelongbidgroup.com/img/namecard-firdaus-back.webp" width="960" height="586" alt="Back of the name card: Bank Panel Estate Agent, bank logos, Penang, Kuala Lumpur, Johor, Sabah and Sarawak"></div>
-<p class="nsah">If someone uses this card from another number, check with Jay first at <b>019-6522361</b>.</p>
-</section>
 
 <section>
 <h2>Who is Firdaus Jay?</h2>
@@ -168,7 +160,7 @@ html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-co
    w=w||setInterval(function(){if(video()){if(D.hasFocus())back();else hide()}},400)},0)});
  addEventListener('focus',show);addEventListener('pageshow',back);addEventListener('pointerdown',show,true);
  D.addEventListener('visibilitychange',function(){if(D.hidden)hide();else back()});
- ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture,.ncard'))e.preventDefault()},true)})})();
+ ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture'))e.preventDefault()},true)})})();
 </script>
 </body>
 </html>
