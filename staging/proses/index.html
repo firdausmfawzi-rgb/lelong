@@ -129,14 +129,6 @@ section{padding:44px 0;position:relative}
 @keyframes cBack{from{transform:scale(1.045)}to{transform:none}}
 @keyframes cHead{from{transform:translateY(6%)}to{transform:none}}
 
-/* Jay's name card, front and back, above the closing question (12/12/2026); watermarked, never a link to the file (13/12/2026) */
-.ncards{display:grid;gap:14px;margin:0}
-.nsah{margin:12px 0 24px;font-size:1rem;color:var(--muted)}
-.nsah b{color:var(--fg);white-space:nowrap}
-@media (min-width:700px){.ncards{grid-template-columns:1fr 1fr}}
-.ncard{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.ncard img{display:block;width:100%;height:auto}
-
 /* hero: the still picture (phones), the promise, two actions, the map of the journey, the example budget */
 .hero{padding:0 0 42px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
 .hero-pic{display:block;margin:0;position:relative;overflow:hidden}
@@ -671,7 +663,6 @@ html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-co
  <section id="penutup" class="penutup">
   <div class="wrap read">
    <div class="cta">
-    <div class="ncards"><div class="ncard"><img src="images/namecard-firdaus-front.webp" srcset="images/namecard-firdaus-front-640.webp 640w, images/namecard-firdaus-front.webp 960w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="960" height="586" loading="lazy" decoding="async" alt="Kad nama Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), telefon 019-652 2361"></div><div class="ncard"><img src="images/namecard-firdaus-back.webp" srcset="images/namecard-firdaus-back-640.webp 640w, images/namecard-firdaus-back.webp 960w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="960" height="586" loading="lazy" decoding="async" alt="Belakang kad nama: Bank Panel Estate Agent, logo bank, Penang, Kuala Lumpur, Johor, Sabah dan Sarawak"></div></div><p class="nsah">Jika seseorang guna kad ini dari nombor lain, sahkan dahulu dengan Jay di <b>019-6522361</b>.</p>
     <h2>Ada rumah lelong yang anda minat?</h2>
     <p class="lead">Hantar pautan atau alamat rumah tersebut kepada saya. Saya bantu anda semak maklumat awal dan fahami proses sebelum membida.</p>
     <a class="btn btn-wa" href="https://wa.me/60196522361?text=Hai%20Firdaus%20Jay%2C%20saya%20ada%20rumah%20lelong%20yang%20saya%20minat.%20Ini%20pautan%20atau%20alamatnya%3A" target="_blank" rel="noopener"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp Firdaus Jay</a>
@@ -848,7 +839,7 @@ html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-co
    w=w||setInterval(function(){if(video()){if(D.hasFocus())back();else hide()}},400)},0)});
  addEventListener('focus',show);addEventListener('pageshow',back);addEventListener('pointerdown',show,true);
  D.addEventListener('visibilitychange',function(){if(D.hidden)hide();else back()});
- ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture,.ncard'))e.preventDefault()},true)})})();
+ ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture'))e.preventDefault()},true)})})();
 </script>
 </body>
 </html>

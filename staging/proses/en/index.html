@@ -129,14 +129,6 @@ section{padding:44px 0;position:relative}
 @keyframes cBack{from{transform:scale(1.045)}to{transform:none}}
 @keyframes cHead{from{transform:translateY(6%)}to{transform:none}}
 
-/* Jay's name card, front and back, above the closing question (12/12/2026); watermarked, never a link to the file (13/12/2026) */
-.ncards{display:grid;gap:14px;margin:0}
-.nsah{margin:12px 0 24px;font-size:1rem;color:var(--muted)}
-.nsah b{color:var(--fg);white-space:nowrap}
-@media (min-width:700px){.ncards{grid-template-columns:1fr 1fr}}
-.ncard{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.ncard img{display:block;width:100%;height:auto}
-
 /* hero: the still picture (phones), the promise, two actions, the map of the journey, the example budget */
 .hero{padding:0 0 42px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
 .hero-pic{display:block;margin:0;position:relative;overflow:hidden}
@@ -670,7 +662,6 @@ html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-co
  <section id="seterusnya">
   <div class="wrap">
    <div class="cta">
-    <div class="ncards"><div class="ncard"><img src="../images/namecard-firdaus-front.webp" srcset="../images/namecard-firdaus-front-640.webp 640w, ../images/namecard-firdaus-front.webp 960w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="960" height="586" loading="lazy" decoding="async" alt="Name card of Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), phone 019-652 2361"></div><div class="ncard"><img src="../images/namecard-firdaus-back.webp" srcset="../images/namecard-firdaus-back-640.webp 640w, ../images/namecard-firdaus-back.webp 960w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="960" height="586" loading="lazy" decoding="async" alt="Back of the name card: Bank Panel Estate Agent, bank logos, Penang, Kuala Lumpur, Johor, Sabah and Sarawak"></div></div><p class="nsah">If someone uses this card from another number, check with Jay first at <b>019-6522361</b>.</p>
     <span class="eyebrow" style="color:var(--gold2)">Start here</span>
     <h2>Looking for the latest auction properties?</h2>
     <p class="lead">This guide gives you the process. Now you need a list of auction properties that are still active, complete with the reserve price, the auction date and area information.</p>
@@ -837,7 +828,7 @@ html.tutup .jaga{position:fixed;inset:0;z-index:2147483647;display:grid;place-co
    w=w||setInterval(function(){if(video()){if(D.hasFocus())back();else hide()}},400)},0)});
  addEventListener('focus',show);addEventListener('pageshow',back);addEventListener('pointerdown',show,true);
  D.addEventListener('visibilitychange',function(){if(D.hidden)hide();else back()});
- ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture,.ncard'))e.preventDefault()},true)})})();
+ ['contextmenu','dragstart'].forEach(function(n){D.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('img,picture'))e.preventDefault()},true)})})();
 </script>
 </body>
 </html>
