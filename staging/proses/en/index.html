@@ -27,6 +27,8 @@
 <link rel="apple-touch-icon" href="https://lelongbidgroup.com/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="preload" as="image" type="image/webp" media="(min-width:900px) and (min-aspect-ratio:1/1)" href="../images/buka-rumah-emas-2000.webp" imagesrcset="../images/buka-rumah-emas-1000.webp 1000w, ../images/buka-rumah-emas-1400.webp 1400w, ../images/buka-rumah-emas-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" href="../images/buka-rumah-emas-telefon-900.webp" fetchpriority="high">
 <style>
 /* proses.lelongbidgroup.com, look v3 (7/12/2026): a calm evening, warm house lights, garden green and soft gold; Lora for the
    headings, Source Sans 3 for everything read. Dark first; the reader can switch to light (proses.theme). Phone first, one column,
@@ -103,7 +105,6 @@ section{padding:44px 0;position:relative}
 .cine{display:block;position:relative;height:calc(100svh - var(--top));min-height:420px;max-height:1000px;overflow:hidden;isolation:isolate;background:#0c2b33;container-type:size;color:#fff;border-bottom:1px solid var(--line)}
 .cine-stage{position:absolute;left:50%;top:0;width:max(100cqw,177.78cqh);aspect-ratio:16/9;transform:translate(-50%,calc((100cqh - 100%) * .8));pointer-events:none}
 .cine-l{position:absolute;inset:0}
-.cine-l picture{display:contents}
 .cine-l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cine-back{transform-origin:50% 72%}
 .cine-shade{position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(rgba(6,26,32,.5),transparent)}
@@ -114,6 +115,7 @@ section{padding:44px 0;position:relative}
 .cine-go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 26px;border-radius:999px;background:#E7BD73;color:#14262A;font:700 1.05rem/1 var(--sans);text-decoration:none;white-space:nowrap;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:background .25s}
 .cine-go:hover{background:#f0cf94}
 .cine-go .ic{transform:rotate(90deg)}
+.cine.wait .cine-back{transform:scale(1.045)}
 .cine.wait .cine-word>span,.cine.wait .cine-kick,.cine.wait .cine-shade{opacity:0}
 .cine.go .cine-word>span{animation:cLet .7s cubic-bezier(.2,.65,.3,1) both;animation-delay:calc(.15s + var(--i)*.054s)}
 .cine.go .cine-kick{animation:cKick .65s cubic-bezier(.2,.65,.3,1) .15s both}
@@ -127,10 +129,17 @@ section{padding:44px 0;position:relative}
 @keyframes cBack{from{transform:scale(1.045)}to{transform:none}}
 @keyframes cHead{from{transform:translateY(6%)}to{transform:none}}
 
+/* Jay's name card, front and back, above the closing question (12/12/2026); a tap opens it full size */
+.ncards{display:grid;gap:14px;margin:0 0 24px}
+@media (min-width:700px){.ncards{grid-template-columns:1fr 1fr}}
+.ncard{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.ncard img{display:block;width:100%;height:auto}
+
 /* hero: the still picture (phones), the promise, two actions, the map of the journey, the example budget */
 .hero{padding:0 0 42px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
-.hero-pic{display:block;margin:0}
+.hero-pic{display:block;margin:0;position:relative;overflow:hidden}
 .hero-pic img{display:block;width:100%;height:auto;aspect-ratio:900/640;object-fit:cover;max-height:46svh}
+.hero-pic .hold{position:absolute;left:-50%;top:50%;width:200%;max-width:none;max-height:none;aspect-ratio:2000/1131;transform:translateY(-68.57%)}   /* the wide scene, laid so its gold home sits exactly where the phone still has it */
 .hero .wrap{max-width:1040px;padding-top:22px}
 @media (min-width:900px) and (min-aspect-ratio:1/1){.hero-pic{display:none}.hero .wrap{padding-top:48px}}
 .src-badge{display:inline-block;vertical-align:middle;font:700 1rem/1.2 var(--sans);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:8px;margin:0 8px 10px 0}
@@ -426,14 +435,13 @@ footer a{color:var(--fg);white-space:nowrap}
 <main id="atas">
  <div class="cine" id="cine">
   <div class="cine-stage" aria-hidden="true">
-   <div class="cine-l cine-back"><picture><source media="not all and (min-width:900px) and (min-aspect-ratio:1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="../images/buka-rumah-emas-2000.webp" srcset="../images/buka-rumah-emas-1000.webp 1000w, ../images/buka-rumah-emas-1400.webp 1400w, ../images/buka-rumah-emas-2000.webp 2000w" sizes="100vw" width="2000" height="1131" alt="" decoding="async" fetchpriority="high"></picture><div class="cine-shade"></div></div>
+   <div class="cine-l cine-back"><img src="../images/buka-rumah-emas-2000.webp" srcset="../images/buka-rumah-emas-1000.webp 1000w, ../images/buka-rumah-emas-1400.webp 1400w, ../images/buka-rumah-emas-2000.webp 2000w" sizes="100vw" width="2000" height="1131" alt="" loading="lazy" decoding="sync" fetchpriority="high"><div class="cine-shade"></div></div>
    <div class="cine-head"><span class="cine-kick">Buying at</span><span class="cine-word">Auction</span></div>
   </div>
   <a class="cine-go" href="#mula" aria-label="Start here: the auction process guide">Start here<svg class="ic" width="24" height="24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
  </div>
 <script>
-/* the opening on wide screens: size the big word to the sky above the roofs, then play the reveal once the
-   picture is in (or after 3 s). On phones the opening is not shown, so its picture is never fetched. */
+/* the opening on wide screens: size the big word to the sky above the roofs and split it into letters for the reveal */
 (function(){var c=document.getElementById('cine');if(!c)return;
  var w=c.querySelector('.cine-word'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function fit(){var W=c.clientWidth,tall=window.innerHeight>1.2*W;c.classList.toggle('tall',tall);var H=c.clientHeight,sw=Math.max(W,H*16/9),sh=sw*9/16,base=(H-sh)*.8+sh*.35;
@@ -443,16 +451,29 @@ footer a{color:var(--fg);white-space:nowrap}
  if(rm)return;
  var tx=w.textContent;w.textContent='';for(var q=0;q<tx.length;q++){var s=document.createElement('span');s.style.setProperty('--i',q);s.textContent=tx[q];w.appendChild(s)}
  c.classList.add('wait');
- var im=c.querySelectorAll('img'),n=im.length,done=0;
- function go(){if(done)return;done=1;c.classList.remove('wait');c.classList.add('go')}
- function one(){if(--n<=0)setTimeout(go,120)}
- for(var i=0;i<im.length;i++){if(im[i].complete)one();else{im[i].addEventListener('load',one);im[i].addEventListener('error',one)}}
- setTimeout(go,3000);
 })();
 </script>
  <span id="mula"></span>
  <section class="hero">
-  <picture class="hero-pic"><source media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="../images/buka-rumah-emas-telefon-900.webp" width="900" height="640" alt="A gold terrace house with its own matching gate stands at the centre of a row of similar homes." decoding="async" fetchpriority="high"></picture>
+  <div class="hero-pic"><img src="../images/buka-rumah-emas-telefon-900.webp" width="900" height="640" alt="A gold terrace house with its own matching gate stands at the centre of a row of similar homes." loading="lazy" decoding="sync" fetchpriority="high"></div>
+<script>
+/* the opening picture on a resize or a rotation: the picture already loaded stays in view until the other one is ready.
+   The reveal plays once, on a wide screen, when its picture is in (or after 3 s). */
+(function(){var c=document.getElementById('cine');if(!c)return;
+ var A=c.querySelector('.cine-back img'),B=document.querySelector('.hero-pic img'),mq=matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)'),hold=null,tm=0,off=0;
+ function drop(){if(hold){hold.remove();hold=null}}
+ function go(){tm=0;if(!mq.matches||!c.classList.contains('wait'))return;c.classList.remove('wait');c.classList.add('go');off=setTimeout(end,3400)}
+ function end(){off=0;c.classList.remove('go')}
+ function sync(){var w=mq.matches,t=w?A:B,o=w?B:A;
+  if(t.ok)drop();
+  else if(o.ok&&!(hold&&hold.parentNode===t.parentNode)){drop();hold=new Image();hold.className='hold';hold.alt='';hold.decoding='sync';hold.src=o.ok;t.after(hold)}
+  if(!w){clearTimeout(tm);tm=0;if(off){clearTimeout(off);end()}}
+  else if(c.classList.contains('wait')){if(A.ok){clearTimeout(tm);tm=setTimeout(go,120)}else if(!tm)tm=setTimeout(go,3000)}}
+ function watch(i){function set(){var u=i.currentSrc||i.src;function f(){i.ok=u;sync()}i.decode().then(f,f)}
+  i.addEventListener('load',set);if(i.complete&&i.naturalWidth)set()}
+ watch(A);watch(B);mq.addEventListener('change',sync);sync();
+})();
+</script>
   <div class="wrap">
    <span class="src-badge" aria-hidden="true"><i></i>FROM OFFICIAL AUCTION NOTICES</span><span class="kicker"><span class="dot" aria-hidden="true"></span>Free guide for first-time buyers</span>
    <h1>Buying an auction property for the first time? <em>Here is the process, A to Z.</em></h1>
@@ -636,6 +657,7 @@ footer a{color:var(--fg);white-space:nowrap}
  <section id="seterusnya">
   <div class="wrap">
    <div class="cta">
+    <div class="ncards"><a class="ncard" href="../images/namecard-firdaus-front.webp" target="_blank" rel="noopener"><img src="../images/namecard-firdaus-front.webp" srcset="../images/namecard-firdaus-front-640.webp 640w, ../images/namecard-firdaus-front.webp 1280w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="1280" height="782" loading="lazy" decoding="async" alt="Name card of Firdaus Mohamad Fawzi, Bank Panel Estate Agent, PG ActFast Auction Sdn Bhd (611588-U), phone 019-652 2361"></a><a class="ncard" href="../images/namecard-firdaus-back.webp" target="_blank" rel="noopener"><img src="../images/namecard-firdaus-back.webp" srcset="../images/namecard-firdaus-back-640.webp 640w, ../images/namecard-firdaus-back.webp 1280w" sizes="(max-width:699px) calc(100vw - 78px), 480px" width="1280" height="782" loading="lazy" decoding="async" alt="Back of the name card: Bank Panel Estate Agent, bank logos, Penang, Kuala Lumpur, Johor, Sabah and Sarawak"></a></div>
     <span class="eyebrow" style="color:var(--gold2)">Start here</span>
     <h2>Looking for the latest auction properties?</h2>
     <p class="lead">This guide gives you the process. Now you need a list of auction properties that are still active, complete with the reserve price, the auction date and area information.</p>
