@@ -3043,6 +3043,7 @@ function faMudahAd(r,a,tp,p,mv,good,pct){const L=[],miss=[],h=faIprop(r);
  const bed=+a.bed||(/^\d{1,2}$/.test(r[23])?+r[23]:0),bath=+a.bath||(/^\d{1,2}$/.test(r[24])?+r[24]:0);
  if(bed)L.push('✅ Approx. '+bed+' Bedroom'+(bed>1?'s':'')+(bath?' | '+bath+' Bathroom'+(bath>1?'s':''):''));else miss.push('fa_m_rooms');
  if(ok(r[9]))L.push('✅ '+r[9]);
+ if(['Bumi Lot','Malay Reserve','Native Land'].includes(a.tg_restriction))L.push('✅ '+a.tg_restriction);   // Jay 12/12/2026: the POS's buyer limit, as on the Telegram text
  L.push('','🔥 Force Sale: '+r[7]+' 🔥');
  if(good)L.push('❤️ Market Value: '+r[8],'💎 Potential Profit: RM '+Math.round(mv-p).toLocaleString('en-US'));
  const when=faDate(r[12]);if(when)L.push('','📆 Auction Date: '+when);else miss.push('fa_m_date');
@@ -3146,6 +3147,7 @@ function faSocial(r){
  const bed=room(a.bed)||room(r[23]),bath=room(a.bath)||room(r[24]);
  if(bed)fact('Approx. '+bed+(bed==='1'?' Bedroom':' Bedrooms')+(bath?' | '+bath+(bath==='1'?' Bathroom':' Bathrooms'):''));else miss.push('fa_m_rooms');
  const ten=clean(r[9]);fact(ten?ten.charAt(0).toUpperCase()+ten.slice(1).toLowerCase():'');
+ if(['Bumi Lot','Malay Reserve','Native Land'].includes(a.tg_restriction))fact(a.tg_restriction);   // Jay 12/12/2026: the POS's buyer limit here too
  if(D.length)L.push('','PROPERTY DETAILS:',...D);
  if(reserve)L.push('',pending?'🔥 Last Auction Price: '+faRm(reserve)+' 🔥':'🔥 Force Sale: '+faRm(reserve)+' 🔥');else miss.push('fa_m_price');
  if(market)L.push('❤️ Market Value: '+faRm(market));
