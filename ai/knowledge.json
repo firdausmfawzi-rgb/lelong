@@ -16,10 +16,10 @@
       "median_price": 306000,
       "median_bmv": 20.0,
       "kinds": {
-        "Apartment": 451,
+        "Apartment": 450,
         "Terrace House": 394,
         "Serviced Apartment": 247,
-        "Condominium": 187,
+        "Condominium": 188,
         "SOHO / SOFO": 72,
         "Semi-D / Bungalow": 59,
         "Office": 55,
@@ -65,14 +65,14 @@
       }
     },
     "Johor": {
-      "active": 487,
+      "active": 488,
       "next7": 88,
-      "median_price": 389000,
+      "median_price": 389305,
       "median_bmv": 19.0,
       "kinds": {
         "Terrace House": 215,
         "Apartment": 103,
-        "Serviced Apartment": 73,
+        "Serviced Apartment": 74,
         "Condominium": 26,
         "Semi-D / Bungalow": 13,
         "SOHO / SOFO": 10,
@@ -119,17 +119,17 @@
     "Negeri Sembilan": {
       "active": 301,
       "next7": 44,
-      "median_price": 303000,
+      "median_price": 300000,
       "median_bmv": 19.0,
       "kinds": {
-        "Terrace House": 194,
+        "Terrace House": 195,
         "Apartment": 29,
         "Semi-D / Bungalow": 19,
         "Condominium": 13,
         "Shop Lot": 8,
         "Land": 7,
         "Retail Lot": 6,
-        "Serviced Apartment": 6,
+        "Serviced Apartment": 5,
         "Semi-Detached House": 4,
         "Townhouse": 4,
         "Chalet": 3,
@@ -141,12 +141,12 @@
       }
     },
     "Sabah": {
-      "active": 294,
+      "active": 292,
       "next7": 13,
       "median_price": 192864,
       "median_bmv": 27.0,
       "kinds": {
-        "Apartment": 121,
+        "Apartment": 119,
         "Terrace House": 69,
         "Condominium": 38,
         "Retail Lot": 17,
@@ -231,13 +231,13 @@
       }
     },
     "Kelantan": {
-      "active": 149,
+      "active": 148,
       "next7": 27,
-      "median_price": 153090,
+      "median_price": 154045,
       "median_bmv": 27.0,
       "kinds": {
         "Land": 48,
-        "Terrace House": 29,
+        "Terrace House": 28,
         "Shop Lot": 22,
         "Retail Lot": 16,
         "Semi-D / Bungalow": 10,
@@ -334,6 +334,15 @@
         "Shop Office": 1,
         "Terrace House": 1
       }
+    },
+    "Labuan": {
+      "active": 2,
+      "next7": 0,
+      "median_price": null,
+      "median_bmv": null,
+      "kinds": {
+        "Apartment": 2
+      }
     }
   },
   "by_kind": {
@@ -343,8 +352,8 @@
       "median_bmv": 19.0
     },
     "Apartment": {
-      "active": 990,
-      "median_price": 211455,
+      "active": 989,
+      "median_price": 211500,
       "median_bmv": 20.0
     },
     "Serviced Apartment": {
@@ -353,7 +362,7 @@
       "median_bmv": 23.0
     },
     "Condominium": {
-      "active": 492,
+      "active": 493,
       "median_price": 350000,
       "median_bmv": 19.0
     },
