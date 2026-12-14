@@ -577,6 +577,23 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 /* 11/11/2026: the listing the client last tapped glows, so after another tab they know where they were; one at a time */
 .card.picked{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 22px 6px rgba(217,181,74,.55);animation:pickGlow 2.4s ease-in-out infinite}
 @keyframes pickGlow{0%,100%{box-shadow:0 0 0 3px var(--gold),0 0 16px 3px rgba(217,181,74,.45)}50%{box-shadow:0 0 0 3px var(--gold),0 0 30px 10px rgba(217,181,74,.75)}}
+/* Pick To Compare (Jay 14/12/2026): the button on every card, the bar with Submit, the ranked result. Owner's agent view only (faOn) */
+.pc-pick{width:100%;min-height:46px;margin-top:8px;border:2px dashed #22d3ee;border-radius:12px;background:#062a3a;color:#d8f7ff;font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.pc-pick[aria-pressed="true"]{border-style:solid;border-color:#ffd978;background:#ffd978;color:#2b2003}
+.pc-pick:focus-visible,#pcBar button:focus-visible{outline:3px solid #ffd978;outline-offset:2px}
+#pcBar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:11;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 16px);padding:10px 12px 10px 18px;border-radius:16px;border:1px solid #22d3ee;background:#04131f;color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#pcBar[hidden]{display:none}#pcBar b{white-space:nowrap}#pcBar button{min-height:46px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;padding:6px 14px}
+.pc-clr{border:1px solid #5b7486;background:transparent;color:#fff}.pc-go{border:0;background:#22d3ee;color:#04131f}
+body.pc-on{padding-bottom:96px}
+@media (max-width:699px){#pcBar{bottom:calc(72px + env(safe-area-inset-bottom,0px));width:calc(100vw - 16px);gap:6px;padding:8px 8px 8px 12px}#pcBar b{font-size:.9rem}#pcBar button{padding:6px 10px;font-size:.9rem}.pc-go{flex:1}body.pc-on{padding-bottom:160px}}
+.pc-res{display:flex;flex-direction:column;gap:14px}.pc-g{margin:6px 0 0;font-size:1.02rem}
+.pc-u{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}.pc-u.top{border:2px solid var(--gold)}
+.pc-h{display:flex;gap:12px;align-items:flex-start}.pc-n{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font-weight:900;font-size:1.15rem}.pc-u.top .pc-n{background:#ffd978;color:#2b2003}
+.pc-a{flex:1;min-width:0;line-height:1.35}.pc-a i{display:block;font-style:normal;font-weight:800;font-size:.9rem}.pc-a b{display:block;overflow-wrap:anywhere}.pc-a small{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
+.pc-s{flex:none;text-align:right;font-size:.82rem;color:var(--muted)}.pc-s b{font-size:1.5rem;color:var(--fg)}
+.pc-w{padding:10px 12px;border-radius:10px;background:var(--ok-bg)}.pc-l ul{margin:4px 0 0;padding-left:20px}.pc-l li{margin:2px 0;font-size:.98rem;line-height:1.45}
+.pc-l.ok>b{color:var(--save)}.pc-l.no>b{color:var(--warn)}.pc-b{display:flex;gap:8px;flex-wrap:wrap}.pc-b .btn{min-height:44px;flex:1 1 120px}
+@media print{.pc-pick,#pcBar{display:none!important}body.pc-on{padding-bottom:0}}
 /* 11/11/2026 (owner's page, For Admin only): a unit whose ads an admin has posted says so at the top of its card */
 .ads-flag{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;font-weight:800;font-size:.86rem;letter-spacing:.03em;line-height:1.25}
 .ads-flag .af-i{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:.8rem}
@@ -3604,7 +3621,7 @@ function card(r,i){
  +(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')   // the No bidder note right under the last price it refers to (4/11/2026)
  +whenRows(r,ex,cn,cal)
  +specBox(r)
- +(simple?'':xtraDrop(r,ex))
+ +(simple?'':xtraDrop(r,ex))+pcBtn(r)
  +'<div class="acts v2 three"><button type="button" class="detbtn" data-id="'+esc(r[20])+'">'+tx('detail_btn')+'\u00a0\u203A</button><a class="wa-unit sm" href="'+esc(waUnit(r,st))+'" target="_blank" rel="noopener">'+tx('wa_short')+'</a>'+posCard(r)+'</div>'
  +'<div class="acts v3 icons">'+favBtn(r,fav)+shareBtn(r)+calBtn(cal)+faBtn(r,st)+agBtn(r,st,!!(cal||regNext(r))&&!TRIAL)+'</div>'   // Jay 26/11/2026 Share Register Link: the agent sends a client the link that opens Register Bidding; since 3/12/2026 it sits in For Agent
  +'</article>';   // 11/11/2026: no Map button, the photo opens the map
@@ -3731,6 +3748,117 @@ function cmpHtml(){const rs=ROWS.slice(0,4),cdo=r=>r[21]===CATS[0]||r[21]===CATS
   if(v){const xs=rs.map(v).filter(x=>x>0);if(xs.length>1&&new Set(xs).size>1)best=dir<0?Math.min(...xs):Math.max(...xs)}
   return '<tr><th scope="row">'+esc(lab)+'</th>'+rs.map((r,k)=>{const b=best!=null&&v(r)===best;return '<td'+(b?' class="best"':'')+'>'+(b?'★ ':'')+cells[k]+'</td>'}).join('')+'</tr>'}).join('');
  return '<div class="cmpw"><table class="cmp"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div><p class="cmp-note">'+esc(tx('cmp_best'))+(ROWS.length>4?' '+esc(tx('cmp_more')):'')+'</p>'}
+// ===== Pick To Compare (Jay 14/12/2026: "untuk page agent specialist Firdaus Jay sahaja. Dekat setiap listing ada button untuk Pick To
+// Compare ... unlimited ... submit AI akan terus compare semua unit yang saya pilih dan susun dari nombor 1,2,3 ... bagitau sebab").
+// Owner's agent view only (faOn). It runs in this page on the listing's own figures: no paid API, nothing leaves the browser.
+// Marks: the investor score's own parts (scoreParts). A unit without a market value or rent still gets a place: a missing part counts
+// 35% of its full marks, and the result says what is missing. Then what the POS says: a restricted lot -8, arrears claimable +3 / not -3.
+// Units that can be bid on come first, then results not yet known, then Sold / Call off.
+const PCT={en:{pick:'Pick To Compare',on:'Picked to compare',n:'{n} picked',go:'Submit: AI Compare',clr:'Clear',min:'Pick at least 2 units to compare.',t:'AI Compare: {n} units, best first',
+ best:'Best choice',pts:'/100',see:'See unit',rm:'Remove',why1:'Why number 1',why:'Why number {n}',good:'Strengths',bad:'Watch out',
+ g1:'Open for bidding, or waiting for a new date',g2:'Auction date passed, result not known',g3:'No longer open for bidding',
+ hi:', the best of these units',rk:', number {k} of {n}',disc:'{p}% below market value, RM {v} saved',disc0:'No discount from market value',yield:'Gross rental yield {y}% (rent RM {r} a month)',
+ cfp:'The rent covers the loan and running costs, RM {v} left a month',cfn:'The rent does not cover the loan and running costs, short by RM {v} a month',
+ arl:'RM {a} per sq ft, {p}% below the usual auction price in {d}',arh:'RM {a} per sq ft, {p}% above the usual auction price in {d}',arm:'RM {a} per sq ft, about the usual auction price in {d}',tf:'Freehold',tl:'Leasehold',
+ m_mv:'No reliable market value on record',m_rent:'No rental data on record',m_sz:'Price per sq ft cannot be compared with the area',age:'Building is {n} years old',auc:'Auctioned {n} times already: find out why nobody bought',bumi:'{v} (from the POS): fewer people can buy it',
+ cly:'POS: arrears can be claimed back',cln:'POS: arrears cannot be claimed back',soon:'Auction in {n} days: little time to check the unit and prepare the deposit',today:'Auction is today',uns:'No bidder at the last round. Ranked on the last price; wait for the new date and price',
+ pend:'Auction date passed and the result is not known: check with the auctioneer first',sold:'Already sold',off:'Auction called off',exp:'Auction has ended',
+ str:'Strong on {a}. ',same:'Same marks as number {k}, but {w}.',s_hi:'it saves more in RM',s_lo:'it saves less in RM',s_dt:'the order is by auction date',
+ lead:'It leads number 2 by {d} marks, mostly on {a}.',close:'Very close: only {d} marks ahead of number 2. Compare both in person.',lose:'{d} marks behind number {k}, mostly on {a}.',tie:'Almost level with number {k} ({d} marks apart).',grp:'Placed here because it cannot be bid on now: {s}.',
+ w_disc:'discount',w_yield:'rental yield',w_area:'price per sq ft',w_cf:'monthly cash flow',w_ten:'tenure',w_adj:'the risks listed',
+ note:'Worked out from the figures on this site: discount 35, rental yield 20, price per sq ft 15, cash flow 15, tenure 10, less risks. It is a guide, not financial advice. Check the POS, caveats and the unit before bidding.',gone:'{n} picked units are no longer in the list.'},
+ms:{pick:'Pick To Compare',on:'Dipilih untuk compare',n:'{n} dipilih',go:'Submit: AI Compare',clr:'Kosongkan',min:'Pilih sekurang-kurangnya 2 unit untuk dibandingkan.',t:'AI Compare: {n} unit, terbaik di atas',
+ best:'Pilihan terbaik',pts:'/100',see:'Lihat unit',rm:'Buang',why1:'Kenapa nombor 1',why:'Kenapa nombor {n}',good:'Kelebihan',bad:'Perlu berhati-hati',
+ g1:'Boleh dibida, atau menunggu tarikh baharu',g2:'Tarikh lelong sudah lepas, keputusan belum diketahui',g3:'Tidak lagi dibuka untuk bidaan',
+ hi:', terbaik antara unit ini',rk:', nombor {k} daripada {n}',disc:'{p}% di bawah nilai pasaran, jimat RM {v}',disc0:'Tiada diskaun daripada nilai pasaran',yield:'Hasil sewa kasar {y}% (sewa RM {r} sebulan)',
+ cfp:'Sewa cukup untuk ansuran dan kos bulanan, lebih RM {v} sebulan',cfn:'Sewa tidak cukup untuk ansuran dan kos bulanan, kurang RM {v} sebulan',
+ arl:'RM {a} sekaki persegi, {p}% lebih rendah daripada harga lelong biasa di {d}',arh:'RM {a} sekaki persegi, {p}% lebih tinggi daripada harga lelong biasa di {d}',arm:'RM {a} sekaki persegi, lebih kurang harga lelong biasa di {d}',tf:'Freehold',tl:'Leasehold',
+ m_mv:'Tiada nilai pasaran yang boleh dipercayai dalam rekod',m_rent:'Tiada data sewa dalam rekod',m_sz:'Harga sekaki persegi tidak dapat dibandingkan dengan kawasan',age:'Bangunan berusia {n} tahun',auc:'Sudah dilelong {n} kali: semak kenapa tiada pembeli',bumi:'{v} (daripada POS): kurang orang boleh beli',
+ cly:'POS: tunggakan boleh dituntut balik',cln:'POS: tunggakan tidak boleh dituntut balik',soon:'Lelong {n} hari lagi: masa singkat untuk semak unit dan sediakan deposit',today:'Lelong hari ini',uns:'Tiada pembida pada pusingan lepas. Dikira pada harga terakhir; tunggu tarikh dan harga baharu',
+ pend:'Tarikh lelong sudah lepas dan keputusan belum diketahui: semak dengan pelelong dahulu',sold:'Sudah terjual',off:'Lelong dibatalkan',exp:'Lelong sudah tamat',
+ str:'Kuat dari segi {a}. ',same:'Markah sama dengan nombor {k}, tetapi {w}.',s_hi:'penjimatan RM lebih besar',s_lo:'penjimatan RM lebih kecil',s_dt:'disusun ikut tarikh lelong',
+ lead:'Mendahului nombor 2 sebanyak {d} markah, terutamanya dari segi {a}.',close:'Sangat rapat: hanya {d} markah di hadapan nombor 2. Semak kedua-dua unit sendiri.',lose:'{d} markah di belakang nombor {k}, terutamanya dari segi {a}.',tie:'Hampir sama dengan nombor {k} (beza {d} markah).',grp:'Diletakkan di sini kerana tidak boleh dibida sekarang: {s}.',
+ w_disc:'diskaun',w_yield:'hasil sewa',w_area:'harga sekaki persegi',w_cf:'aliran tunai bulanan',w_ten:'pegangan',w_adj:'risiko yang disenaraikan',
+ note:'Dikira daripada data dalam laman ini: diskaun 35, hasil sewa 20, harga sekaki persegi 15, aliran tunai 15, pegangan 10, ditolak risiko. Ini panduan, bukan nasihat kewangan. Semak POS, kaveat dan keadaan unit sebelum membida.',gone:'{n} unit yang dipilih tiada lagi dalam senarai.'}};
+const pcT=(k,v)=>String((PCT[LANG]||PCT.en)[k]||PCT.en[k]||k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
+// One unit's marks. c: the five parts {got,max,x}; adj: the marks for risks and POS terms; miss: the parts with no data.
+function pcEval(r){const full=scoreParts(r),p=num(r[7]),mv=suspect(r)?0:num(r[8]),rent=dataRent(r),c={},miss=[],now=new Date().getFullYear();let adj=0;const bad=[],good=[];
+ if(full)full.P.forEach(([k,got,max,x])=>{c[k]={got,max,x}});
+ else{const ar=areaOf(r),q=sqftOf(r),t=String(r[9]||'');
+  const disc=p&&mv?(1-p/mv)*100:0;c.disc=p&&mv?{got:Math.min(35,Math.max(0,disc*35/40)),max:35,x:{disc,p,mv}}:{got:35*.35,max:35};
+  if(p&&rent){const yld=rent*12/p*100,ltv=isCom(r)?SIP.ltvCom:SIP.ltv,inst=pmt(SIP.rate,SIP.ten,p*ltv/100),net=rent*(12-SIP.vac)/12,run=runDef(r),cf=net-inst-run;
+   c.yield={got:Math.min(20,Math.max(0,(yld-3)*5)),max:20,x:{rent,yld}};c.cf={got:cf>=0?15:cf>-300?8:cf>-800?3:0,max:15,x:{cf}}}
+  else{c.yield={got:20*.35,max:20};c.cf={got:15*.35,max:15}}
+  c.ten={got:/freehold/i.test(t)?10:/leasehold/i.test(t)?5:3,max:10,x:{t}};
+  c.area={got:p&&ar&&q&&ar.pp?Math.max(0,Math.min(15,7.5+(1-(p/q)/ar.pp)*50)):6,max:15,x:{ar,q,p}}}
+ if(!c.disc.x)miss.push('m_mv');if(!c.yield.x)miss.push('m_rent');
+ const a=c.area.x;if(!(a&&a.ar&&a.q&&a.ar.pp&&a.p))miss.push('m_sz');
+ const yr=parseInt(r[19],10);if(yr>1900&&now-yr>30){adj-=5;bad.push(pcT('age',{n:now-yr}))}
+ const ac=parseInt(r[14],10);if(ac>=5){adj-=3;bad.push(pcT('auc',{n:ac}))}
+ if(ok(r[RP])&&!locked(r[RP])){adj-=8;bad.push(pcT('bumi',{v:String(r[RP])}))}
+ const cl=String((AGINFO&&AGINFO.get(String(r[SID]))||{}).ag_claim||'').split('|')[0];
+ if(cl==='y'){adj+=3;good.push(pcT('cly'))}else if(cl==='n'){adj-=3;bad.push(pcT('cln'))}
+ const st=stOf(r),d=Math.round((dt(r[12])-T0)/864e5);let g=0,state='';
+ if(st==='active'){if(d<=3)bad.unshift(d<=0?pcT('today'):pcT('soon',{n:d}))}
+ else if(liveUnsold(r)){state=pcT('uns');bad.unshift(state)}
+ else if(st==='sold'||st==='calloff'){g=2;state=pcT(st==='sold'?'sold':'off')}
+ else if(pendR(r)){g=1;state=pcT('pend');bad.unshift(state)}
+ else{g=2;state=pcT('exp')}
+ const raw=Object.values(c).reduce((s,o)=>s+o.got,0)+adj;
+ return {r,c,adj,miss,good,bad,g,state,sc:Math.max(0,Math.min(100,Math.round(raw*100/95)))}}
+const pcN=v=>Math.round(v).toLocaleString('en-US');
+// Best first; a tie goes to the larger saving in RM, then the earlier auction date
+function pcRank(rows){const L=rows.map(pcEval),sv=o=>{const x=o.c.disc.x;return x?x.mv-x.p:0};
+ L.sort((a,b)=>a.g-b.g||b.sc-a.sc||sv(b)-sv(a)||dt(a.r[12])-dt(b.r[12]));
+ const V={disc:o=>o.c.disc.x&&o.c.disc.x.disc,yield:o=>o.c.yield.x&&o.c.yield.x.yld};
+ // where a unit stands among the picked units on a figure: 'the best of these units' or 'number 2 of 6'
+ const pos=(k,o)=>{const v=V[k](o),xs=L.map(V[k]).filter(x=>x!=null);if(xs.length<2)return '';const n=1+xs.filter(x=>x>v+.05).length;
+  return n===1?(xs.filter(x=>Math.abs(x-v)<=.05).length>1?'':pcT('hi')):pcT('rk',{k:n,n:xs.length})};
+ L.forEach((o,i)=>{const G=[],B=[],c=o.c,put=(f,t)=>(f?G:B).push(t);
+  if(c.disc.x){const x=c.disc.x;x.disc>=1?put(c.disc.got/35>=.4,pcT('disc',{p:Math.round(x.disc),v:pcN(x.mv-x.p)})+pos('disc',o)):B.push(pcT('disc0'))}
+  if(c.yield.x){const x=c.yield.x;put(c.yield.got/20>=.5,pcT('yield',{y:(Math.round(x.yld*10)/10),r:pcN(x.rent)})+pos('yield',o))}
+  if(c.cf.x)put(c.cf.x.cf>=0,pcT(c.cf.x.cf>=0?'cfp':'cfn',{v:pcN(Math.abs(c.cf.x.cf))}));
+  const a=c.area.x;if(a&&a.ar&&a.q&&a.ar.pp&&a.p){const q=a.p/a.q,f=Math.round((1-q/a.ar.pp)*100);put(f>=0,pcT(f>=3?'arl':f<=-3?'arh':'arm',{a:pcN(q),p:f<-100?'100+':Math.abs(f),d:String(o.r[3]||'')}))}
+  if(/freehold/i.test(c.ten.x.t))G.push(pcT('tf'));else if(/leasehold/i.test(c.ten.x.t))B.push(pcT('tl'));
+  o.G=G.concat(o.good);o.B=o.bad.concat(B,o.miss.map(k=>pcT(k)));
+  // the reason for the place: against number 2 for the winner, against the unit right above for everyone else
+  const up=i?L[i-1]:null,ot=i?up:L[1];o.why='';if(!ot)return;
+  if(i&&o.g>0){o.why=pcT('grp',{s:o.state});return}
+  const and=a=>a.join(LANG==='ms'?' dan ':' and ');
+  if(!i){const s=Object.keys(c).filter(k=>c[k].x&&k!=='ten'&&c[k].got/c[k].max>=.6).sort((x,y)=>c[y].got/c[y].max-c[x].got/c[x].max).slice(0,3).map(k=>pcT('w_'+k));if(s.length)o.why=pcT('str',{a:s.length>2?s[0]+', '+and(s.slice(1)):and(s)});if(ot.g>0)return}
+  const hi=i?up:o,lo=i?o:ot,d=hi.sc-lo.sc,gap=Object.keys(c).map(k=>[k,hi.c[k].got-lo.c[k].got]).concat([['adj',hi.adj-lo.adj]]).filter(x=>x[1]>.5).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>pcT('w_'+x[0]));
+  const A=and(gap),sd=sv(o)-sv(ot);
+  o.why+=d===0?pcT('same',{k:i||2,w:pcT(sd>0?'s_hi':sd<0?'s_lo':'s_dt')}):d<3||!A?pcT(i?'tie':'close',{d,k:i}):pcT(i?'lose':'lead',{d,k:i,a:A})});
+ return L}
+function pcHtml(L){let g=-1;const multi=new Set(L.map(o=>o.g)).size>1;
+ return '<div class="pc-res">'+L.map((o,i)=>{const r=o.r,id=esc(r[20]),li=(t,a,cl)=>a.length?'<div class="pc-l '+cl+'"><b>'+esc(pcT(t))+'</b><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'';
+  const h=multi&&o.g!==g?'<h3 class="pc-g">'+esc(pcT('g'+(o.g+1)))+'</h3>':'';g=o.g;const top=i===0&&o.g===0;
+  return h+'<section class="pc-u'+(top?' top':'')+'" data-id="'+id+'"><div class="pc-h"><span class="pc-n">'+(i+1)+'</span><div class="pc-a">'+(top?'<i>🏆 '+esc(pcT('best'))+'</i>':'')+'<b>'+esc(pv(r[1]))+'</b><small>'+esc([pv(typeName(r)),num(r[7])?'RM '+pcN(num(r[7])):'',fmtDay(r[12])].filter(Boolean).join(' · '))+'</small></div><div class="pc-s"><b>'+o.sc+'</b>'+pcT('pts')+'</div></div>'
+   +(o.why?'<p class="pc-w"><b>'+esc(i?pcT('why',{n:i+1}):pcT('why1'))+':</b> '+esc(o.why)+'</p>':'')
+   +li('good',o.G,'ok')+li('bad',o.B,'no')
+   +'<div class="pc-b"><button type="button" class="btn" data-pcsee="'+id+'">'+esc(pcT('see'))+'</button><button type="button" class="btn" data-pcrm="'+id+'">'+esc(pcT('rm'))+'</button></div></section>'}).join('')
+  +'<p class="cmp-note">'+esc(pcT('note'))+'</p></div>'}
+let PCS=null;   // the picked ids, kept in this browser so a new search or a reload does not lose them
+function pcSet(){if(!PCS){let a=[];try{a=JSON.parse(localStorage.getItem(KP+'cmpick')||'[]')}catch(e){}PCS=new Set(Array.isArray(a)?a.map(String):[])}return PCS}
+function pcSave(){try{localStorage.setItem(KP+'cmpick',JSON.stringify([...pcSet()]))}catch(e){}pcUI()}
+function pcInner(on){return '<span aria-hidden="true">'+(on?'✓':'+')+'</span> '+esc(pcT(on?'on':'pick'))}
+function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]));return '<button type="button" class="pc-pick" data-id="'+esc(r[20])+'" aria-pressed="'+on+'">'+pcInner(on)+'</button>'}
+function pcUI(){if(!faOn())return;const S=pcSet();
+ document.querySelectorAll('#list .pc-pick').forEach(b=>{const on=S.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.innerHTML=pcInner(on)});
+ let b=G('pcBar');if(!b){b=document.createElement('div');b.id='pcBar';b.setAttribute('role','region');b.setAttribute('aria-label',pcT('pick'));document.body.appendChild(b);
+  b.addEventListener('click',e=>{if(e.target.closest('[data-pcclr]')){pcSet().clear();pcSave()}else if(e.target.closest('[data-pcgo]'))pcOpen()})}
+ b.hidden=!S.size;document.body.classList.toggle('pc-on',S.size>0);
+ b.innerHTML=S.size?'<b aria-live="polite">'+esc(pcT('n',{n:S.size}))+'</b><button type="button" class="pc-clr" data-pcclr>'+esc(pcT('clr'))+'</button><button type="button" class="pc-go" data-pcgo>✨ '+esc(pcT('go'))+'</button>':''}
+function pcRows(){const S=pcSet(),out=[],seen=new Set();for(const r of DATA){const id=String(r[20]);if(S.has(id)&&!seen.has(id)){seen.add(id);out.push(r)}}return out}
+function pcOpen(){if(!faOn())return;const rows=pcRows(),gone=pcSet().size-rows.length;if(rows.length<2){toast(pcT('min'));return}
+ const body=()=>{const R=pcRows();return pcHtml(pcRank(R))+(gone>0?'<p class="cmp-note">'+esc(pcT('gone',{n:gone}))+'</p>':'')};
+ openModal(pcT('t',{n:rows.length}),body(),'<button class="btn primary" type="button" data-close>'+esc(tx('close'))+'</button>',{wide:true,onClick:e=>{
+  const s=e.target.closest('[data-pcsee]'),x=e.target.closest('[data-pcrm]');
+  if(s){const r=DATA.find(q=>String(q[20])===s.dataset.pcsee);if(r)openDetail(r)}
+  else if(x){pcSet().delete(x.dataset.pcrm);pcSave();const n=pcRows().length;if(n<2){closeModal();return}const top=G('mdlB').scrollTop;G('mdlT').textContent=pcT('t',{n});G('mdlB').innerHTML=body();G('mdlB').scrollTop=top}}});
+ track('ai_compare',{n:rows.length})}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.pc-pick');if(!b||!faOn())return;const S=pcSet(),id=b.dataset.id;S.has(id)?S.delete(id):S.add(id);pcSave()});
+// ===== end of Pick To Compare
 let ROWS=[],SHOWN=0,wmOnly=false,phOnly=false,PBASE=[];const PAGE=60;   // phOnly: the photo pill lists only units with a photo; PBASE: the list before either pill, which both counts read   // wmOnly: the watermark pill (owner's agent view, 9/12/2026) lists only BW units
 // Remaining filtered units: keep the current card included, even at the end of a loaded batch.
 const unitCounter=(()=>{
@@ -3840,7 +3968,7 @@ function render(){facetOpts();
  }
  $('apply').textContent=txn('show_n',rows.length);
  $('sharedBar').hidden=!sharedId;
- favUI();
+ favUI();pcUI();
  if(LASTON&&LASTSNAP!==null&&JSON.stringify(snapNow())!==LASTSNAP)LASTON=false;
  $('lastBar').hidden=!(LASTON&&a>0&&!favMode&&!sharedId);
  saveLast();
