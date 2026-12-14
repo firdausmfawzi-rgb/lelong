@@ -578,8 +578,10 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 .card.picked{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 22px 6px rgba(217,181,74,.55);animation:pickGlow 2.4s ease-in-out infinite}
 @keyframes pickGlow{0%,100%{box-shadow:0 0 0 3px var(--gold),0 0 16px 3px rgba(217,181,74,.45)}50%{box-shadow:0 0 0 3px var(--gold),0 0 30px 10px rgba(217,181,74,.75)}}
 /* Pick To Compare (Jay 14/12/2026): the button on every card, the bar with Submit, the ranked result. Owner's agent view only (faOn) */
-.pc-pick{width:100%;min-height:46px;margin-top:8px;border:2px dashed #22d3ee;border-radius:12px;background:#062a3a;color:#d8f7ff;font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
-.pc-pick[aria-pressed="true"]{border-style:solid;border-color:#ffd978;background:#ffd978;color:#2b2003}
+.pc-pick{flex:none;position:relative;display:grid;place-items:center;width:36px;height:36px;min-width:0!important;min-height:0!important;padding:0;border:2px solid #22d3ee;border-radius:50%;background:#062a3a;color:#d8f7ff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pc-pick::after{content:"";position:absolute;inset:-6px}.pc-pick svg{width:19px;height:19px;pointer-events:none}   /* a small icon, with a finger-size press area */
+.pc-pick[aria-pressed="true"]{border-color:#2b2003;background:#ffd978;color:#2b2003;box-shadow:0 0 0 3px #ffd978}
+.pc-ph{position:relative}.pc-ph>.pc-pick{position:absolute;top:5px;right:8px;z-index:3}.pc-ph .hchip.due,.pc-ph .hchip.new{right:52px}
 .pc-pick:focus-visible,#pcBar button:focus-visible{outline:3px solid #ffd978;outline-offset:2px}
 #pcBar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:11;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 16px);padding:10px 12px 10px 18px;border-radius:16px;border:1px solid #22d3ee;background:#04131f;color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.5)}
 #pcBar[hidden]{display:none}#pcBar b{white-space:nowrap}#pcBar button{min-height:46px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;padding:6px 14px}
@@ -587,8 +589,8 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 body.pc-on{padding-bottom:96px}
 @media (max-width:699px){#pcBar{bottom:calc(72px + env(safe-area-inset-bottom,0px));width:calc(100vw - 16px);gap:6px;padding:8px 8px 8px 12px}#pcBar b{font-size:.9rem}#pcBar button{padding:6px 10px;font-size:.9rem}.pc-go{flex:1}body.pc-on{padding-bottom:160px}}
 .pc-res{display:flex;flex-direction:column;gap:14px}.pc-g{margin:6px 0 0;font-size:1.02rem}
-.pc-u{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}.pc-u.top{border:2px solid var(--gold)}
-.pc-h{display:flex;gap:12px;align-items:flex-start}.pc-n{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font-weight:900;font-size:1.15rem}.pc-u.top .pc-n{background:#ffd978;color:#2b2003}
+.pc-u{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}.pc-u.pc-no1{border:2px solid var(--gold)}
+.pc-h{display:flex;gap:12px;align-items:flex-start}.pc-n{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);font-weight:900;font-size:1.15rem}.pc-u.pc-no1 .pc-n{background:#ffd978;color:#2b2003}
 .pc-a{flex:1;min-width:0;line-height:1.35}.pc-a i{display:block;font-style:normal;font-weight:800;font-size:.9rem}.pc-a b{display:block;overflow-wrap:anywhere}.pc-a small{display:block;color:var(--muted);font-size:.9rem;margin-top:3px}
 .pc-s{flex:none;text-align:right;font-size:.82rem;color:var(--muted)}.pc-s b{font-size:1.5rem;color:var(--fg)}
 .pc-w{padding:10px 12px;border-radius:10px;background:var(--ok-bg)}.pc-l ul{margin:4px 0 0;padding-left:20px}.pc-l li{margin:2px 0;font-size:.98rem;line-height:1.45}
@@ -3613,14 +3615,14 @@ function card(r,i){
  let hz=hero(r);if(i<2)hz=hz.replace('loading="lazy"','loading="eager" fetchpriority="high"');   // the first photos are what the client sees first
  const onPhoto=!!(hz&&bt&&!ex);
  const adsFl=adsFlagHtml(r[SID]),adsSt=adsFl?adsFl.split('"')[1].split(' ')[1]:'';
- return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+(r[20]&&r[20]===pickedId()&&faOn()?' picked':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'"'+(adsSt?' data-ads="'+adsSt+'"':'')+'>'+adsFl+hz+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
+ return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+(r[20]&&r[20]===pickedId()&&faOn()?' picked':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'"'+(adsSt?' data-ads="'+adsSt+'"':'')+'>'+adsFl+pcTop(hz,r)+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
  +kindLine(r,cn)
- +'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+'</div>'
+ +'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+(hz?'':pcBtn(r))+'</div>'
  +railWalkNote(r)+priceBox(r,ex,fire,bt,onPhoto)
  +(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')   // the No bidder note right under the last price it refers to (4/11/2026)
  +whenRows(r,ex,cn,cal)
  +specBox(r)
- +(simple?'':xtraDrop(r,ex))+pcBtn(r)
+ +(simple?'':xtraDrop(r,ex))
  +'<div class="acts v2 three"><button type="button" class="detbtn" data-id="'+esc(r[20])+'">'+tx('detail_btn')+'\u00a0\u203A</button><a class="wa-unit sm" href="'+esc(waUnit(r,st))+'" target="_blank" rel="noopener">'+tx('wa_short')+'</a>'+posCard(r)+'</div>'
  +'<div class="acts v3 icons">'+favBtn(r,fav)+shareBtn(r)+calBtn(cal)+faBtn(r,st)+agBtn(r,st,!!(cal||regNext(r))&&!TRIAL)+'</div>'   // Jay 26/11/2026 Share Register Link: the agent sends a client the link that opens Register Bidding; since 3/12/2026 it sits in For Agent
  +'</article>';   // 11/11/2026: no Map button, the photo opens the map
@@ -3832,7 +3834,7 @@ function pcRank(rows){const L=rows.map(pcEval),sv=o=>{const x=o.c.disc.x;return 
 function pcHtml(L){let g=-1;const multi=new Set(L.map(o=>o.g)).size>1;
  return '<div class="pc-res">'+L.map((o,i)=>{const r=o.r,id=esc(r[20]),li=(t,a,cl)=>a.length?'<div class="pc-l '+cl+'"><b>'+esc(pcT(t))+'</b><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'';
   const h=multi&&o.g!==g?'<h3 class="pc-g">'+esc(pcT('g'+(o.g+1)))+'</h3>':'';g=o.g;const top=i===0&&o.g===0;
-  return h+'<section class="pc-u'+(top?' top':'')+'" data-id="'+id+'"><div class="pc-h"><span class="pc-n">'+(i+1)+'</span><div class="pc-a">'+(top?'<i>🏆 '+esc(pcT('best'))+'</i>':'')+'<b>'+esc(pv(r[1]))+'</b><small>'+esc([pv(typeName(r)),num(r[7])?'RM '+pcN(num(r[7])):'',fmtDay(r[12])].filter(Boolean).join(' · '))+'</small></div><div class="pc-s"><b>'+o.sc+'</b>'+pcT('pts')+'</div></div>'
+  return h+'<section class="pc-u'+(top?' pc-no1':'')+'" data-id="'+id+'"><div class="pc-h"><span class="pc-n">'+(i+1)+'</span><div class="pc-a">'+(top?'<i>🏆 '+esc(pcT('best'))+'</i>':'')+'<b>'+esc(pv(r[1]))+'</b><small>'+esc([pv(typeName(r)),num(r[7])?'RM '+pcN(num(r[7])):'',fmtDay(r[12])].filter(Boolean).join(' · '))+'</small></div><div class="pc-s"><b>'+o.sc+'</b>'+pcT('pts')+'</div></div>'
    +(o.why?'<p class="pc-w"><b>'+esc(i?pcT('why',{n:i+1}):pcT('why1'))+':</b> '+esc(o.why)+'</p>':'')
    +li('good',o.G,'ok')+li('bad',o.B,'no')
    +'<div class="pc-b"><button type="button" class="btn" data-pcsee="'+id+'">'+esc(pcT('see'))+'</button><button type="button" class="btn" data-pcrm="'+id+'">'+esc(pcT('rm'))+'</button></div></section>'}).join('')
@@ -3840,10 +3842,12 @@ function pcHtml(L){let g=-1;const multi=new Set(L.map(o=>o.g)).size>1;
 let PCS=null;   // the picked ids, kept in this browser so a new search or a reload does not lose them
 function pcSet(){if(!PCS){let a=[];try{a=JSON.parse(localStorage.getItem(KP+'cmpick')||'[]')}catch(e){}PCS=new Set(Array.isArray(a)?a.map(String):[])}return PCS}
 function pcSave(){try{localStorage.setItem(KP+'cmpick',JSON.stringify([...pcSet()]))}catch(e){}pcUI()}
-function pcInner(on){return '<span aria-hidden="true">'+(on?'✓':'+')+'</span> '+esc(pcT(on?'on':'pick'))}
-function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]));return '<button type="button" class="pc-pick" data-id="'+esc(r[20])+'" aria-pressed="'+on+'">'+pcInner(on)+'</button>'}
+function pcInner(on){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(on?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M12 3v18M8 21h8M4 7h16M4 7l-2.5 6.5h5zM20 7l-2.5 6.5h5z" stroke-width="2"/>')+'</svg>'}
+// Jay 14/12/2026: a small icon at the top of the photo, beside the date chip; a card without a photo carries it beside the address
+function pcTop(hz,r){return hz&&faOn()?'<div class="pc-ph">'+hz+pcBtn(r)+'</div>':hz}
+function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]));return '<button type="button" class="pc-pick" data-id="'+esc(r[20])+'" aria-pressed="'+on+'" aria-label="'+esc(pcT('pick'))+'" title="'+esc(pcT(on?'on':'pick'))+'">'+pcInner(on)+'</button>'}
 function pcUI(){if(!faOn())return;const S=pcSet();
- document.querySelectorAll('#list .pc-pick').forEach(b=>{const on=S.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.innerHTML=pcInner(on)});
+ document.querySelectorAll('#list .pc-pick').forEach(b=>{const on=S.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.title=pcT(on?'on':'pick');b.innerHTML=pcInner(on)});
  let b=G('pcBar');if(!b){b=document.createElement('div');b.id='pcBar';b.setAttribute('role','region');b.setAttribute('aria-label',pcT('pick'));document.body.appendChild(b);
   b.addEventListener('click',e=>{if(e.target.closest('[data-pcclr]')){pcSet().clear();pcSave()}else if(e.target.closest('[data-pcgo]'))pcOpen()})}
  b.hidden=!S.size;document.body.classList.toggle('pc-on',S.size>0);
