@@ -1,59 +1,57 @@
 {
  "v": 2,
- "updated": "2026-12-16",
- "kid": "68c4c52d",
- "akid": "4663ca9f",
+ "updated": "2026-12-17",
+ "kid": "734e0e55",
+ "akid": "2adb2e29",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "KLzyJ3cJEPZi6Kabqf50Sg=="
+  "salt": "jpT+ZZvGkuC5uYD0MAXPEQ=="
  },
  "codes": {
-  "a66551ecd24dc5a7181161b5646b3ac3": {
+  "9d5a21eec1962aff16c68e1df18681e3": {
    "label": "LA20",
    "exp": null,
    "tier": "sip",
    "agent": 1,
-   "iv": "WzkeoRG4NeILSTe9",
-   "wk": "vBe2h2gNhYQhoa/QdClF/yaMNRFvPnQ3qAm9AZntOoCYhizPtisD0CAyfED3P6nh",
-   "iv2": "pTbj08VnXGJegpna",
-   "wk2": "bItKzpDMcqFXa+YjAdES5T8jKu0cqSyR9IXYSPdTyMIgynXiUCnHyFnDq+pSx6D/",
-   "iv3": "OTijjlfHSV7gCO7W",
-   "wk3": "6e2/fWvyUYuxdrXwyCV9bVpUJ0ikWcaT0ftRalmzd8sIEzoCHz0lWbZu2vWhflGW"
+   "iv": "u0w2Vo5kVaAYkcx7",
+   "wk": "HIPtKHjk8TQE9W/sgf3sWhJ+AQbPcG0MyhT0YuO3FL7Vl1Lw/r/AKI6ZCEGaPvxp",
+   "iv2": "ukAE44RugSrBtj9N",
+   "wk2": "oF7/SK/tF+lTbQxxwH+R6cKQfpbXwru8nufF/aG57QL6/cOb9beGiRc0acATYDhn",
+   "iv3": "cK2p0T9VWaaAiAkz",
+   "wk3": "waiNOKpRn9iwpKAEuQ32vCvhoDISgcexlaG4kxybSP9rcB+v0g2f+uM9cn/MeOqn"
   },
-  "11bdda4e5d47a3709b45e19a1c228520": {
+  "ac35b31608dd9bc4b3d04f9b41c4bb68": {
    "label": "PB26",
    "exp": "2026-11-18T23:59:59+08:00",
    "tier": "premium"
   },
-  "cb91be577bf716e7ef755830f4b40cf3": {
+  "1289e8b7b3d89ca8951fd8cbf62fca12": {
    "label": "PB53",
    "exp": "2026-11-25T23:59:59+08:00",
    "tier": "premium"
   },
-  "32a7d2771fbdb81557c8afd95f5455cc": {
+  "33b8146c23a6cf9b4c8b63c6b08186cf": {
    "label": "PB62",
    "exp": "2026-12-02T23:59:59+08:00",
    "tier": "premium"
   },
-  "e9a114b157b2d887ac0ce670ba41e37f": {
+  "3354671a1fe7d26e5f1789430e2a142d": {
    "label": "PB109",
    "exp": "2026-12-09T23:59:59+08:00",
    "tier": "premium"
   },
-  "02e3c843432413599799c1efeef38c94": {
+  "5d42ca9748f5c82a45cc9e56a9f9d50a": {
    "label": "PB145",
    "exp": "2026-12-16T23:59:59+08:00",
-   "tier": "premium",
-   "iv": "90mHU0MOzgLehyjD",
-   "wk": "sdYhc3cAt6VZU55rFH53t03A8B9ZM/pJmYHrLQszDwLd3uRORdavhc269xsWySH2"
+   "tier": "premium"
   },
-  "e970dea5711b8be3aa3767eda7148e3c": {
+  "8d40f39a76d86667e9799356b9438b00": {
    "label": "PB232",
    "exp": "2026-12-23T23:59:59+08:00",
    "tier": "premium",
-   "iv": "s2BVn527kCOBclRA",
-   "wk": "ZE9w1FUuqssTw8Dzlvo065wZSi9/E6N86aOghtatHW+rI3Z6CmXqoOjCe6hpz2v4"
+   "iv": "ioWDhYeHs7J5kQfB",
+   "wk": "9ZSXMRO004CUHG8b2uEM/sRIE4ZADMydTMtOMNMCnTE6Zh5X33lQ6xpu6wWXVW7q"
   }
  }
 }
