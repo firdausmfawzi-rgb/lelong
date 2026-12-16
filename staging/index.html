@@ -5044,8 +5044,8 @@ y+=16;
    y+=32;y+=sect(T.proc,y);y+=16;
    const bs=b=>b==='p'?T.capp:b==='r'?T.capr:'';   // cap basis as the POS says it (reserve / purchase price / not stated)
    const S4={w:cy?(days?f(T.s4wy,{n:days}):T.s4w0):cn?T.s4wn:T.s4wu,t:T.s4t,s:cy?f(T.s4sy,{x:tier?f(T.capt,{c:tier[1],cb:bs(tier[2]),h:tier[3],hb:bs(tier[4])}):cap?f(T.cap,{n:cap[1],b:bs(cap[2])}):''})+(yrs?f(T.yrs,{n:yrs}):''):cn?T.s4sn:T.s4su,v:'≈ '+rm(arr)};
-   const ST=cash?[{w:T.s0w,t:T.s0tc,s:f(T.s0sc,{v:rm(tot)})},{w:T.s1w,t:T.s1t,v:rm(dep),br:1},{w:T.s3w,t:T.s3t,s:T.s3s,v:rm(legal)},S4,{w:T.s5w,t:T.s5tc,s:T.s5sc,v:rm(top)},{w:T.s6w,t:T.s6t,s:T.s6s,key:1}]
-   :[{w:T.s0w,t:T.s0t,s:f(T.s0s,{m:m})},{w:T.s1w,t:T.s1t,v:rm(dep),br:1},{w:T.s2w,t:T.s2t,s:f(T.s2s,{m:m})},{w:T.s3w,t:top>0?T.s3tt:T.s3t,s:T.s3s,v:rm(legal+top)},
+   const ST=cash?[{w:T.s0w,t:T.s0tc,s:f(T.s0sc,{v:rm(tot)})},{w:T.s1w,t:T.s1t,v:rm(dep)+' ('+pc(rate)+')',br:1},{w:T.s3w,t:T.s3t,s:T.s3s,v:rm(legal)},S4,{w:T.s5w,t:T.s5tc,s:T.s5sc,v:rm(top)},{w:T.s6w,t:T.s6t,s:T.s6s,key:1}]
+   :[{w:T.s0w,t:T.s0t,s:f(T.s0s,{m:m})},{w:T.s1w,t:T.s1t,v:rm(dep)+' ('+pc(rate)+')',br:1},{w:T.s2w,t:T.s2t,s:f(T.s2s,{m:m})},{w:T.s3w,t:top>0?T.s3tt:T.s3t,s:T.s3s,v:rm(legal+top)},
     S4,
     {w:T.s5w,t:T.s5t,s:m===100?f(T.s5s100,{d:rm(dep)}):T.s5s,v:T.bank+' '+rm(loan)},{w:T.s6w,t:T.s6t,s:T.s6s,key:1}];
    const cen=[];y+=card(y,y0=>{let y=y0+20;if(!dry&&cen.length)line(116,cen[0],116,cen[cen.length-1],C.fo,5);const keep=dry;if(keep)cen.length=0;
