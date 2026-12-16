@@ -3756,7 +3756,7 @@ function cmpHtml(){const rs=ROWS.slice(0,4),cdo=r=>r[21]===CATS[0]||r[21]===CATS
 // Marks: the investor score's own parts (scoreParts). A unit without a market value or rent still gets a place: a missing part counts
 // 35% of its full marks, and the result says what is missing. Then what the POS says: a restricted lot -8, arrears claimable +3 / not -3.
 // Units that can be bid on come first, then results not yet known, then Sold / Call off.
-const PCT={en:{pick:'Pick To Compare',on:'Picked to compare',n:'{n} picked',go:'Submit: AI Compare',clr:'Clear',min:'Pick at least 2 units to compare.',t:'AI Compare: {n} units, best first',
+const PCT={en:{pick:'Pick To Compare',on:'Picked to compare',n:'{n} picked',go:'Submit: AI Compare',clr:'Clear',all:'Pick all',min:'Pick at least 2 units to compare.',t:'AI Compare: {n} units, best first',
  best:'Best choice',pts:'/100',see:'See unit',rm:'Remove',why1:'Why number 1',why:'Why number {n}',good:'Strengths',bad:'Watch out',
  g1:'Open for bidding, or waiting for a new date',g2:'Auction date passed, result not known',g3:'No longer open for bidding',
  hi:', the best of these units',rk:', number {k} of {n}',disc:'{p}% below market value, RM {v} saved',disc0:'No discount from market value',yield:'Gross rental yield {y}% (rent RM {r} a month)',
@@ -3769,7 +3769,7 @@ const PCT={en:{pick:'Pick To Compare',on:'Picked to compare',n:'{n} picked',go:'
  lead:'It leads number 2 by {d} marks, mostly on {a}.',close:'Very close: only {d} marks ahead of number 2. Compare both in person.',lose:'{d} marks behind number {k}, mostly on {a}.',tie:'Almost level with number {k} ({d} marks apart).',grp:'Placed here because it cannot be bid on now: {s}.',
  w_disc:'discount',w_yield:'rental yield',w_area:'price per sq ft',w_cf:'monthly cash flow',w_ten:'tenure',w_adj:'the risks listed',
  note:'Worked out from the figures on this site: discount 35, rental yield 20, price per sq ft 15, cash flow 15, tenure 10, less risks. It is a guide, not financial advice. Check the POS, caveats and the unit before bidding.',gone:'{n} picked units are no longer in the list.'},
-ms:{pick:'Pick To Compare',on:'Dipilih untuk compare',n:'{n} dipilih',go:'Submit: AI Compare',clr:'Kosongkan',min:'Pilih sekurang-kurangnya 2 unit untuk dibandingkan.',t:'AI Compare: {n} unit, terbaik di atas',
+ms:{pick:'Pick To Compare',on:'Dipilih untuk compare',n:'{n} dipilih',go:'Submit: AI Compare',clr:'Kosongkan',all:'Pilih semua',min:'Pilih sekurang-kurangnya 2 unit untuk dibandingkan.',t:'AI Compare: {n} unit, terbaik di atas',
  best:'Pilihan terbaik',pts:'/100',see:'Lihat unit',rm:'Buang',why1:'Kenapa nombor 1',why:'Kenapa nombor {n}',good:'Kelebihan',bad:'Perlu berhati-hati',
  g1:'Boleh dibida, atau menunggu tarikh baharu',g2:'Tarikh lelong sudah lepas, keputusan belum diketahui',g3:'Tidak lagi dibuka untuk bidaan',
  hi:', terbaik antara unit ini',rk:', nombor {k} daripada {n}',disc:'{p}% di bawah nilai pasaran, jimat RM {v}',disc0:'Tiada diskaun daripada nilai pasaran',yield:'Hasil sewa kasar {y}% (sewa RM {r} sebulan)',
@@ -3850,9 +3850,9 @@ function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]
 function pcUI(){if(!faOn())return;const S=pcSet();
  document.querySelectorAll('#list .pc-pick').forEach(b=>{const on=S.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.title=pcT(on?'on':'pick');b.innerHTML=pcInner(on)});
  let b=G('pcBar');if(!b){b=document.createElement('div');b.id='pcBar';b.setAttribute('role','region');b.setAttribute('aria-label',pcT('pick'));document.body.appendChild(b);
-  b.addEventListener('click',e=>{if(e.target.closest('[data-pcclr]')){pcSet().clear();pcSave()}else if(e.target.closest('[data-pcgo]'))pcOpen()})}
+  b.addEventListener('click',e=>{if(e.target.closest('[data-pcall]')){const T=pcSet();for(const r of ROWS)if(r[20])T.add(String(r[20]));pcSave()}else if(e.target.closest('[data-pcclr]')){pcSet().clear();pcSave()}else if(e.target.closest('[data-pcgo]'))pcOpen()})}
  b.hidden=!S.size;document.body.classList.toggle('pc-on',S.size>0);
- b.innerHTML=S.size?'<b aria-live="polite">'+esc(pcT('n',{n:S.size}))+'</b><button type="button" class="pc-clr" data-pcclr>'+esc(pcT('clr'))+'</button><button type="button" class="pc-go" data-pcgo>✨ '+esc(pcT('go'))+'</button>':''}
+ b.innerHTML=S.size?'<b aria-live="polite">'+esc(pcT('n',{n:S.size}))+'</b>'+(ROWS.some(r=>r[20]&&!S.has(String(r[20])))?'<button type="button" class="pc-clr pc-all" data-pcall>'+esc(pcT('all'))+'</button>':'')+'<button type="button" class="pc-clr" data-pcclr>'+esc(pcT('clr'))+'</button><button type="button" class="pc-go" data-pcgo>✨ '+esc(pcT('go'))+'</button>':''}
 function pcRows(){const S=pcSet(),out=[],seen=new Set();for(const r of DATA){const id=String(r[20]);if(S.has(id)&&!seen.has(id)){seen.add(id);out.push(r)}}return out}
 function pcOpen(){if(!faOn())return;const rows=pcRows(),gone=pcSet().size-rows.length;if(rows.length<2){toast(pcT('min'));return}
  const body=()=>{const R=pcRows();return pcHtml(pcRank(R))+(gone>0?'<p class="cmp-note">'+esc(pcT('gone',{n:gone}))+'</p>':'')};
