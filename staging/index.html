@@ -3541,18 +3541,17 @@ const REG={f:null,b:null};
 //     cannot be stamped is refused, never sent as it was;
 // (3) the signature box names the unit the signature is for. The signature picture itself stays ink only: it is placed on the auctioneer's form;
 // (4) three short steps, the easy one first. Nothing is sent before the last button, as before. Nothing is said about how long the pictures are kept.
-function regStamp(c){const x=c.getContext('2d'),w=c.width,h=c.height,d=new Date(),
-  L=Math.round(Math.min(w,h)*.2),len=L*Math.SQRT2,
-  t=tx('reg_wm'),t2=AGENT.name+' '+[d.getDate(),d.getMonth()+1,d.getFullYear()].map(n=>String(n).padStart(2,'0')).join('/');
+function regStamp(c){const x=c.getContext('2d'),w=c.width,h=c.height,
+  L=Math.round(Math.min(w,h)*.2),len=L*Math.SQRT2,t=tx('reg_wm');
  // Jay 17/12/2026 ("pelelong/mahkamah tak benarkan kalau ada tulisan yang menutup info dalam IC ... Cross For Auction Use dekat bucu sebelah
- // kiri IC sahaja"): one diagonal band across the top-left corner only, clear of the IC number, photo, name and address
+ // kiri IC sahaja"; "Jangan letak nama saya"): one diagonal band across the top-left corner only, the words alone (no agent name, no date),
+ // clear of the IC number, photo, name and address
  x.save();x.translate(L/2,L/2);x.rotate(-Math.PI/4);x.textAlign='center';x.textBaseline='middle';
  let fs=40;x.font='800 '+fs+'px Arial,Helvetica,sans-serif';fs=Math.max(9,Math.floor(fs*len*.86/x.measureText(t).width));
- const f2=Math.max(7,Math.round(fs*.62)),bh=fs*1.25+f2*1.35;
+ const bh=fs*1.7;
  x.fillStyle='rgba(192,32,32,.82)';x.fillRect(-len,-bh/2,len*2,bh);
  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=Math.max(1,fs/14);x.strokeRect(-len,-bh/2+x.lineWidth,len*2,bh-2*x.lineWidth);
- x.fillStyle='#fff';x.font='800 '+fs+'px Arial,Helvetica,sans-serif';x.fillText(t,0,-bh/2+fs*.72);
- x.font='600 '+f2+'px Arial,Helvetica,sans-serif';x.fillText(t2,0,bh/2-f2*.78,len*.9);
+ x.fillStyle='#fff';x.font='800 '+fs+'px Arial,Helvetica,sans-serif';x.fillText(t,0,fs*.04);
  x.restore()}
 function regShrink(f){return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{URL.revokeObjectURL(u);try{const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
