@@ -3541,17 +3541,33 @@ const REG={f:null,b:null};
 //     cannot be stamped is refused, never sent as it was;
 // (3) the signature box names the unit the signature is for. The signature picture itself stays ink only: it is placed on the auctioneer's form;
 // (4) three short steps, the easy one first. Nothing is sent before the last button, as before. Nothing is said about how long the pictures are kept.
-function regStamp(c){const x=c.getContext('2d'),w=c.width,h=c.height,
-  L=Math.round(Math.min(w,h)*.2),len=L*Math.SQRT2,t=tx('reg_wm');
- // Jay 17/12/2026 ("pelelong/mahkamah tak benarkan kalau ada tulisan yang menutup info dalam IC ... Cross For Auction Use dekat bucu sebelah
- // kiri IC sahaja"; "Jangan letak nama saya"): one diagonal band across the top-left corner only, the words alone (no agent name, no date), in English in both languages (Jay 17/12),
- // clear of the IC number, photo, name and address
- x.save();x.translate(L/2,L/2);x.rotate(-Math.PI/4);x.textAlign='center';x.textBaseline='middle';
- let fs=40;x.font='800 '+fs+'px Arial,Helvetica,sans-serif';fs=Math.max(9,Math.floor(fs*len*.86/x.measureText(t).width));
- const bh=fs*1.7;
- x.fillStyle='rgba(192,32,32,.82)';x.fillRect(-len,-bh/2,len*2,bh);
+// Jay 17/12/2026 ("pelelong/mahkamah tak benarkan kalau ada tulisan yang menutup info dalam IC ... Cross For Auction Use dekat bucu sebelah
+// kiri IC sahaja"; "Jangan letak nama saya"; "Besarkan lagi ... kenal pasti mana bucu IC tersebut"): regCard finds the card in the photo, on
+// the phone (MyKad is blue: a pixel bluer than the border's median, or far from its colour, counts as card; then the longest run of dense rows
+// and of columns). regStamp lays one big band across the card's own top-left corner, partly over the background, clear of the IC number, photo, name
+// and address. No card found: the photo's own top-left corner, sized on the photo. English in both languages, no agent name, no date.
+function regCard(c){try{const k=Math.min(1,220/Math.max(c.width,c.height)),W=Math.max(8,Math.round(c.width*k)),H=Math.max(8,Math.round(c.height*k)),
+  t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');g.drawImage(c,0,0,W,H);const p=g.getImageData(0,0,W,H).data,
+  rim=Math.max(1,Math.round(Math.min(W,H)*.04)),br=[],bg=[],bb=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<rim||y<rim||x>=W-rim||y>=H-rim){const i=(y*W+x)*4;br.push(p[i]);bg.push(p[i+1]);bb.push(p[i+2])}
+ const md=v=>v.sort((m,n)=>m-n)[v.length>>1],R=md(br),G=md(bg),B=md(bb),rows=new Array(H).fill(0),cols=new Array(W).fill(0);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if((p[i+2]-p[i])-(B-R)>14||Math.abs(p[i]-R)+Math.abs(p[i+1]-G)+Math.abs(p[i+2]-B)>150){rows[y]++;cols[x]++}}
+ const run=(v,n)=>{const top=Math.max(...v);if(top<n*.2)return null;let best=null,s=-1;
+  for(let i=0;i<=v.length;i++){const on=i<v.length&&v[i]>=top*.35;if(on&&s<0)s=i;if(!on&&s>=0){if(!best||i-s>best[1]-best[0])best=[s,i];s=-1}}return best},
+  ry=run(rows,W),rx=run(cols,H);if(!ry||!rx)return null;
+ const x0=rx[0]/k,x1=rx[1]/k,y0=ry[0]/k,y1=ry[1]/k,cw=x1-x0,ch=y1-y0,ar=Math.max(cw,ch)/Math.min(cw,ch);
+ if(cw*ch<c.width*c.height*.06||ar<1.2||ar>2.1)return null;return{x:x0,y:y0,w:cw,h:ch}}catch(e){return null}}
+function regStamp(c){const x=c.getContext('2d'),t='FOR AUCTION USE ONLY',card=regCard(c),
+  K=card||{x:0,y:0,w:Math.max(c.width,c.height),h:Math.min(c.width,c.height)*.8},d=card?Math.min(K.w,K.h)*.1:0,
+  cx=K.x+d,cy=K.y+d,m=Math.min(c.width,c.height)*.015,
+  tw=Math.max(Math.min(K.w,K.h)*.5,Math.min(Math.max(K.w,K.h)*(card?.6:.42),(cx+cy-2*m)*Math.SQRT2)),h2=tw/2/Math.SQRT2,
+  u0=Math.SQRT2*Math.min(Math.max(0,m+h2-cx),Math.max(0,cy-h2-m));   // slide the words along the band to stay inside the photo
+ x.save();x.translate(cx,cy);x.rotate(-Math.PI/4);x.textAlign='center';x.textBaseline='middle';
+ let fs=40;x.font='800 '+fs+'px Arial,Helvetica,sans-serif';fs=Math.max(12,Math.floor(fs*tw/x.measureText(t).width));
+ const bh=fs*1.6,len=Math.hypot(c.width,c.height);
+ x.fillStyle='rgba(192,32,32,.85)';x.fillRect(-len,-bh/2,len*2,bh);
  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=Math.max(1,fs/14);x.strokeRect(-len,-bh/2+x.lineWidth,len*2,bh-2*x.lineWidth);
- x.fillStyle='#fff';x.font='800 '+fs+'px Arial,Helvetica,sans-serif';x.fillText(t,0,fs*.04);
+ x.fillStyle='#fff';x.font='800 '+fs+'px Arial,Helvetica,sans-serif';x.fillText(t,u0,fs*.04);
  x.restore()}
 function regShrink(f){return new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{URL.revokeObjectURL(u);try{const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
