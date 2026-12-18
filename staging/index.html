@@ -95,6 +95,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .count-status{position:sticky;top:var(--count-top,78px);z-index:4;min-height:60px;padding:6px 0;pointer-events:none}
 .count-status::after{content:'';position:absolute;inset:-6px -3px -10px;z-index:-1;background:linear-gradient(var(--bg) calc(100% - 10px),transparent);opacity:0;transition:opacity .25s ease}
 .count-status.is-stuck::after{opacity:1}
+/* 18/12/2026 (Jay): scrolling down the list hides the search bar and the Reset/Filter bar, scrolling up brings them back; the unit count moves up into the search bar's place. */
+.top,.dock{transition:transform .28s cubic-bezier(.2,.8,.2,1)}.count-status{transition:top .28s cubic-bezier(.2,.8,.2,1)}
+html.bars-off .top{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 4px));pointer-events:none}
+html.bars-off .count-status{top:calc(env(safe-area-inset-top,0px) + 6px)}
+html.bars-off .dock{transform:translateY(calc(100% + 28px));pointer-events:none}
+@media (prefers-reduced-motion:reduce){.top,.dock,.count-status{transition:none}}
 .count-status .st-r{pointer-events:auto}
 #count.count-ready{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:9px;max-width:100%;padding:10px 18px;border:1px solid #d4b45f;border-radius:18px;background:linear-gradient(135deg,#123453,#091e34);color:#fff6dc;box-shadow:0 4px 16px #162e4326,0 0 18px #d6b55240;font-variant-numeric:tabular-nums;line-height:1.15;transition:box-shadow .25s ease,transform .25s ease}
 #count.count-ready::before{content:'';position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 18px #d6b55280,0 0 32px #d6b55230;opacity:.45;pointer-events:none;animation:countGlow 3s ease-in-out infinite}
@@ -3995,6 +4001,24 @@ const unitCounter=(()=>{
  }
  list.addEventListener('load',schedule,true);
  return {reset,refresh};
+})();
+// 18/12/2026 (Jay): "bila client scroll ke bawah, tab atas dan bawah akan auto hide ... bila client scroll balik ke atas tab berkenaan akan muncul balik".
+// Free, VIP and agent views alike. Only once the list is reached (the unit count is pinned), never while the search box is in use.
+(()=>{
+ const root=document.documentElement,top=document.querySelector('.top'),dock=document.querySelector('.dock'),bar=$('countStatus'),q=$('q');
+ if(!top||!bar)return;
+ let last=scrollY,run=0,frame=0,off=false;
+ const set=v=>{if(v!==off){off=v;root.classList.toggle('bars-off',v)}};
+ function step(){
+  frame=0;const y=scrollY,d=y-last;last=y;
+  if(!bar.classList.contains('is-stuck')||document.activeElement===q){run=0;set(false);return}
+  if(!d)return;
+  run=(d>0)===(run>0)?run+d:d;
+  if(run>24)set(true);else if(run<-12)set(false);
+ }
+ addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(step)},{passive:true});
+ const back=()=>{run=0;set(false)};
+ top.addEventListener('focusin',back);if(dock)dock.addEventListener('focusin',back);
 })();
 function moreBtn(){const b=$('more');b.hidden=SHOWN>=ROWS.length;b.textContent=tx('more_n',{n:ROWS.length-SHOWN})}
 function drawList(){$('list').innerHTML=cardsHtml(0,SHOWN);
