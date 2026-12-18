@@ -3909,7 +3909,7 @@ function pcRank(rows){const L=rows.map(pcEval),sv=o=>{const x=o.c.disc.x;return 
 function pcHtml(L){let g=-1;const multi=new Set(L.map(o=>o.g)).size>1;
  return '<div class="pc-res">'+L.map((o,i)=>{const r=o.r,id=esc(r[20]),li=(t,a,cl)=>a.length?'<div class="pc-l '+cl+'"><b>'+esc(pcT(t))+'</b><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'';
   const h=multi&&o.g!==g?'<h3 class="pc-g">'+esc(pcT('g'+(o.g+1)))+'</h3>':'';g=o.g;const top=i===0&&o.g===0;
-  return h+'<section class="pc-u'+(top?' pc-no1':'')+'" data-id="'+id+'"><div class="pc-h"><span class="pc-n">'+(i+1)+'</span><div class="pc-a">'+(top?'<i>🏆 '+esc(pcT('best'))+'</i>':'')+'<b>'+esc(pv(r[1]))+'</b><small>'+esc([pv(typeName(r)),num(r[7])?'RM '+pcN(num(r[7])):'',fmtDay(r[12])].filter(Boolean).join(' · '))+'</small></div><div class="pc-s"><b>'+o.sc+'</b>'+pcT('pts')+'</div></div>'
+  return h+'<section class="pc-u'+(top?' pc-no1':'')+'" data-id="'+id+'"><div class="pc-h"><span class="pc-n">'+(i+1)+'</span><div class="pc-a">'+(top?'<i>🏆 '+esc(pcT('best'))+'</i>':'')+'<b>'+esc(pv(r[1]))+'</b><small>'+esc([pv(typeName(r)),num(r[7])?'RM '+pcN(num(r[7])):'',fmtDay(r[12])].filter(Boolean).join(' · '))+'</small>'+(()=>{const q=sqftOf(r),t=tenOf(r),s=[q?pcN(q)+' sq ft':'',t].filter(Boolean).join(' · ');return s?'<small>'+esc(s)+'</small>':''})()+'</div><div class="pc-s"><b>'+o.sc+'</b>'+pcT('pts')+'</div></div>'
    +(o.why?'<p class="pc-w"><b>'+esc(i?pcT('why',{n:i+1}):pcT('why1'))+':</b> '+esc(o.why)+'</p>':'')
    +li('good',o.G,'ok')+li('bad',o.B,'no')
    +'<div class="pc-b"><button type="button" class="btn" data-pcsee="'+id+'">'+esc(pcT('see'))+'</button><button type="button" class="btn" data-pcrm="'+id+'">'+esc(pcT('rm'))+'</button></div></section>'}).join('')
