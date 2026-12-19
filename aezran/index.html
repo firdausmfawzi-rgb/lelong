@@ -2766,16 +2766,20 @@ function openDetail(r){if(!r)return;openModal(tx('detail_t'),detailHtml(r),'<but
 const QABBR={jln:'jalan',tmn:'taman',bdr:'bandar',kg:'kampung',kpg:'kampung',sg:'sungai',bkt:'bukit',lrg:'lorong',ppr:'ppr',apt:'apartment',kdm:'kondominium',kondo:'kondominium',condo:'kondominium'};
 const QSTOP=new Set(['no','lot','unit','&','-','@']);
 const normQ=s=>String(s||'').toLowerCase().replace(/[,.()#]+/g,' ').replace(/\b[a-z]+\b/g,w=>QABBR[w]||w);
-const qToks=()=>normQ($('q').value).split(/\s+/).filter(w=>w&&!QSTOP.has(w));
+// Owner 20/12/2026 ("bila saya type Adelia 2 ... tidak akan keluar adelia 3"): a number typed after a word belongs to that word: "adelia 2"
+// is one key and the address must have the 2 right after Adelia (not Bangi Avenue 2, not B-22-2, not Adelia 21). A postcode stays on its own.
+const QNUM=/^\d{1,4}[a-z]?(\/\d{1,4}[a-z]?)*$/;
+const qJoin=a=>a.reduce((o,w)=>{const p=o[o.length-1];if(p&&QNUM.test(w)&&/^[^\d]+$/.test(p))o[o.length-1]=p+' '+w;else o.push(w);return o},[]);
+const qToks=()=>qJoin(normQ($('q').value).split(/\s+/).filter(w=>w&&!QSTOP.has(w)));
 // 18/12/2026 (the owner: "bila saya type search M Arisa ... jangan ambil keyword yang tak ada kena mengena"): a word matches only where a word of
 // the address starts ("arisa" no longer hits Warisan), and a one- or two-letter word must be a whole word ("m" is M Arisa, not Taman)
-const qRx=new Map(),qRe=w=>{let x=qRx.get(w);if(!x){x=new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/^[a-z]{1,2}$/.test(w)?'(?![a-z0-9])':''),'g');qRx.set(w,x)}return x};
+const qRx=new Map(),qRe=w=>{let x=qRx.get(w);if(!x){x=new RegExp('(^|[^a-z0-9])'+w.split(' ').map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[^a-z0-9]+(?:(?:no|lot|unit)[^a-z0-9]+)*')+(/^[a-z]{1,2}$/.test(w)||w.includes(' ')?'(?![a-z0-9])':''),'g');qRx.set(w,x)}return x};
 const qHit=(h,w)=>{const x=qRe(w);x.lastIndex=0;return x.test(h)||(/^\d{1,5}[a-z]?$/.test(w)&&/(^|\s)x+(\s|$)/.test(h))};
 const HAY=new Map(),hay=r=>{let h=HAY.get(r);if(h==null){h=normQ([r[1],r[3],r[2],r[5],r[28],locked(r[16])?'':r[16]].join(' '));HAY.set(r,h)}return h};
 let QTOKS=[],QDEB=0,NEWONLY=false,AUTO=0,DAYN=null,SIMN=null;
 // the search words are marked in the address
 function hlAddr(s){s=String(s||'');const low=s.toLowerCase();if(!QTOKS.length||low.length!==s.length)return esc(s);const on=new Uint8Array(s.length);
- QTOKS.forEach(w=>{const x=qRe(w);x.lastIndex=0;let m;while((m=x.exec(low))){const i=m.index+m[1].length;on.fill(1,i,i+w.length);if(x.lastIndex<=m.index)x.lastIndex=m.index+1}});
+ QTOKS.forEach(w=>{const x=qRe(w);x.lastIndex=0;let m;while((m=x.exec(low))){const i=m.index+m[1].length;on.fill(1,i,m.index+m[0].length);if(x.lastIndex<=m.index)x.lastIndex=m.index+1}});
  let o='';for(let k=0;k<s.length;){let j=k;while(j<s.length&&on[j]===on[k])j++;o+=on[k]?'<mark>'+esc(s.slice(k,j))+'</mark>':esc(s.slice(k,j));k=j}return o}
 // Copy address (members): one tap puts the address on the clipboard, e.g. to look it up on a property portal
 const copyText=s=>{const old=()=>{const a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';
