@@ -1476,7 +1476,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <div class="fld" id="bmvFld"><span><span data-i18n="fl_bmv">Discount from market value (at least)</span><button type="button" class="q" data-h="bmv" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="bmvSeg"></div></div>
 <div class="fld"><span><span>LACA</span><button type="button" class="q" data-h="laca" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="lacaSeg"></div></div>
 <div class="fld" id="railFld" hidden><span data-i18n="f_rail">KTM / LRT / MRT</span><div class="seg"><button type="button" id="railToggle" aria-pressed="false" data-i18n="rail_walk">Verified walk below 1 km</button></div></div>
-<div class="fld" id="tdhFld" hidden><span data-i18n="f_tdh">TEDUH developer price</span><div class="seg"><button type="button" id="tdhToggle" aria-pressed="false" data-i18n="tdh_only">Units with a TEDUH price only</button></div></div>
+<div class="fld" id="tdhFld" hidden><span data-i18n="f_tdh">TEDUH developer price</span><div class="seg" id="tdhSeg"><button type="button" data-v="exact" aria-pressed="false"></button><button type="button" data-v="range" aria-pressed="false"></button><button type="button" data-v="any" aria-pressed="false"></button></div></div>
 <label class="fld" id="aucFld" hidden><span data-i18n="fl_auct">Auctioneer</span><select id="aucSel"></select></label>
 <div class="fld dad-filters" id="dadFld" hidden><details class="agdd" id="dadDd"><summary><span data-i18n="f_adm">For Admin Use</span><span class="agdd-n" id="dadDdN" hidden></span></summary><div class="agdd-b">
 <label for="dadOwner">Admin Done Ads</label>
@@ -1619,7 +1619,7 @@ h_bmv_t:'Market value and discount',
 h_bmv:'<p><b>Market value</b> is the value of the property estimated by a valuer for the bank.</p><p><b>Below market value</b> shows how much cheaper the auction price is. Example: "30% below market value" means a property worth RM 100,000 starts at RM 70,000.</p><p>If a market value looks wrong, it is shown as N/A.</p>',
 h_tenure_t:'Freehold and leasehold',
 h_tenure:'<p><b>Freehold</b> - you own it with no time limit.</p><p><b>Leasehold</b> - you own it for a fixed period, for example 99 years. When a date is shown, it is when the lease ends. Fewer years left usually means a lower value.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_tdh:'TEDUH developer price',tdh_only:'Units with a TEDUH price only',f_ag:'For Agent Use',sb_share:'Share to client with photos',sb_share_err:'The picture could not be made. Try again.',sb_share_dl:'This device cannot share files: the score picture was saved instead.',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_cx:'Listings with BidNow photos (Codex edit) only',ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
+f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_tdh:'TEDUH developer price',tdh_exact:'Exact price (SPJB)',tdh_range:'Estimate (range)',tdh_any:'All TEDUH',f_ag:'For Agent Use',sb_share:'Share to client with photos',sb_share_err:'The picture could not be made. Try again.',sb_share_dl:'This device cannot share files: the score picture was saved instead.',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_cx:'Listings with BidNow photos (Codex edit) only',ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
 rail_card_walk:'{metres} m walk to {station}',
 dad_all_owners:"All admins",
 dad_heading:"Admin Done Ads",
@@ -1715,7 +1715,7 @@ h_bmv_t:'Nilai pasaran dan diskaun',
 h_bmv:'<p><b>Nilai pasaran</b> ialah nilai hartanah yang dianggarkan oleh penilai untuk bank.</p><p><b>Bawah nilai pasaran</b> menunjukkan berapa lebih murah harga lelong. Contoh: "30% bawah nilai pasaran" bermaksud hartanah bernilai RM 100,000 bermula pada RM 70,000.</p><p>Jika nilai pasaran nampak salah, ia ditunjukkan sebagai N/A.</p>',
 h_tenure_t:'Freehold dan leasehold',
 h_tenure:'<p><b>Freehold (pegangan bebas)</b> - milik anda tanpa had masa.</p><p><b>Leasehold (pajakan)</b> - milik anda untuk tempoh tertentu, contohnya 99 tahun. Jika ada tarikh, itu tarikh pajakan tamat. Baki tahun yang sedikit biasanya bermaksud nilai lebih rendah.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_tdh:'Harga pemaju TEDUH',tdh_only:'Unit ada harga TEDUH sahaja',f_ag:'Untuk Kegunaan Ejen',sb_share:'Kongsi kepada client dengan gambar',sb_share_err:'Gambar tidak dapat dibuat. Cuba lagi.',sb_share_dl:'Peranti ini tidak boleh kongsi fail: gambar skor telah disimpan.',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_cx:'Listing dengan gambar BidNow (edit Codex) sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
+f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_tdh:'Harga pemaju TEDUH',tdh_exact:'Harga tepat (SPJB)',tdh_range:'Anggaran (julat)',tdh_any:'Semua TEDUH',f_ag:'Untuk Kegunaan Ejen',sb_share:'Kongsi kepada client dengan gambar',sb_share_err:'Gambar tidak dapat dibuat. Cuba lagi.',sb_share_dl:'Peranti ini tidak boleh kongsi fail: gambar skor telah disimpan.',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_cx:'Listing dengan gambar BidNow (edit Codex) sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
 rail_card_walk:'{metres} m jalan kaki ke {station}',
 dad_all_owners:"Semua admin",
 dad_heading:"Admin Done Ads",
@@ -1847,7 +1847,7 @@ const GENT={'Apartment / Condo / SOHO':1,'Terrace / Link / Townhouse':1,'Semi-De
 fill($('jenis'),uniq(28),tx('all_type',{n:DATA.length}));
 const selT=new Set();   // Auction Date: any number of dates can be ticked at once
 const selY=new Set();   // Completion Year (only offered under Condominium / Apartment / SOHO): any number of years
-let bmv=0,laca='',railOnly=false,tdhOnly=false,agOnly=false,agCx=false,agWm='',agDay='',status='available';   // 'available' = Active + Unsold (shown as "No bidder"): what a client's search shows by default
+let bmv=0,laca='',railOnly=false,tdhOnly='',agOnly=false,agCx=false,agWm='',agDay='',status='available';   // 'available' = Active + Unsold (shown as "No bidder"): what a client's search shows by default
 let sharedId=(location.hash||'').slice(1)||null;   // a shared link's unit: its share id (sid), or the real id in links made before 30/10/2026
 if(sharedId){const m=DATA.find(r=>r[20]===sharedId||r[SID]===sharedId)||DATA.find(r=>(r[WAS]||[]).includes(sharedId));sharedId=m?m[20]:null}
 const track=gtrack;
@@ -2010,7 +2010,7 @@ function fmtDay(s){const d=dt(s);if(!d)return /pending/i.test(String(s||''))?tx(
 const PEND={cat:'',jenis:'',pegangan:'',bank:'',imp:''};
 const tenOf=r=>/^\s*freehold/i.test(r[9])?'Freehold':/^\s*leasehold/i.test(r[9])?'Leasehold':'';   // 5/11/2026: 'Leasehold (12 Sep 2082)' counts as Leasehold; a unit with no tenure shows only under All
 function facetOpts(){
- railUI();tdhUI();agUI();dadFilterUI();
+ railUI();tdhUI(tdhCounts());agUI();dadFilterUI();
  const cur={imp:PEND.imp||$('impSel').value,cat:PEND.cat||$('cat').value,jenis:PEND.jenis||$('jenis').value,pegangan:PEND.pegangan||$('pegangan').value,bank:PEND.bank||$('bankSel').value};PEND.cat=PEND.jenis=PEND.pegangan=PEND.bank=PEND.imp='';
  const count=(skip,idx)=>{const m=new Map();filtered(skip).forEach(r=>{const v=r[idx];if(v)m.set(v,(m.get(v)||0)+1)});return m};
  const fillOpt=(id,all,list,m,keep,lab)=>{const el=$(id);
@@ -2853,8 +2853,14 @@ function railUI(){const on=railFilterOn();if(!on)railOnly=false;$('railFld').hid
 // Jay 19/12/2026: units with a TEDUH developer price only (ag_teduh in agent/info.json). Owner's agent view only (faOn), never trial.
 function tdhFilterOn(){return faOn()&&!!AGINFO&&!TRIAL}
 function tdhHas(r){return !!(AGINFO&&(AGINFO.get(String(r[SID]))||{}).ag_teduh)}
-function tdhSelected(){return tdhFilterOn()&&tdhOnly}
-function tdhUI(){const on=tdhFilterOn();if(!on)tdhOnly=false;$('tdhFld').hidden=!on;$('tdhToggle').setAttribute('aria-pressed',String(tdhSelected()))}
+// Jay 19/12/2026 (night): exact = the SPJB price of this very unit (teduh_price.exact: 'harga SPJB unit ..'), range = the type / size
+// range or a developer's list price, any = either. Tap the chosen one again to clear it.
+function tdhKind(r){const t=AGINFO&&(AGINFO.get(String(r[SID]))||{}).ag_teduh;return !t?'':/ harga SPJB unit /.test(t)?'exact':'range'}
+function tdhOk(r,m){m=m===undefined?(tdhSelected()?tdhOnly:''):m;if(!m)return true;const k=tdhKind(r);return m==='any'?!!k:k===m}
+function tdhSelected(){return tdhFilterOn()&&!!tdhOnly}
+function tdhUI(n){const on=tdhFilterOn();if(!on)tdhOnly='';$('tdhFld').hidden=!on;if(!on)return;
+ [...$('tdhSeg').children].forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',String(tdhOnly===v));if(n)b.textContent=tx('tdh_'+v)+' ('+n[v].toLocaleString('en-MY')+')';else if(!b.textContent)b.textContent=tx('tdh_'+v)})}
+function tdhCounts(){const n={exact:0,range:0,any:0};if(tdhFilterOn())filtered('tdh').forEach(r=>{const k=tdhKind(r);if(k){n[k]++;n.any++}});return n}
 function paint(){
  railUI();tdhUI();agUI();
  [...$('bmvSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===bmv)));
@@ -2886,7 +2892,7 @@ function filtered(skip){
  if(favMode&&!skip)return DATA.filter(r=>FAV.has(r[20]));
  const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,bs=$('bankSel').value;
  const dadOwner=faOn()?$('dadOwner').value:'',dadState=faOn()?$('dadState').value:'',as=faOn()?$('aucSel').value:'';
- return DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&inPrice(r)&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,$('impSel').value))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!railSelected()||listingTrain(r))&&(!tdhSelected()||tdhHas(r))&&agOk(r)&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!$('cat').value||r[21]===$('cat').value)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
+ return DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&inPrice(r)&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,$('impSel').value))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!railSelected()||listingTrain(r))&&(skip==='tdh'||tdhOk(r))&&agOk(r)&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!$('cat').value||r[21]===$('cat').value)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
 }
 // Budget: auction price between From and To (either may be empty). A unit with no price is left out while a range is set.
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
@@ -3822,7 +3828,7 @@ function fchipsUI(){const el=$('fchips'),c=[];
   if($('dadOwner').value)add('dadOwner',$('dadOwner').value);
   if($('dadState').value)add('dadState',tx('dad_'+$('dadState').value));
   if(railSelected())add('rail',tx('f_rail')+' · '+tx('rail_walk'));
-  if(tdhSelected())add('tdh',tx('tdh_only'));
+  if(tdhSelected())add('tdh',tx('f_tdh')+' · '+tx('tdh_'+tdhOnly));
   if(agSelected())add('ag',tx('f_ag')+(agCx?' · '+tx('ag_cx'):'')+(agWm?' · '+tx('ag_wm'+agWm):'')+(agDay?' · '+(agDay==='-'?tx('ag_date'):agDay.split('-').reverse().join('/')):''));
   if(c.length>1)c.push('<button type="button" class="fchip all" data-f="all">'+esc(tx('chip_all'))+'</button>')}
  el.innerHTML=c.join('');el.hidden=!c.length}
@@ -4046,7 +4052,7 @@ function favUI(){const fr=DATA.filter(r=>FAV.has(r[20])),n=fr.length;
  $('favBar').hidden=!favMode;$('favCmp').hidden=n<2;
  if(favMode){$('favBarT').textContent=txn('fav_count',n);$('favSend').hidden=!n;$('favPrint').hidden=!n;$('favSend').textContent=tx('fav_send');$('favSend').href=n?AGENT.wa+'?text='+encodeURIComponent(favMsg(fr)):'#'}}
 // Last search: the filters (not the status tab or the sort) are kept on this device and come back on the next visit.
-const snapNow=()=>({q:$('q').value,n:$('negeri').value,d:[...selD],c:$('cat').value,pg:$('pegangan').value,im:$('impSel').value,bk:$('bankSel').value,j:$('jenis').value,t:[...selT],y:[...selY],lo:$('pMin').value,hi:$('pMax').value,b:bmv,l:laca,rail:railSelected(),tdh:tdhSelected(),owner:$('dadOwner').value,adsState:$('dadState').value});
+const snapNow=()=>({q:$('q').value,n:$('negeri').value,d:[...selD],c:$('cat').value,pg:$('pegangan').value,im:$('impSel').value,bk:$('bankSel').value,j:$('jenis').value,t:[...selT],y:[...selY],lo:$('pMin').value,hi:$('pMax').value,b:bmv,l:laca,rail:railSelected(),tdh:tdhSelected()?tdhOnly:'',owner:$('dadOwner').value,adsState:$('dadState').value});
 function saveLast(){if(sharedId||favMode)return;
  const s=snapNow();
  if(s.q||s.n||s.d.length||s.c||s.j||s.t.length||s.y.length||s.lo||s.hi||s.b||s.l||s.rail||s.tdh||s.owner||s.adsState)ls.set('last',JSON.stringify(s));else ls.del('last')}
@@ -4058,7 +4064,7 @@ function restoreLast(){let s=null;try{s=JSON.parse(ls.get('last')||'null')}catch
  PEND.cat=typeof s.c==='string'?s.c:'';PEND.jenis=typeof s.j==='string'?s.j:'';PEND.pegangan=typeof s.pg==='string'?s.pg:'';PEND.imp=typeof s.im==='string'?s.im:'';PEND.bank=typeof s.bk==='string'?s.bk:'';
  arr(s.t).forEach(x=>selT.add(x));arr(s.y).forEach(x=>selY.add(x));
  $('pMin').value=fmtNum(s.lo);$('pMax').value=fmtNum(s.hi);
- bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;tdhOnly=tdhFilterOn()&&s.tdh===true;
+ bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;tdhOnly=!tdhFilterOn()?'':s.tdh===true?'any':['exact','range','any'].includes(s.tdh)?s.tdh:'';
  if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
  return true}
 function render(){facetOpts();
@@ -4080,7 +4086,7 @@ function render(){facetOpts();
  }else if(!rows.length){   // say which status tab is empty, which filters cause it, and how many units Reset brings back
   const lbl=stName(status);
   const tot=status==='available'?cnt.active+cnt.unsold+(STN.pending||0):status==='pending'?(STN.pending||0):(cnt[status]||0);
-  const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[tdhSelected(),'tdh_only'],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new']].filter(f=>f[0]).map(f=>tx(f[1]));
+  const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new']].filter(f=>f[0]).map(f=>tx(f[1]));
   $('emptyMsg').innerHTML=tx('empty1',{s:'<b>'+esc(lbl)+'</b>'})+(on.length?' ('+esc(on.join(', '))+')':'')+'.'
    +(tot&&on.length?'<small>'+tx('empty2',{n:tot,s:esc(lbl)})+'</small>':'')
    +((status==='sold'||status==='calloff'||status==='unsold')&&selT.size?'<small>'+tx('empty3')+'</small>':'');
@@ -4093,7 +4099,7 @@ function render(){facetOpts();
  saveLast();
 }
 function clearShared(){if(!sharedId)return;sharedId=null;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
-function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;tdhOnly=false;agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
+function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
 
 $('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render();dadFilterUI()};
 $('dadRetry').onclick=dadRefresh;
@@ -4133,7 +4139,7 @@ $('agDate').onchange=()=>{if(!agHas())return;clearShared();favMode=false;agDay=$
 $('agWmSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!agHas())return;clearShared();favMode=false;if(agCx){agCx=false;agDay=''}agWm=b.dataset.v;paint();render();track('filter_agent_wm',{v:agWm||'all'})};
 $('agCxToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agCx=!agCx;agOnly=false;agWm='';agDay='';paint();render();track('filter_agent_cx',{on:agCx})};
 $('agToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agOnly=!agOnly;if(agOnly&&agCx){agCx=false;agDay=''}paint();render();track('filter_agent_tg',{on:agOnly})};
-$('tdhToggle').onclick=()=>{if(!tdhFilterOn())return;clearShared();favMode=false;tdhOnly=!tdhOnly;paint();render();track('filter_tdh',{on:tdhOnly})};
+$('tdhSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!tdhFilterOn())return;clearShared();favMode=false;tdhOnly=tdhOnly===b.dataset.v?'':b.dataset.v;paint();render();track('filter_tdh',{on:tdhOnly||'off'})};
 $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=false;railOnly=!railOnly;paint();render();track('filter_rail',{on:railOnly})};
 document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>reset());
 $('resetInline').onclick=()=>reset();
@@ -4267,7 +4273,7 @@ $('fchips').onclick=e=>{const b=e.target.closest('.fchip');if(!b)return;const f=
  if(f==='q')$('q').value='';else if(f==='new')NEWONLY=false;else if(f==='negeri'){$('negeri').value='';daerahOpts()}
  else if(f==='daerah'){b.dataset.v!=null?selD.delete(b.dataset.v):selD.clear();daerahOpts()}
  else if(f==='cat'){$('cat').value='';cyFlag(false)}else if(f==='pegangan')$('pegangan').value='';else if(f==='impSel')$('impSel').value='';else if(f==='bankSel')$('bankSel').value='';else if(f==='aucSel')$('aucSel').value='';else if(f==='jenis')$('jenis').value='';else if(f==='tarikh')selT.clear();else if(f==='cy')selY.clear();
- else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='tdh')tdhOnly=false;else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
+ else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
  paint();render()};
 // summary tiles: show exactly those units (the free preview's discount tile leads to the Premium page)
 $('stats').onclick=e=>{const b=e.target.closest('.stat');if(!b)return;const k=b.dataset.st;track('stats_click',{stat:k});
