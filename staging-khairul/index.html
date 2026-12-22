@@ -3013,9 +3013,9 @@ function faDate(s){const d=new Date(dt(s));if(!dt(s))return '';const n=d.getDate
 function faAd(r,kind){const emo=kind==='mudah',a=(ADS&&ADS.units&&ADS.units[r[SID]])||{},miss=[],tp=faType(r,a),L=[];let area=faArea(r[1]);if(!area.length||/^\d/.test(area[0])||area[0].length>60)area=[r[3],r[2]].filter(ok);   // an address with no commas, or only a street: district and state
  const p=num(r[7]),mv=suspect(r)?0:num(r[8]),good=mv>p&&p>0,pct=good?(num(r[6])||Math.round((1-p/mv)*100)):0,bull=emo?'✅ ':'- ';
  if(emo&&/^(active|unsold)$/.test(stOf(r)))return faNewTpl(r)?faTplAd(r,true):faMudahAd(r,a,tp,p,mv,good,pct);   // 11/11/2026: the owner's new Mudah template (faMudahAd kept for reference)   // 10/11/2026: Active and No bidder units use the owner's own Mudah layout; Sold keeps the old one
- if(emo){const h=faIprop(r);if(h.place)L.push('MURAH! '+h.place+(h.discount&&!h.pending?'- ✅'+h.discount+'% Discount!':''),'')}   // Mudah headline (8/11/2026, the owner's layout): project or area, town, state and the discount
+ if(emo){const h=faIprop(r);if(h.place)L.push('BANK LELONG! '+h.place+(h.discount&&!h.pending?'- ✅'+h.discount+'% Discount!':''),'')}   // Mudah headline (8/11/2026, the owner's layout): project or area, town, state and the discount
  if(emo)L.push(tp.short+(area[0]?', '+area[0]:''),'');
- L.push('MURAH! '+tp.title+' @ '+area.join(', '),'');
+ L.push('BANK LELONG! '+tp.title+' @ '+area.join(', '),'');
  if(good)L.push('Below Market Value '+pct+'%'+(emo?'  😍':''),'');else miss.push('fa_m_mv');
  L.push((emo?'🏠 ':'')+String(r[1]||''),'','PROPERTY DETAILS:',bull+tp.plain);
  if(a.corner)L.push(bull+'Corner Lot');
@@ -3042,7 +3042,7 @@ function faAd(r,kind){const emo=kind==='mudah',a=(ADS&&ADS.units&&ADS.units[r[SI
 // auction date, map pin, viewing note, then the website / Telegram block and the contact, both from the encrypted ad pack. No amenities, highway or car park.
 // Land Area only on a unit that has one (landed), right after Built Up.
 function faMudahAd(r,a,tp,p,mv,good,pct){const L=[],miss=[],h=faIprop(r);
- if(h.place)L.push('MURAH! '+h.place+(h.discount&&!h.pending?'- ✅'+h.discount+'% Discount!':''),'');
+ if(h.place)L.push('BANK LELONG! '+h.place+(h.discount&&!h.pending?'- ✅'+h.discount+'% Discount!':''),'');
  if(good)L.push('Below Market Value '+pct+'%  😍','');else miss.push('fa_m_mv');
  L.push('🏠 '+String(r[1]||''),'','PROPERTY DETAILS:','✅ '+tp.plain);
  if(ok(r[11]))L.push('✅ Built Up: '+toSqft(r[11]));
@@ -3094,7 +3094,7 @@ function faTplAd(r,emo){
  const money=v=>{const x=clean(v);return /^(?:RM\s*)?\d[\d,]*(?:\.\d{1,2})?$/i.test(x)?num(x):0};
  const reserve=money(r[7]),rawMarket=money(r[8]),pct=reserve&&rawMarket?Math.round(100*(1-reserve/rawMarket)):0;
  const market=!suspect(r)&&pct<90?rawMarket:0,saving=reserve&&market>reserve?market-reserve:0,discount=saving&&pct>0?pct:0,pending=stOf(r)==='unsold';
- L.push((!pending&&discount?'MURAH! ':'')+headType+(place?' @ '+place:''));
+ L.push((!pending&&discount?'BANK LELONG! ':'')+headType+(place?' @ '+place:''));
  if(!pending&&discount)L.push('','Below Market Value '+discount+'%'+(emo?'  😍':''));else if(!pending)miss.push('fa_m_mv');
  if(address)L.push('',(emo?'🏠 ':'')+address);   // owner 11/11/2026: the full house number on iProperty too (Suhaila's template)
  const D=[],fact=v=>{if(v)D.push((emo?'✅ ':'')+v)},size=v=>toSqft(clean(v)).replace(/(\d)\s*sq\.?\s*(?:ft|feet)\b\.?/gi,'$1 Sq.ft');
@@ -3125,7 +3125,7 @@ function faTplAd(r,emo){
  if(emo)L.push('',...faFirst(emo));   // 30/11/2026 (owner): his new closing block (Mudah only since 10/12/2026)
  let text=L.join('\n').trim();if(!emo)text=text.replace(/\p{Extended_Pictographic}️?/gu,'').replace(/[ \t]+$/gm,'');
  return {text,miss,src:bed?(a.src||''):'',n:a.n||0,amen:cv.amen,osm:cv.osm}}
-// Threads & Facebook (owner 25/11/2026): his sample, line for line. "MURAH! <project>, <town>"; the full address; PROPERTY DETAILS; Force Sale;
+// Threads & Facebook (owner 25/11/2026): his sample, line for line. "BANK LELONG! <project>, <town>"; the full address; PROPERTY DETAILS; Force Sale;
 // Auction Date; the Google Maps pin; the two notes; the auction guide (proses.lelongbidgroup.com); the contact block as it is in the ad pack.
 function faSocial(r){
  const a=ADS?.units?.[r[SID]]||{},miss=[],L=[],high=isHigh(r);
@@ -3142,7 +3142,7 @@ function faSocial(r){
  const money=v=>{const x=clean(v);return /^(?:RM\s*)?\d[\d,]*(?:\.\d{1,2})?$/i.test(x)?num(x):0};
  const reserve=money(r[7]),rawMarket=money(r[8]),pct=reserve&&rawMarket?Math.round(100*(1-reserve/rawMarket)):0;   // 27/11/2026 (owner): discount, Market Value, Potential Profit, tenure (logik sama faTplAd); tiada Panduan
  const market=!suspect(r)&&pct<90?rawMarket:0,saving=reserve&&market>reserve?market-reserve:0,discount=saving&&pct>0?pct:0,pending=stOf(r)==='unsold';
- L.push((pending?'':'MURAH! ')+(place||type)+(!pending&&discount?'- ✅'+discount+'% Discount!':''));
+ L.push((pending?'':'BANK LELONG! ')+(place||type)+(!pending&&discount?'- ✅'+discount+'% Discount!':''));
  if(!pending&&discount)L.push('','Below Market Value '+discount+'%  😍');else if(!pending)miss.push('fa_m_mv');
  if(address)L.push('','🏠 '+address);
  const D=[],fact=v=>{if(v)D.push('✅ '+v)},size=v=>toSqft(clean(v)).replace(/(\d)\s*sq\.?\s*(?:ft|feet)\b\.?/gi,'$1 Sq.ft');
@@ -3233,7 +3233,7 @@ function faTelegram(r) {
  const discount = saving && percentage>0 ? percentage : 0;
  const pending = stOf(r)==='unsold';
  const title = [project || type,place].filter(Boolean).join(high?', ':' @ ');
- if (title) lines.push((!pending && discount?'MURAH! ':'')+title+
+ if (title) lines.push((!pending && discount?'BANK LELONG! ':'')+title+
   (!pending && high && discount?'- ✅'+discount+'% Discount!':''));
  if (!pending && discount) lines.push('', 'Below Market Value '+discount+(high?'% 😍':'%  😍'));
  if (address) lines.push('', (high?'📌 ':'🏠 ')+address);
