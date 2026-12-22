@@ -1876,7 +1876,7 @@ async function sharePhotos(r,text,url){const urls=unitPhotoUrls(r);if(!urls.leng
  try{return await go()}catch(e){if(e&&e.name==='AbortError')return true}
  openModal(tx('sh_ph_t'),'<p>'+tx('sh_ph_ready',{n:files.length})+'</p>','<button class="btn primary" type="button" id="shPhGo">'+tx('sh_ph_go',{n:files.length})+'</button>');
  G('shPhGo').onclick=()=>{go().then(()=>closeModal()).catch(()=>{})};return true}
-// a share message (the list or one unit) is always in English, whatever language the page is in
+// a share message (the list, one unit, the calculators, the investor score picture) is always in English, whatever language the page is in
 function inEn(f){const l=LANG;LANG='en';try{return f()}finally{LANG=l}}
 const txEn=k=>inEn(()=>tx(k));
 async function doShare(kind,r){
@@ -2466,7 +2466,7 @@ function scoreCanvas(r){const S=scoreRows(r);if(!S)return null;
   rule(C.ln,2);y+=44;if(!dry){font(28,700);g.fillStyle=C.ac;g.textAlign='left';g.fillText('Haidir Azman · '+location.host,P,y)}
   return y+P-10};
  c.width=W;c.height=10;c.height=draw(true);draw(false);return c}
-async function scoreShare(r){const c=scoreCanvas(r);if(!c)return;
+async function scoreShare(r){const c=inEn(()=>scoreCanvas(r));if(!c)return;
  const url=shcUrl(BASE+'?utm_source=share&utm_medium=unit&utm_campaign=score_share#'+(r[SID]||r[20]));
  track('share_click',{share_type:'score',unit_id:r[20],category:r[21]||''});
  const bl=await new Promise(res=>c.toBlob(res,'image/jpeg',.92));if(!bl){toast(tx('sb_share_err'));return}
@@ -3445,9 +3445,9 @@ function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn()||!(flip||reg))return 
   +(reg?'<button type="button" class="fa-opt ag-opt" data-k="reg" data-id="'+id+'">\uD83D\uDD17 '+esc(tx('regl_btn'))+'</button>':'')+'</div></div>'}
 // Share the flip link of this unit (fcLink and flipView are outside boot(), just before the boot line: the link opens with nothing else booted).
 async function flipShare(r,fee){const p=r?(stOf(r)==='sold'&&num(r[27])||num(r[7])):0;if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]);   // a Sold unit: the price it sold at (owner 4/12/2026, Client A's B-3-4)
- const url=shcUrl(fcLink({a:String(r[1]||''),t:String(typeName(r)||''),w:[r[3],r[2]].filter(ok).join(', '),p:p,mv:mv,fee:+fee||0,n:ok(r[14])?String(r[14]):'',l:LANG}));
- const text=[tx('fc_share_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4B0} '+tx('fc_res')+': '+pv(r[7]),''].join('\n');
- if(navigator.share){try{await navigator.share({title:tx('fc_t'),text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const url=shcUrl(fcLink({a:String(r[1]||''),t:String(typeName(r)||''),w:[r[3],r[2]].filter(ok).join(', '),p:p,mv:mv,fee:+fee||0,n:ok(r[14])?String(r[14]):'',l:'en'}));
+ const text=inEn(()=>[tx('fc_share_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4B0} '+tx('fc_res')+': '+pv(r[7]),''].join('\n'));
+ if(navigator.share){try{await navigator.share({title:txEn('fc_t'),text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
  window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')}
 // owner 9/12/2026: "Share Deposit Structure to Client" (For Agent, owner's agent view): the cash a client needs to bid on this unit and the
@@ -4189,9 +4189,9 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.matches||!el.mat
   const l=m.querySelector('.mo-l');if(l)l.textContent=moLine(+m.dataset.p);
   m.querySelectorAll('select[data-loan]').forEach(x=>{if(x!==el)x.value=String(LOAN[x.dataset.loan])})});document.querySelectorAll('.wcalc').forEach(winPaint)});
 // Share the winning price calculator of one unit (owner 15/11/2026, his agent view only): ?kira=1#k=<data>, see kiraView()
-async function kiraShare(r,w){const p=num(r[7]);if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]),o={a:String(r[1]||''),p:p,mv:mv,h:HOME_CATS().includes(r[21])?1:0,w:w||p,m:LOAN.m,y:LOAN.y,r:LOAN.r,l:LANG};
+async function kiraShare(r,w){const p=num(r[7]);if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]),o={a:String(r[1]||''),p:p,mv:mv,h:HOME_CATS().includes(r[21])?1:0,w:w||p,m:LOAN.m,y:LOAN.y,r:LOAN.r,l:'en'};
  const url=shcUrl(location.origin+location.pathname+'?kira=1#k='+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
- const text=(LANG==='ms'?'Kalkulator harga bida untuk unit lelong ini: ':'Bid price calculator for this auction unit: ')+o.a;track('kira_share',{unit_id:r[20]});
+ const text='Bid price calculator for this auction unit: '+o.a;track('kira_share',{unit_id:r[20]});
  if(navigator.share){try{await navigator.share({title:text,text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
  window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')}
