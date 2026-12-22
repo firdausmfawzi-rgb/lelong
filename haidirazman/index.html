@@ -112,17 +112,10 @@ button#countPh{font:inherit;font-size:.78rem;line-height:1.15;min-height:0;min-w
 /* 9/12/2026 (owner): a reset icon after the photo pills: the page goes back to how it opened (both pills off, every filter cleared) */
 #countRs{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;min-height:0;min-width:0;padding:0;border:1px solid #d4b45f;border-radius:50%;background:linear-gradient(135deg,#123453,#091e34);color:#ffe49b;font:inherit;font-size:1.15rem;font-weight:800;line-height:1;box-shadow:0 4px 16px #162e4326;pointer-events:auto;cursor:pointer}
 #countRs[hidden]{display:none}#countRs:focus-visible{outline:2px solid #ffe49b;outline-offset:2px}
-.count-status:has(#countRs:not([hidden])) #countWm{margin-right:0}#countRs{margin-right:auto}
+#countRs{margin-right:auto}
 @media(max-width:420px){#countRs{width:32px;height:32px;font-size:1rem}}
-/* 9/12/2026 (owner): the units whose only photo is a watermarked BidNow one (agent/bnwm.json, not on Free / Premium / VIP); a button that lists them. One row: #count, #countPh, #countWm never wrap; below 560px the two photo pills drop their words (the aria-label keeps them). */
-#countWm{display:inline-flex;align-items:center;gap:6px;margin-right:auto;min-height:0;min-width:0;padding:8px 13px;border:1px solid #d4b45f;border-radius:14px;background:linear-gradient(135deg,#123453,#091e34);color:#d7e3ed;font:inherit;font-size:.78rem;line-height:1.15;box-shadow:0 4px 16px #162e4326;pointer-events:auto;cursor:pointer;white-space:nowrap}
-#countWm[hidden]{display:none}#countWm b{font-size:1.15rem;font-weight:800;color:#ffe49b;font-variant-numeric:tabular-nums}
-#countWm[aria-pressed=true]{background:linear-gradient(135deg,#d4b45f,#b8913a);color:#091e34;border-color:#ffe49b}#countWm[aria-pressed=true] b{color:#091e34}
-#countWm:focus-visible{outline:2px solid #ffe49b;outline-offset:2px}
-.count-status:has(#countWm:not([hidden])){flex-wrap:nowrap}.count-status:has(#countWm:not([hidden])) #countPh{margin-right:0;white-space:nowrap}
-@media(max-width:560px){.count-status:has(#countWm:not([hidden])) #countPh>span:last-child,#countWm>span:last-child{display:none}.count-status:has(#countWm:not([hidden])){gap:5px}}
 #countPh b{font-size:1.15rem;font-weight:800;color:#ffe49b;font-variant-numeric:tabular-nums}
-@media(max-width:420px){#countPh,#countWm{padding:6px 9px;gap:4px;border-radius:11px}#countPh b,#countWm b{font-size:1rem}}
+@media(max-width:420px){#countPh{padding:6px 9px;gap:4px;border-radius:11px}#countPh b{font-size:1rem}}
 .count-status.is-stuck #count{box-shadow:0 7px 22px #091e3440,0 0 22px #d6b55259;transform:translateY(0) scale(.98);transform-origin:left center}
 @keyframes countGlow{50%{opacity:1}}
 @media(max-width:420px){#count.count-ready{gap:7px;padding:10px 13px}.count-value{font-size:1.4rem}.count-total{font-size:1.1rem}}
@@ -1213,7 +1206,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <div class="lbox" id="lbox" hidden role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="lbox-x" id="lboxX" aria-label="Close" data-i18n-al="lbox_close">✕</button><button type="button" class="lbox-nav lbox-p" id="lboxP" aria-label="Previous photo" data-i18n-al="lbox_prev" hidden>‹</button><img id="lboxImg" alt=""><button type="button" class="lbox-nav lbox-n" id="lboxN" aria-label="Next photo" data-i18n-al="lbox_next" hidden>›</button><small id="lboxCap"></small></div>
 <div class="seg-row"><div class="stdd" id="stDd"><button type="button" class="st-btn" id="stBtn" aria-haspopup="true" aria-expanded="false" aria-controls="statusSeg"></button><div class="seg" id="statusSeg" role="group" aria-label="Listing status" data-i18n-al="status_al" hidden></div></div><button type="button" class="q" data-h="status" aria-label="What does this mean?" data-i18n-al="what">?</button></div>
 <div class="vip-note" id="vipNote" hidden></div>
-<div class="status count-status" id="countStatus"><span id="count">Loading listings…</span><button id="countPh" type="button" hidden aria-pressed="false"></button><button id="countWm" type="button" hidden aria-pressed="false"></button><button id="countRs" type="button" hidden aria-label="Reset" title="Reset">&#x21BB;</button><span class="st-r"><button class="reset-inline" id="resetInline" type="button" hidden data-i18n="reset">Reset</button></span></div>
+<div class="status count-status" id="countStatus"><span id="count">Loading listings…</span><button id="countPh" type="button" hidden aria-pressed="false"></button><button id="countRs" type="button" hidden aria-label="Reset" title="Reset">&#x21BB;</button><span class="st-r"><button class="reset-inline" id="resetInline" type="button" hidden data-i18n="reset">Reset</button></span></div>
 <div class="status"><div class="tgrp vseg" id="viewSeg" hidden role="group" aria-label="View" data-i18n-al="view_al"><button type="button" data-v="simple" data-i18n="view_simple">Simple</button><button type="button" data-v="detailed" data-i18n="view_detailed">Detailed</button></div><button type="button" class="favbtn" id="favBtn" aria-pressed="false" data-i18n="fav_lbl">♥ My list</button></div>
 <div class="list" id="list"><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div><div class="skel" aria-hidden="true"><i style="aspect-ratio:16/9"></i><i style="height:20px;width:85%"></i><i style="height:84px"></i><i style="height:16px;width:55%"></i></div></div><button type="button" class="loadmore" id="more" hidden>Show more</button><button type="button" class="totop" id="toTop" aria-label="Back to top" data-i18n-al="totop">↑</button>
 <div class="empty" id="empty" hidden><span id="emptyMsg"></span><br><button class="btn primary rs" id="emptyReset" type="button" data-i18n="reset_all_f">Reset all filters</button></div>
@@ -1458,7 +1451,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <small id="dadFilterNote" role="status"></small><button id="dadRetry" type="button" class="btn" data-i18n="dad_retry" hidden>Retry</button>
 <button id="dadLedger" type="button" class="btn" data-i18n="dad_ledger">Ad expiry dates</button>
 </div></details></div>
-<div class="fld" id="agFld" hidden><details class="agdd" id="agDd"><summary><span data-i18n="f_ag">For Agent Use</span><span class="agdd-n" id="agDdN" hidden></span></summary><div class="agdd-b"><div class="seg"><button type="button" id="agToggle" aria-pressed="false" data-i18n="ag_tg">Listings and photos from the agents' Telegram channels only</button></div><div class="seg" style="margin-top:8px"><button type="button" id="agCxToggle" aria-pressed="false" data-i18n="ag_cx">Listings with BidNow photos (Codex edit) only</button></div><div class="seg" id="agWmSeg" role="group" style="margin-top:8px"><button type="button" data-v="" data-i18n="all">All</button><button type="button" data-v="1" data-i18n="ag_wm1">With Watermark</button><button type="button" data-v="0" data-i18n="ag_wm0">No Watermark</button></div><label class="agdd-l" for="agDate" data-i18n="ag_date">Listing import date</label><select id="agDate"></select></div></details></div>
+<div class="fld" id="agFld" hidden><details class="agdd" id="agDd"><summary><span data-i18n="f_ag">For Agent Use</span><span class="agdd-n" id="agDdN" hidden></span></summary><div class="agdd-b"><div class="seg"><button type="button" id="agToggle" aria-pressed="false" data-i18n="ag_tg">Listings and photos from the agents' Telegram channels only</button></div><div class="seg" style="margin-top:8px"><button type="button" id="agCxToggle" aria-pressed="false" data-i18n="ag_cx">Listings with BidNow photos (Codex edit) only</button></div><label class="agdd-l" for="agDate" data-i18n="ag_date">Listing import date</label><select id="agDate"></select></div></details></div>
 </div>
 <div class="sh-foot"><button class="btn rs" type="button" data-i18n="reset_all">Reset all</button><button class="btn primary" id="apply" type="button">Show</button></div>
 </div>
@@ -1535,7 +1528,7 @@ fav_empty:'Your list is empty. Tap <b>♡ Save</b> on a unit to keep it here.',f
 fav_added:'Saved to My list',fav_removed:'Removed from My list',save:'♡ Save',saved:'♥ Saved',
 view_al:'View',view_simple:'Simple',view_detailed:'Detailed',last_t:'Showing your last search',start_over:'Start over',
 sort_al:'Sort',s_new:'Newest listing',s_bmv:'Biggest discount',s_date:'Nearest auction date',s_lo:'Lowest price',s_hi:'Highest price',s_lbmv:'Smallest discount',
-reset:'Reset',reset_all:'Reset all',reset_all_f:'Reset all filters',show_n:'Show {n} units',close:'Close',ok:'OK',count:'{n} / {t} units',count_left:'units left',count_ph:'with photo',count_ph_read:'{n} of {t} units have a photo',count_wm:'watermark',count_wm_read:'{n} units with a watermarked photo only on your agent view (not on Free or VIP). Tap to list them.',count_read:'{n} of {t} units remaining in this list',
+reset:'Reset',reset_all:'Reset all',reset_all_f:'Reset all filters',show_n:'Show {n} units',close:'Close',ok:'OK',count:'{n} / {t} units',count_left:'units left',count_ph:'with photo',count_ph_read:'{n} of {t} units have a photo',count_read:'{n} of {t} units remaining in this list',
 empty1:'No {s} units match your filters',empty2:'There are {n} {s} units in total. Reset the filters to see them.',
 empty3:'No bidder, Cancelled and Sold units have auction dates that have already passed, so an Auction Date filter for upcoming dates hides them.',
 f_search:'Search',f_state:'State',f_district:'District',f_cat:'Property Category',f_type:'Type',f_date:'Auction Date',vs_t:'Page visitors',vs_live:'Live · {t}',vs_today_all:'visits today',vs_vis:'visits today',vs_d7:'7 days',vs_on:'now',vs_how:'How is this counted?',vs_none:'No visits yet today',vs_sub:'Every opening of the page is one visit. Agents and clients are counted apart; a free visitor who used an agent code on the same phone or network counts as an agent.',vs_pg:'Page',vs_today:'Today',vs_7:'7 days',vs_now:'Now',vs_ag:'Agents',vs_cl:'Clients',vs_err:'Visitor counts could not be loaded.',f_imp:'Imported',fl_imp:'Listing Import Date',all_imp:'All import dates ({n})',imp_today:'Today',imp_yday:'Yesterday',imp_last:'Last {n} days',imp_g:'By date',f_cy:'Completion Year',f_price:'Auction Price',f_bmv:'Discount',
@@ -1554,7 +1547,7 @@ tag_unsold_u:'No bidder (not confirmed) · please confirm with the agent',unsold
 auction_price:'Auction price',market_value:'Market value',bmv_txt:'{p}% below market value',bmv_chip:'{p}% Below Market Value',
 built_up:'Built-up',cy:'Completion year',bed:'Bedrooms',bath:'Bathrooms',car:'Car parks',land:'Land size',district:'District',state:'State',bank:'Bank',more_info:'More info',share:'Share',hist:'Past auction transactions',hist_sub:'Auction date & reserve price',hist_now:'Current auction',
 f_bed:'Bedrooms: {n}',f_bath:'Bathrooms: {n}',f_built:'Completed {y}',f_bu:'Built-up {v}',f_land:'Land {v}',
-fl_bank:'Bank (agent commission)',fl_auct:'Auctioneer',all_auct:'All auctioneers ({n})',fa_na:'N/A',fa_restr:'Restriction',rr_h:'Room rental',rr_bal:'Balcony room found',rr_ads:'ads',rr_med:'median',rr_none:'No room rental ads found in this building',rr_see:'See data',rr_rent:'Rent / month',rr_type:'Room',rr_when:'Posted',rr_src:'Source',rr_at:'checked',rr_t_master:'Master',rr_t_medium:'Medium',rr_t_single:'Single',rr_t_balcony:'Balcony',rr_t_studio:'Studio',rr_t_room:'Room',fa_src_p:'from POS',fa_src_l:'from listing',fa_src_b:'POS + listing',fa_rs_check:'Check POS',f_bank:'Bank',all_bank:'All banks ({n})',s_com:'Highest commission',fa_c_btn:'Agent Commission',fa_c_token:'token only',fa_c_case:'case by case',fa_c_nil:'none for this case',fa_c_unl:'not in the table',fa_c_case_t:'Case',fa_c_price:'Reserve price',fa_c_sold:'Selling price',fa_c_n_sold:'Worked out on the selling price recorded for this auction.',fa_c_rate:'Rate',fa_c_amt:'Commission',fa_c_rule:'Rule in the table',fa_c_n_approve:'Subject to bank approval.',fa_c_n_cap:'The cap of {v} applies.',fa_c_n_fee:'Shown after the {v}% system fee.',fa_c_n_parent:'The table does not name this Islamic arm, so the parent bank is used.',fa_c_n_venue:'No venue on record, so this is taken as a court case.',fa_c_n_reserve:'Worked out on the reserve price. The real figure follows the selling price.',fa_c_n_sst:'Before 8% SST.',fa_c_src:'From the bank commission table dated {d}.',fa_btn:'For Admin',fa_mudah:'Copy for Mudah Template',fa_iprop:'Copy for iProperty & PropertyGuru Template',fa_social:'Copy for Threads & Facebook',fa_telegram:'Copy for Telegram',fa_manual_copy:'Select and copy the text below.',fa_m_price:'auction price',fa_m_map:'Google Maps pin',fa_copied:'Copied. Paste it into the ad.',fa_again:'Copy again',fa_miss:'Check before posting, not in this text yet:',fa_m_mv:'market value',fa_m_rooms:'bedrooms and bathrooms',fa_m_date:'auction date',fa_m_past:'the auction date has passed',fa_m_amen:'amenities',fa_m_contact:'contact details',fa_amen:'Amenities: found by AI, so check the names before posting.',fa_src_pos:'Rooms: read from the POS.',fa_src_ads:'Rooms: matched from {n} ads by other agents, so it is an estimate.',date:'Auction Date:',pending:'Next date not set yet',cal_add:'Add to calendar',cal_title:'Auction: {t}',
+fl_bank:'Bank (agent commission)',fl_auct:'Auctioneer',all_auct:'All auctioneers ({n})',fa_na:'N/A',fa_restr:'Restriction',rr_h:'Room rental',rr_bal:'Balcony room found',rr_ads:'ads',rr_med:'median',rr_none:'No room rental ads found in this building',rr_see:'See data',rr_rent:'Rent / month',rr_type:'Room',rr_when:'Posted',rr_src:'Source',rr_at:'checked',rr_t_master:'Master',rr_t_medium:'Medium',rr_t_single:'Single',rr_t_balcony:'Balcony',rr_t_studio:'Studio',rr_t_room:'Room',fa_src_p:'from POS',fa_src_l:'from listing',fa_src_b:'POS + listing',fa_rs_check:'Check POS',f_bank:'Bank',all_bank:'All banks ({n})',s_com:'Highest commission',fa_c_btn:'Agent Commission',fa_c_token:'token only',fa_c_case:'case by case',fa_c_nil:'none for this case',fa_c_unl:'not in the table',fa_c_case_t:'Case',fa_c_price:'Reserve price',fa_c_sold:'Selling price',fa_c_n_sold:'Worked out on the selling price recorded for this auction.',fa_c_rate:'Rate',fa_c_amt:'Commission',fa_c_rule:'Rule in the table',fa_c_n_approve:'Subject to bank approval.',fa_c_n_cap:'The cap of {v} applies.',fa_c_n_fee:'Shown after the {v}% system fee.',fa_c_n_parent:'The table does not name this Islamic arm, so the parent bank is used.',fa_c_n_venue:'No venue on record, so this is taken as a court case.',fa_c_n_reserve:'Worked out on the reserve price. The real figure follows the selling price.',fa_c_n_sst:'Before 8% SST.',fa_c_src:'From the bank commission table dated {d}.',fa_btn:'For Ads',fa_mudah:'Copy for Mudah Template',fa_iprop:'Copy for iProperty & PropertyGuru Template',fa_social:'Copy for Threads & Facebook',fa_telegram:'Copy for Telegram',fa_manual_copy:'Select and copy the text below.',fa_m_price:'auction price',fa_m_map:'Google Maps pin',fa_copied:'Copied. Paste it into the ad.',fa_again:'Copy again',fa_miss:'Check before posting, not in this text yet:',fa_m_mv:'market value',fa_m_rooms:'bedrooms and bathrooms',fa_m_date:'auction date',fa_m_past:'the auction date has passed',fa_m_amen:'amenities',fa_m_contact:'contact details',fa_amen:'Amenities: found by AI, so check the names before posting.',fa_src_pos:'Rooms: read from the POS.',fa_src_ads:'Rooms: matched from {n} ads by other agents, so it is an estimate.',date:'Auction Date:',pending:'Next date not set yet',cal_add:'Add to calendar',cal_title:'Auction: {t}',
 cd_today:'Today!',cd_tom:'Tomorrow!',cd_in:'In {n} days',cd_yest:'Yesterday',cd_ago:'{n} days ago',nth:'{v} auction',
 wa_btn:'💬 WhatsApp {name} about this unit',wa_btn_end:'💬 Ask {name} about similar units',
 reset_top:'\u21BA Reset',pos_btn:'Request POS from agent',wa_pos:'Hi {name}, please send me the Proclamation of Sale (POS) for this unit:',wa_unit:'Hi {name}, I am interested in this auction unit:',wa_unit_end:'Hi {name}, I saw this unit ({st}). Do you have similar units?',
@@ -1591,7 +1584,7 @@ h_bmv_t:'Market value and discount',
 h_bmv:'<p><b>Market value</b> is the value of the property estimated by a valuer for the bank.</p><p><b>Below market value</b> shows how much cheaper the auction price is. Example: "30% below market value" means a property worth RM 100,000 starts at RM 70,000.</p><p>If a market value looks wrong, it is shown as N/A.</p>',
 h_tenure_t:'Freehold and leasehold',
 h_tenure:'<p><b>Freehold</b> - you own it with no time limit.</p><p><b>Leasehold</b> - you own it for a fixed period, for example 99 years. When a date is shown, it is when the lease ends. Fewer years left usually means a lower value.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_tdh:'TEDUH developer price',tdh_exact:'Exact price (SPJB)',tdh_range:'Estimate (range)',tdh_any:'All TEDUH',f_ag:'For Agent Use',sb_share:'Share to client with photos',sb_share_err:'The picture could not be made. Try again.',sb_share_dl:'This device cannot share files: the score picture was saved instead.',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_cx:'Listings with BidNow photos (Codex edit) only',ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
+f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_tdh:'TEDUH developer price',tdh_exact:'Exact price (SPJB)',tdh_range:'Estimate (range)',tdh_any:'All TEDUH',f_ag:'For Agent Use',sb_share:'Share to client with photos',sb_share_err:'The picture could not be made. Try again.',sb_share_dl:'This device cannot share files: the score picture was saved instead.',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_cx:'Listings with BidNow photos (Codex edit) only',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
 rail_card_walk:'{metres} m walk to {station}',
 dad_high:"Highrise",dad_land:"Landed",dad_all_owners:"Highrise and landed",
 dad_heading:"Admin Done Ads",
@@ -1631,7 +1624,7 @@ fav_empty:'Senarai anda kosong. Tekan <b>♡ Simpan</b> pada unit untuk menyimpa
 fav_added:'Disimpan dalam Senarai saya',fav_removed:'Dibuang dari Senarai saya',save:'♡ Simpan',saved:'♥ Disimpan',
 view_al:'Paparan',view_simple:'Ringkas',view_detailed:'Terperinci',last_t:'Menunjukkan carian terakhir anda',start_over:'Mula semula',
 sort_al:'Susunan',s_new:'Senarai terbaru',s_bmv:'Diskaun paling besar',s_date:'Tarikh lelong paling dekat',s_lo:'Harga paling rendah',s_hi:'Harga paling tinggi',s_lbmv:'Diskaun paling kecil',
-reset:'Set semula',reset_all:'Set semula semua',reset_all_f:'Set semula semua penapis',show_n:'Tunjuk {n} unit',close:'Tutup',ok:'OK',count:'{n} / {t} unit',count_left:'unit lagi',count_ph:'ada gambar',count_ph_read:'{n} daripada {t} unit ada gambar',count_wm:'watermark',count_wm_read:'{n} unit dengan gambar watermark, hanya di paparan ejen anda (tiada di Free dan VIP). Tekan untuk senaraikan.',count_read:'{n} daripada {t} unit berbaki dalam senarai ini',
+reset:'Set semula',reset_all:'Set semula semua',reset_all_f:'Set semula semua penapis',show_n:'Tunjuk {n} unit',close:'Tutup',ok:'OK',count:'{n} / {t} unit',count_left:'unit lagi',count_ph:'ada gambar',count_ph_read:'{n} daripada {t} unit ada gambar',count_read:'{n} daripada {t} unit berbaki dalam senarai ini',
 empty1:'Tiada unit {s} yang sepadan dengan penapis anda',empty2:'Ada {n} unit {s} kesemuanya. Set semula penapis untuk melihatnya.',
 empty3:'Unit Tiada pembida, Dibatalkan dan Terjual mempunyai tarikh lelong yang sudah lepas, jadi penapis Tarikh Lelong untuk tarikh akan datang menyembunyikannya.',
 f_search:'Carian',f_state:'Negeri',f_district:'Daerah',f_cat:'Kategori Hartanah',f_type:'Jenis',f_date:'Tarikh Lelong',vs_t:'Pelawat laman',vs_live:'Live · {t}',vs_today_all:'lawatan hari ini',vs_vis:'lawatan hari ini',vs_d7:'7 hari',vs_on:'sekarang',vs_how:'Bagaimana dikira?',vs_none:'Belum ada lawatan hari ini',vs_sub:'Setiap kali laman dibuka = satu lawatan. Ejen dan klien dikira berasingan; pelawat Free yang pernah guna kod ejen di telefon atau rangkaian yang sama dikira ejen.',vs_pg:'Laman',vs_today:'Hari ini',vs_7:'7 hari',vs_now:'Sekarang',vs_ag:'Ejen',vs_cl:'Klien',vs_err:'Kiraan pelawat tidak dapat dimuatkan.',f_imp:'Dimasukkan',fl_imp:'Tarikh Listing Dimasukkan',all_imp:'Semua tarikh masuk ({n})',imp_today:'Hari ini',imp_yday:'Semalam',imp_last:'{n} hari lepas',imp_g:'Ikut tarikh',f_cy:'Tahun Siap',f_price:'Harga Lelong',f_bmv:'Diskaun',
@@ -1650,7 +1643,7 @@ tag_unsold_u:'Tiada pembida (belum disahkan) · sila sahkan dengan ejen',unsold_
 auction_price:'Harga lelong',market_value:'Nilai pasaran',bmv_txt:'{p}% bawah nilai pasaran',bmv_chip:'{p}% Bawah Nilai Pasaran',
 built_up:'Keluasan binaan',cy:'Tahun siap',bed:'Bilik tidur',bath:'Bilik air',car:'Parkir',land:'Keluasan tanah',district:'Daerah',state:'Negeri',bank:'Bank',more_info:'Maklumat lanjut',share:'Kongsi',hist:'Lelong terdahulu',hist_sub:'Tarikh lelong & harga rizab',hist_now:'Lelong semasa',
 f_bed:'Bilik tidur: {n}',f_bath:'Bilik air: {n}',f_built:'Siap {y}',f_bu:'Binaan {v}',f_land:'Tanah {v}',
-fl_bank:'Bank (komisen ejen)',fl_auct:'Pelelong',all_auct:'Semua pelelong ({n})',fa_na:'N/A',fa_restr:'Sekatan',rr_h:'Sewa bilik',rr_bal:'Bilik balkoni dijumpai',rr_ads:'iklan',rr_med:'tengah',rr_none:'Tiada iklan sewa bilik dijumpai di bangunan ini',rr_see:'Lihat data',rr_rent:'Sewa / bulan',rr_type:'Bilik',rr_when:'Diiklan',rr_src:'Sumber',rr_at:'disemak',rr_t_master:'Master',rr_t_medium:'Sederhana',rr_t_single:'Single',rr_t_balcony:'Balkoni',rr_t_studio:'Studio',rr_t_room:'Bilik',fa_src_p:'dari POS',fa_src_l:'dari listing',fa_src_b:'POS + listing',fa_rs_check:'Semak POS',f_bank:'Bank',all_bank:'Semua bank ({n})',s_com:'Komisen tertinggi',fa_c_btn:'Komisen Ejen',fa_c_token:'token sahaja',fa_c_case:'ikut kes',fa_c_nil:'tiada untuk kes ini',fa_c_unl:'tiada dalam jadual',fa_c_case_t:'Kes',fa_c_price:'Harga rizab',fa_c_sold:'Harga jualan',fa_c_n_sold:'Dikira pada harga jualan yang direkodkan untuk lelongan ini.',fa_c_rate:'Kadar',fa_c_amt:'Komisen',fa_c_rule:'Peraturan dalam jadual',fa_c_n_approve:'Tertakluk kepada kelulusan bank.',fa_c_n_cap:'Had {v} terpakai.',fa_c_n_fee:'Selepas yuran sistem {v}%.',fa_c_n_parent:'Jadual tidak menyebut cawangan Islamik ini, jadi kadar bank induk digunakan.',fa_c_n_venue:'Tiada rekod tempat lelong, jadi ini dianggap kes mahkamah.',fa_c_n_reserve:'Dikira pada harga rizab. Angka sebenar mengikut harga jualan.',fa_c_n_sst:'Sebelum SST 8%.',fa_c_src:'Daripada jadual komisen bank bertarikh {d}.',fa_btn:'For Admin',fa_mudah:'Copy for Mudah Template',fa_iprop:'Copy for iProperty & PropertyGuru Template',fa_social:'Copy for Threads & Facebook',fa_telegram:'Copy for Telegram',fa_manual_copy:'Pilih dan salin teks di bawah.',fa_m_price:'harga lelong',fa_m_map:'pin Google Maps',fa_copied:'Disalin. Tampal ke dalam iklan.',fa_again:'Salin lagi',fa_miss:'Semak sebelum siar, belum ada dalam teks ini:',fa_m_mv:'nilai pasaran',fa_m_rooms:'bilik tidur dan bilik air',fa_m_date:'tarikh lelong',fa_m_past:'tarikh lelong sudah lepas',fa_m_amen:'amenities',fa_m_contact:'maklumat contact',fa_amen:'Amenities: dicari oleh AI, jadi semak nama tempat sebelum siar.',fa_src_pos:'Bilik: dibaca daripada POS.',fa_src_ads:'Bilik: dipadankan daripada {n} iklan ejen lain, jadi ini anggaran.',date:'Tarikh Lelong:',pending:'Tarikh seterusnya belum ditetapkan',cal_add:'Masukkan ke kalendar',cal_title:'Lelong: {t}',
+fl_bank:'Bank (komisen ejen)',fl_auct:'Pelelong',all_auct:'Semua pelelong ({n})',fa_na:'N/A',fa_restr:'Sekatan',rr_h:'Sewa bilik',rr_bal:'Bilik balkoni dijumpai',rr_ads:'iklan',rr_med:'tengah',rr_none:'Tiada iklan sewa bilik dijumpai di bangunan ini',rr_see:'Lihat data',rr_rent:'Sewa / bulan',rr_type:'Bilik',rr_when:'Diiklan',rr_src:'Sumber',rr_at:'disemak',rr_t_master:'Master',rr_t_medium:'Sederhana',rr_t_single:'Single',rr_t_balcony:'Balkoni',rr_t_studio:'Studio',rr_t_room:'Bilik',fa_src_p:'dari POS',fa_src_l:'dari listing',fa_src_b:'POS + listing',fa_rs_check:'Semak POS',f_bank:'Bank',all_bank:'Semua bank ({n})',s_com:'Komisen tertinggi',fa_c_btn:'Komisen Ejen',fa_c_token:'token sahaja',fa_c_case:'ikut kes',fa_c_nil:'tiada untuk kes ini',fa_c_unl:'tiada dalam jadual',fa_c_case_t:'Kes',fa_c_price:'Harga rizab',fa_c_sold:'Harga jualan',fa_c_n_sold:'Dikira pada harga jualan yang direkodkan untuk lelongan ini.',fa_c_rate:'Kadar',fa_c_amt:'Komisen',fa_c_rule:'Peraturan dalam jadual',fa_c_n_approve:'Tertakluk kepada kelulusan bank.',fa_c_n_cap:'Had {v} terpakai.',fa_c_n_fee:'Selepas yuran sistem {v}%.',fa_c_n_parent:'Jadual tidak menyebut cawangan Islamik ini, jadi kadar bank induk digunakan.',fa_c_n_venue:'Tiada rekod tempat lelong, jadi ini dianggap kes mahkamah.',fa_c_n_reserve:'Dikira pada harga rizab. Angka sebenar mengikut harga jualan.',fa_c_n_sst:'Sebelum SST 8%.',fa_c_src:'Daripada jadual komisen bank bertarikh {d}.',fa_btn:'For Ads',fa_mudah:'Copy for Mudah Template',fa_iprop:'Copy for iProperty & PropertyGuru Template',fa_social:'Copy for Threads & Facebook',fa_telegram:'Copy for Telegram',fa_manual_copy:'Pilih dan salin teks di bawah.',fa_m_price:'harga lelong',fa_m_map:'pin Google Maps',fa_copied:'Disalin. Tampal ke dalam iklan.',fa_again:'Salin lagi',fa_miss:'Semak sebelum siar, belum ada dalam teks ini:',fa_m_mv:'nilai pasaran',fa_m_rooms:'bilik tidur dan bilik air',fa_m_date:'tarikh lelong',fa_m_past:'tarikh lelong sudah lepas',fa_m_amen:'amenities',fa_m_contact:'maklumat contact',fa_amen:'Amenities: dicari oleh AI, jadi semak nama tempat sebelum siar.',fa_src_pos:'Bilik: dibaca daripada POS.',fa_src_ads:'Bilik: dipadankan daripada {n} iklan ejen lain, jadi ini anggaran.',date:'Tarikh Lelong:',pending:'Tarikh seterusnya belum ditetapkan',cal_add:'Masukkan ke kalendar',cal_title:'Lelong: {t}',
 cd_today:'Hari ini!',cd_tom:'Esok!',cd_in:'{n} hari lagi',cd_yest:'Semalam',cd_ago:'{n} hari lepas',nth:'Lelong ke-{v}',
 wa_btn:'💬 WhatsApp {name} tentang unit ini',wa_btn_end:'💬 Tanya {name} tentang unit serupa',
 reset_top:'\u21BA Reset',pos_btn:'Minta POS daripada ejen',wa_pos:'Hi {name}, mohon hantar Perisytiharan Jualan (POS) untuk unit ini:',wa_unit:'Hi {name}, saya berminat dengan unit lelong ini:',wa_unit_end:'Hi {name}, saya nampak unit ini ({st}). Ada unit yang serupa?',
@@ -1687,7 +1680,7 @@ h_bmv_t:'Nilai pasaran dan diskaun',
 h_bmv:'<p><b>Nilai pasaran</b> ialah nilai hartanah yang dianggarkan oleh penilai untuk bank.</p><p><b>Bawah nilai pasaran</b> menunjukkan berapa lebih murah harga lelong. Contoh: "30% bawah nilai pasaran" bermaksud hartanah bernilai RM 100,000 bermula pada RM 70,000.</p><p>Jika nilai pasaran nampak salah, ia ditunjukkan sebagai N/A.</p>',
 h_tenure_t:'Freehold dan leasehold',
 h_tenure:'<p><b>Freehold (pegangan bebas)</b> - milik anda tanpa had masa.</p><p><b>Leasehold (pajakan)</b> - milik anda untuk tempoh tertentu, contohnya 99 tahun. Jika ada tarikh, itu tarikh pajakan tamat. Baki tahun yang sedikit biasanya bermaksud nilai lebih rendah.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_tdh:'Harga pemaju TEDUH',tdh_exact:'Harga tepat (SPJB)',tdh_range:'Anggaran (julat)',tdh_any:'Semua TEDUH',f_ag:'Untuk Kegunaan Ejen',sb_share:'Kongsi kepada client dengan gambar',sb_share_err:'Gambar tidak dapat dibuat. Cuba lagi.',sb_share_dl:'Peranti ini tidak boleh kongsi fail: gambar skor telah disimpan.',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_cx:'Listing dengan gambar BidNow (edit Codex) sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
+f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_tdh:'Harga pemaju TEDUH',tdh_exact:'Harga tepat (SPJB)',tdh_range:'Anggaran (julat)',tdh_any:'Semua TEDUH',f_ag:'Untuk Kegunaan Ejen',sb_share:'Kongsi kepada client dengan gambar',sb_share_err:'Gambar tidak dapat dibuat. Cuba lagi.',sb_share_dl:'Peranti ini tidak boleh kongsi fail: gambar skor telah disimpan.',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_cx:'Listing dengan gambar BidNow (edit Codex) sahaja',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
 rail_card_walk:'{metres} m jalan kaki ke {station}',
 dad_high:"Highrise",dad_land:"Landed",dad_all_owners:"Highrise dan landed",
 dad_heading:"Admin Done Ads",
@@ -1819,7 +1812,7 @@ const GENT={'Apartment / Condo / SOHO':1,'Terrace / Link / Townhouse':1,'Semi-De
 fill($('jenis'),uniq(28),tx('all_type',{n:DATA.length}));
 const selT=new Set();   // Auction Date: any number of dates can be ticked at once
 const selY=new Set();   // Completion Year (only offered under Condominium / Apartment / SOHO): any number of years
-let bmv=0,laca='',railOnly=false,tdhOnly='',agOnly=false,agCx=false,agWm='',agDay='',status='available';   // 'available' = Active + Unsold (shown as "No bidder"): what a client's search shows by default
+let bmv=0,laca='',railOnly=false,tdhOnly='',agOnly=false,agCx=false,agDay='',status='available';   // 'available' = Active + Unsold (shown as "No bidder"): what a client's search shows by default
 let sharedId=(location.hash||'').slice(1)||null;   // a shared link's unit: its share id (sid), or the real id in links made before 30/10/2026
 if(sharedId){const m=DATA.find(r=>r[20]===sharedId||r[SID]===sharedId)||DATA.find(r=>(r[WAS]||[]).includes(sharedId));sharedId=m?m[20]:null}
 const track=gtrack;
@@ -1867,7 +1860,7 @@ function shareUnitText(r,b){const ms=LANG==='ms',L=[],has=v=>ok(v)&&!locked(v)&&
 // owner 26/11/2026 (his Agent Specialist view only): Share sends every photo of the listing (the Telegram album, else the cover) with the text.
 // The photos go as JPEG so WhatsApp shows them as photos (a .webp can arrive as a sticker). If the phone needs a fresh tap after the
 // download, a small window offers one button that shares them.
-function unitPhotoUrls(r){const o2=(PH2&&PH2.get(r[SID]))||(BW&&BW.get(r[SID])),p0=o2?o2[0]:r[32],a0=o2?o2[1]:r[PHS];   // 29/11/2026: a photo of the second channel group is never shared, the unit's first-group photo is
+function unitPhotoUrls(r){const o2=(PH2&&PH2.get(r[SID])),p0=o2?o2[0]:r[32],a0=o2?o2[1]:r[PHS];   // 29/11/2026: a photo of the second channel group is never shared, the unit's first-group photo is
  const ph=/^[ub]:[0-9a-f]{20}$/.test(p0||'')?p0:'';if(!ph)return [];
  const alb=ph[0]==='u'&&PHS>=0&&Array.isArray(a0)?a0.filter(h=>/^[0-9a-f]{20}$/.test(h)):[];
  return (alb.length?alb:[ph.slice(2)]).map(h=>IMG+'tg/'+h+'.webp')}
@@ -2794,31 +2787,29 @@ function railWalkNote(r){
 }
 // 29/11/2026 (owner: "tambah 1 filter lagi ... For Agent Use"): only the units whose photos come from the second Telegram channel group
 // (agent/photos2.json, PH2). The owner's agent view on the main site only: PH2 is filled nowhere else, so the field stays hidden.
-// later the same day ("Letak filter tambahan : All | With Watermark | No Watermark"): agWm '1' = the photo set carries another agent's
-// watermark, '0' = checked and clean, '' = all. A set not checked yet is in All only. Either choice narrows to the group's units.
+// 22/12/2026 (owner): the sets with a watermark, and the ones not checked yet, are never loaded on this page, so there is no watermark choice.
 // 30/11/2026 ("tambah 1 lagi filter ... listing import date dan nyatakan berapa listing setiap tarikh. Kemudian buat bahagian ni dropdown
 // ... dan glowingkan"): agDay = the Malaysia day the set's Telegram post was posted ('-' = none on record), each with its number of
-// listings under the watermark choice; the whole block is a closed dropdown that glows.
+// listings; the whole block is a closed dropdown that glows.
 // 1/12/2026 ("tambah 1 filter bahagian For Agent Use ini dan masukkan listing yang dah berjaya diupload melalui Bidnow dan Codex ...
 // filter berdasarkan listing import date jugak"): agCx = only the units whose photo is a BidNow picture edited by Codex
 // (ops/photo_batch.py); CX = share id -> the day it was set ('codex' in agent/photos2.json, the owner's agent view only).
 // agCx and the Telegram choices exclude each other; the date list then counts the days the Codex photos were set.
 function agHas(){return !!((PH2&&PH2.size)||(CX&&CX.size))}
-function agSelected(){return agHas()&&(agOnly||agCx||agWm!==''||agDay!=='')}
+function agSelected(){return agHas()&&(agOnly||agCx||agDay!=='')}
 function agDayOf(o){return /^\d{4}-\d\d-\d\d$/.test(o[3]||'')?o[3]:'-'}
 function cxDayOf(r){const d=CX&&CX.get(r[SID]);return /^\d{4}-\d\d-\d\d$/.test(d||'')?d:'-'}
-function agOk(r){if(!agSelected())return true;if(agCx)return !!(CX&&CX.has(r[SID]))&&(agDay===''||cxDayOf(r)===agDay);const o=PH2&&PH2.get(r[SID]);return !!o&&(agWm===''||String(o[2])===agWm)&&(agDay===''||agDayOf(o)===agDay)}
+function agOk(r){if(!agSelected())return true;if(agCx)return !!(CX&&CX.has(r[SID]))&&(agDay===''||cxDayOf(r)===agDay);const o=PH2&&PH2.get(r[SID]);return !!o&&(agDay===''||agDayOf(o)===agDay)}
 let AGSIG='';
-function agDates(){const n=new Map();let all=0;for(const r of DATA){let d;if(agCx){if(!(CX&&CX.has(r[SID])))continue;d=cxDayOf(r)}else{const o=PH2&&PH2.get(r[SID]);if(!o||(agWm!==''&&String(o[2])!==agWm))continue;d=agDayOf(o)}all++;n.set(d,(n.get(d)||0)+1)}
+function agDates(){const n=new Map();let all=0;for(const r of DATA){let d;if(agCx){if(!(CX&&CX.has(r[SID])))continue;d=cxDayOf(r)}else{const o=PH2&&PH2.get(r[SID]);if(!o)continue;d=agDayOf(o)}all++;n.set(d,(n.get(d)||0)+1)}
  if(agDay&&!n.has(agDay))n.set(agDay,0);
- const sig=LANG+'|'+agCx+'|'+agWm+'|'+agDay+'|'+all+'|'+[...n].join(';');if(sig===AGSIG)return;AGSIG=sig;
+ const sig=LANG+'|'+agCx+'|'+agDay+'|'+all+'|'+[...n].join(';');if(sig===AGSIG)return;AGSIG=sig;
  const fmt=d=>{const t=new Date(d+'T00:00:00');return t.toLocaleDateString(LANG==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'short',year:'numeric'})};
  const days=[...n.keys()].filter(d=>d!=='-').sort().reverse(),sel=$('agDate');
  sel.innerHTML='<option value="">'+esc(tx('ag_date_all',{n:all}))+'</option>'+days.map(d=>'<option value="'+d+'">'+esc(fmt(d)+' ('+n.get(d)+')')+'</option>').join('')+(n.has('-')?'<option value="-">'+esc(tx('ag_date_none',{n:n.get('-')}))+'</option>':'');
  sel.value=agDay}
-function agUI(){const on=agHas();if(!on){agOnly=false;agCx=false;agWm='';agDay=''}$('agFld').hidden=!on;$('agToggle').setAttribute('aria-pressed',String(on&&agOnly));
+function agUI(){const on=agHas();if(!on){agOnly=false;agCx=false;agDay=''}$('agFld').hidden=!on;$('agToggle').setAttribute('aria-pressed',String(on&&agOnly));
  if(!(CX&&CX.size))agCx=false;$('agCxToggle').parentNode.hidden=!(CX&&CX.size);$('agCxToggle').setAttribute('aria-pressed',String(on&&agCx));
- [...$('agWmSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(!agCx&&b.dataset.v===agWm)));
  const k=$('agDdN');k.hidden=!agSelected();k.textContent=agSelected()?tx('ag_on'):'';
  if(on)agDates()}
 function railSelected(){return railFilterOn()&&railOnly}
@@ -3808,7 +3799,7 @@ function fchipsUI(){const el=$('fchips'),c=[];
   if($('dadState').value)add('dadState',tx('dad_'+$('dadState').value));
   if(railSelected())add('rail',tx('f_rail')+' · '+tx('rail_walk'));
   if(tdhSelected())add('tdh',tx('f_tdh')+' · '+tx('tdh_'+tdhOnly));
-  if(agSelected())add('ag',tx('f_ag')+(agCx?' · '+tx('ag_cx'):'')+(agWm?' · '+tx('ag_wm'+agWm):'')+(agDay?' · '+(agDay==='-'?tx('ag_date'):agDay.split('-').reverse().join('/')):''));
+  if(agSelected())add('ag',tx('f_ag')+(agCx?' · '+tx('ag_cx'):'')+(agDay?' · '+(agDay==='-'?tx('ag_date'):agDay.split('-').reverse().join('/')):''));
   if(c.length>1)c.push('<button type="button" class="fchip all" data-f="all">'+esc(tx('chip_all'))+'</button>')}
  el.innerHTML=c.join('');el.hidden=!c.length}
 // Compare (My list): the first four saved units side by side; ★ marks the best value of a row
@@ -3945,7 +3936,7 @@ function pcOpen(){if(!faOn())return;const rows=pcRows(),gone=pcSet().size-rows.l
  track('ai_compare',{n:rows.length})}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.pc-pick');if(!b||!faOn())return;const S=pcSet(),id=b.dataset.id;S.has(id)?S.delete(id):S.add(id);pcSave()});
 // ===== end of Pick To Compare
-let ROWS=[],SHOWN=0,wmOnly=false,phOnly=false,PBASE=[];const PAGE=60;   // phOnly: the photo pill lists only units with a photo; PBASE: the list before either pill, which both counts read   // wmOnly: the watermark pill (owner's agent view, 9/12/2026) lists only BW units
+let ROWS=[],SHOWN=0,phOnly=false,PBASE=[];const PAGE=60;   // phOnly: the photo pill lists only units with a photo; PBASE: the list before either pill, which both counts read
 // Remaining filtered units: keep the current card included, even at the end of a loaded batch.
 const unitCounter=(()=>{
  const badge=$('count'),bar=$('countStatus'),top=document.querySelector('.top'),list=$('list'),dock=document.querySelector('.dock');
@@ -3989,8 +3980,6 @@ const unitCounter=(()=>{
   // of the units listed now (the same filters as the counter), how many have a real photo of the unit or its building; an illustration is not one.
   const ph=$('countPh');if(ph){const on=ISAGENT&&!TRIAL;ph.hidden=!on;const rs=$('countRs');if(rs){rs.hidden=!on;rs.setAttribute('aria-label',tx('reset_all'));rs.title=tx('reset_all')}if(!on)phOnly=false;else{const n=PBASE.filter(hasPhoto).length;ph.setAttribute('aria-pressed',String(phOnly));
    ph.innerHTML='<span aria-hidden="true">\uD83D\uDCF7</span><b>'+n.toLocaleString('en-US')+'</b><span>'+tx('count_ph')+'</span>';ph.setAttribute('aria-label',tx('count_ph_read',{n,t:PBASE.length}))}}
-  const wm=$('countWm');if(wm){const on=!!BW&&ISAGENT&&!TRIAL&&faOn();wm.hidden=!on;if(!on)wmOnly=false;else{const n=PBASE.filter(r=>BW.has(r[SID])).length;
-   wm.innerHTML='<span aria-hidden="true">\uD83D\uDCA7</span><b>'+n.toLocaleString('en-US')+'</b><span>'+tx('count_wm')+'</span>';wm.setAttribute('aria-pressed',String(wmOnly));wm.setAttribute('aria-label',tx('count_wm_read',{n}))}}
   show(total,false);refresh();
  }
  addEventListener('scroll',schedule,{passive:true});
@@ -4047,7 +4036,7 @@ function restoreLast(){let s=null;try{s=JSON.parse(ls.get('last')||'null')}catch
  if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
  return true}
 function render(){facetOpts();
- let rows=filtered();PBASE=rows;if(wmOnly&&BW)rows=rows.filter(r=>BW.has(r[SID]));else if(phOnly)rows=rows.filter(hasPhoto);const s=$('sort').value;
+ let rows=filtered();PBASE=rows;if(phOnly)rows=rows.filter(hasPhoto);const s=$('sort').value;
  // owner 10/12/2026, his Agent Haidir Azman view only (faOn): with a search typed, the units his admins advertised come first (ads done, partly done,
  // back at auction, ads expired), then the rest; the chosen sort orders each group
  const AK={done:0,part:1,relist:2,exp:3},akm=faOn()&&String($('q').value||'').trim()?new Map(rows.map(r=>{const x=adsState(r[SID]);return [r,x?AK[x.st]??4:4]})):null;
@@ -4078,7 +4067,7 @@ function render(){facetOpts();
  saveLast();
 }
 function clearShared(){if(!sharedId)return;sharedId=null;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
-function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
+function reset(quiet){clearShared();phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;tdhOnly='';agOnly=false;agCx=false;agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
 
 $('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render();dadFilterUI()};
 $('dadRetry').onclick=dadRefresh;
@@ -4115,16 +4104,15 @@ $('list').addEventListener('change',async e=>{
 });
 
 $('agDate').onchange=()=>{if(!agHas())return;clearShared();favMode=false;agDay=$('agDate').value;paint();render();track('filter_agent_day',{on:!!agDay})};
-$('agWmSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!agHas())return;clearShared();favMode=false;if(agCx){agCx=false;agDay=''}agWm=b.dataset.v;paint();render();track('filter_agent_wm',{v:agWm||'all'})};
-$('agCxToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agCx=!agCx;agOnly=false;agWm='';agDay='';paint();render();track('filter_agent_cx',{on:agCx})};
+$('agCxToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agCx=!agCx;agOnly=false;agDay='';paint();render();track('filter_agent_cx',{on:agCx})};
 $('agToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agOnly=!agOnly;if(agOnly&&agCx){agCx=false;agDay=''}paint();render();track('filter_agent_tg',{on:agOnly})};
 $('tdhSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!tdhFilterOn())return;clearShared();favMode=false;tdhOnly=tdhOnly===b.dataset.v?'':b.dataset.v;paint();render();track('filter_tdh',{on:tdhOnly||'off'})};
 $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=false;railOnly=!railOnly;paint();render();track('filter_rail',{on:railOnly})};
 document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>reset());
 $('resetInline').onclick=()=>reset();
 $('countRs').onclick=()=>{reset();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
-$('countPh').onclick=()=>{phOnly=!phOnly;if(phOnly)wmOnly=false;render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
-$('countWm').onclick=()=>{if(!BW)return;wmOnly=!wmOnly;if(wmOnly)phOnly=false;render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};   // 9/12/2026: the watermark pill lists only those units; a second tap brings the full list back
+$('countPh').onclick=()=>{phOnly=!phOnly;if(phOnly)render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
+
 $('resetBar').onclick=()=>{reset(true);$('sort').value=faOn()&&ADS&&ADS.units?'komisen':'rich';paint();render();sheet(false);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}track('reset_top',{})};   // dock: everything back to the defaults, back to the top
 $('startOver').onclick=()=>{track('start_over');reset()};
 function toggleFav(id,btn){const on=!FAV.has(id);on?FAV.add(id):FAV.delete(id);saveFav();
@@ -4252,7 +4240,7 @@ $('fchips').onclick=e=>{const b=e.target.closest('.fchip');if(!b)return;const f=
  if(f==='q')$('q').value='';else if(f==='new')NEWONLY=false;else if(f==='negeri'){$('negeri').value='';daerahOpts()}
  else if(f==='daerah'){b.dataset.v!=null?selD.delete(b.dataset.v):selD.clear();daerahOpts()}
  else if(f==='cat'){$('cat').value='';cyFlag(false)}else if(f==='pegangan')$('pegangan').value='';else if(f==='impSel')$('impSel').value='';else if(f==='bankSel')$('bankSel').value='';else if(f==='aucSel')$('aucSel').value='';else if(f==='jenis')$('jenis').value='';else if(f==='tarikh')selT.clear();else if(f==='cy')selY.clear();
- else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
+ else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
  paint();render()};
 // summary tiles: show exactly those units (the free preview's discount tile leads to the Premium page)
 $('stats').onclick=e=>{const b=e.target.closest('.stat');if(!b)return;const k=b.dataset.st;track('stats_click',{stat:k});
@@ -4483,7 +4471,7 @@ try{aiBoot()}catch(e){try{console.error('assistant',e)}catch(x){}}
 // so the listings cannot be read without one. The slow PBKDF2 step is remembered on the device: a returning client waits only once.
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const ub64=a=>btoa(String.fromCharCode(...a));
 const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-let ACCESS=null,CLIENT='',DKEY=null,DKEY2=null,DKEY3=null,AGINFO=null,ADS=null,PH2=null,CX=null,BW=null,ACODE='';   // DKEY3 / AGINFO: the agent key and the agent-only contacts by share id (agent codes only, 1/11/2026)   // ACODE: the code that opened the page (agents send it with Download POS)   // DKEY2: the VIP history key (sip codes only)
+let ACCESS=null,CLIENT='',DKEY=null,DKEY2=null,DKEY3=null,AGINFO=null,ADS=null,PH2=null,CX=null,ACODE='';   // DKEY3 / AGINFO: the agent key and the agent-only contacts by share id (agent codes only, 1/11/2026)   // ACODE: the code that opened the page (agents send it with Download POS)   // DKEY2: the VIP history key (sip codes only)
 // instant codes (11/11/2026): a code made a moment ago is not in the published access.json yet; the portal wraps the key for it with
 // this page's salt and key id. LIVE_ERR: the portal could not be reached (the gate then waits for the published file instead).
 let LIVE_ERR=false;
@@ -4616,18 +4604,10 @@ async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f
  // site only. A unit with its own photo keeps it; a building set fills only a unit with no photo. PH2 keeps what the unit had, for the share.
  PH2=null;CX=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/photos2.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid)){
   const P=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct)))),U=P.units||{},ok=h=>/^[0-9a-f]{20}$/.test(h),M=new Map();
-  for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok)||cur.startsWith('u:')||(e.k!=='u'&&cur))continue;
+  for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||e.w!==0||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok)||cur.startsWith('u:')||(e.k!=='u'&&cur))continue;
    M.set(o.sid,[o.photo,o.photos,e.w,e.d]);o.photo=(e.k==='u'?'u:':'b:')+e.p[0];o.photos=e.p.length>1?e.p:undefined}
   PH2=M;CX=new Map(Object.entries(P.codex||{}).filter(e=>typeof e[1]==='string'))}}catch(x){}}
- // 8/12/2026 (owner: "gambar yang gagal untuk dibuang watermark tu ... upload terus dalam page agent Haidir Azman sahaja. Free, Premium dan VIP
- // tak perlu"): the BidNow photos Codex could not clean, as BidNow shows them (agent/bnwm.json, pipeline/tools/bn_wm.py), the owner's agent
- // view on the main site only. One fills a unit with no unit photo of its own (a building photo gives way) and no second-group set; BW keeps
- // what the unit had, so a share still sends that.
- BW=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/bnwm.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid)){
-  const U=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct)))).units||{},M=new Map();
-  for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||!Array.isArray(e.p)||!/^[0-9a-f]{20}$/.test(e.p[0]||'')||cur.startsWith('u:')||(PH2&&PH2.has(o.sid)))continue;
-   M.set(o.sid,[o.photo,o.photos,e.d]);o.photo='u:'+e.p[0];o.photos=undefined}
-  BW=M}}catch(x){}}
+ // 22/12/2026 (owner): no watermarked photo on this page. A set above is used only when it was checked and is clean (w 0); a marked or an unchecked one is left out.
  return j}
 // visitor counter (11/11/2026, the owner's page and its free preview only): 'in' when the page opens, a beat each minute while it is on
 // screen, 'out' with the seconds when it is left; a random browser id (none after the visitor declined analytics) and a random visit id.
