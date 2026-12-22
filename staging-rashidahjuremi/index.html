@@ -1405,6 +1405,8 @@ h_count:'<p><b>Lelong ke-1</b> - kali pertama bank menawarkan unit ini.</p><p><b
 h_cy_t:'Tahun siap',
 h_cy:'<p>Tahun bangunan siap dibina.</p><p>Hanya ada untuk Kondominium / Apartmen / SOHO. Memilih tahun akan menukar Kategori Hartanah kepada Kondominium / Apartmen / SOHO.</p>'
 }};
+function reqUrl(){return AGENT.wa+'?text='+encodeURIComponent(tx('req_access_msg'))}   // 22/12/2026: no payment page; every unlock button is a WhatsApp request to the agent
+const REQA=' target="_blank" rel="noopener"';
 function tx(k,v){let s=I18N[LANG][k];if(s==null)s=I18N.en[k];if(s==null)return k;
  return s.replace(/\{(\w+)\}/g,(m,n)=>n==='name'?AGENT.name:n==='phone'?AGENT.phone:(v&&v[n]!=null?String(v[n]):m))}
 // counts: the singular text (key + '1') when there is exactly one
@@ -1519,8 +1521,6 @@ const canSip=()=>!TRIAL&&TIER==='sip';
 const sipUrl=()=>reqUrl();   // 21/12/2026: no payment landing page any more, the VIP link is the WhatsApp request too
 const KEYI='<svg class="key" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2a7.5 7.5 0 0 0-7.1 9.9L2 17.3V22h4.7l1.2-1.2v-2.3h2.3l1.4-1.4v-2.2h2.2l.9-.9A7.5 7.5 0 1 0 14.5 2zm2 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>';
 // Unlock link + 'I have an access code' under it (2/11/2026): the code screen on the main site (openGate when this page offers it, else the main site itself)
-function reqUrl(){return AGENT.wa+'?text='+encodeURIComponent(tx('req_access_msg'))}   // 22/12/2026: no payment page; every unlock button is a WhatsApp request to the agent
-const REQA=' target="_blank" rel="noopener"';
 const lockLink=()=>'<span class="lockwrap"><a class="lock" href="'+esc(reqUrl())+'"'+REQA+'>\uD83D\uDD13 '+tx('lock')+'</a><button type="button" class="havecode">'+KEYI+tx('have_code')+'</button></span>';
 const lockLink2=()=>'<a class="lock sip" href="'+esc(sipUrl())+'">\uD83D\uDD13 '+tx('lock2')+'</a>';
 const pv=v=>locked(v)?tx('lock_plain'):locked2(v)?tx('lock2_plain'):ok(v)?String(v):'N/A';   // plain text for messages (WhatsApp, calendar, share)
