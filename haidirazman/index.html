@@ -551,6 +551,44 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 @keyframes apPulse{0%,100%{box-shadow:0 0 10px rgba(0,229,255,.5),0 0 22px rgba(124,77,255,.4),inset 0 0 12px rgba(0,229,255,.18)}50%{box-shadow:0 0 16px rgba(0,229,255,.8),0 0 34px rgba(124,77,255,.6),inset 0 0 16px rgba(0,229,255,.3)}}
 @keyframes apBlink{50%{opacity:.25}}
 @media (max-width:420px){.ap-btn{padding:0 9px 0 8px;gap:5px;font-size:.64rem;letter-spacing:.08em}.ap-btn .ap-t small{font-size:.5rem}.ap-btn svg{width:15px;height:15px}}
+/* Agent menu (owner 22/12/2026, "tambah 1 menu button"): html.agm = the Agent Specialist view of this page only (shcOn). One Menu button holds the Agent Portal, the view
+   switch, My list, page visitors, the settings and the guides, so the top of the page keeps the search, the filters and the three counts. Clients never get it. */
+html.agm .hd-acts .top-lang,html.agm #themeBtn,html.agm #shareAll,html.agm #apHelp,html.agm #aviewNote,html.agm .wrap>.sub2,html.agm .wrap>.start,html.agm .top .tlx .top-lang.tl2,html.agm .top .tlx #themeTop{display:none}
+html.agm:not(.agt) .tier-row,html.agm #favBtn[aria-pressed="false"]{display:none}   /* .agt: the step-by-step guide lights the view badge, so the badge is back while it runs */
+html.agm .hd{align-items:center;flex-wrap:nowrap}html.agm .hd-title{min-width:0}
+.agm-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font-weight:800;font-size:1rem;white-space:nowrap}
+.agm-btn svg,.agm-i svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top .agm-btn.sm{padding:0 12px}
+@media (max-width:699px){.top.qopen .agm-btn.sm{display:none}}
+.agm-upd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0 0 8px}.agm-upd .upd{margin:0}
+.agm-vis{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);font-size:.86rem;font-weight:700}
+.agm-vis i{width:8px;height:8px;border-radius:50%;background:#1d7a46}
+html.agm #qfBtn{flex:0 0 auto;flex-direction:row;min-height:46px;padding:0 12px;border-width:1px;border-radius:10px;background:var(--surface);color:var(--accent);font-size:.95rem;white-space:nowrap}html.agm #qfBtn small{display:none}
+html.agm .sortrow #qfBtn{margin-left:auto}html.agm .sortrow select{flex:0 1 auto}
+.agm-scrim{position:fixed;inset:0;z-index:48;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.agm-panel{position:fixed;z-index:49;top:0;right:0;bottom:0;width:min(400px,100%);display:flex;flex-direction:column;background:var(--surface);color:var(--fg);border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,.28);transform:translateX(104%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s}
+html.agm-open .agm-scrim{opacity:1;visibility:visible;transition:opacity .2s ease}
+html.agm-open .agm-panel{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+html.agm-open{overflow:hidden!important}
+.agm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 18px;border-bottom:1px solid var(--line)}.agm-h h2{margin:0;font-size:1.15rem}
+.agm-x{width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-size:1.1rem}
+.agm-b{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.agm-s{margin:0 0 20px}.agm-s h3{margin:0 0 8px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.agm-i{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font-weight:700;font-size:1rem;text-align:left}
+.agm-i+.agm-i,.agm-i+.agm-row,.agm-row+.agm-i{margin-top:8px}.agm-i em{margin-left:auto;font-style:normal;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.agm-i:hover,.agm-seg button:hover{border-color:var(--accent)}
+.agm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:4px 4px 4px 12px;border:1px solid var(--line);border-radius:12px;font-weight:700}
+.agm-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.agm-seg button{min-height:46px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-weight:700;font-size:.95rem;line-height:1.2}
+.agm-seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.agm-row .agm-seg{grid-auto-columns:minmax(52px,1fr)}.agm-row .agm-seg button{min-height:40px}
+.agm-n{margin:8px 0 0;font-size:.86rem;line-height:1.4;color:var(--muted)}
+.agm-panel .ap-wrap{display:block}.agm-panel .ap-btn{display:flex;width:100%;min-height:58px;padding:0 16px;gap:12px;font-size:.95rem;box-sizing:border-box}.agm-panel .ap-btn .ap-dot{margin-left:auto}.agm-panel .ap-btn svg{width:22px;height:22px}
+.agm-panel .vb-grid{grid-template-columns:1fr 1fr}.agm-panel .vbox{margin:8px 0 0;padding:12px;border-radius:12px;box-shadow:none}
+.agm-back{position:fixed;left:12px;bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:9;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:999px;background:#0f2a44;color:#fff;font-weight:800;font-size:.92rem;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+@media (min-width:700px){.agm-back{bottom:58px}}
+#atWrap~.agm-back,html.at-big .agm-back,html.agt .agm-back{display:none}
+@media (max-width:699px){.agm-panel{top:auto;left:0;width:100%;max-height:88%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(104%)}.agm-btn{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){.agm-scrim,.agm-panel,html.agm-open .agm-scrim,html.agm-open .agm-panel{transition:none}}
+@media print{.agm-btn,.agm-panel,.agm-scrim,.agm-back,.agm-vis{display:none!important}}
 #apTour{position:fixed;inset:0;z-index:2147483000}#apTour .ap-dim{position:absolute;inset:0;background:transparent}
 #apTour .ap-ring{position:absolute;border-radius:16px;box-shadow:0 0 0 3px #00e5ff,0 0 30px 8px rgba(0,229,255,.6),0 0 0 200vmax rgba(3,6,18,.72);pointer-events:none;transition:all .3s}   /* the dim is the ring's own shadow: the button inside stays bright */
 #apTour .ap-card{position:absolute;left:16px;right:16px;max-width:380px;margin-left:auto;background:#0a1124;color:#e6fbff;border-radius:16px;padding:16px 16px 12px;
@@ -812,6 +850,7 @@ html.ps-on{overflow:hidden}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <script>/* the owner's own bots: #lbp=<pass> is kept and taken off the address before any other script reads the hash */try{var _lbp=location.hash.match(/^#lbp=([A-Za-z0-9_-]{24,80})$/);if(_lbp){localStorage.setItem('lelong.botpass',_lbp[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}</script>
 <script>/* apply the client's saved light / dark choice, text size and language before first paint (no flash); KP = this site's settings prefix */var FULLSITE='';var ISAGENT=false;var KP='haidirazman.',TRIAL=false,LANDING='premium/',SIP_URL='https://wa.me/601121023467?text=Hi%20Haidir%20Azman,%20I%20want%20VIP%20access%20to%20the%20auction%20list.',TIER='premium';if(TRIAL)document.documentElement.classList.add('trial');try{var _t=localStorage.getItem('haidirazman.theme');if(_t==='dark')document.documentElement.setAttribute('data-theme','dark');localStorage.removeItem(KP+'size');var _ag=localStorage.getItem(KP+'agv')==='1'&&!/^(vip|prem|free)$/.test(sessionStorage.getItem(KP+'aview')||''),_lg=localStorage.getItem(KP+'lang');if(_ag)document.documentElement.classList.add('agv');if(_lg==='ms'||(_lg!=='en'&&!_ag))document.documentElement.lang='ms'}catch(e){}</script>
+<script>/* the agent menu of this page only (22/12/2026) */try{if(!TRIAL&&document.documentElement.classList.contains('agv'))document.documentElement.classList.add('agm')}catch(e){}</script>
 <script>
 /* Agent link (owner order, 9/11/2026): a unit link a client sends from the free preview (https://client.lelongbidgroup.com/#<share id>)
    opens the same unit on the owner's own page instead, once THIS browser was marked with ?agent=on (?agent=off clears it; the mark
@@ -1728,7 +1767,7 @@ function applyI18n(){document.documentElement.lang=LANG;const qq=document.getEle
  G('trialCta').href=AGENT.wa+'?text='+encodeURIComponent(tx('req_access_msg'));document.querySelectorAll('a.reqwa').forEach(a=>{a.href=G('trialCta').href});   // owner 29/11/2026: the free preview's banner button asks him for access on WhatsApp (it was the link to the Premium offer page)
  G('bannerCall').href='tel:+6'+AGENT.phone.replace(/\D/g,'');
  const ge=G('gateErr');if(ge.dataset.k)ge.textContent=tx(ge.dataset.k)}
-function setLang(l){if(l!=='en'&&l!=='ms')return;LANG=l;ls.set('lang',l);applyI18n();try{apI18n()}catch(e){}if(ONLANG)ONLANG();try{if(visitBox.redraw)visitBox.redraw()}catch(e){}gtrack('language',{lang:l})}
+function setLang(l){if(l!=='en'&&l!=='ms')return;LANG=l;ls.set('lang',l);applyI18n();try{apI18n();agmBack()}catch(e){}if(ONLANG)ONLANG();try{if(visitBox.redraw)visitBox.redraw()}catch(e){}gtrack('language',{lang:l})}
 function sizeUI(){const s=document.documentElement.getAttribute('data-size')||'';document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)))}
 function setSize(s){if(s==='l'||s==='xl')document.documentElement.setAttribute('data-size',s);else{s='';document.documentElement.removeAttribute('data-size')}ls.set('size',s);sizeUI();gtrack('text_size',{size:s||'normal'})}
 // One pop-up box for the "?" help, Quick Find and How to use. Esc, Close or a tap outside closes it.
@@ -1768,6 +1807,7 @@ window.addEventListener('popstate',()=>{const st=history.state||{};
  if(HSKIP>0){HSKIP--;return}   // our own history.back() after a tap-close: whatever is underneath stays open
  if(TOPCLOSE&&TOPCLOSE())return;
  if(MDL&&!MDL.nohist){const stacked=MSTACK.length>0;closeModal(true);if(stacked)histPush('modal');return}   // stacked windows share one entry: the one underneath gets it back
+ if(agmShut(true))return;   // the agent menu (22/12/2026)
  if(st.guard||st.ov)return;   // landed on the guard: an overlay's entry was consumed, nothing more to do
  if(!MDL)askExit()});         // the guard itself was popped: one more press would leave the page, so ask first
 try{history.replaceState(history.state&&history.state.guard?history.state:{root:1},'');if(!(history.state&&history.state.guard))history.pushState({guard:1},'')}catch(e){}
@@ -1783,7 +1823,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
 G('lgCopy').textContent='\u00a9 '+new Date().getFullYear()+' '+AGENT.name+'.';
 // 14/12/2026 (owner): nobody is asked about analytics, it is on by default; the Privacy Notice has the button that turns it off on this device
 function gaOff(){try{localStorage.setItem('lelong.consent','no')}catch(e){}window['ga-disable-G-XCVJ1YB5QR']=true;try{gtag('consent','update',{analytics_storage:'denied'})}catch(e){}}
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(AT&&!AT.client){e.preventDefault();atExit();return}const lb=G('lbox');if(lb&&!lb.hidden)return;if(MDL){closeModal();return}if(SHEETCLOSE)SHEETCLOSE()});   // a photo on top closes first (its own handler)
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(AT&&!AT.client){e.preventDefault();atExit();return}const lb=G('lbox');if(lb&&!lb.hidden)return;if(G('apTour'))return;if(MDL){closeModal();return}if(agmShut())return;if(SHEETCLOSE)SHEETCLOSE()});   // a photo on top closes first (its own handler)
 G('guideBtn').onclick=()=>guideOpen();
 G('bannerWa').addEventListener('click',()=>gtrack('whatsapp_banner_click'));G('bannerCall').addEventListener('click',()=>gtrack('call_click'));
 applyI18n();sizeUI();
@@ -4657,7 +4697,7 @@ function visitBox(){const box=G('vbox');if(!box)return;let J=null;
    +'<div class="vb-sum"><span class="big">'+n(ta+tc)+'</span><span class="lbl">'+esc(ta+tc?tx('vs_today_all'):tx('vs_none'))+'</span>'+key(ta,tc,false)+split(ta,tc)+'</div></summary>'
    +'<div class="vb-grid">'+cards+'</div>'
    +'<details class="vb-how"><summary>'+esc(tx('vs_how'))+'</summary><p>'+esc(tx('vs_sub'))+'</p></details></details>';
-  box.hidden=false};
+  box.hidden=false;agmVisits(n(ta+tc))};
  const load=()=>fetch(VISIT_API+'?a='+FULLSITE,{headers:{Authorization:'Bearer '+ACODE},cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{J=j;draw()})
   .catch(e=>{try{console.warn('visit counts',e)}catch(x){}if(!J){box.innerHTML='<p class="vb-how">'+esc(tx('vs_err'))+'</p>';box.hidden=false}});
  visitBox.redraw=draw;load();setInterval(()=>{if(document.visibilityState==='visible')load()},60000)}
@@ -4676,7 +4716,7 @@ const TRIAL_DATA='https://lelongbidgroup.com/trial/data2.json';   // the free pr
 // Admin Done Ads is for the owner's own page only (owner 22/12/2026): this page never shows, loads or saves the posting ledger. The rest of For Ads stays.
 function dadOn(){return false}
 function faOn(){return !!FULLSITE&&KP===FULLSITE+'.'&&REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL&&(location.hostname===FULLSITE+'.lelongbidgroup.com'||/^(www\.)?lelongbidgroup\.com$/.test(location.hostname))}   // For Admin: the agent view of the main site only
-function agvSet(){const on=REALAGENT&&AVIEW==='agent';document.documentElement.classList.toggle('agv',on);try{if(REALAGENT)localStorage.setItem(KP+'agv','1');else localStorage.removeItem(KP+'agv')}catch(e){}}   // 24/11/2026: html.agv = the Agent Specialist view is on screen; the phone tidy-up (short card, slim first screen) is for the client views only
+function agvSet(){const on=REALAGENT&&AVIEW==='agent';document.documentElement.classList.toggle('agv',on);if(!shcOn())document.documentElement.classList.remove('agm');try{if(REALAGENT)localStorage.setItem(KP+'agv','1');else localStorage.removeItem(KP+'agv')}catch(e){}}   // 24/11/2026: html.agv = the Agent Specialist view is on screen; the phone tidy-up (short card, slim first screen) is for the client views only
 function agentView(){REALAGENT=!!ISAGENT;if(!REALAGENT){agvSet();return}RTIER=TIER;let v='agent';try{v=sessionStorage.getItem(KP+'aview')||'agent'}catch(e){}
  if(v==='vip'&&TIER==='sip'){AVIEW='vip';ISAGENT=false}
  else if(v==='prem'){AVIEW='prem';ISAGENT=false;TIER='premium'}   // what a Premium client sees: the score locked, no 12-month history
@@ -4741,7 +4781,7 @@ function agentSwitch(t){const k=AVIEW;t.className='tier-tag aview '+k;
  const s=document.createElement('select');s.id='aviewSel';s.dataset.i18nAl='aview_al';s.setAttribute('aria-label',tx('aview_al'));
  ['agent'].concat(RTIER==='sip'?['vip']:[],['free']).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=TAG[v][0];o.selected=v===k;s.appendChild(o)});
  s.onchange=()=>{try{sessionStorage.setItem(KP+'aview',s.value)}catch(e){}try{gtrack('agent_view',{view:s.value})}catch(e){}location.reload()};
- t.appendChild(s);t.hidden=false;const ib=G('atInfo');if(ib){ib.hidden=false;ib.onclick=atReplay;if(k!=='agent')clInfo();else agentHelp()}apInit();agGuard();shcGet('');const n=G('aviewNote');n.className=k==='agent'?'agflag':'aview-note';n.dataset.i18n=k==='agent'?'aview_agent':'aview_note';n.textContent=tx(n.dataset.i18n);n.hidden=false}
+ t.appendChild(s);t.hidden=false;const ib=G('atInfo');if(ib){ib.hidden=false;ib.onclick=atReplay;if(k!=='agent')clInfo();else agentHelp()}apInit();agGuard();shcGet('');agmBack();const n=G('aviewNote');n.className=k==='agent'?'agflag':'aview-note';n.dataset.i18n=k==='agent'?'aview_agent':'aview_note';n.textContent=tx(n.dataset.i18n);n.hidden=false}
 function showTierBadge(){addScoreSort();const t=G('tierTag');if(!t)return;if(REALAGENT){agentSwitch(t);return}clInfo();if(TRIAL||!TIER){t.hidden=true;const ft=G('freeTag');if(ft)ft.hidden=!TRIAL;return}
  const k=ISAGENT?'agent':TIER==='sip'?'vip':'prem';t.className='tier-tag '+k;
  t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+TAG[k][1]+'</svg><span>'+TAG[k][0]+'</span>';t.hidden=false}   // the cyberpunk "Agentic AI Powered Data" tag (#aiTag) shows on every tier, the free preview included (29/10/2026)
@@ -4864,13 +4904,16 @@ const AT_TXT={ms:{more:'Leret atau tatal pada bahagian bercahaya untuk lihat sel
  f_cta:['Request access button','This button opens WhatsApp to you with a message asking for access. Do not press it yet.','Visitors ask you for access directly.'],
  f_agent:['Back to the agent view','Press the badge, then choose Agent Specialist.','The agent view is your daily working view.'],
  z_end:['Well done, the guide is finished!','1. Find units for clients.\n2. Advise clients with the information here.\n3. Offer VIP directly to clients.','You can switch views any time with the gold badge at the top.']}};
+// the owner's page has the Menu button (22/12/2026): the first and last step say where the guide and the view switch are now
+[['ms','Pilih Tutup untuk terus ke senarai. Untuk buka panduan ini semula: Menu, kemudian Bantuan dan panduan.','Anda boleh tukar paparan bila-bila masa: Menu, kemudian Lihat sebagai.'],['en','Select Close to go straight to the listings. To open this guide again: Menu, then Help and guides.','You can switch views any time: Menu, then View as.']].forEach(([l,a,b])=>{const t=AT_TXT[l];
+ t.a_hi_m=[t.a_hi[0],(l==='ms'?'Saya akan tunjuk laman ini satu langkah demi satu langkah, melalui 4 paparan. ':'I will show you this site one step at a time, through 4 views. ')+a,t.a_hi[2]];t.z_end_m=[t.z_end[0],t.z_end[1],b]});
 const atT=k=>(AT_TXT[LANG]||AT_TXT.en)[k];
 function atRentDet(){const c=[...document.querySelectorAll('#list .card[data-id]')].find(x=>atRentRow&&atRentRow(x.dataset.id));return c?c.querySelector('.detbtn'):null}   // the details button of the first listed unit whose score has rental ads to show (24/11/2026: the score is in the unit window)
 function atSteps(){const c='#list .card ',S=(id,v,kind,sel,to,txt,m)=>({id,v,kind,sel,to,txt:txt||id,m});const vip=RTIER==='sip';
- return [S('a_hi','agent','intro'),S('a_badge','agent','info','#tierTag'),S('a_val','agent','info',c+'.pval'),S('a_pos','agent','info',c+'.posdl.sm'),S('a_win','agent','info',c+'.wcalc'),S('a_det','agent','tap',c+'.detbtn'),S('a_box','agent','info','#mdl .agbox'),S('a_x','agent','tap','#mdlX','','close'),
+ return [S('a_hi','agent','intro','','',shcOn()?'a_hi_m':''),S('a_badge','agent','info','#tierTag'),S('a_val','agent','info',c+'.pval'),S('a_pos','agent','info',c+'.posdl.sm'),S('a_win','agent','info',c+'.wcalc'),S('a_det','agent','tap',c+'.detbtn'),S('a_box','agent','info','#mdl .agbox'),S('a_x','agent','tap','#mdlX','','close'),
   vip?S('a_vip','agent','switch','#tierTag','vip'):S('a_free','agent','switch','#tierTag','free','p_free')].concat(vip?[
   S('v_badge','vip','info','#tierTag'),S('v_det','vip','tap',atRentDet),S('v_paid','vip','info','#mdl .score'),S('v_sc','vip','tap','#mdl .scbtn'),S('v_sb','vip','info','#mdl .sb-top','','','score'),S('v_adsb','vip','tap','#mdl .sbdata summary','','','score'),S('v_ads','vip','info','#mdl .sbads','','','score'),S('v_green','vip','info','#mdl .rentok','','','score'),S('v_sx','vip','tap','#mdlX','','close','score'),S('v_hist','vip','info','#mdl .hist'),S('v_roi','vip','info','#mdl .sip-live'),S('v_req','vip','info','#mdl .posrow'),S('v_c','vip','tap','#mdlX','','close'),S('v_free','vip','switch','#tierTag','free','p_free')]:[],
-  [S('f_badge','free','info','#tierTag'),S('f_bar','free','info','#trialBar'),S('f_addr','free','info',c+'.addr'),S('f_val','free','info',c+'.pricebox'),S('f_cta','free','info','#trialCta'),S('f_agent','free','switch','#tierTag','agent'),S('z_end','agent','end')])}
+  [S('f_badge','free','info','#tierTag'),S('f_bar','free','info','#trialBar'),S('f_addr','free','info',c+'.addr'),S('f_val','free','info',c+'.pricebox'),S('f_cta','free','info','#trialCta'),S('f_agent','free','switch','#tierTag','agent'),S('z_end','agent','end','','',shcOn()?'z_end_m':'')])}
 let AT=null,atRentRow=null,atScoreRow=null;
 const atKey=()=>AT&&AT.client?'clguide':'agtour_'+ACODE;
 function agTourDue(){return REALAGENT&&!!ACODE&&ls.get(atKey())!=='done'}
@@ -4879,7 +4922,7 @@ function agTourStart(){if(AT||!agTourDue())return;try{sessionStorage.removeItem(
  if(steps[i].v!==AVIEW){try{sessionStorage.setItem(KP+'aview',steps[i].v);location.reload();return}catch(e){return}}
  atMount(steps,i)}
 function atMount(steps,i,client){
- const w=document.createElement('div');w.id='atWrap';w.innerHTML='<div class="at-b"></div><div class="at-b"></div><div class="at-b"></div><div class="at-b"></div><div class="at-cover"></div><div class="at-ring"></div><div id="atCard" role="dialog" aria-modal="true" aria-live="polite"></div>';document.body.appendChild(w);
+ const w=document.createElement('div');w.id='atWrap';w.innerHTML='<div class="at-b"></div><div class="at-b"></div><div class="at-b"></div><div class="at-b"></div><div class="at-cover"></div><div class="at-ring"></div><div id="atCard" role="dialog" aria-modal="true" aria-live="polite"></div>';document.body.appendChild(w);document.documentElement.classList.add('agt');
  let y0=null;const sc=d=>{const el=AT&&AT.el,b=G('mdlB');if(!el)return;if(b.contains(el))b.scrollTop+=d;else if(!el.closest('#mdl'))window.scrollBy(0,d)};   // a swipe outside the guide card moves the lit part: a part taller than the room left can still be read to its end
  w.addEventListener('wheel',e=>{if(e.target.closest('#atCard'))return;e.preventDefault();sc(e.deltaY)},{passive:false});
  w.addEventListener('touchstart',e=>{y0=e.target.closest('#atCard')?null:e.touches[0].clientY},{passive:true});
@@ -4932,8 +4975,8 @@ function atChange(e){const g=AT;if(!g||e.target.id!=='aviewSel')return;const s=g
  e.stopImmediatePropagation();e.target.value=AVIEW;g.msg=atT('wrong').replace('{v}',s.to?TAG[s.to][0]:TAG[AVIEW][0]);atCard()}
 // the i button (4/11/2026): an agent can watch the guide again at any time; the first visit, resumed steps and replays all offer Close
 function atReplay(){if(AT)return;ls.del(atKey());gtrack('agent_tour_replay',{});agTourStart()}
-function atExit(){const cl=AT&&AT.client,back=AVIEW!=='agent'&&!cl;atDone(true);if(MDL)closeModal();G('mdlB').style.paddingBottom='';if(cl)clToast(atT('c_toast'));if(back){try{sessionStorage.setItem(KP+'aview','agent')}catch(e){}location.reload()}else if(!cl)G('atInfo').focus({preventScroll:true})}
-function atDone(dismissed=false){const g=AT;if(!g)return;AT=null;clearInterval(g.timer);if(g.client){ls.set('guide','1');document.querySelectorAll('#list .card .xtra[open]').forEach(d=>d.open=false);window.scrollTo(0,0)}else{ls.del('agtour_replay');ls.set(atKey(),'done')}document.removeEventListener('click',atClick,true);document.removeEventListener('change',atChange,true);const w=G('atWrap');if(w)w.remove();document.documentElement.classList.remove('at-big');if(g.client)gtrack('client_guide_end',{plan:clPlan(),step:(g.steps[g.i]||{}).id});else gtrack(dismissed?'agent_tour_exit':'agent_tour_done',{})}
+function atExit(){const cl=AT&&AT.client,back=AVIEW!=='agent'&&!cl;atDone(true);if(MDL)closeModal();G('mdlB').style.paddingBottom='';if(cl)clToast(atT('c_toast'));if(back){try{sessionStorage.setItem(KP+'aview','agent')}catch(e){}location.reload()}else if(!cl)(G('agmBtn')||G('atInfo')).focus({preventScroll:true})}
+function atDone(dismissed=false){const g=AT;if(!g)return;AT=null;clearInterval(g.timer);if(g.client){ls.set('guide','1');document.querySelectorAll('#list .card .xtra[open]').forEach(d=>d.open=false);window.scrollTo(0,0)}else{ls.del('agtour_replay');ls.set(atKey(),'done')}document.removeEventListener('click',atClick,true);document.removeEventListener('change',atChange,true);const w=G('atWrap');if(w)w.remove();document.documentElement.classList.remove('at-big','agt');if(g.client)gtrack('client_guide_end',{plan:clPlan(),step:(g.steps[g.i]||{}).id});else gtrack(dismissed?'agent_tour_exit':'agent_tour_done',{})}
 // Client guide (6/11/2026): the lit walkthrough for Free, Premium and VIP, for people not used to websites. It is never required, offers itself once, and
 // has four short parts in the same order on every plan: find, understand, what to do next, what this plan gives. Only a yellow button moves it on, nothing has to be tapped on the page.
 function guideOpen(){if(REALAGENT&&AVIEW==='agent')showGuide();else clGuide()}
@@ -4950,13 +4993,76 @@ const AP_TXT={en:{help:'Need help?',sub:'Agents only',k:'AGENT PORTAL GUIDE',nex
     ['Apa ada di portal','Minta kod akses untuk klien anda, lihat klien dan pelan mereka, dan pasang Client match supaya unit baru yang sesuai dengan klien dicarikan untuk anda.'],
     ['Cara masuk','Tekan butang ini. Ia terus log masuk dengan kod ejen anda sendiri, jadi anda tidak perlu taip apa-apa.']]}};
 const apT=()=>AP_TXT[LANG]||AP_TXT.en;
-function apI18n(){const b=G('apBtn'),h=G('apHelp');if(b)b.querySelector('small').textContent=apT().sub;if(h)h.textContent=apT().help}
-function apInit(){if(!faOn()){const w=G('apWrap');if(w)w.remove();return}
- if(!G('apWrap')){const acts=document.querySelector('.hd .hd-acts');if(!acts)return;const w=document.createElement('div');w.className='ap-wrap';w.id='apWrap';
+// Agent menu (owner 22/12/2026): one button for the Agent Portal and everything that is not needed to find a unit. Only where shcOn() is true: an agent's own code on
+// this page. Buttons that already exist are moved in (page visitors) or pressed from here (language, theme, share, My list), so each keeps its own code.
+const AGM_TXT={en:{menu:'Menu',portal:'Agent Portal',view:'View as',tools:'My tools',list:'My list',set:'Settings',lang:'Language',share:'Share this page',help:'Help and guides',
+  help_t:'Which guide?',g_tour:'Show me step by step',g_page:'How to use this page',g_portal:'What is in the Agent Portal',today:'{n} visits today',back:'Back to agent view',
+  note:'Only agents can see this menu. VIP and Free clients cannot.',close:'Close menu',
+  g_portal_s:'Open the Menu and press Agent Portal. It signs you in with your own agent code, so there is nothing to type.'},
+ ms:{menu:'Menu',portal:'Portal Ejen',view:'Lihat sebagai',tools:'Alat saya',list:'Senarai saya',set:'Tetapan',lang:'Bahasa',share:'Kongsi halaman ini',help:'Bantuan dan panduan',
+  help_t:'Panduan yang mana?',g_tour:'Tunjuk langkah demi langkah',g_page:'Cara guna halaman ini',g_portal:'Apa ada dalam Portal Ejen',today:'{n} lawatan hari ini',back:'Kembali ke paparan ejen',
+  note:'Hanya ejen nampak menu ini. Klien VIP dan Free tidak nampak.',close:'Tutup menu',
+  g_portal_s:'Buka Menu dan tekan Agent Portal. Ia terus log masuk dengan kod ejen anda, jadi tiada apa perlu ditaip.'}};
+const agmT=k=>(AGM_TXT[LANG]||AGM_TXT.en)[k];
+const AGM_IC={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',list:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.600 12 20 12 20z"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.600 9.500a2.500 2.500 0 1 1 3.400 2.300c-.7.3-1 .8-1 1.700M12 17v.01"/>',moon:'<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/>'};
+const agmSvg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+AGM_IC[k]+'</svg>';
+let AGMV='',AGMPREV=null;
+function agmInit(){if(G('agmPanel')||!shcOn())return;const acts=document.querySelector('.hd .hd-acts'),tlx=document.querySelector('.top .tlx'),upd=G('upd');if(!acts||!tlx||!upd)return;
+ document.documentElement.classList.add('agm');
+ const btn=(id,cls)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='agm-btn'+cls;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','agmPanel');b.onclick=()=>agmOpen();return b};
+ const b=btn('agmBtn','');b.innerHTML=agmSvg('menu')+'<span data-agm="menu"></span>';acts.appendChild(b);
+ const b2=btn('agmBtn2',' sm');b2.innerHTML=agmSvg('menu');tlx.appendChild(b2);   // the search bar's own copy, for when the page is scrolled
+ const u=document.createElement('div');u.className='agm-upd';upd.replaceWith(u);u.appendChild(upd);
+ const v=document.createElement('button');v.type='button';v.id='agmVis';v.className='agm-vis';v.hidden=true;v.onclick=()=>{agmOpen();const d=G('vbox').querySelector('.vb-dd');if(d)d.open=true;setTimeout(()=>G('vbox').scrollIntoView({block:'nearest'}),280)};u.appendChild(v);
+ const sc=document.createElement('div');sc.className='agm-scrim';sc.id='agmScrim';sc.onclick=()=>agmShut();
+ const p=document.createElement('div');p.className='agm-panel';p.id='agmPanel';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-labelledby','agmT');p.inert=true;
+ const it=(k,ic,ex)=>'<button type="button" class="agm-i" data-agm-go="'+k+'">'+agmSvg(ic)+'<span'+(ex===undefined?' data-agm="'+k+'"':' id="'+ex+'"')+'></span>'+(k==='list'?'<em id="agmFavN"></em>':'')+'</button>';
+ p.innerHTML='<div class="agm-h"><h2 id="agmT" data-agm="menu"></h2><button type="button" class="agm-x" data-agm-go="x" data-agm-al="close">\u2715</button></div><div class="agm-b">'
+  +'<section class="agm-s"><div id="agmPortal"></div></section>'
+  +'<section class="agm-s"><h3 data-agm="view"></h3><div class="agm-seg" id="agmView"></div></section>'
+  +'<section class="agm-s"><h3 data-agm="tools"></h3>'+it('list','list')+'<div id="agmVbox"></div></section>'
+  +'<section class="agm-s"><h3 data-agm="set"></h3><div class="agm-row"><span data-agm="lang"></span><div class="agm-seg"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ms" lang="ms">BM</button></div></div>'
+  +it('theme','moon','agmTheme')+it('share','share')+'</section>'
+  +'<section class="agm-s">'+it('help','help')+'<p class="agm-n" data-agm="note"></p></section></div>';
+ document.body.appendChild(sc);document.body.appendChild(p);
+ G('agmVbox').appendChild(G('vbox'));
+ p.addEventListener('click',agmClick);
+ p.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...p.querySelectorAll('button,a[href],select,summary,input')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+ const mq=matchMedia('(min-width:700px)'),qf=()=>{const q=G('qfBtn');if(mq.matches)G('openTop').before(q);else G('sortRow').appendChild(q)};qf();mq.addEventListener('change',qf);   // Quick Find: beside Filter, or beside the sort on a phone
+ agmI18n()}
+function agmI18n(){const p=G('agmPanel');if(!p)return;
+ document.querySelectorAll('[data-agm]').forEach(x=>{x.textContent=agmT(x.dataset.agm)});p.querySelectorAll('[data-agm-al]').forEach(x=>x.setAttribute('aria-label',agmT(x.dataset.agmAl)));
+ G('agmBtn2').setAttribute('aria-label',agmT('menu'));p.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)));agmVisits(AGMV);agmSync()}
+function agmVisits(n){AGMV=n;const v=G('agmVis');if(!v)return;v.hidden=n==='';if(n!=='')v.innerHTML='<i aria-hidden="true"></i>'+esc(agmT('today').replace('{n}',n))}
+// what changes while the menu is shut is written when it opens
+function agmSync(){const p=G('agmPanel');if(!p)return;const s=G('aviewSel');
+ G('agmView').innerHTML=s?[...s.options].map(o=>'<button type="button" data-agm-view="'+esc(o.value)+'" aria-pressed="'+(o.value===AVIEW)+'">'+esc(o.textContent)+'</button>').join(''):'';
+ const m=/\d[\d,]*/.exec(G('favBtn').textContent);G('agmFavN').textContent=m?m[0]:'0';
+ G('agmTheme').textContent=G('themeBtn').title||tx('theme_dark');}
+function agmOpen(){const p=G('agmPanel');if(!p||document.documentElement.classList.contains('agm-open'))return;AGMPREV=document.activeElement;agmSync();histPush('agm');p.inert=false;document.documentElement.classList.add('agm-open');
+ ['agmBtn','agmBtn2'].forEach(k=>G(k).setAttribute('aria-expanded','true'));setTimeout(()=>{const x=p.querySelector('.agm-x');if(x)x.focus({preventScroll:true})},40);gtrack('agent_menu_open',{})}
+function agmShut(fromBack){const p=G('agmPanel');if(!p||!document.documentElement.classList.contains('agm-open'))return false;document.documentElement.classList.remove('agm-open');p.inert=true;
+ ['agmBtn','agmBtn2'].forEach(k=>G(k).setAttribute('aria-expanded','false'));try{if(AGMPREV&&AGMPREV.focus)AGMPREV.focus({preventScroll:true})}catch(e){}if(!fromBack)histDone('agm');return true}
+function agmClick(e){const v=e.target.closest('[data-agm-view]');
+ if(v){const s=G('aviewSel');if(!s||v.dataset.agmView===AVIEW){agmShut();return}s.value=v.dataset.agmView;s.dispatchEvent(new Event('change',{bubbles:true}));return}
+ const b=e.target.closest('[data-agm-go]');if(!b)return;const k=b.dataset.agmGo,after=f=>{agmShut();setTimeout(f,120)};   // the menu's own history entry goes first
+ if(k==='x')agmShut();else if(k==='list')after(()=>G('favBtn').click());else if(k==='theme'){G('themeBtn').click();agmSync()}else if(k==='share')after(()=>G('shareAll').click());else if(k==='help')after(agmHelp)}
+function agmHelp(){openModal(agmT('help_t'),'<div class="big-opts">'+['g_tour','g_page','g_portal'].map(k=>'<button type="button" data-agm-g="'+k+'">'+esc(agmT(k))+'</button>').join('')+'</div>','<button class="btn" type="button" data-close>'+tx('cancel')+'</button>',
+  {onClick:e=>{const b=e.target.closest('[data-agm-g]');if(!b)return;const k=b.dataset.agmG;
+   if(k==='g_page')showGuide();
+   else if(k==='g_portal'){gtrack('agent_portal_help',{});openModal(agmT('g_portal'),'<p>'+esc(apT().s[1][1])+'</p><p>'+esc(agmT('g_portal_s'))+'</p>','<button class="btn primary" type="button" data-close>'+tx('got_it')+'</button>')}
+   else{closeModal();setTimeout(atReplay,120)}}})}
+// an agent looking at the page as a VIP or Free client: one button that always brings the agent view back
+function agmBack(){const b=G('agmBack');if(AVIEW==='agent'||!REALAGENT){if(b)b.remove();return}
+ const x=b||document.createElement('button');x.type='button';x.id='agmBack';x.className='agm-back';x.textContent='\u2039 '+agmT('back');x.onclick=()=>{const s=G('aviewSel');if(s){s.value='agent';s.dispatchEvent(new Event('change',{bubbles:true}))}};if(!b)document.body.appendChild(x)}
+function apI18n(){agmI18n();const b=G('apBtn'),h=G('apHelp');if(b)b.querySelector('small').textContent=apT().sub;if(h)h.textContent=apT().help}
+function apInit(){if(!shcOn()){const w=G('apWrap');if(w)w.remove();return}
+ if(!G('apWrap')){agmInit();const acts=G('agmPortal')||document.querySelector('.hd .hd-acts');if(!acts)return;const w=document.createElement('div');w.className='ap-wrap';w.id='apWrap';
   w.innerHTML='<a class="ap-btn" id="apBtn" href="'+AP_URL+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l3 2-3 2M12 13h4"/></svg><span class="ap-t">Agent Portal<small></small></span><i class="ap-dot" aria-hidden="true"></i></a><button type="button" class="ap-help" id="apHelp"></button>';
   acts.appendChild(w);G('apHelp').onclick=()=>apTour(true);G('apBtn').addEventListener('click',e=>{e.preventDefault();gtrack('agent_portal_open',{});apGo()})}
  apI18n();
- if(ls.get('aptour_'+ACODE)!=='done')setTimeout(()=>{if(!AT&&!agTourDue()&&!G('apTour')&&faOn())apTour(false)},1500)}   // first time: after the main agent guide, never on top of it
+ if(ls.get('aptour_'+ACODE)!=='done')setTimeout(()=>{if(!AT&&!agTourDue()&&!G('apTour')&&shcOn()&&!MDL){agmOpen();setTimeout(()=>apTour(false),700)}},1500)}   // first time: after the main agent guide, never on top of it
 function apGo(){if(!ACODE){window.open(AP_URL,'_blank','noopener');return}   // signed in at once with the agent's own code (portal /a/kod)
  const f=document.createElement('form');f.method='POST';f.action='https://agent.lelongbidgroup.com/a/kod';f.target='_blank';
  const i=document.createElement('input');i.type='hidden';i.name='c';i.value=ACODE;f.appendChild(i);document.body.appendChild(f);f.submit();f.remove()}
