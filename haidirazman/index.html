@@ -4986,11 +4986,12 @@ function agGuard(){if(!REALAGENT||!ACODE||agGuard.done)return;agGuard.done=1;
 // sharecode.py); putting it in a link gives it out (its month starts that day) and fetches the next one. The client opens the VIP view
 // with nothing to type and the page keeps the code there until its date. Any other view shares the plain link: no code, Free view.
 var SHC='';
+function shcOn(){return REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL}   // 22/12/2026: every agent's own view shares with a code, not only the full-package page
 function shcPend(){try{return localStorage.getItem(KP+'shpend')||''}catch(e){return ''}}
-function shcGet(used){if(!faOn())return;const u=used||shcPend();
+function shcGet(used){if(!shcOn())return;const u=used||shcPend();
  fetch('https://agent.lelongbidgroup.com/api/share-code',{method:'POST',headers:{'Content-Type':'text/plain'},cache:'no-store',keepalive:true,body:JSON.stringify({c:ACODE,d:agDevice(),u:u})})
   .then(r=>r.ok?r.json():null).then(o=>{if(!o||!o.ok||!o.code)return;if(u&&shcPend()===u){try{localStorage.removeItem(KP+'shpend')}catch(e){}}if(o.code!==u)SHC=o.code}).catch(()=>{})}   // text/plain: a simple request (no preflight), so keepalive holds while WhatsApp opens; unreachable: the link goes without a code, the given one is sent again next time
-function shcUrl(url){if(!faOn())return url;const c=SHC||shcPend();if(!c)return url;SHC='';try{localStorage.setItem(KP+'shpend',c)}catch(e){}shcGet(c);
+function shcUrl(url){if(!shcOn())return url;const c=SHC||shcPend();if(!c)return url;SHC='';try{localStorage.setItem(KP+'shpend',c)}catch(e){}shcGet(c);
  const i=url.indexOf('#'),b=i<0?url:url.slice(0,i),h=i<0?'':url.slice(i);return b+(b.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(c)+h}
 // a calculator link (?kira=1, ?resell-calculator) opens without the listing, so its code is kept for the next open (checked then)
 function keepLinkCode(){if(!LINK_CODE)return;try{if(!localStorage.getItem('haidirazman.code'))localStorage.setItem('haidirazman.code',normCode(LINK_CODE))}catch(e){}}
