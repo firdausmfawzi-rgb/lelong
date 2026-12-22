@@ -4111,7 +4111,7 @@ $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=fal
 document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>reset());
 $('resetInline').onclick=()=>reset();
 $('countRs').onclick=()=>{reset();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}};
-$('countPh').onclick=()=>{phOnly=!phOnly;if(phOnly)render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
+$('countPh').onclick=()=>{phOnly=!phOnly;render();try{$('list').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
 
 $('resetBar').onclick=()=>{reset(true);$('sort').value=faOn()&&ADS&&ADS.units?'komisen':'rich';paint();render();sheet(false);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}track('reset_top',{})};   // dock: everything back to the defaults, back to the top
 $('startOver').onclick=()=>{track('start_over');reset()};
