@@ -3113,7 +3113,7 @@ function faConv(r,a){
 // 30/11/2026 (owner, For Admin): the closing block of the three ad texts, his wording; iProperty & PropertyGuru without the emoticons.
 // It replaces "Get FIRST ACCESS! / View our website:" (17/11/2026) and brings the Telegram channel line back.
 function faFirst(emo){const e=x=>emo?x+' ':'';
- return [e('📢')+'Get FIRST ACCESS to the Latest Auction Listings!','',e('🏡')+'Discover your next property on our website:','client'+FULLSITE+'.lelongbidgroup.com']}
+ return [e('📢')+'Get FIRST ACCESS to the Latest Auction Listings!','',e('🏡')+'Discover your next property on our website:',FULLSITE+'.lelongbidgroup.com']}
 function faTplAd(r,emo){
  const a=ADS?.units?.[r[SID]]||{},miss=[],L=[],high=isHigh(r);
  const clean=v=>{const s=String(v??'').replace(/\s+/g,' ').trim();return /^(?:-|n\/?a|nil|null|unknown|locked2?|xx)?$/i.test(s)?'':s};
