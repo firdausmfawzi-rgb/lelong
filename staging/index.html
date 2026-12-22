@@ -4759,7 +4759,8 @@ async function liveCode(n,k,id){LIVE_ERR=false;try{const own=String(KP||'').repl
  if(r.status===404||r.status===400)return {found:false};if(!r.ok){LIVE_ERR=true;return null}return await r.json()}catch(e){LIVE_ERR=true;return null}}   // 409 (key not known yet), 429, 503: wait
 // the For Admin files have their own key (owner 20/12/2026): only his agent code and the agents he named carry it (iv4 / wk4). A file sealed
 // before that still opens with the agent key.
-let DKEY4=null,FKID='';const FK=kid=>DKEY4&&kid===FKID?DKEY4:kid===ACCESS.akid?DKEY3:null;
+// 22/12/2026: the photos with a watermark have one more key (iv5 / wk5), carried by the owner's own code alone.
+let DKEY4=null,FKID='',DKEY5=null,OKID='';const FK=kid=>DKEY5&&kid===OKID?DKEY5:DKEY4&&kid===FKID?DKEY4:kid===ACCESS.akid?DKEY3:null;
 async function checkCode(code){LIVE_ERR=false;const n=normCode(code);if(!n||!ACCESS||!ACCESS.codes||!ACCESS.kdf)return null;const k=ACCESS.kdf;let bits=null,kept=false;
  try{const m=JSON.parse(localStorage.getItem('stg.kdk')||'null');if(m&&m.s===k.salt&&m.c===n)bits=b64(m.b)}catch(e){}
  if(!bits){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(n),'PBKDF2',false,['deriveBits']);
@@ -4771,7 +4772,8 @@ async function checkCode(code){LIVE_ERR=false;const n=normCode(code);if(!n||!ACC
   DKEY=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},wk,b64(e.wk)),'AES-GCM',false,['decrypt']);
   DKEY2=null;if(e.wk2&&e.iv2){try{DKEY2=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv2)},wk,b64(e.wk2)),'AES-GCM',false,['decrypt'])}catch(y){DKEY2=null}}
   DKEY3=null;if(e.agent&&e.wk3&&e.iv3){try{DKEY3=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv3)},wk,b64(e.wk3)),'AES-GCM',false,['decrypt'])}catch(y){DKEY3=null}}
-  DKEY4=null;FKID='';if(e.agent&&e.wk4&&e.iv4){try{DKEY4=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv4)},wk,b64(e.wk4)),'AES-GCM',false,['decrypt']);FKID=e.kid4||''}catch(y){DKEY4=null}}}catch(x){if(kept){entDrop();return checkCode(code)}return null}
+  DKEY4=null;FKID='';if(e.agent&&e.wk4&&e.iv4){try{DKEY4=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv4)},wk,b64(e.wk4)),'AES-GCM',false,['decrypt']);FKID=e.kid4||''}catch(y){DKEY4=null}}
+  DKEY5=null;OKID='';if(e.agent&&e.wk5&&e.iv5){try{DKEY5=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv5)},wk,b64(e.wk5)),'AES-GCM',false,['decrypt']);OKID=e.kid5||''}catch(y){DKEY5=null}}}catch(x){if(kept){entDrop();return checkCode(code)}return null}
  try{localStorage.setItem('stg.kdk',JSON.stringify({s:k.salt,c:n,b:ub64(bits)}))}catch(x){}
  return e}
 // gate messages are kept as keys so they follow a language switch
@@ -4871,17 +4873,20 @@ async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f
  if(ISAGENT&&DKEY3&&faOn()){try{const o=await fetch('../agent/sold_old.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(o&&o.ct&&FK(o.kid)){const oj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},FK(o.kid),b64(o.ct))));const ids=new Set(j.listings.map(x=>x.id));j.listings=j.listings.concat((oj.listings||[]).filter(x=>x&&x.id&&x.outcome==='sold'&&!ids.has(x.id)))}}catch(x){}}   // 10/11/2026: Sold units older than the 12-month history (kept forever), the owner's agent view on the main site only; any failure leaves the page as it was
  // 29/11/2026: photos of the second Telegram channel group (they may carry another agent's watermark): the owner's agent view on the main
  // site only. A unit with its own photo keeps it; a building set fills only a unit with no photo. PH2 keeps what the unit had, for the share.
+ // 22/12/2026: the clean sets come in agent/photos2.json; the ones with a watermark or not checked yet in agent/bnwm.json (tg2), which only
+ // the owner's own code opens. set2 puts either kind on the listings.
+ const set2=(U,M)=>{const ok=h=>/^[0-9a-f]{20}$/.test(h);
+  for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||M.has(o.sid)||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok)||cur.startsWith('u:')||(e.k!=='u'&&cur))continue;
+   M.set(o.sid,[o.photo,o.photos,e.w,e.d]);o.photo=(e.k==='u'?'u:':'b:')+e.p[0];o.photos=e.p.length>1?e.p:undefined}return M};
  PH2=null;CX=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('../agent/photos2.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid)){
-  const P=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct)))),U=P.units||{},ok=h=>/^[0-9a-f]{20}$/.test(h),M=new Map();
-  for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok)||cur.startsWith('u:')||(e.k!=='u'&&cur))continue;
-   M.set(o.sid,[o.photo,o.photos,e.w,e.d]);o.photo=(e.k==='u'?'u:':'b:')+e.p[0];o.photos=e.p.length>1?e.p:undefined}
-  PH2=M;CX=new Map(Object.entries(P.codex||{}).filter(e=>typeof e[1]==='string'))}}catch(x){}}
+  const P=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct))));
+  PH2=set2(P.units||{},new Map());CX=new Map(Object.entries(P.codex||{}).filter(e=>typeof e[1]==='string'))}}catch(x){}}
  // 8/12/2026 (owner: "gambar yang gagal untuk dibuang watermark tu ... upload terus dalam page agent Firdaus Jay sahaja. Free, Premium dan VIP
  // tak perlu"): the BidNow photos Codex could not clean, as BidNow shows them (agent/bnwm.json, pipeline/tools/bn_wm.py), the owner's agent
  // view on the main site only. One fills a unit with no unit photo of its own (a building photo gives way) and no second-group set; BW keeps
  // what the unit had, so a share still sends that.
  BW=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('../agent/bnwm.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid)){
-  const U=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct)))).units||{},M=new Map();
+  const B=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct)))),U=B.units||{},M=new Map();if(B.tg2)PH2=set2(B.tg2,PH2||new Map());
   for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||!Array.isArray(e.p)||!/^[0-9a-f]{20}$/.test(e.p[0]||'')||cur.startsWith('u:')||(PH2&&PH2.has(o.sid)))continue;
    M.set(o.sid,[o.photo,o.photos,e.d]);o.photo='u:'+e.p[0];o.photos=undefined}
   BW=M}}catch(x){}}
