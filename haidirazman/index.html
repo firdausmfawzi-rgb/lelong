@@ -2134,7 +2134,7 @@ const DAD = (() => {
   return true;
  }
  async function request(method, body, path) {
-  if(!faOn()) throw new Error('Specialist access required');
+  if(!dadOn()) throw new Error('Specialist access required');
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
   try {
    const headers={Authorization:'Bearer '+ACODE};
@@ -2148,7 +2148,7 @@ const DAD = (() => {
   } finally {clearTimeout(timer);}
  }
  async function refresh() {
-  if(!faOn())return;
+  if(!dadOn())return;
   if(reading)return reading;
   lastRequest=Date.now();
   reading=(async()=>{
@@ -2182,7 +2182,7 @@ const DAD = (() => {
   return reading;
  }
  function start(callback) {
-  if(!faOn() || notify)return;
+  if(!dadOn() || notify)return;
   notify=callback;
   const sync=()=>{if(!document.hidden && Date.now()-lastRequest>10000)refresh();};
   window.addEventListener('focus',sync);
@@ -2313,7 +2313,7 @@ function dadRefreshLedger(){
 }
 const admName=o=>o==='Faezah'?tx('dad_high'):o==='Suhaila'?tx('dad_land'):o;   // this page has no admins by name: the two groups are the highrise and the landed units
 function dadOpenLedger(owner){
- if(!faOn())return;
+ if(!dadOn())return;
  const text=dadLedgerText;
  const title=tx('dad_ledger')+(owner?' · '+admName(owner):'');
  const body='<label for="dadExpiryStatus">'+esc(text('Status iklan','Ad status'))+'</label> '+
@@ -2633,7 +2633,7 @@ function dadMatch(row,owner,state,forFacet){
  return records.some(Boolean);
 }
 function dadFilterUI(){
- const enabled=faOn();
+ const enabled=dadOn();
  $('dadFld').hidden=!enabled;
  if(!enabled){$('dadOwner').value='';$('dadState').value='';return}
  const status=DAD.status();
@@ -2727,7 +2727,7 @@ function adsFlagHtml(sid){const a=adsState(sid);return a?'<div class="ads-flag '
 function adsFlagSet(c){if(!c)return;const a=adsState(c.dataset.id&&(DATA.find(x=>x[20]===c.dataset.id)||[])[SID]);let f=c.querySelector(':scope>.ads-flag');
  if(!a){c.removeAttribute('data-ads');if(f)f.remove();return}c.dataset.ads=a.st;if(!f){f=document.createElement('div');c.prepend(f)}f.className='ads-flag '+a.st;const h=adsFlagInner(a);if(f.innerHTML!==h)f.innerHTML=h}
 function dadSync(){
- if(!faOn())return;
+ if(!dadOn())return;
  const statusChanged=dadLastStatus!==DAD.status();
  dadLastStatus=DAD.status();
  dadFilterUI();
@@ -2772,7 +2772,7 @@ function dadSync(){
   });
  });
 }
-function dadRefresh(){if(faOn())DAD.refresh()}
+function dadRefresh(){if(dadOn())DAD.refresh()}
 
 function railFilterOn(){return faOn()&&!!(ADS&&ADS.units)}
 function listingTrain(r){
@@ -2855,7 +2855,7 @@ function filtered(skip){
  if(sharedId&&!skip)return DATA.filter(r=>r[20]===sharedId);
  if(favMode&&!skip)return DATA.filter(r=>FAV.has(r[20]));
  const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,bs=$('bankSel').value;
- const dadOwner=faOn()?$('dadOwner').value:'',dadState=faOn()?$('dadState').value:'',as=faOn()?$('aucSel').value:'';
+ const dadOwner=dadOn()?$('dadOwner').value:'',dadState=dadOn()?$('dadState').value:'',as=faOn()?$('aucSel').value:'';
  return DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&inPrice(r)&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,$('impSel').value))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!railSelected()||listingTrain(r))&&(skip==='tdh'||tdhOk(r))&&agOk(r)&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!$('cat').value||r[21]===$('cat').value)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
 }
 // Budget: auction price between From and To (either may be empty). A unit with no price is left out while a range is set.
@@ -3414,7 +3414,7 @@ function faComOpen(r){const c=faC(r),row=(k,v)=>'<div><dt>'+esc(tx(k))+'</dt><dd
 function faBtn(r,st){
  if(!faOn())return '';
  const ended=st!=='active'&&st!=='unsold';
- const tracker=dadCard(r,ended);
+ const tracker=dadOn()?dadCard(r,ended):'';
  const id=esc(r[20]);   // owner 4/12/2026: the For Admin menu on every card, Call off and Expired too (faOn: owner's own view only)
  const soldCom=(soldOpen(st)||!ended||st==='nonlaca')?'<button type="button" class="fa-opt fa-com fa-soldcom" data-k="com" data-id="'+id+'">'+esc(faComShort(faC(r)))+'</button>':'';   // 10/11/2026: Sold, Active and No bidder units show their agent commission on the card itself, not only inside the menu; 7/12/2026 (owner): Non-LACA date passed too
  return tracker+soldCom+'<div class="fa"><button type="button" class="fa-btn" aria-expanded="false" data-id="'+id+'">'+esc(tx('fa_btn'))+'</button><div class="fa-menu" hidden><button type="button" class="fa-opt" data-k="mudah" data-id="'+id+'">'+esc(tx('fa_mudah'))+'</button><button type="button" class="fa-opt" data-k="iprop" data-id="'+id+'">'+esc(tx('fa_iprop'))+'</button><button type="button" class="fa-opt" data-k="telegram" data-id="'+id+'">'+esc(tx('fa_telegram'))+'</button><button type="button" class="fa-opt" data-k="social" data-id="'+id+'">'+esc(tx('fa_social'))+'</button>'+'</div></div>';   // 26/11/2026 (owner): no Komisen Ejen row at the bottom of the For Admin menu; the card's own commission button stays
@@ -4033,7 +4033,7 @@ function restoreLast(){let s=null;try{s=JSON.parse(ls.get('last')||'null')}catch
  arr(s.t).forEach(x=>selT.add(x));arr(s.y).forEach(x=>selY.add(x));
  $('pMin').value=fmtNum(s.lo);$('pMax').value=fmtNum(s.hi);
  bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;tdhOnly=!tdhFilterOn()?'':s.tdh===true?'any':['exact','range','any'].includes(s.tdh)?s.tdh:'';
- if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
+ if(dadOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
  return true}
 function render(){facetOpts();
  let rows=filtered();PBASE=rows;if(phOnly)rows=rows.filter(hasPhoto);const s=$('sort').value;
@@ -4294,7 +4294,7 @@ daerahOpts();
 LASTON=restoreLast();
 if(sharedId)track('shared_unit_open',{unit_id:sharedId});
 viewUI();paint();render();LASTSNAP=JSON.stringify(snapNow());
-if(faOn())DAD.start(dadSync);
+if(dadOn())DAD.start(dadSync);
 atRentRow=id=>{const r=DATA.find(x=>x[20]===id);return !!r&&Array.isArray(r[33])&&r[33].some(a=>Array.isArray(a)&&num(a[0])>0)&&invScore(r)!=null};
 atScoreRow=id=>{const r=DATA.find(x=>x[20]===id);return !!r&&canSip()&&invScore(r)!=null};   // 24/11/2026: a unit that has an investor score to show (the score sits in the unit window)
 if(FROMPROSES&&TRIAL&&!GATEASK)setTimeout(prosesSpot,700);else if(!sharedId&&agTourDue())setTimeout(agTourStart,500);else if(welcomePending())setTimeout(showWelcome,400);   // an agent's first visit: the dismissible walkthrough; a fresh code: the welcome window. 24/11/2026: the client guide never opens by itself, only from 'Need help?'
@@ -4669,6 +4669,8 @@ const TAG={vip:['VIP Investor','<path d="M6 3h12l4 6-10 12L2 9z" fill="currentCo
 var REALAGENT=false,AVIEW='agent',RTRIAL=false,RTIER='',PAID_SITE='';   // PAID_SITE: set on trial sites by partner_sites.py (where access codes work)   // RTIER: the agent code's own plan, kept while a client view changes TIER   // RTRIAL: the free preview switched on in this page (an agent's Free view, a shared link without a code)
 const SHAREH=(location.hash||'').length>1;
 const TRIAL_DATA='https://lelongbidgroup.com/trial/data2.json';   // the free preview's masked listings (v2, 1/11/2026: photo, discount and map link open; address and paid values masked), the same file every trial site reads
+// Admin Done Ads is for the owner's own page only (owner 22/12/2026): this page never shows, loads or saves the posting ledger. The rest of For Ads stays.
+function dadOn(){return false}
 function faOn(){return !!FULLSITE&&KP===FULLSITE+'.'&&REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL&&(location.hostname===FULLSITE+'.lelongbidgroup.com'||/^(www\.)?lelongbidgroup\.com$/.test(location.hostname))}   // For Admin: the agent view of the main site only
 function agvSet(){const on=REALAGENT&&AVIEW==='agent';document.documentElement.classList.toggle('agv',on);try{if(REALAGENT)localStorage.setItem(KP+'agv','1');else localStorage.removeItem(KP+'agv')}catch(e){}}   // 24/11/2026: html.agv = the Agent Specialist view is on screen; the phone tidy-up (short card, slim first screen) is for the client views only
 function agentView(){REALAGENT=!!ISAGENT;if(!REALAGENT){agvSet();return}RTIER=TIER;let v='agent';try{v=sessionStorage.getItem(KP+'aview')||'agent'}catch(e){}
