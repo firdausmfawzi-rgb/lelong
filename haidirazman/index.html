@@ -5195,11 +5195,17 @@ function agGuard(){if(!REALAGENT||!ACODE||agGuard.done)return;agGuard.done=1;
 // with nothing to type and the page keeps the code there until its date. Any other view shares the plain link: no code, Free view.
 var SHC='';
 function shcOn(){return REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL}   // 22/12/2026: every agent's own view shares with a code, not only the full-package page
+let SHCT=0,SHCN=false;   // 23/12/2026: when this page last asked for a code, and whether the portal said no (system access not active)
+// No code in hand: the link would open the Free view, so ask again at once and tell the agent instead of sending it silently.
+function shcMiss(){shcGet('');const m=SHCN?(LANG==='ms'?'Link ini TANPA kod VIP: akses sistem anda belum aktif.':'This link has NO VIP code: your system access is not active.'):(LANG==='ms'?'Link ini TANPA kod VIP. Tunggu beberapa saat dan kongsi sekali lagi.':'This link has NO VIP code. Wait a few seconds, then share it again.');
+ const say=()=>{clToast(m);clearTimeout(clToast.t);clToast.t=setTimeout(()=>{G('toast').hidden=true},8000)};setTimeout(say,900);setTimeout(say,2700)}
+// back on the page with no code (the access was opened, or the network returned, after it loaded): ask again, at most once a minute (ten after a no)
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&shcOn()&&!SHC&&Date.now()-SHCT>(SHCN?600000:60000))shcGet('')});
 function shcPend(){try{return localStorage.getItem(KP+'shpend')||''}catch(e){return ''}}
-function shcGet(used){if(!shcOn())return;const u=used||shcPend();
+function shcGet(used){if(!shcOn())return;const u=used||shcPend();SHCT=Date.now();
  fetch('https://agent.lelongbidgroup.com/api/share-code',{method:'POST',headers:{'Content-Type':'text/plain'},cache:'no-store',keepalive:true,body:JSON.stringify({c:ACODE,d:agDevice(),u:u})})
-  .then(r=>r.ok?r.json():null).then(o=>{if(!o||!o.ok||!o.code)return;if(u&&shcPend()===u){try{localStorage.removeItem(KP+'shpend')}catch(e){}}if(o.code!==u)SHC=o.code}).catch(()=>{})}   // text/plain: a simple request (no preflight), so keepalive holds while WhatsApp opens; unreachable: the link goes without a code, the given one is sent again next time
-function shcUrl(url){if(!shcOn())return url;const c=SHC||shcPend();if(!c)return url;SHC='';try{localStorage.setItem(KP+'shpend',c)}catch(e){}shcGet(c);
+  .then(r=>{SHCN=r.status===404;return r.ok?r.json():null}).then(o=>{if(!o||!o.ok||!o.code)return;if(u&&shcPend()===u){try{localStorage.removeItem(KP+'shpend')}catch(e){}}if(o.code!==u)SHC=o.code}).catch(()=>{})}   // text/plain: a simple request (no preflight), so keepalive holds while WhatsApp opens; unreachable: the link goes without a code, the given one is sent again next time
+function shcUrl(url){if(!shcOn())return url;const c=SHC||shcPend();if(!c){shcMiss();return url}SHC='';try{localStorage.setItem(KP+'shpend',c)}catch(e){}shcGet(c);
  const i=url.indexOf('#'),b=i<0?url:url.slice(0,i),h=i<0?'':url.slice(i);return b+(b.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(c)+h}
 // a calculator link (?kira=1, ?resell-calculator) opens without the listing, so its code is kept for the next open (checked then)
 function keepLinkCode(){if(!LINK_CODE)return;try{if(!localStorage.getItem('haidirazman.code'))localStorage.setItem('haidirazman.code',normCode(LINK_CODE))}catch(e){}}
