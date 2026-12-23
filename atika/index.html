@@ -4671,7 +4671,19 @@ async function freeOpen(j){if(!j||!j.ct||!j.fid){bgAsk('f','').catch(()=>{});ret
  catch(e){if(e.message==='load')throw e;try{const c=JSON.parse(localStorage.getItem('lelong.fk')||'[]');if(c[0]===j.fid)k=c[1]}catch(x){}if(!k)throw new Error('load')}
  const dk=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
  return JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},dk,b64(j.ct))))}
-async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f),fopt(f)).then(r=>r.json()):getData(f)).then(freeOpen);return g(false).catch(()=>g(true))}   // the copy held first; anything wrong with it = one fresh download
+// 24/12/2026: a photo with the main site's own name written on it is never shown on this page. img/tg/own.json names those photos: the
+// clean copy to show instead, or 0 = no clean copy yet, so the photo is left out (the next one of the album becomes the cover).
+const ownMap=async()=>{const K=KP+'own',get=()=>Promise.race([fetch('https://lelongbidgroup.com/img/tg/own.json?v='+Math.floor(Date.now()/6e5),{cache:'no-cache'}),new Promise((y,n)=>setTimeout(()=>n(new Error('slow')),6000))]).then(r=>{if(r.status===404)return {p:{}};if(!r.ok)throw new Error('http');return r.json()});
+ for(let i=0;i<3;i++)try{const m=(await get()).p||{};try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}return m}catch(e){await new Promise(y=>setTimeout(y,300*(i+1)))}
+ try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+const OWNM=ownMap();
+async function ownPhotos(j){const m=await OWNM,has=h=>Object.prototype.hasOwnProperty.call(m,h),to=h=>!has(h)?h:/^[0-9a-f]{20}$/.test(m[h])?m[h]:'';
+ for(const o of (j&&Array.isArray(j.listings)?j.listings:[])){const ph=String(o&&o.photo||'');if(!/^[ub]:/.test(ph))continue;
+  const a=Array.isArray(o.photos)&&o.photos.length?o.photos:[ph.slice(2)];if(!has(ph.slice(2))&&!a.some(has))continue;
+  const b=a.map(to).filter(Boolean),c=to(ph.slice(2))||b[0];if(!c){delete o.photo;delete o.photos;delete o.photo_p;continue}
+  o.photo=ph.slice(0,2)+c;if(b.length>1)o.photos=b;else delete o.photos}
+ return j}
+async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f),fopt(f)).then(r=>r.json()):getData(f)).then(freeOpen);return g(false).catch(()=>g(true)).then(ownPhotos)}   // the copy held first; anything wrong with it = one fresh download
  const side=p=>p.then(r=>r.ok?r.json():null).catch(()=>null);
  const hist=f=>side(fetch('../vip/history.json'+fv(f),fopt(f))),info=f=>side(fetch('../agent/info.json'+fv(f),fopt(f)));
  const openH=async h=>{if(!h||!h.ct)throw new Error('history');return JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(h.iv)},DKEY2,b64(h.ct))))};
@@ -4689,6 +4701,7 @@ async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f
  ADS=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('../agent/ads.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid))ADS=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct))))}catch(x){ADS=null}}   // no file yet: the text is built from the listing alone and says what is missing
  if(ADS&&ADS.dev){AGINFO=AGINFO||new Map();for(const [s,t] of Object.entries(ADS.dev))AGINFO.set(s,Object.assign({},AGINFO.get(s),{ag_dev:t[0],dev_pic:t[1]||''}))}
  if(ISAGENT&&DKEY3&&faOn()){try{const o=await fetch('../agent/sold_old.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(o&&o.ct&&FK(o.kid)){const oj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},FK(o.kid),b64(o.ct))));const ids=new Set(j.listings.map(x=>x.id));j.listings=j.listings.concat((oj.listings||[]).filter(x=>x&&x.id&&x.outcome==='sold'&&!ids.has(x.id)))}}catch(x){}}   // 10/11/2026: Sold units older than the 12-month history (kept forever), the owner's agent view on the main site only; any failure leaves the page as it was
+ await ownPhotos(j);
  // 29/11/2026: photos of the second Telegram channel group (they may carry another agent's watermark): the owner's agent view on the main
  // site only. A unit with its own photo keeps it; a building set fills only a unit with no photo. PH2 keeps what the unit had, for the share.
  PH2=null;CX=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('../agent/photos2.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid)){
