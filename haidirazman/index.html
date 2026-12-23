@@ -590,6 +590,26 @@ html.agm-open{overflow:hidden!important}
 @media (max-width:699px){.agm-panel{top:auto;left:0;width:100%;max-height:88%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(104%)}.agm-btn{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.agm-scrim,.agm-panel,html.agm-open .agm-scrim,html.agm-open .agm-panel{transition:none}}
 @media print{.agm-btn,.agm-panel,.agm-scrim,.agm-back,.agm-vis{display:none!important}}
+/* Client menu (owner 23/12/2026, "saya nak buat butang Menu juga" for VIP and Free): html.cgm = a client view of this page only (cgmOn). It wears the agm- styles above.
+   The search, the filters, the counts, the contact card and the two access buttons stay on the page; the settings, the guide and the rest are in the menu. */
+html.cgm .hd-acts #themeBtn,html.cgm #shareAll,html.cgm .tier-row .at-i-g,html.cgm #guideBtn,html.cgm .top .tlx .top-lang.tl2,html.cgm .top .tlx #themeTop,html.cgm.cgm-m .hd-acts .top-lang{display:none}
+html.cgm #favBtn.cgm0[aria-pressed="false"],html.cgm .status:has(>#favBtn.cgm0[aria-pressed="false"]):has(>#viewSeg[hidden]){display:none}   /* nothing saved yet: My list is in the menu */
+html.cgm .hd{align-items:center;flex-wrap:nowrap}html.cgm .hd-title{min-width:0}
+.cgm-s .agm-i{text-decoration:none;box-sizing:border-box}.cgm-s .agm-row+.agm-row{margin-top:8px}.cgm-key{border-color:var(--accent);color:var(--accent)}
+@media (max-width:699px){html.cgm .tier-row{display:none}html.cgm .hd .tier-tag,html.cgm .hd .free-tag{margin:3px 0 0;min-height:24px;padding:2px 9px;font-size:.66rem;letter-spacing:.08em}html.cgm .hd-acts .agm-btn{min-height:42px;padding:0 12px;font-size:.92rem;gap:7px}}
+/* an agent looking as VIP or Free (html.cgm-a): "View as" is in this menu where the agent menu has it, the Menu button turns gold and says so. A client never gets it. */
+html.cgm .agm-back{display:none}
+html.cgm-a .agm-btn{background:#ffd54a;border-color:#8a5a00;color:#1b1300;animation:cgmGlow 1.6s ease-out 6}
+html.cgm-a .agm-btn::after{content:"";position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:#c62828;border:2px solid #fff}
+@keyframes cgmGlow{0%{box-shadow:0 0 0 0 rgba(255,193,7,.85)}100%{box-shadow:0 0 0 14px rgba(255,193,7,0)}}
+html.cgm-a .hd-acts{position:relative}
+.cgm-tip{position:absolute;right:0;top:calc(100% + 11px);z-index:8;width:max-content;max-width:min(260px,78vw);padding:10px 14px;border:2px solid #ffd54a;border-radius:12px;background:#0f2a44;color:#fff;font-weight:700;font-size:.92rem;line-height:1.35;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.cgm-tip::before{content:"";position:absolute;right:26px;top:-9px;width:12px;height:12px;background:#0f2a44;border:solid #ffd54a;border-width:2px 0 0 2px;transform:rotate(45deg)}
+html.agt .cgm-tip,html.agm-open .cgm-tip{display:none}
+.cgm-va{padding:12px;border:2px solid #d9a400;border-radius:14px;background:rgba(255,213,74,.16)}.cgm-va p{margin:0 0 10px;font-size:.95rem;line-height:1.4}
+.cgm-va [data-cgm-view="agent"]{background:#ffd54a;border-color:#8a5a00;color:#1b1300}
+@media (prefers-reduced-motion:reduce){html.cgm-a .agm-btn{animation:none}}
+@media print{.cgm-tip{display:none}}
 #apTour{position:fixed;inset:0;z-index:2147483000}#apTour .ap-dim{position:absolute;inset:0;background:transparent}
 #apTour .ap-ring{position:absolute;border-radius:16px;box-shadow:0 0 0 3px #00e5ff,0 0 30px 8px rgba(0,229,255,.6),0 0 0 200vmax rgba(3,6,18,.72);pointer-events:none;transition:all .3s}   /* the dim is the ring's own shadow: the button inside stays bright */
 #apTour .ap-card{position:absolute;left:16px;right:16px;max-width:380px;margin-left:auto;background:#0a1124;color:#e6fbff;border-radius:16px;padding:16px 16px 12px;
@@ -852,6 +872,7 @@ html.ps-on{overflow:hidden}
 <script>/* the owner's own bots: #lbp=<pass> is kept and taken off the address before any other script reads the hash */try{var _lbp=location.hash.match(/^#lbp=([A-Za-z0-9_-]{24,80})$/);if(_lbp){localStorage.setItem('lelong.botpass',_lbp[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}</script>
 <script>/* apply the client's saved light / dark choice, text size and language before first paint (no flash); KP = this site's settings prefix */var FULLSITE='';var ISAGENT=false;var KP='haidirazman.',TRIAL=false,LANDING='premium/',SIP_URL='https://wa.me/601121023467?text=Hi%20Haidir%20Azman,%20I%20want%20VIP%20access%20to%20the%20auction%20list.',TIER='premium';if(TRIAL)document.documentElement.classList.add('trial');try{var _t=localStorage.getItem('haidirazman.theme');if(_t==='dark')document.documentElement.setAttribute('data-theme','dark');localStorage.removeItem(KP+'size');var _ag=localStorage.getItem(KP+'agv')==='1'&&!/^(vip|prem|free)$/.test(sessionStorage.getItem(KP+'aview')||''),_lg=localStorage.getItem(KP+'lang');if(_ag)document.documentElement.classList.add('agv');if(_lg==='ms'||(_lg!=='en'&&!_ag))document.documentElement.lang='ms'}catch(e){}</script>
 <script>/* the agent menu of this page only (22/12/2026) */try{if(!TRIAL&&document.documentElement.classList.contains('agv'))document.documentElement.classList.add('agm')}catch(e){}</script>
+<script>/* the client menu of this page only (23/12/2026), with the text size chosen in it */try{if(!document.documentElement.classList.contains('agv')){document.documentElement.classList.add('cgm');var _cs=localStorage.getItem(KP+'tsize');if(_cs==='l'||_cs==='xl')document.documentElement.setAttribute('data-size',_cs)}}catch(e){}</script>
 <script>
 /* Agent link (owner order, 9/11/2026): a unit link a client sends from the free preview (https://client.lelongbidgroup.com/#<share id>)
    opens the same unit on the owner's own page instead, once THIS browser was marked with ?agent=on (?agent=off clears it; the mark
@@ -5066,6 +5087,67 @@ function agmHelp(){openModal(agmT('help_t'),'<div class="big-opts">'+['g_tour','
 // an agent looking at the page as a VIP or Free client: one button that always brings the agent view back
 function agmBack(){const b=G('agmBack');if(AVIEW==='agent'||!REALAGENT){if(b)b.remove();return}
  const x=b||document.createElement('button');x.type='button';x.id='agmBack';x.className='agm-back';x.textContent='\u2039 '+agmT('back');x.onclick=()=>{const s=G('aviewSel');if(s){s.value='agent';s.dispatchEvent(new Event('change',{bubbles:true}))}};if(!b)document.body.appendChild(x)}
+// Client menu (owner 23/12/2026): one button for what a VIP or Free client does not need to find a unit. This page and its own free-preview site only, never the
+// agent view (that one has the agent menu). Each button presses the page's own control, so nothing here has a second copy of its work.
+const CGM_TXT={en:{menu:'Menu',close:'Close menu',code:'I have an access code',list:'My list',set:'Settings',lang:'Language',size:'Text size',share:'Share this page',help:'Help',guide:'Guide to this page',status:'What each status means',call:'Call {n}',wa:'WhatsApp {n}',legal:'Legal',privacy:'Privacy Notice',terms:'Terms of Use',view:'View as',viewing:'You are looking at the page as {v}. Press Agent Specialist to go back.',tip:'To go back to Agent Specialist, press Menu'},
+ ms:{menu:'Menu',close:'Tutup menu',code:'Saya ada kod akses',list:'Senarai saya',set:'Tetapan',lang:'Bahasa',size:'Saiz tulisan',share:'Kongsi halaman ini',help:'Bantuan',guide:'Panduan guna halaman ini',status:'Maksud setiap status',call:'Telefon {n}',wa:'WhatsApp {n}',legal:'Undang-undang',privacy:'Notis Privasi',terms:'Terma Penggunaan',view:'Lihat sebagai',viewing:'Anda sedang melihat sebagai {v}. Tekan Agent Specialist untuk kembali.',tip:'Untuk kembali ke Agent Specialist, tekan Menu'}};
+const cgmT=k=>(CGM_TXT[LANG]||CGM_TXT.en)[k].replace('{n}',AGENT.name);
+const CGM_IC={key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>',tag:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',call:'<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',wa:'<path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/>',doc:'<path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/>'};
+const cgmSvg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(CGM_IC[k]||AGM_IC[k])+'</svg>';
+['en','ms'].forEach(l=>{const t=AT_TXT[l];t.c_end_m=[t.c_end[0],t.c_end[1],l==='ms'?'Nak lihat panduan ini lagi? Tekan Menu di bahagian atas, kemudian Panduan guna halaman ini.':'Want this guide again? Press Menu at the top, then Guide to this page.']});
+let CGMPREV=null;
+function cgmOn(){return !(REALAGENT&&AVIEW==='agent')}
+function cgmInit(){const H=document.documentElement;if(!cgmOn()){H.classList.remove('cgm','cgm-m','cgm-a');return}
+ const acts=document.querySelector('.hd .hd-acts'),tlx=document.querySelector('.top .tlx'),row=document.querySelector('.tier-row'),ttl=document.querySelector('.hd-title>div');
+ if(G('cgmPanel')||!acts||!tlx||!row||!ttl)return;
+ H.classList.add('cgm');H.classList.toggle('cgm-m',!TRIAL);   // cgm-m: a member; a free visitor keeps EN / BM on the page
+ const btn=(id,cls)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='agm-btn'+cls;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','cgmPanel');b.onclick=()=>cgmOpen();return b};
+ const b=btn('cgmBtn','');b.innerHTML=cgmSvg('menu')+'<span>Menu</span>';acts.appendChild(b);
+ const b2=btn('cgmBtn2',' sm');b2.innerHTML=cgmSvg('menu');b2.setAttribute('aria-label','Menu');tlx.appendChild(b2);   // the search bar's own copy, for when the page is scrolled
+ const sc=document.createElement('div');sc.className='agm-scrim';sc.onclick=()=>cgmShut();
+ const p=document.createElement('div');p.className='agm-panel';p.id='cgmPanel';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-labelledby','cgmT');p.inert=true;
+ const it=(k,ic,x)=>'<button type="button" class="agm-i'+(k==='code'?' cgm-key':'')+'" data-cgm-go="'+k+'">'+cgmSvg(ic)+(k==='theme'?'<span id="cgmTheme"></span>':'<span data-cgm="'+k+'"></span>')+(x||'')+'</button>';
+ const ln=k=>'<a class="agm-i" id="cgm_'+k+'">'+cgmSvg(k)+'<span data-cgm="'+k+'"></span></a>',sec=(h,x)=>'<section class="agm-s cgm-s">'+(h?'<h3 data-cgm="'+h+'"></h3>':'')+x+'</section>';
+ const seg=(k,x)=>'<div class="agm-row"><span data-cgm="'+k+'"></span><div class="agm-seg" role="group">'+x+'</div></div>',sz=(v,t)=>'<button type="button" data-s="'+v+'">'+t+'</button>';
+ p.innerHTML='<div class="agm-h"><h2 id="cgmT" data-cgm="menu"></h2><button type="button" class="agm-x" data-cgm-go="x">\u2715</button></div><div class="agm-b">'
+  +(REALAGENT?'<section class="agm-s cgm-va"><h3 data-cgm="view"></h3><p id="cgmViewing"></p><div class="agm-seg" id="cgmView"></div></section>':'')   // the agent's way back, where the agent menu has it
+  +sec('',(TRIAL?it('code','key'):'')+it('list','list','<em id="cgmFavN"></em>')+it('share','share'))
+  +sec('help',it('guide','help')+it('status','tag')+ln('call')+ln('wa'))
+  +sec('set',seg('lang','<button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ms" lang="ms">BM</button>')+seg('size',sz('','A')+sz('l','A+')+sz('xl','A++'))+it('theme','moon'))
+  +sec('legal',it('privacy','doc')+it('terms','doc'))+'</div>';
+ document.body.appendChild(sc);document.body.appendChild(p);
+ p.addEventListener('click',cgmClick);
+ p.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...p.querySelectorAll('button,a[href]')].filter(x=>x.getClientRects().length),a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cgmShut()){e.preventDefault();e.stopImmediatePropagation()}},true);
+ window.addEventListener('popstate',()=>cgmShut(true));   // the phone's Back button: the page's own handler leaves the entry under the menu alone
+ const mq=matchMedia('(max-width:699px)'),tags=()=>{const to=mq.matches?ttl:row;[G('freeTag'),G('tierTag')].forEach(t=>{if(mq.matches)to.appendChild(t);else to.prepend(t)})};tags();mq.addEventListener('change',tags);   // the plan label: under the title on a phone, so its row is free
+ new MutationObserver(cgmFav).observe(G('favBtn'),{childList:true,characterData:true,subtree:true});
+ if(REALAGENT){H.classList.add('cgm-a');const t=document.createElement('button');t.type='button';t.id='cgmTip';t.className='cgm-tip';t.dataset.cgm='tip';t.onclick=()=>cgmOpen();acts.appendChild(t);setTimeout(()=>t.remove(),12000);acts.addEventListener('click',e=>{if(e.target.closest('.top-lang'))setTimeout(cgmSync,0)})}
+ cgmSync()}
+function cgmFav(){const m=/\d[\d,]*/.exec(G('favBtn').textContent),n=m?m[0]:'0';G('favBtn').classList.toggle('cgm0',n==='0');G('cgmFavN').textContent=n}
+// written each time the menu opens, and after a choice in it
+function cgmSync(){const p=G('cgmPanel');if(!p)return;
+ document.querySelectorAll('[data-cgm]').forEach(x=>{x.textContent=cgmT(x.dataset.cgm)});const s=G('aviewSel'),w=G('cgmView');
+ if(s&&w){const o=[...s.options];G('cgmViewing').textContent=cgmT('viewing').replace('{v}',o.find(x=>x.value===AVIEW).textContent);
+  w.innerHTML=o.map(x=>'<button type="button" data-cgm-view="'+esc(x.value)+'" aria-pressed="'+(x.value===AVIEW)+'">'+esc(x.textContent)+'</button>').join('')}
+p.querySelector('.agm-x').setAttribute('aria-label',cgmT('close'));
+ p.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)));
+ ['size0','size1','size2'].forEach((k,i)=>p.querySelectorAll('[data-s]')[i].setAttribute('aria-label',tx(k)));sizeUI();
+ [['cgm_call','bannerCall'],['cgm_wa','bannerWa']].forEach(([a,b])=>{G(a).href=G(b).href});G('cgm_wa').target='_blank';G('cgm_wa').rel='noopener';
+ G('cgmTheme').textContent=G('themeBtn').title||tx('theme_dark');cgmFav()}
+function cgmOpen(){const p=G('cgmPanel'),H=document.documentElement;if(!p||H.classList.contains('agm-open'))return;CGMPREV=document.activeElement;cgmSync();histPush('cgm');p.inert=false;H.classList.add('agm-open');
+ ['cgmBtn','cgmBtn2'].forEach(k=>G(k).setAttribute('aria-expanded','true'));p.querySelector('.agm-b').scrollTop=0;if(G('cgmTip'))G('cgmTip').remove();setTimeout(()=>p.querySelector('.agm-x').focus({preventScroll:true}),40);gtrack('client_menu_open',{plan:clPlan()})}
+function cgmShut(fromBack){const p=G('cgmPanel'),H=document.documentElement;if(!p||!H.classList.contains('agm-open'))return false;H.classList.remove('agm-open');p.inert=true;
+ ['cgmBtn','cgmBtn2'].forEach(k=>G(k).setAttribute('aria-expanded','false'));try{if(CGMPREV&&CGMPREV.focus)CGMPREV.focus({preventScroll:true})}catch(e){}if(!fromBack)histDone('cgm');return true}
+function cgmClick(e){const t=e.target,s=t.closest('[data-s]'),v=t.closest('[data-cgm-view]');
+ if(v){const a=G('aviewSel');if(!a||v.dataset.cgmView===AVIEW){cgmShut();return}a.value=v.dataset.cgmView;a.dispatchEvent(new Event('change',{bubbles:true}));return}   // the same switch as the badge
+ if(s){ls.set('tsize',s.dataset.s);return}   // the page's own click handler sets the size; this key keeps it for the next visit
+ if(t.closest('[data-l]')){setTimeout(cgmSync,0);return}
+ if(t.closest('#cgm_call')){gtrack('call_click');return}if(t.closest('#cgm_wa')){gtrack('whatsapp_banner_click');return}
+ const b=t.closest('[data-cgm-go]');if(!b)return;const k=b.dataset.cgmGo,after=f=>{cgmShut();setTimeout(f,120)};   // the menu's own history entry goes first
+ if(k==='x')cgmShut();else if(k==='theme'){G('themeBtn').click();cgmSync()}
+ else after(()=>{if(k==='code')G('haveCode').click();else if(k==='list'){if(G('favBtn').getAttribute('aria-pressed')!=='true')G('favBtn').click()}else if(k==='share')G('shareAll').click();else if(k==='guide')guideOpen();else showHelp(k)})}
 function apI18n(){agmI18n();const b=G('apBtn'),h=G('apHelp');if(b)b.querySelector('small').textContent=apT().sub;if(h)h.textContent=apT().help}
 function apInit(){if(!shcOn()){const w=G('apWrap');if(w)w.remove();return}
  if(!G('apWrap')){agmInit();const acts=G('agmPortal')||document.querySelector('.hd .hd-acts');if(!acts)return;const w=document.createElement('div');w.className='ap-wrap';w.id='apWrap';
@@ -5128,7 +5210,7 @@ function clSteps(){const c='#list .card ',pl=clPlan(),S=(id,ch,sel,kind)=>({id,c
   pl==='f'?[S('c_xx','read',c+'.addr')]:[S('c_det','read',c+'.detbtn'),S('c_win','read',X('.wcalc'))],
   pl==='f'?[]:[S('c_pos','next',X('.posrow'))],[S(pl==='f'?'c_icons_f':'c_icons','next',X('.acts.v3')),S('c_wa','next',X('.wa-unit')),S('c_call','next',near)],
   pl==='f'?[S('c_open','plan','#trialBar')]:pl==='p'?[S('c_lock','plan',X('.xxbox'))]:[S('c_score','plan',X('.score:not(.na)')),S('c_hist','plan','#mdl .hist'),S('c_sort','plan','#sort')],
-  [S('c_end','','','end')]).filter(s=>!s.sel||(typeof s.sel==='string'?s.sel.startsWith('#mdl')||document.querySelector(s.sel):s.sel()))}   // a part missing now is left out, so the step count stays true
+  [S(cgmOn()?'c_end_m':'c_end','','','end')]).filter(s=>!s.sel||(typeof s.sel==='string'?s.sel.startsWith('#mdl')||document.querySelector(s.sel):s.sel()))}   // a part missing now is left out, so the step count stays true
 const clFill=s=>String(s||'').replace(/\{agent\}/g,AGENT.name).replace('{cta}',(G('trialCta').textContent||'').trim()).replace('{code}',tx('have_code'));
 function clCard(){const g=AT,s=g.steps[g.i],pl=clPlan(),B=(k,cl,l)=>'<button type="button" class="'+cl+'" data-at="'+k+'">'+esc(l)+'</button>';
  const list=g.steps.filter(x=>x.ch&&(!g.only||x.ch===g.only)),n=list.indexOf(s),t=atT(s.txt).map(clFill),back=g.i>0?B('back','at-back',atT('back')):'',last=g.only&&n===list.length-1;let act;
@@ -5145,7 +5227,7 @@ function clAct(k){const g=AT;if(!g.client)return false;
  if(k==='qf'||k==='text'){atDone();if(MDL)closeModal();if(k==='qf')G('qfBtn').click();else showGuide();return true}
  return false}
 function clGuide(){if(AT)return;if(MDL)closeModal();if(!document.querySelector('#list .card')){showGuide();return}gtrack('client_guide_start',{plan:clPlan()});atMount(clSteps(),0,true)}
-function start(){if(STARTED)return;STARTED=true;agentView();showTierBadge();visitStart();G('count').textContent=tx('loading');loadListings().then(j=>{// Only Active units and units with a recorded result (Sold / Call Off / Unsold) are shown. A unit whose auction date has passed
+function start(){if(STARTED)return;STARTED=true;agentView();showTierBadge();cgmInit();visitStart();G('count').textContent=tx('loading');loadListings().then(j=>{// Only Active units and units with a recorded result (Sold / Call Off / Unsold) are shown. A unit whose auction date has passed
 // and has no result is not listed (a result usually appears within a day or two and the unit then comes back under its tab).
 // Non-LACA is the exception (4/11/2026): its data never carries a result, and it has its own tab where the bidder confirms with the agent.
 const t0=new Date();t0.setHours(0,0,0,0);
