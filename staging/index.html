@@ -1720,7 +1720,7 @@ h_bmv_t:'Market value and discount',
 h_bmv:'<p><b>Market value</b> is the value of the property estimated by a valuer for the bank.</p><p><b>Below market value</b> shows how much cheaper the auction price is. Example: "30% below market value" means a property worth RM 100,000 starts at RM 70,000.</p><p>If a market value looks wrong, it is shown as N/A.</p>',
 h_tenure_t:'Freehold and leasehold',
 h_tenure:'<p><b>Freehold</b> - you own it with no time limit.</p><p><b>Leasehold</b> - you own it for a fixed period, for example 99 years. When a date is shown, it is when the lease ends. Fewer years left usually means a lower value.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_tdh:'TEDUH developer price',tdh_exact:'Exact price (SPJB)',tdh_range:'Estimate (range)',tdh_any:'All TEDUH',f_ag:'For Agent Use',sb_share:'Share to client with photos',sb_share_err:'The picture could not be made. Try again.',sb_share_dl:'This device cannot share files: the score picture was saved instead.',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_cx:'Listings with edited photos only',ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
+f_rail:'KTM / LRT / MRT',rail_walk:'Verified walk below 1 km',f_tdh:'TEDUH developer price',tdh_exact:'Exact price (SPA)',tdh_range:'Estimate (range)',tdh_any:'All TEDUH',f_ag:'For Agent Use',sb_share:'Share to client with photos',sb_share_err:'The picture could not be made. Try again.',sb_share_dl:'This device cannot share files: the score picture was saved instead.',f_adm:'For Admin Use',ag_tg:"Listings and photos from the agents' Telegram channels only",ag_cx:'Listings with edited photos only',ag_wm1:'With Watermark',ag_wm0:'No Watermark',ag_date:'Listing import date',ag_date_all:'All dates ({n})',ag_date_none:'No date on record ({n})',ag_on:'on',
 rail_card_walk:'{metres} m walk to {station}',
 dad_all_owners:"All admins",
 dad_heading:"Admin Done Ads",
@@ -1817,7 +1817,7 @@ h_bmv_t:'Nilai pasaran dan diskaun',
 h_bmv:'<p><b>Nilai pasaran</b> ialah nilai hartanah yang dianggarkan oleh penilai untuk bank.</p><p><b>Bawah nilai pasaran</b> menunjukkan berapa lebih murah harga lelong. Contoh: "30% bawah nilai pasaran" bermaksud hartanah bernilai RM 100,000 bermula pada RM 70,000.</p><p>Jika nilai pasaran nampak salah, ia ditunjukkan sebagai N/A.</p>',
 h_tenure_t:'Freehold dan leasehold',
 h_tenure:'<p><b>Freehold (pegangan bebas)</b> - milik anda tanpa had masa.</p><p><b>Leasehold (pajakan)</b> - milik anda untuk tempoh tertentu, contohnya 99 tahun. Jika ada tarikh, itu tarikh pajakan tamat. Baki tahun yang sedikit biasanya bermaksud nilai lebih rendah.</p>',
-f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_tdh:'Harga pemaju TEDUH',tdh_exact:'Harga tepat (SPJB)',tdh_range:'Anggaran (julat)',tdh_any:'Semua TEDUH',f_ag:'Untuk Kegunaan Ejen',sb_share:'Kongsi kepada client dengan gambar',sb_share_err:'Gambar tidak dapat dibuat. Cuba lagi.',sb_share_dl:'Peranti ini tidak boleh kongsi fail: gambar skor telah disimpan.',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_cx:'Listing dengan gambar yang diedit sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
+f_rail:'KTM / LRT / MRT',rail_walk:'Jalan kaki disahkan bawah 1 km',f_tdh:'Harga pemaju TEDUH',tdh_exact:'Harga tepat (SPA)',tdh_range:'Anggaran (julat)',tdh_any:'Semua TEDUH',f_ag:'Untuk Kegunaan Ejen',sb_share:'Kongsi kepada client dengan gambar',sb_share_err:'Gambar tidak dapat dibuat. Cuba lagi.',sb_share_dl:'Peranti ini tidak boleh kongsi fail: gambar skor telah disimpan.',f_adm:'Untuk Kegunaan Admin',ag_tg:'Listing dan gambar dari channel Telegram ejen sahaja',ag_cx:'Listing dengan gambar yang diedit sahaja',ag_wm1:'Ada Watermark',ag_wm0:'Tiada Watermark',ag_date:'Tarikh import listing',ag_date_all:'Semua tarikh ({n})',ag_date_none:'Tiada tarikh direkod ({n})',ag_on:'aktif',
 rail_card_walk:'{metres} m jalan kaki ke {station}',
 dad_all_owners:"Semua admin",
 dad_heading:"Admin Done Ads",
@@ -3584,11 +3584,13 @@ function tdhGap(r,t){const d=(String(t).split(' · ')[0].match(/RM[\d,]+/g)||[])
  const g=x=>Math.round((x-v)/x*100),a=g(Math.min(...d)),b=g(Math.max(...d)),P=x=>Math.abs(x)+'%',R=(x,y)=>x===y?P(x):P(x)+' '+tx('fag_tdh_to')+' '+P(y);
  const c=a>0?'dn':b<0?'up':'eq',m=a>0?'▼ '+tx('fag_tdh_below',{x:R(a,b)}):b<0?'▲ '+tx('fag_tdh_above',{x:R(b,a)}):tx(a===b?'fag_tdh_same':'fag_tdh_in');
  return '<em class="tdh-gap '+c+'">'+esc(m)+'</em><small>'+esc(tx('fag_tdh_p_'+k,{p:'RM '+v.toLocaleString('en-US')})+(/ harga (SPJB|jualan pemaju) unit /.test(t)?'':' · '+tx('fag_tdh_est')))+'</small>'}
+// Jay 24/12/2026: the price line and the pictures say SPA, the word people use; the data keeps its own words (they are matched above)
+const tdhSpa=t=>String(t).replace(' harga SPJB unit ',' harga SPA unit ');
 function tdhLine(r){if(!faOn()||!AGINFO||TRIAL)return '';const a=AGINFO.get(String(r[SID]))||{},t=a.ag_teduh;if(!t)return '';
  // Jay 20/12/2026: a proof link, the project's own page on TEDUH (F. Ringkasan Projek > Lihat Terperinci Unit has the unit's price)
  const id=String(a.teduh_id||'').split(',')[0].trim(),u=(t.match(/ unit (\S+) /)||[])[1];
  const ln=/^\d{1,6}-\d{1,4}$/.test(id)?'<a class="tdh-src" href="https://teduh.kpkt.gov.my/semakan-status-kemajuan?kodProjek='+id+'" target="_blank" rel="noopener noreferrer">'+esc(tx('fag_tdh_src'))+' ↗</a><small>'+esc(u?tx('fag_tdh_unit',{u:u}):tx('fag_tdh_range'))+'</small>':'';
- return '<div class="tdh"><span>'+esc(tx('fag_tdh'))+'</span><b>'+esc(t)+'</b>'+tdhGap(r,t)+ln+'</div>'}
+ return '<div class="tdh"><span>'+esc(tx('fag_tdh'))+'</span><b>'+esc(tdhSpa(t))+'</b>'+tdhGap(r,t)+ln+'</div>'}
 function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn())return '';const id=esc(r[20]);
  const watch=(KP==='lelong.'||KP==='stg.')&&st!=='sold'&&/^[a-f0-9]{16}$/.test(r[SID]);
  if(!(flip||reg||watch))return '';
