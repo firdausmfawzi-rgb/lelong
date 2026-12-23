@@ -3503,7 +3503,7 @@ function dvpLine(r){if(!faOn()||!AGINFO||TRIAL)return '';const a=AGINFO.get(Stri
  const ln=(pf?'<button type="button" class="dvp-src" data-pf="'+pf+'">'+esc(tx('fag_dvp_src'))+'</button>':'')+'<small>'+esc(tx('fag_dvp_note'))+'</small>';
  return '<div class="dvp"><span>'+esc(tx(!own?'fag_dvp_type':own[1]==='SPJB'?'fag_dvp_spa':'fag_dvp_unit'))+'</span><b>'+esc(t)+'</b>'+dvpGap(r,t)+ln+'</div>'}
 function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn())return '';const id=esc(r[20]);   // owner 4/12/2026: every status, not only Active / No bidder; owner 3/12/2026: Share Register Link lives in this menu too
- const watch=FULLSITE==='khairul'&&!TRIAL&&st!=='sold'&&/^[a-f0-9]{16}$/.test(r[SID]);
+ const watch=!!FULLSITE&&!TRIAL&&st!=='sold'&&/^[a-f0-9]{16}$/.test(r[SID]);
  if(!(flip||reg||watch))return '';
  return '<div class="fa ag"><button type="button" class="fa-btn ag-btn" aria-expanded="false" data-id="ag:'+id+'">'+esc(tx('fag_btn'))+'</button><div class="fa-menu" hidden>'
   +(flip?'<button type="button" class="fa-opt ag-opt" data-k="flip" data-id="'+id+'">\u{1F9EE} '+esc(tx('fag_flip'))+'</button><button type="button" class="fa-opt ag-opt" data-k="dep" data-id="'+id+'">\u{1F4B5} '+esc(tx('fag_dep'))+'</button>':'')   // owner 4/12/2026: Client A, auction agent fee a flat RM2,000
@@ -4230,7 +4230,7 @@ function listClick(e){const t=e.target;
  const watchOpt=t.closest('[data-watch-sid]');
  if(watchOpt){
   const sid=watchOpt.dataset.watchSid;
-  if(faOn()&&FULLSITE==='khairul'&&document.body.classList.contains('watch-on')&&/^[a-f0-9]{16}$/.test(sid))apGo(sid);
+  if(faOn()&&!!FULLSITE&&document.body.classList.contains('watch-on')&&/^[a-f0-9]{16}$/.test(sid))apGo(sid);
   return
  }
  const ao=t.closest('.ag-opt');if(ao){const r=DATA.find(x=>x[20]===ao.dataset.id);if(r&&ao.dataset.k==='reg'){regShare(r);track('register_link_share',{unit_id:r[20]})}else if(r&&ao.dataset.k==='dep'){depShare(r);track('deposit_share',{unit_id:r[20]})}else if(r){const a=ao.dataset.k==='flipa';flipShare(r,a?2000:0);track('flip_calc_share',{unit_id:r[20],who:a?'a':''})}return}   // owner 3/12/2026: For Agent, Share Flipping Calculator
@@ -4579,7 +4579,9 @@ async function checkCode(code){LIVE_ERR=false;const n=normCode(code);if(!n||!ACC
   DKEY=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},wk,b64(e.wk)),'AES-GCM',false,['decrypt']);
   DKEY2=null;if(e.wk2&&e.iv2){try{DKEY2=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv2)},wk,b64(e.wk2)),'AES-GCM',false,['decrypt'])}catch(y){DKEY2=null}}
   DKEY3=null;if(e.agent&&e.wk3&&e.iv3){try{DKEY3=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv3)},wk,b64(e.wk3)),'AES-GCM',false,['decrypt'])}catch(y){DKEY3=null}}
-  DKEY4=null;FKID='';if(e.agent&&e.wk4&&e.iv4){try{DKEY4=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv4)},wk,b64(e.wk4)),'AES-GCM',false,['decrypt']);FKID=e.kid4||''}catch(y){DKEY4=null}}}catch(x){if(kept){entDrop();return checkCode(code)}return null}
+  DKEY4=null;FKID='';if(e.agent&&e.wk4&&e.iv4){try{DKEY4=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv4)},wk,b64(e.wk4)),'AES-GCM',false,['decrypt']);FKID=e.kid4||''}catch(y){DKEY4=null}}
+  if(FULLSITE&&e.agent&&(!DKEY4||e.fexp&&new Date(e.fexp)<new Date())){FULLSITE='';DKEY4=null;FKID=''}   // the package of an agent who pays ends with the subscription: then this is the plain agent view
+ }catch(x){if(kept){entDrop();return checkCode(code)}return null}
  try{localStorage.setItem('khairul.kdk',JSON.stringify({s:k.salt,c:n,b:ub64(bits)}))}catch(x){}
  return e}
 // gate messages are kept as keys so they follow a language switch
@@ -5187,7 +5189,7 @@ function agGuard(){if(!REALAGENT||!ACODE||agGuard.done)return;agGuard.done=1;
  fetch('https://agent.lelongbidgroup.com/api/agent-guard',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({c:ACODE,d:agDevice(),a:FULLSITE})})
   .then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
    if(o.blocked){try{localStorage.removeItem('khairul.code');sessionStorage.removeItem(KP+'aview');sessionStorage.setItem('lelong.gdev','1')}catch(e){}entDrop();location.replace(location.pathname);return}
-   if(o.ok&&o.watch_pick===true&&FULLSITE==='khairul')document.body.classList.add('watch-on');
+   if(o.ok&&o.watch_pick===true&&!!FULLSITE)document.body.classList.add('watch-on');
    agMark(o.name)}).catch(()=>{})}   // the portal unreachable: nothing is closed
 // Share links with a VIP code (owner 7/12/2026, by name, for his own agent view only): in the owner's own agent view
 // (faOn) every share link carries ?c=<a one-month VIP code>. The portal keeps one ready code per phone (POST /api/share-code, portal/
