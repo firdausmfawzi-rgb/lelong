@@ -5200,7 +5200,7 @@ function shcOn(){return REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL}   // 22/12/2026: ev
 let SHCT=0,SHCN=false;   // 23/12/2026: when this page last asked for a code, and whether the portal said no (system access not active)
 // No code in hand: the link would open the Free view, so ask again at once and tell the agent instead of sending it silently.
 function shcMiss(){shcGet('');const m=SHCN?(LANG==='ms'?'Link ini TANPA kod VIP: akses sistem anda belum aktif.':'This link has NO VIP code: your system access is not active.'):(LANG==='ms'?'Link ini TANPA kod VIP. Tunggu beberapa saat dan kongsi sekali lagi.':'This link has NO VIP code. Wait a few seconds, then share it again.');
- setTimeout(()=>{toast(m);const el=G('toast');clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},8000)},900)}
+ const say=()=>{clToast(m);clearTimeout(clToast.t);clToast.t=setTimeout(()=>{G('toast').hidden=true},8000)};setTimeout(say,900);setTimeout(say,2700)}
 // back on the page with no code (the access was opened, or the network returned, after it loaded): ask again, at most once a minute (ten after a no)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&shcOn()&&!SHC&&Date.now()-SHCT>(SHCN?600000:60000))shcGet('')});
 function shcPend(){try{return localStorage.getItem(KP+'shpend')||''}catch(e){return ''}}
