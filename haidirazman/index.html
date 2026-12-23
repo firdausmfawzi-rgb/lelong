@@ -870,7 +870,7 @@ html.ps-on{overflow:hidden}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
 <script>/* the owner's own bots: #lbp=<pass> is kept and taken off the address before any other script reads the hash */try{var _lbp=location.hash.match(/^#lbp=([A-Za-z0-9_-]{24,80})$/);if(_lbp){localStorage.setItem('lelong.botpass',_lbp[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}</script>
-<script>/* apply the client's saved light / dark choice, text size and language before first paint (no flash); KP = this site's settings prefix */var FULLSITE='';var ISAGENT=false;var KP='haidirazman.',TRIAL=false,LANDING='premium/',SIP_URL='https://wa.me/601121023467?text=Hi%20Haidir%20Azman,%20I%20want%20VIP%20access%20to%20the%20auction%20list.',TIER='premium';if(TRIAL)document.documentElement.classList.add('trial');try{var _t=localStorage.getItem('haidirazman.theme');if(_t==='dark')document.documentElement.setAttribute('data-theme','dark');localStorage.removeItem(KP+'size');var _ag=localStorage.getItem(KP+'agv')==='1'&&!/^(vip|prem|free)$/.test(sessionStorage.getItem(KP+'aview')||''),_lg=localStorage.getItem(KP+'lang');if(_ag)document.documentElement.classList.add('agv');if(_lg==='ms'||(_lg!=='en'&&!_ag))document.documentElement.lang='ms'}catch(e){}</script>
+<script>/* apply the client's saved light / dark choice, text size and language before first paint (no flash); KP = this site's settings prefix */var FULLSITE='haidirazman';var ISAGENT=false;var KP='haidirazman.',TRIAL=false,LANDING='premium/',SIP_URL='https://wa.me/601121023467?text=Hi%20Haidir%20Azman,%20I%20want%20VIP%20access%20to%20the%20auction%20list.',TIER='premium';if(TRIAL)document.documentElement.classList.add('trial');try{var _t=localStorage.getItem('haidirazman.theme');if(_t==='dark')document.documentElement.setAttribute('data-theme','dark');localStorage.removeItem(KP+'size');var _ag=localStorage.getItem(KP+'agv')==='1'&&!/^(vip|prem|free)$/.test(sessionStorage.getItem(KP+'aview')||''),_lg=localStorage.getItem(KP+'lang');if(_ag)document.documentElement.classList.add('agv');if(_lg==='ms'||(_lg!=='en'&&!_ag))document.documentElement.lang='ms'}catch(e){}</script>
 <script>/* the agent menu of this page only (22/12/2026) */try{if(!TRIAL&&document.documentElement.classList.contains('agv'))document.documentElement.classList.add('agm')}catch(e){}</script>
 <script>/* the client menu of this page only (23/12/2026), with the text size chosen in it */try{if(!document.documentElement.classList.contains('agv')){document.documentElement.classList.add('cgm');var _cs=localStorage.getItem(KP+'tsize');if(_cs==='l'||_cs==='xl')document.documentElement.setAttribute('data-size',_cs)}}catch(e){}</script>
 <script>
@@ -3057,7 +3057,7 @@ function faNearby(r, a) {
  return {amen, highway, osm: research ? research.osm === true : a.amen_osm === true};
 }
 
-const KH_CONTACT=[];
+const KH_CONTACT=['Contact:','Haidir Azman','Mobile: +6011-21023467'];
 const FA_ICON={shop:'🛍️',hospital:'🏥',school:'🏫',road:'🚗',transit:'🚆',mosque:'🕌',park:'🌳',other:'📌'};
 const FA_MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const FA_UNIT=/^(nos?\b|unit\b|lot\b|pt\b|ptd\b|tb\b|hs\b|parcel\b|suite\b|plot\b|sublot\b|geran\b|mdld\b|gm\b|mbkt\b|mpkt\b|nt\b|town\s+lease\b|post\s+box\b)/i,FA_BARE=/^[a-z]{0,3}[-\s]?\d[\w-]*$/i;   // a house, unit or lot number: the keyword anywhere, or a bare number at the start
@@ -3501,7 +3501,7 @@ function dvpLine(r){if(!faOn()||!AGINFO||TRIAL)return '';const a=AGINFO.get(Stri
  const ln=(pf?'<button type="button" class="dvp-src" data-pf="'+pf+'">'+esc(tx('fag_dvp_src'))+'</button>':'')+'<small>'+esc(tx('fag_dvp_note'))+'</small>';
  return '<div class="dvp"><span>'+esc(tx(!own?'fag_dvp_type':own[1]==='SPJB'?'fag_dvp_spa':'fag_dvp_unit'))+'</span><b>'+esc(t)+'</b>'+dvpGap(r,t)+ln+'</div>'}
 function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn())return '';const id=esc(r[20]);   // owner 4/12/2026: every status, not only Active / No bidder; owner 3/12/2026: Share Register Link lives in this menu too
- const watch=FULLSITE==='khairul'&&!TRIAL&&st!=='sold'&&/^[a-f0-9]{16}$/.test(r[SID]);
+ const watch=!!FULLSITE&&!TRIAL&&st!=='sold'&&/^[a-f0-9]{16}$/.test(r[SID]);
  if(!(flip||reg||watch))return '';
  return '<div class="fa ag"><button type="button" class="fa-btn ag-btn" aria-expanded="false" data-id="ag:'+id+'">'+esc(tx('fag_btn'))+'</button><div class="fa-menu" hidden>'
   +(flip?'<button type="button" class="fa-opt ag-opt" data-k="flip" data-id="'+id+'">\u{1F9EE} '+esc(tx('fag_flip'))+'</button><button type="button" class="fa-opt ag-opt" data-k="dep" data-id="'+id+'">\u{1F4B5} '+esc(tx('fag_dep'))+'</button>':'')   // owner 4/12/2026: Client A, auction agent fee a flat RM2,000
@@ -4228,7 +4228,7 @@ function listClick(e){const t=e.target;
  const watchOpt=t.closest('[data-watch-sid]');
  if(watchOpt){
   const sid=watchOpt.dataset.watchSid;
-  if(faOn()&&FULLSITE==='khairul'&&document.body.classList.contains('watch-on')&&/^[a-f0-9]{16}$/.test(sid))apGo(sid);
+  if(faOn()&&!!FULLSITE&&document.body.classList.contains('watch-on')&&/^[a-f0-9]{16}$/.test(sid))apGo(sid);
   return
  }
  const ao=t.closest('.ag-opt');if(ao){const r=DATA.find(x=>x[20]===ao.dataset.id);if(r&&ao.dataset.k==='reg'){regShare(r);track('register_link_share',{unit_id:r[20]})}else if(r&&ao.dataset.k==='dep'){depShare(r);track('deposit_share',{unit_id:r[20]})}else if(r){const a=ao.dataset.k==='flipa';flipShare(r,a?2000:0);track('flip_calc_share',{unit_id:r[20],who:a?'a':''})}return}   // owner 3/12/2026: For Agent, Share Flipping Calculator
@@ -4577,7 +4577,9 @@ async function checkCode(code){LIVE_ERR=false;const n=normCode(code);if(!n||!ACC
   DKEY=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},wk,b64(e.wk)),'AES-GCM',false,['decrypt']);
   DKEY2=null;if(e.wk2&&e.iv2){try{DKEY2=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv2)},wk,b64(e.wk2)),'AES-GCM',false,['decrypt'])}catch(y){DKEY2=null}}
   DKEY3=null;if(e.agent&&e.wk3&&e.iv3){try{DKEY3=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv3)},wk,b64(e.wk3)),'AES-GCM',false,['decrypt'])}catch(y){DKEY3=null}}
-  DKEY4=null;FKID='';if(e.agent&&e.wk4&&e.iv4){try{DKEY4=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv4)},wk,b64(e.wk4)),'AES-GCM',false,['decrypt']);FKID=e.kid4||''}catch(y){DKEY4=null}}}catch(x){if(kept){entDrop();return checkCode(code)}return null}
+  DKEY4=null;FKID='';if(e.agent&&e.wk4&&e.iv4){try{DKEY4=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv4)},wk,b64(e.wk4)),'AES-GCM',false,['decrypt']);FKID=e.kid4||''}catch(y){DKEY4=null}}
+  if(FULLSITE&&e.agent&&(!DKEY4||e.fexp&&new Date(e.fexp)<new Date())){FULLSITE='';DKEY4=null;FKID=''}   // the package of an agent who pays ends with the subscription: then this is the plain agent view
+ }catch(x){if(kept){entDrop();return checkCode(code)}return null}
  try{localStorage.setItem('haidirazman.kdk',JSON.stringify({s:k.salt,c:n,b:ub64(bits)}))}catch(x){}
  return e}
 // gate messages are kept as keys so they follow a language switch
@@ -4672,12 +4674,12 @@ async function loadListings(){if(TRIAL){const g=f=>(RTRIAL?fetch(TRIAL_DATA+fv(f
   const ids=new Set(j.listings.map(o=>o.id));
   j.listings=j.listings.concat((hj.listings||[]).filter(o=>o&&o.id&&!ids.has(o.id)));j.vip_days=hj.days||365}catch(x){j.vip_err=true}}   // the member is told under the status buttons
  AGINFO=null;if(gp){try{const a=await gp;if(a&&a.ct&&a.kid===ACCESS.akid){const aj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},DKEY3,b64(a.ct))));AGINFO=new Map(Object.entries(aj.units||{}))}}catch(x){AGINFO=null}}   // a key mismatch or any error = no column, never a wrong one
- ADS=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/ads.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid))ADS=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct))))}catch(x){ADS=null}}   // no file yet: the text is built from the listing alone and says what is missing
+ ADS=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('../agent/ads.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid))ADS=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct))))}catch(x){ADS=null}}   // no file yet: the text is built from the listing alone and says what is missing
  if(ADS&&ADS.dev){AGINFO=AGINFO||new Map();for(const [s,t] of Object.entries(ADS.dev))AGINFO.set(s,Object.assign({},AGINFO.get(s),{ag_dev:t[0],dev_pic:t[1]||''}))}
- if(ISAGENT&&DKEY3&&faOn()){try{const o=await fetch('agent/sold_old.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(o&&o.ct&&FK(o.kid)){const oj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},FK(o.kid),b64(o.ct))));const ids=new Set(j.listings.map(x=>x.id));j.listings=j.listings.concat((oj.listings||[]).filter(x=>x&&x.id&&x.outcome==='sold'&&!ids.has(x.id)))}}catch(x){}}   // 10/11/2026: Sold units older than the 12-month history (kept forever), the owner's agent view on the main site only; any failure leaves the page as it was
+ if(ISAGENT&&DKEY3&&faOn()){try{const o=await fetch('../agent/sold_old.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(o&&o.ct&&FK(o.kid)){const oj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},FK(o.kid),b64(o.ct))));const ids=new Set(j.listings.map(x=>x.id));j.listings=j.listings.concat((oj.listings||[]).filter(x=>x&&x.id&&x.outcome==='sold'&&!ids.has(x.id)))}}catch(x){}}   // 10/11/2026: Sold units older than the 12-month history (kept forever), the owner's agent view on the main site only; any failure leaves the page as it was
  // 29/11/2026: photos of the second Telegram channel group (they may carry another agent's watermark): the owner's agent view on the main
  // site only. A unit with its own photo keeps it; a building set fills only a unit with no photo. PH2 keeps what the unit had, for the share.
- PH2=null;CX=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/photos2.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid)){
+ PH2=null;CX=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('../agent/photos2.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid)){
   const P=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct)))),U=P.units||{},ok=h=>/^[0-9a-f]{20}$/.test(h),M=new Map();
   for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||e.w!==0||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok)||cur.startsWith('u:')||(e.k!=='u'&&cur))continue;
    M.set(o.sid,[o.photo,o.photos,e.w,e.d]);o.photo=(e.k==='u'?'u:':'b:')+e.p[0];o.photos=e.p.length>1?e.p:undefined}
@@ -5185,7 +5187,7 @@ function agGuard(){if(!REALAGENT||!ACODE||agGuard.done)return;agGuard.done=1;
  fetch('https://agent.lelongbidgroup.com/api/agent-guard',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({c:ACODE,d:agDevice(),a:FULLSITE})})
   .then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
    if(o.blocked){try{localStorage.removeItem('haidirazman.code');sessionStorage.removeItem(KP+'aview');sessionStorage.setItem('lelong.gdev','1')}catch(e){}entDrop();location.replace(location.pathname);return}
-   if(o.ok&&o.watch_pick===true&&FULLSITE==='khairul')document.body.classList.add('watch-on');
+   if(o.ok&&o.watch_pick===true&&!!FULLSITE)document.body.classList.add('watch-on');
    agMark(o.name)}).catch(()=>{})}   // the portal unreachable: nothing is closed
 // Share links with a VIP code (owner 7/12/2026, by name, for his own agent view only): in the owner's own agent view
 // (faOn) every share link carries ?c=<a one-month VIP code>. The portal keeps one ready code per phone (POST /api/share-code, portal/
