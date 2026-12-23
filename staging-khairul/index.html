@@ -4675,7 +4675,7 @@ async function freeOpen(j){if(!j||!j.ct||!j.fid){bgAsk('f','').catch(()=>{});ret
  return JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},dk,b64(j.ct))))}
 // 24/12/2026: a photo with the main site's own name written on it is never shown on this page. img/tg/own.json names those photos: the
 // clean copy to show instead, or 0 = no clean copy yet, so the photo is left out (the next one of the album becomes the cover).
-const ownMap=async()=>{const K=KP+'own',get=()=>Promise.race([fetch(IMG+'tg/own.json?v='+Math.floor(Date.now()/6e5),{cache:'no-cache'}),new Promise((y,n)=>setTimeout(()=>n(new Error('slow')),6000))]).then(r=>{if(r.status===404)return {p:{}};if(!r.ok)throw new Error('http');return r.json()});
+const ownMap=async()=>{const K=KP+'own',get=()=>Promise.race([fetch('https://lelongbidgroup.com/img/tg/own.json?v='+Math.floor(Date.now()/6e5),{cache:'no-cache'}),new Promise((y,n)=>setTimeout(()=>n(new Error('slow')),6000))]).then(r=>{if(r.status===404)return {p:{}};if(!r.ok)throw new Error('http');return r.json()});
  for(let i=0;i<3;i++)try{const m=(await get()).p||{};try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}return m}catch(e){await new Promise(y=>setTimeout(y,300*(i+1)))}
  try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
 const OWNM=ownMap();
