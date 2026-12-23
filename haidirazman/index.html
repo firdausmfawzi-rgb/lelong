@@ -407,6 +407,7 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 @keyframes agGlow{50%{box-shadow:0 0 0 1px #9ad8f7,0 0 26px 7px rgba(108,195,240,.8),inset 0 0 16px rgba(140,210,255,.4)}}
 .acts.v3.icons .ag-opt{border-color:#6cc3f0;background:#e6f4fb;color:#0b3a57}
 :root[data-theme="dark"] .acts.v3.icons .ag-opt{background:#0b2433;color:#d8f1ff}
+body:not(.watch-on) [data-watch-sid]{display:none!important}
 /* Flipping calculator (owner 3/12/2026): the window a client opens from the shared link (?calc=1#unit) */
 .fc{display:grid;gap:14px}
 .fc-unit{padding:10px 12px;border-radius:10px;background:var(--prem-bg);font-size:.92rem;line-height:1.4}
@@ -3478,10 +3479,13 @@ function dvpLine(r){if(!faOn()||!AGINFO||TRIAL)return '';const a=AGINFO.get(Stri
  const own=/ harga (SPJB|jualan pemaju) unit /.exec(t),pf=/^[a-f0-9]{24}$/.test(a.dev_pic||'')?a.dev_pic:'';
  const ln=(pf?'<button type="button" class="dvp-src" data-pf="'+pf+'">'+esc(tx('fag_dvp_src'))+'</button>':'')+'<small>'+esc(tx('fag_dvp_note'))+'</small>';
  return '<div class="dvp"><span>'+esc(tx(!own?'fag_dvp_type':own[1]==='SPJB'?'fag_dvp_spa':'fag_dvp_unit'))+'</span><b>'+esc(t)+'</b>'+dvpGap(r,t)+ln+'</div>'}
-function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn()||!(flip||reg))return '';const id=esc(r[20]);   // owner 4/12/2026: every status, not only Active / No bidder; owner 3/12/2026: Share Register Link lives in this menu too
+function agBtn(r,st,reg){const flip=!!num(r[7]);if(!faOn())return '';const id=esc(r[20]);   // owner 4/12/2026: every status, not only Active / No bidder; owner 3/12/2026: Share Register Link lives in this menu too
+ const watch=FULLSITE==='khairul'&&!TRIAL&&st!=='sold'&&/^[a-f0-9]{16}$/.test(r[SID]);
+ if(!(flip||reg||watch))return '';
  return '<div class="fa ag"><button type="button" class="fa-btn ag-btn" aria-expanded="false" data-id="ag:'+id+'">'+esc(tx('fag_btn'))+'</button><div class="fa-menu" hidden>'
   +(flip?'<button type="button" class="fa-opt ag-opt" data-k="flip" data-id="'+id+'">\u{1F9EE} '+esc(tx('fag_flip'))+'</button><button type="button" class="fa-opt ag-opt" data-k="dep" data-id="'+id+'">\u{1F4B5} '+esc(tx('fag_dep'))+'</button>':'')   // owner 4/12/2026: Client A, auction agent fee a flat RM2,000
-  +(reg?'<button type="button" class="fa-opt ag-opt" data-k="reg" data-id="'+id+'">\uD83D\uDD17 '+esc(tx('regl_btn'))+'</button>':'')+'</div></div>'}
+  +(reg?'<button type="button" class="fa-opt ag-opt" data-k="reg" data-id="'+id+'">\uD83D\uDD17 '+esc(tx('regl_btn'))+'</button>':'')
+  +(watch?'<button type="button" class="fa-opt ag-opt" data-watch-sid="'+r[SID]+'">🔔 '+(LANG==='ms'?'Pantau lelong seterusnya':'Watch Next Auction')+'</button>':'')+'</div></div>'}
 // Share the flip link of this unit (fcLink and flipView are outside boot(), just before the boot line: the link opens with nothing else booted).
 async function flipShare(r,fee){const p=r?(stOf(r)==='sold'&&num(r[27])||num(r[7])):0;if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]);   // a Sold unit: the price it sold at (owner 4/12/2026, Client A's B-3-4)
  const url=shcUrl(fcLink({a:String(r[1]||''),t:String(typeName(r)||''),w:[r[3],r[2]].filter(ok).join(', '),p:p,mv:mv,fee:+fee||0,n:ok(r[14])?String(r[14]):'',l:'en'}));
@@ -4200,6 +4204,12 @@ function listClick(e){const t=e.target;
  const sb2=t.closest('.scbtn');if(sb2){const r=DATA.find(x=>x[20]===sb2.dataset.id);if(r){openModal(tx('sb_t'),scoreHtml(r),(ISAGENT&&!TRIAL?'<button class="btn primary" type="button" id="sbShare">\u{1F4E4} '+esc(tx('sb_share'))+'</button>':'')+'<button class="btn" type="button" data-close>'+esc(tx('close'))+'</button>');
   const sbs=G('sbShare');if(sbs)sbs.onclick=()=>scoreShare(r)}track('score_breakdown_open',unit(sb2));return}
  const pdl=t.closest('.posdl');if(pdl){posDownload(pdl.dataset.id);track('pos_download_click',unit(pdl));return}
+ const watchOpt=t.closest('[data-watch-sid]');
+ if(watchOpt){
+  const sid=watchOpt.dataset.watchSid;
+  if(faOn()&&FULLSITE==='khairul'&&document.body.classList.contains('watch-on')&&/^[a-f0-9]{16}$/.test(sid))apGo(sid);
+  return
+ }
  const ao=t.closest('.ag-opt');if(ao){const r=DATA.find(x=>x[20]===ao.dataset.id);if(r&&ao.dataset.k==='reg'){regShare(r);track('register_link_share',{unit_id:r[20]})}else if(r&&ao.dataset.k==='dep'){depShare(r);track('deposit_share',{unit_id:r[20]})}else if(r){const a=ao.dataset.k==='flipa';flipShare(r,a?2000:0);track('flip_calc_share',{unit_id:r[20],who:a?'a':''})}return}   // owner 3/12/2026: For Agent, Share Flipping Calculator
  const fb=t.closest('.fa-btn');if(fb){const m=fb.parentNode.querySelector('.fa-menu');m.hidden=!m.hidden;fb.setAttribute('aria-expanded',String(!m.hidden));return}
  const fo=t.closest('.fa-opt');if(fo){const r=DATA.find(x=>x[20]===fo.dataset.id);if(r){if(fo.dataset.k==='com')faComOpen(r);else{faOpen(r,fo.dataset.k);track('admin_ad_copy',{kind:fo.dataset.k})}}return}
@@ -5063,9 +5073,9 @@ function apInit(){if(!shcOn()){const w=G('apWrap');if(w)w.remove();return}
   acts.appendChild(w);G('apHelp').onclick=()=>apTour(true);G('apBtn').addEventListener('click',e=>{e.preventDefault();gtrack('agent_portal_open',{});apGo()})}
  apI18n();
  if(ls.get('aptour_'+ACODE)!=='done')setTimeout(()=>{if(!AT&&!agTourDue()&&!G('apTour')&&shcOn()&&!MDL){agmOpen();setTimeout(()=>apTour(false),700)}},1500)}   // first time: after the main agent guide, never on top of it
-function apGo(){if(!ACODE){window.open(AP_URL,'_blank','noopener');return}   // signed in at once with the agent's own code (portal /a/kod)
+function apGo(u){if(!ACODE){window.open(AP_URL,'_blank','noopener');return}   // signed in at once with the agent's own code (portal /a/kod)
  const f=document.createElement('form');f.method='POST';f.action='https://agent.lelongbidgroup.com/a/kod';f.target='_blank';
- const i=document.createElement('input');i.type='hidden';i.name='c';i.value=ACODE;f.appendChild(i);document.body.appendChild(f);f.submit();f.remove()}
+ const i=document.createElement('input');i.type='hidden';i.name='c';i.value=ACODE;f.appendChild(i);if(u){const j=i.cloneNode();j.name='u';j.value=u;f.appendChild(j)}document.body.appendChild(f);f.submit();f.remove()}
 function apTour(again){const b=G('apBtn');if(!b||G('apTour'))return;let i=0;const n=apT().s.length;gtrack(again?'agent_portal_help':'agent_portal_tour',{});
  window.scrollTo({top:0,behavior:'auto'});const w=document.createElement('div');w.id='apTour';w.innerHTML='<div class="ap-dim"></div><div class="ap-ring"></div><div class="ap-card" role="dialog" aria-modal="true" aria-live="polite"></div>';document.body.appendChild(w);
  const onKey=e=>{if(e.key==='Escape')close()};
@@ -5087,9 +5097,10 @@ function agMark(n){if(!n||G('agWm'))return;const t=(LANG==='ms'?'Paparan ejen \u
  const w=document.createElement('div');w.id='agWm';w.setAttribute('aria-hidden','true');w.style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';document.body.appendChild(w);
  const b=document.createElement('div');b.id='agMk';b.textContent='\u{1F6E1} '+t;document.body.appendChild(b)}
 function agGuard(){if(!REALAGENT||!ACODE||agGuard.done)return;agGuard.done=1;
- fetch('https://agent.lelongbidgroup.com/api/agent-guard',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({c:ACODE,d:agDevice()})})
+ fetch('https://agent.lelongbidgroup.com/api/agent-guard',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({c:ACODE,d:agDevice(),a:FULLSITE})})
   .then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
    if(o.blocked){try{localStorage.removeItem('haidirazman.code');sessionStorage.removeItem(KP+'aview');sessionStorage.setItem('lelong.gdev','1')}catch(e){}entDrop();location.replace(location.pathname);return}
+   if(o.ok&&o.watch_pick===true&&FULLSITE==='khairul')document.body.classList.add('watch-on');
    agMark(o.name)}).catch(()=>{})}   // the portal unreachable: nothing is closed
 // Share links with a VIP code (owner 7/12/2026, by name, for his own agent view only): in the owner's own agent view
 // (faOn) every share link carries ?c=<a one-month VIP code>. The portal keeps one ready code per phone (POST /api/share-code, portal/
