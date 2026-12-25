@@ -1177,6 +1177,43 @@ html:not(.agv) .favbtn{min-height:38px;padding:0 10px;font-size:.88rem}
 @media (max-width:345px){html.agm .sortrow label{flex:1 1 0}html.agm .sortrow select{order:3;flex:1 1 100%}}
 @media (max-width:345px){#q::placeholder{font-size:.82em}html.agv .hd-acts{flex-wrap:wrap;max-width:100%}}
 @media print{.fav.hrt,.sh.shi,.lt-lock,.ulk,.below{display:none!important}}
+html.agm #stats,html.agm #stBtn,html.agm #countPh,html.agm #countWm,html.agm #countRs,html.agm #countStatus .st-r{display:none!important}
+.fp-h{display:flex;align-items:center;gap:7px;min-height:26px;margin:4px 2px 3px}.fp-h b{font-size:1rem;font-weight:800;color:var(--fg)}.fp-h small{font-size:.88rem;color:var(--muted)}
+.fp-h .q{margin:-4px 0 -2px auto}
+html.agm .seg-row{margin:0;scroll-margin-top:132px}
+:root:not([data-theme="dark"]).agm #statusSeg.stc .s-unsold{--sc:#8f5e14}
+html.agm .stdd #statusSeg.stc{position:static;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:none;padding:0;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+html.agm #statusSeg.stc button:not(.stc-old){position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:50px;padding:4px 10px;border:1.5px solid color-mix(in srgb,var(--sc) 45%,var(--line));border-radius:12px}
+html.agm #statusSeg.stc .stc-i,html.agm #statusSeg.stc .stc-t small,html.agm #statusSeg.stc .stc-t em,html.agm #statusSeg.stc .stc-lv{display:none}
+html.agm #statusSeg.stc .stc-n{order:-1;font-size:1.12rem;line-height:1.2}
+html.agm #statusSeg.stc .stc-t b{font-size:.86rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+html.agm #statusSeg.stc button[data-v="available"]{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:50px;padding:5px 12px}
+html.agm #statusSeg.stc [data-v="available"] .stc-t{flex:1}html.agm #statusSeg.stc [data-v="available"] .stc-t b{font-size:1rem;font-weight:800}
+html.agm #statusSeg.stc [data-v="available"] .stc-t small{display:block;font-size:.82rem;line-height:1.3}html.agm #statusSeg.stc [data-v="available"] .stc-n{order:1;font-size:1.25rem}
+html.agm #statusSeg.stc [data-v="available"]::before,#fpQuick i{content:"";flex:none;width:21px;height:21px;border:2px solid var(--muted);border-radius:6px;background:var(--surface)}
+html.agm #statusSeg.stc [data-v="available"]::before{border-radius:50%}
+html.agm #statusSeg.stc [data-v="available"][aria-pressed="true"]::before,html.agm #statusSeg.stc button[aria-pressed="true"]:not([data-v="available"]):not(.stc-old)::after,#fpQuick [aria-pressed="true"] i{border-color:#e9c65a;background:#e9c65a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2a44' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7'/%3E%3C/svg%3E") center/82% no-repeat}
+html.agm #statusSeg.stc button[aria-pressed="true"]:not([data-v="available"]):not(.stc-old)::after{content:"";position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%}
+#fpNote{margin:4px 2px 0;font-size:.86rem;line-height:1.35;color:var(--muted)}
+#fpQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#fpQuick button{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;padding:4px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);text-align:left}
+#fpQuick button[hidden]{display:none}#fpQuick span{flex:1;min-width:0;font-size:.86rem;font-weight:700;line-height:1.15}#fpQuick b{font-size:.94rem;font-weight:800;font-variant-numeric:tabular-nums}
+#fpQuick [aria-pressed="true"]{background:#0f2a44;border-color:#0f2a44;color:#fff}:root[data-theme="dark"] #fpQuick [aria-pressed="true"]{border-color:#e9c65a}
+html.agm .sortrow{margin:8px 0 7px}@media (min-width:375px) and (max-width:480px){html.agm:lang(en) .sortrow{flex-wrap:nowrap;gap:7px}html.agm:lang(en) .sortrow label{flex:none}html.agm:lang(en) .sortrow #qfBtn{padding:0 9px;font-size:.88rem}}
+html.agm .count-status{flex-wrap:nowrap;gap:10px;min-height:54px;margin:0 0 8px;padding:4px 12px;border:1px solid #dcc27a;border-radius:12px;background:#fff8e3;color:#13212e;pointer-events:auto}
+html.agm .count-status::after{display:none}html.agm .count-status.is-stuck{box-shadow:0 0 0 6px var(--bg),0 10px 18px rgba(15,42,68,.18)}
+#fpSum{flex:1;min-width:0}#fpSum .fp-l{position:relative;font-size:.98rem;line-height:1.35;white-space:nowrap}#fpSum .fp-l>span:first-child b{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
+#fpSum>small{display:block;font-size:.84rem;line-height:1.3;color:#4b5865}
+html.agm #count.count-ready{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:5px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-size:inherit;line-height:inherit;transform:none;visibility:hidden}
+html.agm .count-status.is-stuck #count.count-ready{visibility:visible}html.agm .count-status.is-stuck .fp-l>span:first-child{visibility:hidden}html.agm #count.count-ready::before{display:none}
+html.agm #count .count-value,html.agm #count .count-slash,html.agm #count .count-total,html.agm #count .count-label{min-width:0;max-width:none;font-size:inherit;font-weight:inherit;color:inherit;text-shadow:none}html.agm #count .count-value{font-size:1.2rem;font-weight:800}
+@media (max-width:379px){#fpSum .fp-l{font-size:.9rem}html.agm #count.count-ready{gap:3px}#fpSum .fp-l>span:first-child b,html.agm #count .count-value{font-size:1.05rem}#fpClr{padding:0 9px;font-size:.86rem}html.agm .count-status{gap:6px;padding-inline:9px}}
+[data-theme="dark"] #statusSeg.stc [data-v="available"][aria-pressed="true"]::before{border-color:#0f1a26}
+#fpClr{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border:1.5px solid #9a5526;border-radius:11px;background:#fff;color:#8a471b;font-weight:800;font-size:.94rem;white-space:nowrap}#fpClr[hidden]{display:none}#fpClr svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+:root[data-theme="dark"].agm .count-status{border-color:#6b5a26;background:#2a2412;color:#f3ead2}:root[data-theme="dark"] #fpSum>small{color:#cfc4a6}:root[data-theme="dark"] #fpClr{border-color:#e5a77c;background:#1c1710;color:#f0b98f}
+@media (min-width:700px){#fpQuick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){html.agm .stdd #statusSeg.stc{grid-template-columns:minmax(260px,2.4fr) repeat(6,minmax(0,1fr))}html.agm #statusSeg.stc button[data-v="available"]{grid-column:auto}}
+@media print{.fp-h,#fpNote,#fpQuick{display:none!important}}
 </style>
 </head>
 <body>
@@ -1744,6 +1781,10 @@ h_cy:'<p>Tahun bangunan siap dibina.</p><p>Hanya ada untuk Kondominium / Apartme
 }};
 function tx(k,v){let s=I18N[LANG][k];if(s==null)s=I18N.en[k];if(s==null)return k;
 return s.replace(/\{(\w+)\}/g,(m,n)=>n==='name'?AGENT.name:n==='phone'?AGENT.phone:(v&&v[n]!=null?String(v[n]):m))}
+Object.assign(I18N.en,{fp_st:'Status',fp_st_s:'choose one',fp_q:'Quick filter',fp_q_s:'tick one or more',fp_av:'Can still bid',fp_nb:'No bidder (30 days)',fp_show:'Showing {n} units',fp_show1:'Showing {n} unit',fp_dates:'Auction dates: {t}',fp_b:'30%+ below market',fp_n:'New in 3 days',fp_p:'With photo',fp_w:'With watermark',fp_more:'+{n} more',fp_clr:'Clear {n}',fp_clr_al:'Clear {n} filters',
+h_fp_t:'What the filters mean',h_fp:'<p><b>Status: choose one.</b> Tap a box to list only those units.</p><p><b>Can still bid</b> - Active, No bidder from the last 30 days, and Result pending, together.</p><p><b>Active</b> - the auction has not happened yet.</p><p><b>No bidder</b> - nobody bid at the last auction. The bank may auction it again.</p><p><b>Result pending</b> - the auction was in the last 30 days and the result is not in yet.</p><p><b>Sold</b> - someone bought it.</p><p><b>Cancelled</b> - the auction was stopped.</p><p><b>Non-LACA (date passed)</b> - the date passed and the result is not known. Ask the agent.</p><p><b>Quick filter: tick one or more.</b> The number shows how many units you get. Tap again to untick.</p><p><b>Clear</b> takes off every filter and keeps the status you chose.</p>'});
+Object.assign(I18N.ms,{fp_st:'Status',fp_st_s:'pilih satu',fp_q:'Tapisan pantas',fp_q_s:'tanda satu atau lebih',fp_av:'Masih boleh bida',fp_nb:'Tiada pembida (30 hari)',fp_show:'Ada {n} unit',fp_show1:'Ada {n} unit',fp_dates:'Tarikh lelong: {t}',fp_b:'30%+ bawah pasaran',fp_n:'Baharu (3 hari)',fp_p:'Ada gambar',fp_w:'Ada watermark',fp_more:'+{n} lagi',fp_clr:'Padam {n}',fp_clr_al:'Padam {n} tapisan',
+h_fp_t:'Maksud setiap tapisan',h_fp:'<p><b>Status: pilih satu.</b> Tekan satu kotak untuk senaraikan unit itu sahaja.</p><p><b>Masih boleh bida</b> - gabungan Aktif, Tiada pembida dalam 30 hari lepas dan Menunggu keputusan.</p><p><b>Aktif</b> - lelong belum berlaku.</p><p><b>Tiada pembida</b> - tiada sesiapa membida pada lelong lepas. Bank mungkin melelong semula.</p><p><b>Menunggu keputusan</b> - lelong dalam 30 hari lepas dan keputusan belum masuk.</p><p><b>Terjual</b> - sudah ada pembeli.</p><p><b>Dibatalkan</b> - lelong tidak jadi.</p><p><b>Non-LACA (tarikh lepas)</b> - tarikh sudah lepas dan keputusan tidak diketahui. Tanya ejen.</p><p><b>Tapisan pantas: tanda satu atau lebih.</b> Nombor menunjukkan berapa unit yang akan keluar. Tekan sekali lagi untuk buang tanda.</p><p><b>Padam</b> membuang semua tapisan dan mengekalkan status yang dipilih.</p>'});
 const txn=(k,n)=>tx(n===1&&I18N.en[k+'1']?k+'1':k,{n});
 let ONLANG=null,SHEETCLOSE=null,RENEW=false,THEMEUI=null,THEMETOGGLE=null;
 function renewMode(){RENEW=true;G('gateWa').dataset.i18n='gate_wa_renew';applyI18n()}
@@ -2044,7 +2085,7 @@ const isExp=r=>{const d=dt(r[12]);return d>0&&d<T0};
 const OUTC={unsold:1,calloff:1,sold:1};
 const stOf=r=>r[17]==='Non-LACA'&&isExp(r)&&!OUTC[r[26]]?'nonlaca':OUTC[r[26]]?r[26]:(isExp(r)?'expired':'active');
 const RECENT=30*864e5;const liveUnsold=r=>stOf(r)==='unsold'&&dt(r[12])>=T0-RECENT;
-const JPV=()=>KP==='lelong.'&&REALAGENT&&AVIEW==='agent'&&!TRIAL;
+const JPV=()=>(KP==='lelong.'||KP==='stg.')&&REALAGENT&&AVIEW==='agent'&&!TRIAL;
 const pendR=r=>JPV()&&/^(expired|nonlaca)$/.test(stOf(r))&&dt(r[12])>=T0-RECENT;
 const likelyU=r=>(parseInt((String(r[14]||'').match(/\d+/)||['0'])[0],10)||0)>=3;
 const isAvail=r=>stOf(r)==='active'||liveUnsold(r)||pendR(r);
@@ -2056,7 +2097,7 @@ const soldOpen=st=>st==='sold'&&faOn();
 const dkey=r=>{const t=dt(r[12])||9e15;return t>=T0?t:2e15-t};
 const hasPhoto=r=>/^[ub]:[0-9a-f]{20}$/.test(String(r[32]||''));const hasPin=r=>r[35]===true||/query_place_id=/.test(String(r[4]||''));
 const richK=r=>(hasPhoto(r)?0:2)+(hasPin(r)?0:1);
-const stName=st=>tx('st_'+st);
+const stName=st=>tx(st==='available'&&fpOn()?'fp_av':'st_'+st);
 const cnt={active:0,unsold:0,calloff:0,sold:0,nonlaca:0,expired:0};DATA.forEach(r=>{cnt[stOf(r)]++});
 const dow=i=>new Date(Date.UTC(2024,0,1+i)).toLocaleDateString(LOC(),{weekday:'long',timeZone:'UTC'});
 const TELRX=/(^|[^\d])(0\d{1,2}[\s-]?\d{3,4}[\s-]?\d{4}|1[\s-]?[38]00[\s-]?\d{2}[\s-]?\d{4})(?!\d)/g;
@@ -2560,6 +2601,38 @@ function stBtnUI(){const bt=$('stBtn');if(!bt||!STI[status])return;const k=statu
 bt.className='st-btn s-'+k;bt.setAttribute('aria-label',tx('st_choose')+': '+stName(k)+(n!=null?', '+n:''));
 bt.innerHTML='<span class="stc-i" aria-hidden="true"><svg viewBox="0 0 24 24">'+STI[k]+'</svg></span><span class="st-l"><span class="st-k">'+esc(tx('st_pick'))+'</span><b>'+esc(stName(k))+'</b><small>'+esc(tx('sd_'+k))+'</small></span>'
 +'<span class="stc-n">'+(n!=null?Number(n).toLocaleString('en-MY'):'')+'</span><span class="st-chev" aria-hidden="true"><span class="st-cta">'+esc(tx('st_change'))+'</span><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
+function fpOn(){return faOn()&&AVIEW==='agent'}
+function fpInit(){if($('fpQuick'))return;document.documentElement.classList.add('agm');
+const row=document.querySelector('.seg-row'),bar=$('countStatus'),q=row.querySelector('.q'),mk=(t,id,h)=>{const e=document.createElement(t);e.id=id;e.innerHTML=h||'';return e};
+const h1=mk('div','fpH1','<b id="fpH1t"></b><small></small>'),h2=mk('div','fpH2','<b id="fpH2t"></b><small></small>'),sum=mk('div','fpSum','<div class="fp-l"><span></span></div><small></small>'),clr=mk('button','fpClr');
+h1.className=h2.className='fp-h';q.dataset.h='fp';h1.appendChild(q);row.before(h1);
+const box=mk('div','fpQuick',['b','n','p','w'].map(k=>'<button type="button" data-q="'+k+'" aria-pressed="false"><i aria-hidden="true"></i><span></span><b></b></button>').join(''));
+box.setAttribute('role','group');box.setAttribute('aria-labelledby','fpH2t');row.after(mk('p','fpNote'),h2,box,$('sortRow'));
+sum.firstElementChild.appendChild($('count'));sum.tabIndex=-1;clr.type='button';bar.prepend(sum,clr);
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.q,on=b.getAttribute('aria-pressed')!=='true';clearShared();favMode=false;
+if(k==='b')bmv=on?30:0;else if(k==='n')NEWONLY=on;else if(k==='p')phOnly=on;else wmOnly=on;
+paint();render();track('quick_filter',{f:k,on})};
+clr.onclick=()=>{const s=status,up=bar.classList.contains('is-stuck');reset(true);status=s;paint();render();sum.focus({preventScroll:true});if(up)window.scrollTo({top:0,behavior:'smooth'});track('quick_filter_clear',{})}}
+const fpPic=r=>(!wmOnly||!!BW&&BW.has(r[SID]))&&(!phOnly||hasPhoto(r));
+function fpRows(b,n){const kept=[bmv,NEWONLY,favMode,sharedId];bmv=b;NEWONLY=n;favMode=false;sharedId=null;try{return filtered()}finally{[bmv,NEWONLY,favMode,sharedId]=kept}}
+let FPN={k:'',t:''},FPL=-1;
+function fpUI(){if(!fpOn())return;fpInit();
+const own=fpRows(bmv,NEWONLY),N={b:fpRows(30,NEWONLY).filter(fpPic).length,n:fpRows(bmv,true).filter(fpPic).length,p:own.filter(hasPhoto).length,w:BW?own.filter(r=>BW.has(r[SID])).length:0},free=!favMode&&!sharedId,ON={b:free&&bmv===30,n:free&&NEWONLY,p:free&&phOnly,w:free&&wmOnly};
+const n3=n=>n.toLocaleString('en-MY');
+$('fpQuick').querySelectorAll('button').forEach(b=>{const k=b.dataset.q,l=tx('fp_'+k);b.hidden=k==='w'&&!BW;b.setAttribute('aria-pressed',String(ON[k]));b.children[1].textContent=l;b.children[2].textContent=n3(N[k]);b.setAttribute('aria-label',l+', '+txn('n_units',N[k]))});
+[['fpH1','fp_st'],['fpH2','fp_q']].forEach(([i,k])=>{$(i).children[0].textContent=tx(k);$(i).children[1].textContent=tx(k+'_s')});
+const av=$('statusSeg').querySelector('[data-v="available"]'),as=[tx('st_active'),tx('fp_nb')].concat(JPV()?[tx('st_pending')]:[]).join(', ');
+if(av){av.querySelector('small').textContent=as;av.setAttribute('aria-label',stName('available')+', '+STN.available+'. '+as)}
+const old=$('statusSeg').querySelector('.stc-old');if(old)old.hidden=!OLDX&&!/^(unsold|calloff|nonlaca)$/.test(status);
+if(FPN.k!==status+LANG){const lv=liveSpan(status).replace(/<[^>]*>/g,''),sd=status==='available'?'':tx('sd_'+status);
+FPN={k:status+LANG,t:status==='available'?(lv?tx('fp_dates',{t:lv}):''):[sd,lv||sp(status).replace(/^\s*·\s*/,'')].filter(Boolean).join(' · ')}}
+$('fpNote').textContent=FPN.t;$('fpNote').hidden=!FPN.t;
+const all=activeN(),S=$('fpSum'),most=innerWidth<375?2:3,what=Object.keys(ON).filter(k=>ON[k]).map(k=>tx('fp_'+k)).concat([...document.querySelectorAll('#fchips .fchip:not(.all)')].map(b=>b.firstChild.textContent));
+S.querySelector('.fp-l>span').innerHTML=esc(txn('fp_show',ROWS.length)).replace(/\d+/,'<b>'+n3(ROWS.length)+'</b>');
+{const t=$('count').querySelector('.count-total');if(t)t.textContent=n3(ROWS.length)}
+S.lastElementChild.textContent=favMode?tx('fav_lbl'):sharedId?'':[stName(status)].concat(what.slice(0,most),what.length>most?[tx('fp_more',{n:what.length-most})]:[]).join(', ');
+const c=$('fpClr');c.hidden=!all||!free;c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'+esc(tx('fp_clr',{n:all}));c.setAttribute('aria-label',tx('fp_clr_al',{n:all}));
+if(FPL>=0&&FPL!==ROWS.length&&S.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)S.animate([{opacity:.25},{opacity:1}],{duration:260});FPL=ROWS.length}
 function segUI(){
 stCards();
 const vn=$('vipNote');if(vn){if(canSip()){vn.hidden=!META.vip_err;vn.innerHTML=META.vip_err?tx('vip_err'):''}else{vn.hidden=false;vn.innerHTML=tx('vip_hist')+' '+lockLink2()}}
@@ -2799,7 +2872,7 @@ if(kept)kept.set(key,rows);return rows;
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
 const inPrice=(r,lo=priceLo(),hi=priceHi())=>{if(!lo&&!hi)return true;const p=num(r[7]);return p>0&&p>=lo&&(!hi||p<=hi)};
 const fmtNum=v=>{const d=String(v||'').replace(/[^0-9]/g,'');return d?Number(d).toLocaleString('en-US'):''};
-function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi()].filter(Boolean).length}
+function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi(),fpOn()&&phOnly,fpOn()&&wmOnly].filter(Boolean).length}
 function calUrl(r){const d0=dt(r[12]);if(!d0)return '';const d=new Date(d0),p2=n=>String(n).padStart(2,'0'),ymd=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate());
 let dates;const m=/(\d{1,2})[:.](\d{2})\s*([ap])?/i.exec(ok(r[13])?r[13]:'');
 if(m){let h=+m[1];const mi=+m[2];if(m[3]){const pm=m[3].toLowerCase()==='p';if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}
@@ -3756,7 +3829,7 @@ return '<h3 class="dhead">'+esc(fmtDay(k))+(c?'<small>'+esc(c)+'</small>':'')+'<
 const cardsHtml=(a,b)=>{let o='';for(let j=a;j<b;j++)o+=dayHead(j)+card(ROWS[j],j);return o};
 const psfK=r=>psfOf(r)||9e15;
 function fchipsUI(){const el=$('fchips'),c=[];
-const add=(f,l,v)=>c.push('<button type="button" class="fchip" data-f="'+f+'"'+(v!=null?' data-v="'+esc(v)+'"':'')+' aria-label="'+esc(tx('chip_rm',{f:l}))+'">'+esc(l)+'<span aria-hidden="true">✕</span></button>');
+const add=(f,l,v)=>fpOn()&&(f==='new'||f==='bmv'&&bmv===30)?0:c.push('<button type="button" class="fchip" data-f="'+f+'"'+(v!=null?' data-v="'+esc(v)+'"':'')+' aria-label="'+esc(tx('chip_rm',{f:l}))+'">'+esc(l)+'<span aria-hidden="true">✕</span></button>');
 if(!favMode&&!sharedId){const q=$('q').value.trim();if(q)add('q','“'+q+'”');
 if(NEWONLY)add('new',tx('f_new'));
 if($('negeri').value)add('negeri',$('negeri').value);
@@ -3906,7 +3979,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let cards=[],frame=0,value=-1,total=-1,number=null,motion=null,headerDirty=true,pin=78;
 function show(n,animate){
 if(n===value)return;
-const previous=value;value=n;number.textContent=String(n);
+const previous=value;value=n;number.textContent=fpOn()?n.toLocaleString('en-MY'):String(n);
 badge.setAttribute('aria-label',tx('count_read',{n,t:total}));
 if(motion){motion.cancel();motion=null}
 if(animate&&previous>=0&&!reduced.matches&&number.animate)motion=number.animate([
@@ -3994,7 +4067,7 @@ if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:''
 return true}
 function render(){FQ=new Map();try{renderNow()}finally{FQ=null}}
 function renderNow(){facetOpts();
-let rows=filtered();PBASE=rows;if(wmOnly&&BW)rows=rows.filter(r=>BW.has(r[SID]));else if(phOnly)rows=rows.filter(hasPhoto);const s=$('sort').value;
+let rows=filtered();PBASE=rows;if(fpOn())rows=favMode||sharedId?rows:rows.filter(fpPic);else if(wmOnly&&BW)rows=rows.filter(r=>BW.has(r[SID]));else if(phOnly)rows=rows.filter(hasPhoto);const s=$('sort').value;
 const AK={done:0,part:1,relist:2,exp:3},akm=faOn()&&String($('q').value||'').trim()?new Map(rows.map(r=>{const x=adsState(r[SID]);return [r,x?AK[x.st]??4:4]})):null;
 const rk=s==='rich'?new Map(rows.map(r=>[r,richK(r)])):null;
 rows=rows.slice().sort((a,b)=>(akm?akm.get(a)-akm.get(b):0)||(s==='komisen'?((faAmt(b)-faAmt(a))||(dkey(a)-dkey(b))):s==='rich'?((rk.get(a)-rk.get(b))||(dkey(a)-dkey(b))):s==='score'?(invScore(b)??-1)-(invScore(a)??-1):s==='bmv'?bmvv(b)-bmvv(a):s==='lbmv'?bmvv(a)-bmvv(b):s==='harga'?(num(a[7])||9e15)-(num(b[7])||9e15):s==='psf'?psfK(a)-psfK(b):s==='hharga'?num(b[7])-num(a[7]):s==='new'?((b[22]||'').localeCompare(a[22]||'')||POS.get(b)-POS.get(a)):dkey(a)-dkey(b)));
@@ -4011,14 +4084,14 @@ $('emptyMsg').innerHTML=esc(tx(!DAD.sourceReady()?'dad_source_error':DAD.status(
 }else if(!rows.length){
 const lbl=stName(status);
 const tot=status==='available'?STN.available:status==='pending'?(STN.pending||0):(cnt[status]||0);
-const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new']].filter(f=>f[0]).map(f=>tx(f[1]));
+const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new'],[fpOn()&&phOnly,'fp_p'],[fpOn()&&wmOnly,'fp_w']].filter(f=>f[0]).map(f=>tx(f[1]));
 $('emptyMsg').innerHTML=tx('empty1',{s:'<b>'+esc(lbl)+'</b>'})+(on.length?' ('+esc(on.join(', '))+')':'')+'.'
 +(tot&&on.length?'<small>'+tx('empty2',{n:tot,s:esc(lbl)})+'</small>':'')
 +((status==='sold'||status==='calloff'||status==='unsold')&&selT.size?'<small>'+tx('empty3')+'</small>':'');
 }
 $('apply').textContent=txn('show_n',rows.length);
 $('sharedBar').hidden=!sharedId&&!GONE;{const s=$('sharedBar').firstElementChild;s.dataset.i18n=GONE?'shared_gone':'shared_t';s.textContent=tx(s.dataset.i18n,{name:AGENT.name})}
-favUI();pcUI();
+favUI();pcUI();fpUI();
 if(LASTON&&LASTSNAP!==null&&JSON.stringify(snapNow())!==LASTSNAP)LASTON=false;
 $('lastBar').hidden=!(LASTON&&a>0&&!favMode&&!sharedId);
 saveLast();
@@ -4232,8 +4305,9 @@ o=[...m.keys()].sort((a,b)=>a.localeCompare(b)).map(s=>opt(s,esc(s),m.get(s))).j
 else if(QF.step===2){const m=new Map();p1.forEach(r=>m.set(r[21],(m.get(r[21])||0)+1));
 o=CATS.filter(c=>m.get(c)).map(c=>opt(c,(CAT_ICON[c]?'<span aria-hidden="true">'+CAT_ICON[c]+'</span>':'')+esc(catName(c)),m.get(c))).join('')+opt('',tx('qf_any2'),p1.length,'any')}
 else o=BUDGETS.map((b,i)=>opt(String(i),tx('qf_b'+i),p2.filter(r=>inBudget(r,b)).length)).join('')+opt('',tx('qf_any3'),p2.length,'any');
-openModal(tx('qf_t'),'<div class="qf-step">'+tx('qf_step',{i:QF.step})+'</div><div class="qf-q">'+tx('qf_q'+QF.step)+'</div><div class="big-opts">'+o+'</div>',
-(QF.step>1?'<button class="btn" type="button" id="qfBack">'+tx('back')+'</button>':'')+'<button class="btn" type="button" data-close>'+tx('cancel')+'</button>',{onClick:qfClick})}
+const T=['<div class="qf-step">'+tx('qf_step',{i:QF.step})+'</div><div class="qf-q">'+tx('qf_q'+QF.step)+'</div><div class="big-opts">'+o+'</div>',
+(QF.step>1?'<button class="btn" type="button" id="qfBack">'+tx('back')+'</button>':'')+'<button class="btn" type="button" data-close>'+tx('cancel')+'</button>'];
+if(MDL&&MDL.onClick===qfClick){G('mdlB').innerHTML=T[0];G('mdlF').innerHTML=T[1];G('mdlB').scrollTop=0;G('mdlX').focus()}else openModal(tx('qf_t'),T[0],T[1],{onClick:qfClick})}
 function qfClick(e){const t=e.target;if(t.closest('#qfBack')){QF.step=Math.max(1,QF.step-1);qfRender();return}
 const b=t.closest('[data-qf]');if(!b||b.disabled)return;const v=b.dataset.qf;
 if(QF.step===1){QF.state=v;QF.step=2;qfRender()}else if(QF.step===2){QF.cat=v;QF.step=3;qfRender()}else qfApply(v)}
