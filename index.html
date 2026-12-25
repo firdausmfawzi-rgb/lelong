@@ -286,6 +286,7 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 .exp-tag.sold{background:var(--accent);color:var(--accent-fg);border-radius:10px;padding:7px 14px;font-size:1.05rem;font-weight:800;letter-spacing:.05em}
 .exp-tag.calloff{background:var(--red-bg);color:var(--red)}
 .bkn{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.4}
+.bkn-l{margin-top:6px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)}
 .exp-tag.unsold,.exp-tag.nonlaca{background:var(--warn-bg);color:var(--warn)}
 .unsold-note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:1rem;line-height:1.4;display:flex;flex-direction:column;gap:2px}
 .unsold-note b{display:flex;align-items:center;gap:6px}
@@ -1638,7 +1639,7 @@ dad_save_error:"Save could not be confirmed. Check the status and try again.",
 dad_retry:"Retry",
 dad_ledger:"Ad expiry & history",
 bkn_f:'Bank list only',bkn_only:'Not on BidNow / AN',
-bkn_note:'From the CIMB list of {d}. Not found on BidNow or Auctionnetwork yet. Type and LACA not confirmed: check the POS first.',
+bkn_note:'From the CIMB list of {d}. Not found on BidNow or Auctionnetwork yet. * = an estimate from homes nearby. Check the POS first.',bkn_sale:'Real sale price (JPPH): {m}, usually {a} to {b}, {n} sales',bkn_old:'Last auction: {p} on {d}',bkn_o_unsold:'no bidder',bkn_o_calloff:'cancelled',bkn_then:'Earlier record',
 h_laca_t:'LACA and Non-LACA',
 h_laca:'<p><b>LACA</b> - the house title (geran) is not in the owner’s name yet, so the bank sells the owner’s rights under the loan agreement. Moving the property into your name can take longer.</p><p>In most LACA cases, the unpaid maintenance fee, quit rent (cukai tanah) and assessment (cukai pintu) can be claimed back from the bank.</p><p><b>Non-LACA</b> - the title (geran) is already in the owner’s name. The auction is ordered by the court or the land office.</p><p>In most Non-LACA cases, the unpaid maintenance fee cannot be claimed back. Only quit rent (cukai tanah) and assessment (cukai pintu) can be claimed.</p>',
 h_restr_t:'Restrictions',
@@ -1737,7 +1738,7 @@ dad_save_error:"Simpanan belum disahkan. Semak status dan cuba lagi.",
 dad_retry:"Cuba lagi",
 dad_ledger:"Tarikh luput & sejarah iklan",
 bkn_f:'Senarai bank sahaja',bkn_only:'Tiada di BidNow / AN',
-bkn_note:'Daripada senarai CIMB {d}. Belum dijumpai di BidNow atau Auctionnetwork. Jenis dan LACA belum disahkan: semak POS dahulu.',
+bkn_note:'Daripada senarai CIMB {d}. Belum dijumpai di BidNow atau Auctionnetwork. * = anggaran daripada rumah sekitar. Semak POS dahulu.',bkn_sale:'Harga jual sebenar (JPPH): {m}, biasanya {a} hingga {b}, {n} jualan',bkn_old:'Lelong lepas: {p} pada {d}',bkn_o_unsold:'tiada pembida',bkn_o_calloff:'dibatalkan',bkn_then:'Rekod lama',
 h_laca_t:'LACA dan Non-LACA',
 h_laca:'<p><b>LACA</b> - geran rumah belum atas nama pemilik, jadi bank menjual hak pemilik di bawah perjanjian pinjaman. Pindah milik ke nama anda boleh mengambil masa lebih lama.</p><p>Dalam kebanyakan kes LACA, tunggakan yuran penyelenggaraan (maintenance fee), cukai tanah dan cukai pintu boleh dituntut semula daripada bank.</p><p><b>Non-LACA</b> - geran sudah atas nama pemilik. Lelong diarahkan oleh mahkamah atau pejabat tanah.</p><p>Dalam kebanyakan kes Non-LACA, tunggakan yuran penyelenggaraan tidak boleh dituntut. Hanya cukai tanah dan cukai pintu boleh dituntut.</p>',
 h_restr_t:'Sekatan',
@@ -2856,7 +2857,14 @@ return scoreChip(r,ex)+(full?'<dl class="more open">'+histHtml(r)+sipHtml(r)+'</
 function xtraDrop(r,ex){
 return '<details class="xtra"><summary><span>'+tx('xtra_t')+'</span></summary><div class="xtra-b">'
 +'<div class="xtra-h"><i class="tg-p">'+tx('xtra_prem')+'</i></div>'+premRows(r,ex,true)+'<div class="xtra-h"><i class="tg-v">'+tx('xtra_vip')+'</i></div>'+vipRows(r,ex,false)+'<small class="lgnote">'+tx('est_note')+'</small></div></details>'}
-function kindLine(r,cn,help){return '<div class="kindt">'+dash(typeName(r))+(ok(r[9])?' \u00b7 '+(tenOwn(r)?esc(r[9]):'<span title="'+esc(tx('ten_star'))+'">'+esc(r[9])+'</span>')+(help?qb('tenure'):''):'')+(cn?' \u00b7 '+cn:'')+'</div>'}
+const bkK=r=>{const b=BKNI.get(r[SID]);return b&&b.ke&&b.k?b.k+'*':''};
+function bkMore(r){const b=BKNI.get(r[SID]);if(!b)return '';const L=[],rm=v=>'RM '+Number(v).toLocaleString('en-MY');
+if(b.s)L.push(tx('bkn_sale',{m:'<b>'+rm(b.s[0])+'</b>',a:rm(b.s[1]),b:rm(b.s[2]),n:Number(b.s[3])}));
+if(b.old)L.push(tx('bkn_old',{p:'<b>'+esc(b.old[1])+'</b>',d:esc(fmtDay(b.old[0]))})+(/^(unsold|calloff)$/.test(b.old[2])?' ('+tx('bkn_o_'+b.old[2])+')':''));
+const w=[b.laca?esc(b.laca):'',b.mv?tx('market_value')+' '+esc(b.mv):''].filter(Boolean).join(' \u00b7 ');if(w)L.push(tx('bkn_then')+': '+w);
+return L.map(t=>'<div class="bkn-l">'+t+'</div>').join('')}
+const bknNote=r=>BKN.has(r[SID])?'<div class="bkn">'+tx('bkn_note',{d:BKNAT.split('-').reverse().join('/')})+bkMore(r)+'</div>':'';
+function kindLine(r,cn,help){return '<div class="kindt">'+dash(bkK(r)||typeName(r))+(ok(r[9])?' \u00b7 '+(tenOwn(r)?esc(r[9]):'<span title="'+esc(tx('ten_star'))+'">'+esc(r[9])+'</span>')+(help?qb('tenure'):''):'')+(cn?' \u00b7 '+cn:'')+'</div>'}
 function valueBox(r,ex,help){if(ex)return '';const p=num(r[7]),mv=suspect(r)||locked(r[8])?0:num(r[8]);if(!p||!mv)return '';
 let o='<div class="pval"><div class="pval-r"><span>'+tx('market_value')+(help?qb('bmv'):'')+'</span><b>'+winRm(mv)+'</b></div>';
 if(mv>p){const s=Math.round((1-p/mv)*100),k=100-s;o+='<div class="pbar" role="img" aria-label="'+esc(tx('pv_below',{p:s}))+'"><i style="width:'+k+'%">'+tx('pv_price',{p:k})+'</i><u>'+(s>=18?tx('pv_save',{p:s}):'')+'</u></div><div class="pval-s"><b>'+tx('save_lbl',{v:winRm(mv-p)})+'</b><span>'+tx('pv_below',{p:s})+'</span></div>'}
@@ -4540,7 +4548,7 @@ if(ADS&&ADS.units){const R=ADS.rules=ADS.rules||[],at=new Map(R.map((w,i)=>[w,i]
 }catch(x){OLDX=-1}}
 BKN=new Set();BKNAT='';if(oldxCan()){try{const o=await fetch('agent/bank_new.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(o&&o.ct&&o.kid===OKID){
 const b=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},DKEY5,b64(o.ct)))),ids=new Set(j.listings.map(x=>x.id)),add=(b.listings||[]).filter(x=>x&&x.id&&x.sid&&!ids.has(x.id));
-j.listings=j.listings.concat(add);BKN=new Set(add.map(x=>x.sid));BKNAT=b.as_at||''}}catch(x){BKN=new Set()}}
+j.listings=j.listings.concat(add);BKN=new Set(add.map(x=>x.sid));BKNI=new Map(add.filter(x=>x.bk).map(x=>[x.sid,x.bk]));BKNAT=b.as_at||''}}catch(x){BKN=new Set();BKNI=new Map()}}
 const set2=(U,M)=>{const ok=h=>/^[0-9a-f]{20}$/.test(h);
 for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||M.has(o.sid)||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok))continue;
 if(cur.startsWith('u:')&&e.p.includes(cur.slice(2))){M.set(o.sid,[o.photo,o.photos,e.w,e.d]);continue}
@@ -4609,8 +4617,7 @@ free:['Free','<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="n
 var REALAGENT=false,AVIEW='agent',RTRIAL=false,RTIER='',PAID_SITE='';
 const SHAREH=(location.hash||'').length>1;
 const TRIAL_DATA='https://lelongbidgroup.com/trial/data2.json';
-let OLDX=0,BKN=new Set(),BKNAT='';
-const bknNote=r=>BKN.has(r[SID])?'<div class="bkn">'+tx('bkn_note',{d:BKNAT.split('-').reverse().join('/')})+'</div>':'';
+let OLDX=0,BKN=new Set(),BKNAT='',BKNI=new Map();
 function oldxCan(){return faOn()&&!!DKEY5}
 function oldxOn(){try{return sessionStorage.getItem(KP+'oldx')==='1'}catch(e){return false}}
 function oldxSet(on){try{sessionStorage.setItem(KP+'oldx',on?'1':'0');sessionStorage.setItem(KP+'oldxo','1')}catch(e){return}location.reload()}
