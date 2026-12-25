@@ -1475,6 +1475,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <div class="fld" id="bmvFld"><span><span data-i18n="fl_bmv">Discount from market value (at least)</span><button type="button" class="q" data-h="bmv" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="bmvSeg"></div></div>
 <div class="fld"><span><span>LACA</span><button type="button" class="q" data-h="laca" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="lacaSeg"></div></div>
 <div class="fld" id="railFld" hidden><span data-i18n="f_rail">KTM / LRT / MRT</span><div class="seg"><button type="button" id="railToggle" aria-pressed="false" data-i18n="rail_walk">Verified walk below 1 km</button></div></div>
+<div class="fld" id="bknFld" hidden><span data-i18n="bkn_f">Bank list only</span><div class="seg"><button type="button" id="bknToggle" aria-pressed="false"></button></div></div>
 <div class="fld" id="tdhFld" hidden><span data-i18n="f_tdh">TEDUH developer price</span><div class="seg" id="tdhSeg"><button type="button" data-v="exact" aria-pressed="false"></button><button type="button" data-v="range" aria-pressed="false"></button><button type="button" data-v="any" aria-pressed="false"></button></div></div>
 <label class="fld" id="aucFld" hidden><span data-i18n="fl_auct">Auctioneer</span><select id="aucSel"></select></label>
 <div class="fld dad-filters" id="dadFld" hidden><details class="agdd" id="dadDd"><summary><span data-i18n="f_adm">For Admin Use</span><span class="agdd-n" id="dadDdN" hidden></span></summary><div class="agdd-b">
@@ -1636,6 +1637,7 @@ dad_error:"Unable to load the shared ad status.",
 dad_save_error:"Save could not be confirmed. Check the status and try again.",
 dad_retry:"Retry",
 dad_ledger:"Ad expiry & history",
+bkn_f:'Bank list only',bkn_only:'Not on BidNow / AN',
 bkn_note:'From the CIMB list of {d}. Not found on BidNow or Auctionnetwork yet. Type and LACA not confirmed: check the POS first.',
 h_laca_t:'LACA and Non-LACA',
 h_laca:'<p><b>LACA</b> - the house title (geran) is not in the owner’s name yet, so the bank sells the owner’s rights under the loan agreement. Moving the property into your name can take longer.</p><p>In most LACA cases, the unpaid maintenance fee, quit rent (cukai tanah) and assessment (cukai pintu) can be claimed back from the bank.</p><p><b>Non-LACA</b> - the title (geran) is already in the owner’s name. The auction is ordered by the court or the land office.</p><p>In most Non-LACA cases, the unpaid maintenance fee cannot be claimed back. Only quit rent (cukai tanah) and assessment (cukai pintu) can be claimed.</p>',
@@ -1734,6 +1736,7 @@ dad_error:"Status iklan bersama gagal dimuatkan.",
 dad_save_error:"Simpanan belum disahkan. Semak status dan cuba lagi.",
 dad_retry:"Cuba lagi",
 dad_ledger:"Tarikh luput & sejarah iklan",
+bkn_f:'Senarai bank sahaja',bkn_only:'Tiada di BidNow / AN',
 bkn_note:'Daripada senarai CIMB {d}. Belum dijumpai di BidNow atau Auctionnetwork. Jenis dan LACA belum disahkan: semak POS dahulu.',
 h_laca_t:'LACA dan Non-LACA',
 h_laca:'<p><b>LACA</b> - geran rumah belum atas nama pemilik, jadi bank menjual hak pemilik di bawah perjanjian pinjaman. Pindah milik ke nama anda boleh mengambil masa lebih lama.</p><p>Dalam kebanyakan kes LACA, tunggakan yuran penyelenggaraan (maintenance fee), cukai tanah dan cukai pintu boleh dituntut semula daripada bank.</p><p><b>Non-LACA</b> - geran sudah atas nama pemilik. Lelong diarahkan oleh mahkamah atau pejabat tanah.</p><p>Dalam kebanyakan kes Non-LACA, tunggakan yuran penyelenggaraan tidak boleh dituntut. Hanya cukai tanah dan cukai pintu boleh dituntut.</p>',
@@ -1845,7 +1848,7 @@ const GENT={'Apartment / Condo / SOHO':1,'Terrace / Link / Townhouse':1,'Semi-De
 fill($('jenis'),uniq(28),tx('all_type',{n:DATA.length}));
 const selT=new Set();
 const selY=new Set();
-let bmv=0,laca='',railOnly=false,tdhOnly='',agOnly=false,agCx=false,agWm='',agDay='',status='available';
+let bmv=0,laca='',railOnly=false,bknOnly=false,tdhOnly='',agOnly=false,agCx=false,agWm='',agDay='',status='available';
 let sharedId=(location.hash||'').slice(1)||null;
 if(sharedId){const m=DATA.find(r=>r[20]===sharedId||r[SID]===sharedId)||DATA.find(r=>(r[WAS]||[]).includes(sharedId));sharedId=m?m[20]:null}
 GONE=!sharedId&&/^[a-z0-9]{12,}$/.test((location.hash||'').slice(1));
@@ -1990,7 +1993,7 @@ const PEND={cat:'',jenis:'',pegangan:'',bank:'',imp:''};
 const tenOwn=r=>/\*$/.test(String(r[9]))?'':r[9];
 const tenOf=r=>/^\s*freehold/i.test(r[9])?'Freehold':/^\s*leasehold/i.test(r[9])?'Leasehold':'';
 function facetOpts(){
-railUI();tdhUI(tdhCounts());agUI();dadFilterUI();
+railUI();bknUI();tdhUI(tdhCounts());agUI();dadFilterUI();
 const cur={imp:PEND.imp||$('impSel').value,cat:PEND.cat||$('cat').value,jenis:PEND.jenis||$('jenis').value,pegangan:PEND.pegangan||$('pegangan').value,bank:PEND.bank||$('bankSel').value};PEND.cat=PEND.jenis=PEND.pegangan=PEND.bank=PEND.imp='';
 const count=(skip,idx)=>{const m=new Map();filtered(skip).forEach(r=>{const v=r[idx];if(v)m.set(v,(m.get(v)||0)+1)});return m};
 const fillOpt=(id,all,list,m,keep,lab)=>{const el=$(id);
@@ -2755,6 +2758,9 @@ if(!(CX&&CX.size))agCx=false;$('agCxToggle').parentNode.hidden=!(CX&&CX.size);$(
 const k=$('agDdN');k.hidden=!agSelected();k.textContent=agSelected()?tx('ag_on'):'';
 if(on)agDates()}
 function railSelected(){return railFilterOn()&&railOnly}
+function bknOn(){return oldxCan()&&BKN.size>0}
+function bknSel(){return bknOn()&&bknOnly}
+function bknUI(){const on=bknOn();if(!on)bknOnly=false;$('bknFld').hidden=!on;if(!on)return;$('bknToggle').textContent=tx('bkn_only')+' ('+BKN.size.toLocaleString('en-MY')+')';$('bknToggle').setAttribute('aria-pressed',String(bknOnly))}
 function railUI(){const on=railFilterOn();if(!on)railOnly=false;$('railFld').hidden=!on;$('railToggle').setAttribute('aria-pressed',String(railSelected()))}
 function tdhFilterOn(){return faOn()&&!!AGINFO&&!TRIAL}
 function tdhHas(r){return !!(AGINFO&&(AGINFO.get(String(r[SID]))||{}).ag_teduh)}
@@ -2765,7 +2771,7 @@ function tdhUI(n){const on=tdhFilterOn();if(!on)tdhOnly='';$('tdhFld').hidden=!o
 [...$('tdhSeg').children].forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',String(tdhOnly===v));if(n)b.textContent=tx('tdh_'+v)+' ('+n[v].toLocaleString('en-MY')+')';else if(!b.textContent)b.textContent=tx('tdh_'+v)})}
 function tdhCounts(){const n={exact:0,range:0,any:0};if(tdhFilterOn())filtered('tdh').forEach(r=>{const k=tdhKind(r);if(k){n[k]++;n.any++}});return n}
 function paint(){
-railUI();tdhUI();agUI();
+railUI();bknUI();tdhUI();agUI();
 [...$('bmvSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===bmv)));
 [...$('statusSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===status)));try{stBtnUI()}catch(e){}fitSels();
 [...$('lacaSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===laca)));
@@ -2793,15 +2799,15 @@ if(sharedId&&!skip)return DATA.filter(r=>r[20]===sharedId);
 if(favMode&&!skip)return DATA.filter(r=>FAV.has(r[20]));
 const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,bs=$('bankSel').value;
 const dadOwner=faOn()?$('dadOwner').value:'',dadState=faOn()?$('dadState').value:'',as=faOn()?$('aucSel').value:'';
-const lo=priceLo(),hi=priceHi(),im=$('impSel').value,ct=$('cat').value,rs=railSelected(),ags=agSelected(),tdm=tdhSelected()?tdhOnly:'';
-const kept=FQ,key=kept&&JSON.stringify([n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,skip==='aucSel'?'':as,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bmv,laca,status,NEWONLY,agOnly,agCx,agWm,agDay,skip==='tdh'?'':tdm]);if(kept&&kept.has(key))return kept.get(key);
-const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(skip==='tdh'||tdhOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
+const lo=priceLo(),hi=priceHi(),im=$('impSel').value,ct=$('cat').value,rs=railSelected(),bks=bknSel(),ags=agSelected(),tdm=tdhSelected()?tdhOnly:'';
+const kept=FQ,key=kept&&JSON.stringify([n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,skip==='aucSel'?'':as,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bks,bmv,laca,status,NEWONLY,agOnly,agCx,agWm,agDay,skip==='tdh'?'':tdm]);if(kept&&kept.has(key))return kept.get(key);
+const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(!bks||BKN.has(r[SID]))&&(skip==='tdh'||tdhOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
 if(kept)kept.set(key,rows);return rows;
 }
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
 const inPrice=(r,lo=priceLo(),hi=priceHi())=>{if(!lo&&!hi)return true;const p=num(r[7]);return p>0&&p>=lo&&(!hi||p<=hi)};
 const fmtNum=v=>{const d=String(v||'').replace(/[^0-9]/g,'');return d?Number(d).toLocaleString('en-US'):''};
-function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi()].filter(Boolean).length}
+function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),bknSel(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi()].filter(Boolean).length}
 function calUrl(r){const d0=dt(r[12]);if(!d0)return '';const d=new Date(d0),p2=n=>String(n).padStart(2,'0'),ymd=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate());
 let dates;const m=/(\d{1,2})[:.](\d{2})\s*([ap])?/i.exec(ok(r[13])?r[13]:'');
 if(m){let h=+m[1];const mi=+m[2];if(m[3]){const pm=m[3].toLowerCase()==='p';if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}
@@ -3776,6 +3782,7 @@ if(bmv)add('bmv',tx('st_bmv',{p:bmv}));
 if(laca)add('laca',laca);
 if($('dadOwner').value)add('dadOwner',$('dadOwner').value);
 if($('dadState').value)add('dadState',tx('dad_'+$('dadState').value));
+if(bknSel())add('bkn',tx('bkn_only'));
 if(railSelected())add('rail',tx('f_rail')+' · '+tx('rail_walk'));
 if(tdhSelected())add('tdh',tx('f_tdh')+' · '+tx('tdh_'+tdhOnly));
 if(agSelected())add('ag',tx('f_ag')+(agCx?' · '+tx('ag_cx'):'')+(agWm?' · '+tx('ag_wm'+agWm):'')+(agDay?' · '+(agDay==='-'?tx('ag_date'):agDay.split('-').reverse().join('/')):''));
@@ -3979,7 +3986,7 @@ function favUI(){const fr=DATA.filter(r=>FAV.has(r[20])),n=fr.length;
 $('favBtn').textContent=tx('fav_btn',{n});$('favBtn').setAttribute('aria-pressed',String(favMode));
 $('favBar').hidden=!favMode;$('favCmp').hidden=n<2;
 if(favMode){$('favBarT').textContent=txn('fav_count',n);$('favSend').hidden=!n;$('favPrint').hidden=!n;$('favSend').textContent=tx('fav_send');$('favSend').href=n?AGENT.wa+'?text='+encodeURIComponent(favMsg(fr)):'#'}}
-const snapNow=()=>({q:$('q').value,n:$('negeri').value,d:[...selD],c:$('cat').value,pg:$('pegangan').value,im:$('impSel').value,bk:$('bankSel').value,j:$('jenis').value,t:[...selT],y:[...selY],lo:$('pMin').value,hi:$('pMax').value,b:bmv,l:laca,rail:railSelected(),tdh:tdhSelected()?tdhOnly:'',owner:$('dadOwner').value,adsState:$('dadState').value});
+const snapNow=()=>({q:$('q').value,n:$('negeri').value,d:[...selD],c:$('cat').value,pg:$('pegangan').value,im:$('impSel').value,bk:$('bankSel').value,j:$('jenis').value,t:[...selT],y:[...selY],lo:$('pMin').value,hi:$('pMax').value,b:bmv,l:laca,rail:railSelected(),bkn:bknSel(),tdh:tdhSelected()?tdhOnly:'',owner:$('dadOwner').value,adsState:$('dadState').value});
 function saveLast(){if(sharedId||favMode)return;
 const s=snapNow();
 if(s.q||s.n||s.d.length||s.c||s.j||s.t.length||s.y.length||s.lo||s.hi||s.b||s.l||s.rail||s.tdh||s.owner||s.adsState)ls.set('last',JSON.stringify(s));else ls.del('last')}
@@ -3991,7 +3998,7 @@ arr(s.d).forEach(x=>selD.add(x));daerahOpts();
 PEND.cat=typeof s.c==='string'?s.c:'';PEND.jenis=typeof s.j==='string'?s.j:'';PEND.pegangan=typeof s.pg==='string'?s.pg:'';PEND.imp=typeof s.im==='string'?s.im:'';PEND.bank=typeof s.bk==='string'?s.bk:'';
 arr(s.t).forEach(x=>selT.add(x));arr(s.y).forEach(x=>selY.add(x));
 $('pMin').value=fmtNum(s.lo);$('pMax').value=fmtNum(s.hi);
-bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;tdhOnly=!tdhFilterOn()?'':s.tdh===true?'any':['exact','range','any'].includes(s.tdh)?s.tdh:'';
+bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;bknOnly=bknOn()&&s.bkn===true;tdhOnly=!tdhFilterOn()?'':s.tdh===true?'any':['exact','range','any'].includes(s.tdh)?s.tdh:'';
 if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
 return true}
 function render(){FQ=new Map();try{renderNow()}finally{FQ=null}}
@@ -4013,7 +4020,7 @@ $('emptyMsg').innerHTML=esc(tx(!DAD.sourceReady()?'dad_source_error':DAD.status(
 }else if(!rows.length){
 const lbl=stName(status);
 const tot=status==='available'?STN.available:status==='pending'?(STN.pending||0):(cnt[status]||0);
-const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new']].filter(f=>f[0]).map(f=>tx(f[1]));
+const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[bknSel(),'bkn_only'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new']].filter(f=>f[0]).map(f=>tx(f[1]));
 $('emptyMsg').innerHTML=tx('empty1',{s:'<b>'+esc(lbl)+'</b>'})+(on.length?' ('+esc(on.join(', '))+')':'')+'.'
 +(tot&&on.length?'<small>'+tx('empty2',{n:tot,s:esc(lbl)})+'</small>':'')
 +((status==='sold'||status==='calloff'||status==='unsold')&&selT.size?'<small>'+tx('empty3')+'</small>':'');
@@ -4026,7 +4033,7 @@ $('lastBar').hidden=!(LASTON&&a>0&&!favMode&&!sharedId);
 saveLast();
 }
 function clearShared(){if(!sharedId&&!GONE)return;sharedId=null;GONE=false;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
-function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
+function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;bknOnly=false;tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
 $('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render();dadFilterUI()};
 $('dadRetry').onclick=dadRefresh;
 $('dadLedger').onclick=()=>dadOpenLedger($('dadOwner').value);
@@ -4066,6 +4073,7 @@ $('agCxToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agCx
 $('agToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agOnly=!agOnly;if(agOnly&&agCx){agCx=false;agDay=''}paint();render();track('filter_agent_tg',{on:agOnly})};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-pf]');if(b){e.preventDefault();e.stopPropagation();openPhoto(IMG+'pf/'+b.dataset.pf+'.webp',tx('fag_tdh_note'));LB.dl=b.dataset.pn||'unit';lbDl()}},true);
 $('tdhSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!tdhFilterOn())return;clearShared();favMode=false;tdhOnly=tdhOnly===b.dataset.v?'':b.dataset.v;paint();render();track('filter_tdh',{on:tdhOnly||'off'})};
+$('bknToggle').onclick=()=>{if(!bknOn())return;clearShared();favMode=false;bknOnly=!bknOnly;paint();render();track('filter_bkn',{on:bknOnly})};
 $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=false;railOnly=!railOnly;paint();render();track('filter_rail',{on:railOnly})};
 document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>reset());
 $('resetInline').onclick=()=>reset();
@@ -4204,7 +4212,7 @@ if(f==='all'){reset();return}
 if(f==='q')$('q').value='';else if(f==='new')NEWONLY=false;else if(f==='negeri'){$('negeri').value='';daerahOpts()}
 else if(f==='daerah'){b.dataset.v!=null?selD.delete(b.dataset.v):selD.clear();daerahOpts()}
 else if(f==='cat'){$('cat').value='';cyFlag(false)}else if(f==='pegangan')$('pegangan').value='';else if(f==='impSel')$('impSel').value='';else if(f==='bankSel')$('bankSel').value='';else if(f==='aucSel')$('aucSel').value='';else if(f==='jenis')$('jenis').value='';else if(f==='tarikh')selT.clear();else if(f==='cy')selY.clear();
-else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
+else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='bkn')bknOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
 paint();render()};
 $('stats').onclick=e=>{const b=e.target.closest('.stat');if(!b)return;const k=b.dataset.st;track('stats_click',{stat:k});
 if(k==='st_bmv'&&TRIAL){gtrack('premium_click',{from:'stats'});location.href=reqUrl();return}
