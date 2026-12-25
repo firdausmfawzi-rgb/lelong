@@ -285,6 +285,7 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 .exp-tag{align-self:flex-start;background:var(--line);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .exp-tag.sold{background:var(--accent);color:var(--accent-fg);border-radius:10px;padding:7px 14px;font-size:1.05rem;font-weight:800;letter-spacing:.05em}
 .exp-tag.calloff{background:var(--red-bg);color:var(--red)}
+.bkn{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.4}
 .exp-tag.unsold,.exp-tag.nonlaca{background:var(--warn-bg);color:var(--warn)}
 .unsold-note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:1rem;line-height:1.4;display:flex;flex-direction:column;gap:2px}
 .unsold-note b{display:flex;align-items:center;gap:6px}
@@ -1635,6 +1636,7 @@ dad_error:"Unable to load the shared ad status.",
 dad_save_error:"Save could not be confirmed. Check the status and try again.",
 dad_retry:"Retry",
 dad_ledger:"Ad expiry & history",
+bkn_note:'From the CIMB list of {d}. Not found on BidNow or Auctionnetwork yet. Type and LACA not confirmed: check the POS first.',
 h_laca_t:'LACA and Non-LACA',
 h_laca:'<p><b>LACA</b> - the house title (geran) is not in the owner’s name yet, so the bank sells the owner’s rights under the loan agreement. Moving the property into your name can take longer.</p><p>In most LACA cases, the unpaid maintenance fee, quit rent (cukai tanah) and assessment (cukai pintu) can be claimed back from the bank.</p><p><b>Non-LACA</b> - the title (geran) is already in the owner’s name. The auction is ordered by the court or the land office.</p><p>In most Non-LACA cases, the unpaid maintenance fee cannot be claimed back. Only quit rent (cukai tanah) and assessment (cukai pintu) can be claimed.</p>',
 h_restr_t:'Restrictions',
@@ -1732,6 +1734,7 @@ dad_error:"Status iklan bersama gagal dimuatkan.",
 dad_save_error:"Simpanan belum disahkan. Semak status dan cuba lagi.",
 dad_retry:"Cuba lagi",
 dad_ledger:"Tarikh luput & sejarah iklan",
+bkn_note:'Daripada senarai CIMB {d}. Belum dijumpai di BidNow atau Auctionnetwork. Jenis dan LACA belum disahkan: semak POS dahulu.',
 h_laca_t:'LACA dan Non-LACA',
 h_laca:'<p><b>LACA</b> - geran rumah belum atas nama pemilik, jadi bank menjual hak pemilik di bawah perjanjian pinjaman. Pindah milik ke nama anda boleh mengambil masa lebih lama.</p><p>Dalam kebanyakan kes LACA, tunggakan yuran penyelenggaraan (maintenance fee), cukai tanah dan cukai pintu boleh dituntut semula daripada bank.</p><p><b>Non-LACA</b> - geran sudah atas nama pemilik. Lelong diarahkan oleh mahkamah atau pejabat tanah.</p><p>Dalam kebanyakan kes Non-LACA, tunggakan yuran penyelenggaraan tidak boleh dituntut. Hanya cukai tanah dan cukai pintu boleh dituntut.</p>',
 h_restr_t:'Sekatan',
@@ -1903,7 +1906,7 @@ G('shPhGo').onclick=()=>{go().then(()=>closeModal()).catch(()=>{})};return true}
 function inEn(f){const l=LANG;LANG='en';try{return f()}finally{LANG=l}}
 const txEn=k=>inEn(()=>tx(k));
 async function doShare(kind,r){
-const url=shcUrl(BASE+'?utm_source=share&utm_medium='+(r?'unit':'list')+'&utm_campaign=client_share'+(r?'#'+(r[SID]||r[20]):''));
+const url=shcUrl(BASE+'?utm_source=share&utm_medium='+(r?'unit':'list')+'&utm_campaign=client_share'+(r&&!BKN.has(r[SID])?'#'+(r[SID]||r[20]):''));
 const b=r?inEn(()=>bmvTxt(r)):'';
 const vip=!r&&/[?&]c=/.test(url);
 const text=r?inEn(()=>shareUnitText(r,b)):txEn(vip?'share_list_vip':'share_list');
@@ -3677,7 +3680,7 @@ const adsFl=adsFlagHtml(r[SID]),adsSt=adsFl?adsFl.split('"')[1].split(' ')[1]:''
 return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+(r[20]&&r[20]===pickedId()&&faOn()?' picked':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'"'+(adsSt?' data-ads="'+adsSt+'"':'')+'>'+adsFl+pcTop(hz,r)+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
 +kindLine(r,cn)
 +'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+(hz?'':pcBtn(r))+'</div>'
-+railWalkNote(r)+priceBox(r,ex,fire,bt,onPhoto)
++bknNote(r)+railWalkNote(r)+priceBox(r,ex,fire,bt,onPhoto)
 +(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')
 +whenRows(r,ex,cn,cal)
 +specBox(r)
@@ -3694,7 +3697,7 @@ const cal=!ex&&dt(r[12])>=T0?calUrl(r):'';
 const hz=hero(r).replace('loading="lazy"','loading="eager"');
 if(ISAGENT)return '<div class="card detail'+(ex?' expired':'')+'" data-id="'+esc(r[20])+'">'+hz+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
 +kindLine(r,'',true)+'<div class="head"><div class="addr">'+esc(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+'</div>'
-+railWalkNote(r)+priceBox(r,ex,fire,bt,false,true)
++bknNote(r)+railWalkNote(r)+priceBox(r,ex,fire,bt,false,true)
 +(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')
 +dims(r,condo)+whenRows(r,ex,cn,cal,true)+posBtn(r)
 +'<dl class="more open"><div><dt>'+tx('district')+'</dt><dd>'+dash(r[3])+'</dd></div><div><dt>'+tx('state')+'</dt><dd>'+dash(r[2])+'</dd></div></dl>'
@@ -4527,6 +4530,9 @@ const oj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:
 j.listings=j.listings.concat(add);OLDX=add.length;AGINFO=AGINFO||new Map();for(const [s,a] of Object.entries(oj.info||{}))if(!AGINFO.has(s))AGINFO.set(s,a);
 if(ADS&&ADS.units){const R=ADS.rules=ADS.rules||[],at=new Map(R.map((w,i)=>[w,i]));for(const [s,c] of Object.entries(oj.com||{})){if(ADS.units[s])continue;if(!at.has(c.w)){at.set(c.w,R.length);R.push(c.w)}ADS.units[s]={c:Object.assign({},c,{w:at.get(c.w)}),u:1}}}
 }catch(x){OLDX=-1}}
+BKN=new Set();BKNAT='';if(oldxCan()){try{const o=await fetch('agent/bank_new.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(o&&o.ct&&o.kid===OKID){
+const b=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},DKEY5,b64(o.ct)))),ids=new Set(j.listings.map(x=>x.id)),add=(b.listings||[]).filter(x=>x&&x.id&&x.sid&&!ids.has(x.id));
+j.listings=j.listings.concat(add);BKN=new Set(add.map(x=>x.sid));BKNAT=b.as_at||''}}catch(x){BKN=new Set()}}
 const set2=(U,M)=>{const ok=h=>/^[0-9a-f]{20}$/.test(h);
 for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||M.has(o.sid)||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok))continue;
 if(cur.startsWith('u:')&&e.p.includes(cur.slice(2))){M.set(o.sid,[o.photo,o.photos,e.w,e.d]);continue}
@@ -4595,7 +4601,8 @@ free:['Free','<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="n
 var REALAGENT=false,AVIEW='agent',RTRIAL=false,RTIER='',PAID_SITE='';
 const SHAREH=(location.hash||'').length>1;
 const TRIAL_DATA='https://lelongbidgroup.com/trial/data2.json';
-let OLDX=0;
+let OLDX=0,BKN=new Set(),BKNAT='';
+const bknNote=r=>BKN.has(r[SID])?'<div class="bkn">'+tx('bkn_note',{d:BKNAT.split('-').reverse().join('/')})+'</div>':'';
 function oldxCan(){return faOn()&&!!DKEY5}
 function oldxOn(){try{return sessionStorage.getItem(KP+'oldx')==='1'}catch(e){return false}}
 function oldxSet(on){try{sessionStorage.setItem(KP+'oldx',on?'1':'0');sessionStorage.setItem(KP+'oldxo','1')}catch(e){return}location.reload()}
