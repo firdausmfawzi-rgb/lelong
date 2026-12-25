@@ -569,6 +569,7 @@ html.agm-open{overflow:hidden!important}
 .agm-seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.agm-row .agm-seg{grid-auto-columns:minmax(52px,1fr)}.agm-row .agm-seg button{min-height:40px}
 .agm-n{margin:8px 0 0;font-size:.86rem;line-height:1.4;color:var(--muted)}
 .agm-panel .ap-wrap{display:block}.agm-panel .ap-btn{display:flex;width:100%;min-height:58px;padding:0 16px;gap:12px;font-size:.95rem;box-sizing:border-box}.agm-panel .ap-btn .ap-dot{margin-left:auto}.agm-panel .ap-btn svg{width:22px;height:22px}
+.agm-acad{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;box-sizing:border-box;margin-top:8px;padding:6px 16px;border:1px solid #c9934a;border-radius:12px;background:linear-gradient(90deg,#070b12,#0c1420);color:#f4eddd;font:700 1.15rem/1.1 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-decoration:none}.agm-acad svg{width:34px;height:34px;flex:none}.agm-acad em{font-style:normal;font-weight:400;font-size:.82em;letter-spacing:.14em;color:#e9c07c}.agm-acad:hover{border-color:#f6d79d}
 .agm-panel #dadFld{margin:8px 0 0}.agm-panel .agdd{animation:none;box-shadow:none;border:1px solid var(--line);border-radius:12px}.agm-panel .agdd-b{padding:4px 12px 12px}
 .agm-panel .vb-grid{grid-template-columns:1fr 1fr}.agm-panel .vb-card:first-child{grid-column:1/-1}.agm-panel .vbox{margin:8px 0 0;padding:12px;border-radius:12px;box-shadow:none}
 .agm-show{width:100%;margin-top:10px}.agm-show[hidden]{display:none}
@@ -4892,6 +4893,9 @@ function agmClick(e){const v=e.target.closest('[data-agm-view]');
 if(v){const s=G('aviewSel');if(!s||v.dataset.agmView===AVIEW){agmShut();return}s.value=v.dataset.agmView;s.dispatchEvent(new Event('change',{bubbles:true}));return}
 const b=e.target.closest('[data-agm-go]');if(!b)return;const k=b.dataset.agmGo,after=f=>{agmShut();setTimeout(f,120)};
 if(k==='x')agmShut();else if(k==='list')after(()=>G('favBtn').click());else if(k==='theme'){G('themeBtn').click();agmSync()}else if(k==='share')after(()=>G('shareAll').click());else if(k==='help')after(agmHelp)}
+function agmAcad(){const w=G('agmPortal');if(!w||G('agmAcad')||!faOn()||!document.body.classList.contains('jay-watch-enabled'))return;
+const a=document.createElement('a');a.id='agmAcad';a.className='agm-acad';a.href='https://academy.lelongbidgroup.com/';a.target='_blank';a.rel='noopener';
+a.innerHTML='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="acGold" x1="10" y1="54" x2="46" y2="7" gradientUnits="userSpaceOnUse"><stop stop-color="#D49A48"/><stop offset=".43" stop-color="#F8CC82"/><stop offset="1" stop-color="#FFEAB7"/></linearGradient></defs><path d="M5 57V33l12-7v31zm18 0V22l12-7v42zm18 0V11l12-7v53z" fill="url(#acGold)"/><path d="M53 4l6 4v49h-6V4Z" fill="#B17F43"/><path fill="#0C1A27" d="m29 33 14 9-14 9z"/></svg><span>LelongBid <em>ACADEMY</em></span>';a.addEventListener('click',()=>gtrack('academy_open',{}));w.after(a)}
 function agmHelp(){openModal(agmT('help_t'),'<div class="big-opts">'+['g_tour','g_page','g_portal'].map(k=>'<button type="button" data-agm-g="'+k+'">'+esc(agmT(k))+'</button>').join('')+'</div>','<button class="btn" type="button" data-close>'+tx('cancel')+'</button>',
 {onClick:e=>{const b=e.target.closest('[data-agm-g]');if(!b)return;const k=b.dataset.agmG;
 if(k==='g_page')showGuide();
@@ -4990,6 +4994,7 @@ fetch('https://agent.lelongbidgroup.com/api/agent-guard',{method:'POST',headers:
 .then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
 if(o.blocked){try{localStorage.removeItem('lelong.code');sessionStorage.removeItem(KP+'aview');sessionStorage.setItem('lelong.gdev','1')}catch(e){}entDrop();location.replace(location.pathname);return}
 if(o.ok&&o.watch_pick===true&&(KP==='lelong.'||KP==='stg.'))document.body.classList.add('jay-watch-enabled');
+agmAcad();
 agMark(o.name)}).catch(()=>{})}
 var SHC='';
 function shcPend(){try{return localStorage.getItem(KP+'shpend')||''}catch(e){return ''}}
