@@ -2650,6 +2650,7 @@ row.querySelector('.dad-note').textContent=dadNote(sid,portal,ended);
 });
 }
 function dadRefresh(){if(dadOn())DAD.refresh()}
+function dadShut(){DADON=false;const f=$('dadOwner').value||$('dadState').value;dadFilterUI();if(f)render();document.querySelectorAll('.dad-card,.ads-flag').forEach(x=>x.remove())}
 function railFilterOn(){return faOn()&&!!(ADS&&ADS.units)}
 function listingTrain(r){
 if (!railFilterOn()) return null;
@@ -4383,7 +4384,6 @@ var REALAGENT=false,AVIEW='agent',RTRIAL=false,RTIER='',PAID_SITE='';
 const SHAREH=(location.hash||'').length>1;
 const TRIAL_DATA='https://lelongbidgroup.com/trial/data2.json';
 function dadOn(){return DADON&&faOn()}
-function dadShut(){DADON=false;const f=$('dadOwner').value||$('dadState').value;dadFilterUI();if(f)render();document.querySelectorAll('.dad-card,.ads-flag').forEach(x=>x.remove())}
 function faOn(){return !!FULLSITE&&KP===FULLSITE+'.'&&REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL&&(location.hostname===FULLSITE+'.lelongbidgroup.com'||/^(www\.)?lelongbidgroup\.com$/.test(location.hostname))}
 function agvSet(){const on=REALAGENT&&AVIEW==='agent';document.documentElement.classList.toggle('agv',on);if(!shcOn())document.documentElement.classList.remove('agm');try{if(REALAGENT)localStorage.setItem(KP+'agv','1');else localStorage.removeItem(KP+'agv')}catch(e){}}
 function agentView(){REALAGENT=!!ISAGENT;if(!REALAGENT){agvSet();return}RTIER=TIER;let v='agent';try{v=sessionStorage.getItem(KP+'aview')||'agent'}catch(e){}
