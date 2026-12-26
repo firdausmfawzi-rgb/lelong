@@ -4667,15 +4667,15 @@ segUI();
 daerahOpts();
 const AL_TXT={en:{menu:'Alerts',ask:'🔔 Alert me when a new unit matches',t:'Alerts on this phone',intro:'We send a notification to this phone, at most once a day for each, at about 7:30 pm.',
 n:'New units that match my search',v:'A unit in My list is up for auction within 3 days',w:'Watching',cur:'Use my current search',none:'No search yet. Close this window, choose for example a state and a price, then open Alerts again.',
-part:'Date, station, bank and other extra filters are not part of the alert.',fav0:'My list is empty. Press the heart on a unit to save it.',fav:'{n} units in My list',fav1:'1 unit in My list',on:'Turn on alerts',save:'Save',test:'Send a test alert',off:'Turn off',
-ok_on:'Alerts are on',ok_off:'Alerts are off',ok_test:'Test alert sent. It arrives in a few seconds.',pick:'Tick at least one alert first',wait:'One moment…',err:'That did not work. Please try again in a while.',
+part:'Date, station, bank and other extra filters are not part of the alert.',fav0:'My list is empty. Press the heart on a unit to save it.',fav:'{n} units in My list',fav1:'1 unit in My list',on:'Turn on alerts',ok_save:'Saved',test:'Send a test alert',off:'Turn off',
+ok_on:'Alerts are on',ok_off:'Alerts are off',ok_test:'Test alert sent. It arrives in a few seconds.',seen:'The test alert is showing on this device.',quiet:'The test alert was sent, but this device is not showing it. Allow notifications for your browser in the device settings and turn off Do not disturb, then try again. On Windows: Settings, System, Notifications, then turn on Google Chrome.',pick:'Tick at least one alert first',wait:'One moment…',err:'That did not work. Please try again in a while.',
 no:'Notifications are blocked for this site. Open your browser settings, then Site settings, Notifications, and allow lelongbidgroup.com.',
 ios:'<p>On an iPhone, alerts work after this page is on your Home Screen (iOS 16.4 or newer):</p><ol><li>Open this page in <b>Safari</b>.</li><li>Press <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Open the page from the new <b>LelongBid</b> icon.</li><li>Press <b>Menu</b>, then <b>Alerts</b>.</li></ol><p>If you have an access code, enter it once more there.</p>',
 old:'This browser cannot receive alerts. Open lelongbidgroup.com in Chrome, then Menu, Alerts.',priv:'We keep only this browser\'s notification address, your search and your saved units. No name or phone number. Turning alerts off deletes it.'},
 ms:{menu:'Alert',ask:'🔔 Beritahu saya bila ada unit baharu yang padan',t:'Alert pada telefon ini',intro:'Kami hantar notifikasi ke telefon ini, paling banyak sekali sehari bagi setiap satu, sekitar 7:30 malam.',
 n:'Unit baharu yang padan dengan carian saya',v:'Unit dalam Senarai saya akan dilelong dalam 3 hari',w:'Dipantau',cur:'Guna carian semasa saya',none:'Belum ada carian. Tutup tetingkap ini, pilih contohnya negeri dan harga, kemudian buka Alert semula.',
-part:'Tarikh, stesen, bank dan penapis tambahan lain tidak termasuk dalam alert.',fav0:'Senarai saya masih kosong. Tekan tanda hati pada unit untuk simpan.',fav:'{n} unit dalam Senarai saya',fav1:'1 unit dalam Senarai saya',on:'Hidupkan alert',save:'Simpan',test:'Hantar alert percubaan',off:'Matikan',
-ok_on:'Alert sudah hidup',ok_off:'Alert sudah dimatikan',ok_test:'Alert percubaan dihantar. Ia sampai dalam beberapa saat.',pick:'Tandakan sekurang-kurangnya satu alert dahulu',wait:'Sekejap…',err:'Tidak berjaya. Sila cuba lagi sebentar nanti.',
+part:'Tarikh, stesen, bank dan penapis tambahan lain tidak termasuk dalam alert.',fav0:'Senarai saya masih kosong. Tekan tanda hati pada unit untuk simpan.',fav:'{n} unit dalam Senarai saya',fav1:'1 unit dalam Senarai saya',on:'Hidupkan alert',ok_save:'Sudah disimpan',test:'Hantar alert percubaan',off:'Matikan',
+ok_on:'Alert sudah hidup',ok_off:'Alert sudah dimatikan',ok_test:'Alert percubaan dihantar. Ia sampai dalam beberapa saat.',seen:'Alert percubaan sudah terpapar pada peranti ini.',quiet:'Alert percubaan sudah dihantar, tetapi peranti ini tidak memaparkannya. Benarkan notifikasi untuk pelayar anda dalam tetapan peranti dan matikan mod Jangan ganggu, kemudian cuba lagi. Pada Windows: Settings, System, Notifications, kemudian hidupkan Google Chrome.',pick:'Tandakan sekurang-kurangnya satu alert dahulu',wait:'Sekejap…',err:'Tidak berjaya. Sila cuba lagi sebentar nanti.',
 no:'Notifikasi disekat untuk laman ini. Buka tetapan pelayar, kemudian Tetapan tapak, Notifikasi, dan benarkan lelongbidgroup.com.',
 ios:'<p>Pada iPhone, alert berfungsi selepas laman ini ada di Skrin Utama (iOS 16.4 atau lebih baharu):</p><ol><li>Buka laman ini dalam <b>Safari</b>.</li><li>Tekan <b>Share</b>, kemudian <b>Add to Home Screen</b>.</li><li>Buka laman dari ikon <b>LelongBid</b> yang baharu.</li><li>Tekan <b>Menu</b>, kemudian <b>Alert</b>.</li></ol><p>Jika anda ada kod akses, masukkan sekali lagi di situ.</p>',
 old:'Pelayar ini tidak boleh menerima alert. Buka lelongbidgroup.com dalam Chrome, kemudian Menu, Alert.',priv:'Kami simpan alamat notifikasi pelayar ini, carian dan unit simpanan anda sahaja. Tiada nama atau nombor telefon. Matikan alert akan memadamnya.'}};
@@ -4704,7 +4704,7 @@ return '<p>'+esc(alT('intro'))+'</p>'+sw('alN',alT('n'),ALC?esc(alT('w'))+': '+e
 +(dif?'<button type="button" class="btn al-cur" data-al="cur">'+esc(alT('cur'))+'<small>'+esc(alWords(cur))+'</small></button>':'')+(ALC&&!dif&&alPart()?'<p class="al-n">'+esc(alT('part'))+'</p>':'')
 +sw('alV',alT('v'),esc(nf?nf===1?alT('fav1'):alT('fav').replace('{n}',nf):alT('fav0')),on?o.v:nf>0,false)
 +'<p class="al-msg" id="alMsg" role="status"></p><p class="al-n">'+esc(alT('priv'))+'</p>'}
-const alFoot=()=>{const on=!!alGet();return (on?'<button type="button" class="btn" data-al="off">'+esc(alT('off'))+'</button><button type="button" class="btn" data-al="test">'+esc(alT('test'))+'</button>':'')+'<button type="button" class="btn primary" data-al="on">'+esc(alT(on?'save':'on'))+'</button>'};
+const alFoot=()=>{const on=!!alGet();return (on?'<button type="button" class="btn" data-al="off">'+esc(alT('off'))+'</button><button type="button" class="btn" data-al="test">'+esc(alT('test'))+'</button>':'<button type="button" class="btn primary" data-al="on">'+esc(alT('on'))+'</button>')};
 const alSay=(k)=>{const m=G('alMsg');if(m)m.textContent=k?alT(k):''};
 function alOpen(){track('alert_open');
 if(alIos()&&!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='alert.webmanifest';document.head.appendChild(l)}
@@ -4712,11 +4712,11 @@ if(!alOk()){openModal(alT('t'),alIos()?alT('ios'):'<p>'+esc(alT('old'))+'</p>','
 const o=alGet();ALC=o&&o.s&&Object.keys(o.s).length?o.s:alCrit();
 openModal(alT('t'),alHtml(),alFoot(),{onClick:alClick})}
 let ALBUSY=false;
-async function alClick(e){const b=e.target.closest('[data-al]');if(!b||ALBUSY)return;const k=b.dataset.al;
-if(k==='cur'){const v=G('alV').checked;ALC=alCrit();G('mdlB').innerHTML=alHtml();G('alN').checked=true;G('alV').checked=v;return}
+async function alClick(e){const w=!!alGet(),tick=w&&e.target.matches('#alN,#alV'),b=e.target.closest('[data-al]');if(!b&&!tick)return;if(ALBUSY){e.preventDefault();return}let k=tick?'on':b.dataset.al;
+if(k==='cur'){const v=G('alV').checked;ALC=alCrit();G('mdlB').innerHTML=alHtml();G('alN').checked=true;G('alV').checked=v;if(!w)return;k='on'}
 ALBUSY=true;const all=[...G('mdlF').querySelectorAll('button')];all.forEach(x=>x.disabled=true);alSay('wait');let say='err';
 try{say=k==='on'?await alOn():k==='off'?await alOff():await alTest()}catch(x){}
-ALBUSY=false;if(!G('alMsg'))return;G('mdlF').innerHTML=alFoot();alSay(say)}
+ALBUSY=false;if(!G('alMsg'))return;G('mdlF').innerHTML=alFoot();alSay(say==='ok_on'&&w?'ok_save':say)}
 async function alOn(){const n=!!ALC&&G('alN').checked,v=G('alV').checked;if(!n&&!v)return alGet()?alOff():'pick';
 if(await Notification.requestPermission()!=='granted'){track('alert_denied');return 'no'}
 const kr=await alCall({a:'key'});if(kr.st!==200||!kr.j.k)return 'err';
@@ -4730,9 +4730,11 @@ o.h=alMark(body);alPut(o);alAsk();track('alert_on',{search:n,saved:v});return 'o
 async function alOff(){const reg=await alReg(),sub=reg&&await reg.pushManager.getSubscription();
 if(sub){const r=await alCall({a:'off',e:sub.endpoint});if(r.st!==200)return 'err';await sub.unsubscribe()}
 if(reg)await reg.unregister();alPut(null);alAsk();track('alert_off');return 'ok_off'}
-async function alTest(){const sub=await alSub();if(!sub){alPut(null);return 'err'}let r=await alCall({a:'test',e:sub.endpoint});
+const alSeen=reg=>reg.getNotifications().then(a=>a.filter(n=>/-test$/.test(n.tag)));
+async function alTest(){const reg=await alReg(),sub=await alSub();if(!sub){alPut(null);return 'err'}(await alSeen(reg)).forEach(n=>n.close());let r=await alCall({a:'test',e:sub.endpoint});
 if(r.st===404){const o=alGet();if(!o)return 'err';const s=await alCall(alBody(sub,o));if(s.st!==200)return 'err';r=await alCall({a:'test',e:sub.endpoint})}
-return r.st===200&&r.j.ok?'ok_test':'err'}
+if(r.st!==200||!r.j.ok)return 'err';alSay('ok_test');
+for(let i=0;i<24;i++){await new Promise(y=>setTimeout(y,500));if((await alSeen(reg)).length)return 'seen'}return 'quiet'}
 function alAsk(){const b=G('alAsk');if(!b)return;b.textContent=alT('ask');b.hidden=!!alGet()||favMode||!!sharedId||!alCrit();const f=G('alFav');if(f)f.textContent='🔔 '+alT('menu');
 document.querySelectorAll('.al-menu span').forEach(x=>{x.textContent=alT('menu')})}
 function alMenu(){['cgm','agm'].forEach(k=>{const p=G(k+'Panel');if(!p||p.querySelector('.al-menu'))return;const a=p.querySelector('[data-'+k+'-go="list"]');if(!a)return;
