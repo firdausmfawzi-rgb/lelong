@@ -1638,8 +1638,8 @@ dad_error:"Unable to load the shared ad status.",
 dad_save_error:"Save could not be confirmed. Check the status and try again.",
 dad_retry:"Retry",
 dad_ledger:"Ad expiry & history",
-bkn_f:'Bank list only',bkn_only:'Not on BidNow / AN',
-bkn_note:'From the CIMB list of {d}. Not found on BidNow or Auctionnetwork yet. * = an estimate from homes nearby. Check the POS first.',bkn_sale:'Real sale price (JPPH): {m}, usually {a} to {b}, {n} sales',bkn_old:'Last auction: {p} on {d}',bkn_o_unsold:'no bidder',bkn_o_calloff:'cancelled',bkn_then:'Earlier record',
+bkn_f:'Bank list only',bkn_only:'Not on {p}',
+bkn_note:'From the CIMB list of {d}. Not found on {p} yet. * = an estimate from homes nearby. Check the POS first.',bkn_sale:'Real sale price (JPPH): {m}, usually {a} to {b}, {n} sales',bkn_old:'Last auction: {p} on {d}',bkn_o_unsold:'no bidder',bkn_o_calloff:'cancelled',bkn_then:'Earlier record',
 h_laca_t:'LACA and Non-LACA',
 h_laca:'<p><b>LACA</b> - the house title (geran) is not in the owner’s name yet, so the bank sells the owner’s rights under the loan agreement. Moving the property into your name can take longer.</p><p>In most LACA cases, the unpaid maintenance fee, quit rent (cukai tanah) and assessment (cukai pintu) can be claimed back from the bank.</p><p><b>Non-LACA</b> - the title (geran) is already in the owner’s name. The auction is ordered by the court or the land office.</p><p>In most Non-LACA cases, the unpaid maintenance fee cannot be claimed back. Only quit rent (cukai tanah) and assessment (cukai pintu) can be claimed.</p>',
 h_restr_t:'Restrictions',
@@ -1737,8 +1737,8 @@ dad_error:"Status iklan bersama gagal dimuatkan.",
 dad_save_error:"Simpanan belum disahkan. Semak status dan cuba lagi.",
 dad_retry:"Cuba lagi",
 dad_ledger:"Tarikh luput & sejarah iklan",
-bkn_f:'Senarai bank sahaja',bkn_only:'Tiada di BidNow / AN',
-bkn_note:'Daripada senarai CIMB {d}. Belum dijumpai di BidNow atau Auctionnetwork. * = anggaran daripada rumah sekitar. Semak POS dahulu.',bkn_sale:'Harga jual sebenar (JPPH): {m}, biasanya {a} hingga {b}, {n} jualan',bkn_old:'Lelong lepas: {p} pada {d}',bkn_o_unsold:'tiada pembida',bkn_o_calloff:'dibatalkan',bkn_then:'Rekod lama',
+bkn_f:'Senarai bank sahaja',bkn_only:'Tiada di {p}',
+bkn_note:'Daripada senarai CIMB {d}. Belum dijumpai di {p}. * = anggaran daripada rumah sekitar. Semak POS dahulu.',bkn_sale:'Harga jual sebenar (JPPH): {m}, biasanya {a} hingga {b}, {n} jualan',bkn_old:'Lelong lepas: {p} pada {d}',bkn_o_unsold:'tiada pembida',bkn_o_calloff:'dibatalkan',bkn_then:'Rekod lama',
 h_laca_t:'LACA dan Non-LACA',
 h_laca:'<p><b>LACA</b> - geran rumah belum atas nama pemilik, jadi bank menjual hak pemilik di bawah perjanjian pinjaman. Pindah milik ke nama anda boleh mengambil masa lebih lama.</p><p>Dalam kebanyakan kes LACA, tunggakan yuran penyelenggaraan (maintenance fee), cukai tanah dan cukai pintu boleh dituntut semula daripada bank.</p><p><b>Non-LACA</b> - geran sudah atas nama pemilik. Lelong diarahkan oleh mahkamah atau pejabat tanah.</p><p>Dalam kebanyakan kes Non-LACA, tunggakan yuran penyelenggaraan tidak boleh dituntut. Hanya cukai tanah dan cukai pintu boleh dituntut.</p>',
 h_restr_t:'Sekatan',
@@ -4540,6 +4540,9 @@ AGINFO=null;if(gp){try{const a=await gp;if(a&&a.ct&&a.kid===ACCESS.akid){const a
 ADS=null;if(ISAGENT&&DKEY3&&faOn()){try{const a=await fetch('agent/ads.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(a&&a.ct&&FK(a.kid))ADS=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(a.iv)},FK(a.kid),b64(a.ct))))}catch(x){ADS=null}}
 if(ADS&&(ADS.dev||ADS.teduh)){let ids={};if(ADS.dev&&DKEY5){try{const o=await fetch('agent/devsrc.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(o&&o.ct&&o.kid===OKID)ids=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},DKEY5,b64(o.ct)))).ids||{}}catch(x){}}
 AGINFO=AGINFO||new Map();for(const [s,t] of Object.entries(ADS.dev||ADS.teduh))AGINFO.set(s,Object.assign({},AGINFO.get(s),{ag_teduh:t[0],teduh_id:ADS.dev?ids[s]||'':t[1],dev_pic:ADS.dev?t[1]||'':''}))}
+if(ISAGENT&&DKEY5&&faOn()){try{const o=await fetch('agent/devmore.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(o&&o.ct&&o.kid===OKID){
+const u=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},DKEY5,b64(o.ct)))).units||{};AGINFO=AGINFO||new Map();
+for(const [s,t] of Object.entries(u)){const a=AGINFO.get(s)||{};if(!/ harga (SPJB|jualan pemaju) unit /.test(a.ag_teduh||''))AGINFO.set(s,Object.assign({},a,{ag_teduh:t[0],teduh_id:t[1],dev_pic:''}))}}}catch(x){}}
 if(ISAGENT&&DKEY3&&faOn()){try{const o=await fetch('agent/sold_old.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);if(o&&o.ct&&FK(o.kid)){const oj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},FK(o.kid),b64(o.ct))));const ids=new Set(j.listings.map(x=>x.id));j.listings=j.listings.concat((oj.listings||[]).filter(x=>x&&x.id&&x.outcome==='sold'&&!ids.has(x.id)))}}catch(x){}}
 OLDX=0;if(oldxCan()&&oldxOn()){try{const o=await fetch('agent/ended_old.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);
 const oj=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},FK(o.kid),b64(o.ct)))),ids=new Set(j.listings.map(x=>x.id)),add=(oj.listings||[]).filter(x=>x&&x.id&&x.outcome!=='sold'&&!ids.has(x.id));
@@ -4548,7 +4551,8 @@ if(ADS&&ADS.units){const R=ADS.rules=ADS.rules||[],at=new Map(R.map((w,i)=>[w,i]
 }catch(x){OLDX=-1}}
 BKN=new Set();BKNAT='';if(oldxCan()){try{const o=await fetch('agent/bank_new.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(o&&o.ct&&o.kid===OKID){
 const b=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},DKEY5,b64(o.ct)))),ids=new Set(j.listings.map(x=>x.id)),add=(b.listings||[]).filter(x=>x&&x.id&&x.sid&&!ids.has(x.id));
-j.listings=j.listings.concat(add);BKN=new Set(add.map(x=>x.sid));BKNI=new Map(add.filter(x=>x.bk).map(x=>[x.sid,x.bk]));BKNAT=b.as_at||''}}catch(x){BKN=new Set();BKNI=new Map()}}
+j.listings=j.listings.concat(add);BKN=new Set(add.map(x=>x.sid));BKNI=new Map(add.filter(x=>x.bk).map(x=>[x.sid,x.bk]));BKNAT=b.as_at||'';
+for(const l in I18N)for(const k of ['bkn_only','bkn_note'])if(I18N[l][k])I18N[l][k]=I18N[l][k].replace('{p}',b.src||(l==='ms'?'laman lain':'other sites'))}}catch(x){BKN=new Set();BKNI=new Map()}}
 const set2=(U,M)=>{const ok=h=>/^[0-9a-f]{20}$/.test(h);
 for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||M.has(o.sid)||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok))continue;
 if(cur.startsWith('u:')&&e.p.includes(cur.slice(2))){M.set(o.sid,[o.photo,o.photos,e.w,e.d]);continue}
