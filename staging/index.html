@@ -2051,7 +2051,7 @@ const isExp=r=>{const d=dt(r[12]);return d>0&&d<T0};
 const OUTC={unsold:1,calloff:1,sold:1};
 const stOf=r=>r[17]==='Non-LACA'&&isExp(r)&&!OUTC[r[26]]?'nonlaca':OUTC[r[26]]?r[26]:(isExp(r)?'expired':'active');
 const RECENT=30*864e5;const liveUnsold=r=>stOf(r)==='unsold'&&dt(r[12])>=T0-RECENT;
-const JPV=()=>KP==='lelong.'&&REALAGENT&&AVIEW==='agent'&&!TRIAL;
+const JPV=()=>(KP==='lelong.'||(KP==='stg.'&&/^\/staging\//.test(location.pathname)))&&REALAGENT&&AVIEW==='agent'&&!TRIAL;
 const pendR=r=>JPV()&&/^(expired|nonlaca)$/.test(stOf(r))&&dt(r[12])>=T0-RECENT;
 const likelyU=r=>(parseInt((String(r[14]||'').match(/\d+/)||['0'])[0],10)||0)>=3;
 const isAvail=r=>stOf(r)==='active'||liveUnsold(r)||pendR(r);
