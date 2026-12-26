@@ -623,6 +623,10 @@ border:1px solid rgba(0,229,255,.5);box-shadow:0 0 24px rgba(0,229,255,.35),0 20
 .pc-pick::after{content:"";position:absolute;inset:-6px}.pc-pick svg{width:19px;height:19px;pointer-events:none}
 .pc-pick[aria-pressed="true"]{border-color:#2b2003;background:#ffd978;color:#2b2003;box-shadow:0 0 0 3px #ffd978}
 .pc-ph{position:relative}.pc-ph>.pc-pick{position:absolute;top:5px;right:8px;z-index:3}.pc-ph .hchip.due,.pc-ph .hchip.new{right:52px}
+.pc-pick.ai{display:flex;align-items:center;gap:7px;width:auto;height:38px;padding:0 6px 0 5px;border:2px solid #fff;border-radius:12px;background:#fff;color:#0b1b3f}.pc-pick.ai[aria-pressed="true"]{border-color:#16a34a;background:#eafff1;color:#0b1b3f;box-shadow:0 0 0 2px #16a34a}
+.ai-lg{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 7px 0 4px;border-radius:8px;background:linear-gradient(120deg,#5b21b6,#1d4ed8);color:#fff;font:800 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.03em;pointer-events:none}.pc-pick .ai-lg svg{width:15px;height:15px;fill:#ffd978}
+.ai-bx{display:grid;place-items:center;width:24px;height:24px;border:2.5px solid #475569;border-radius:6px;background:#fff;color:#fff;pointer-events:none}[aria-pressed="true"]>.ai-bx{border-color:#16a34a;background:#16a34a}.pc-pick .ai-bx svg{width:17px;height:17px}
+.pc-ph .hchip.due{right:auto;left:10px;top:37px}.pc-ph .hchip.gold+.hchip.new,.pc-ph .hchip.due+.hchip.new,.pc-ph .hchip.new{right:98px;top:10px}.pc-np{display:flex;justify-content:flex-end;margin:0 0 6px}
 .pc-pick:focus-visible,#pcBar button:focus-visible{outline:3px solid #ffd978;outline-offset:2px}
 #pcBar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:11;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 16px);padding:10px 12px 10px 18px;border-radius:16px;border:1px solid #22d3ee;background:#04131f;color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.5)}
 #pcBar[hidden]{display:none}#pcBar b{white-space:nowrap}#pcBar button{min-height:46px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;padding:6px 14px}
@@ -1669,6 +1673,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <label class="fld"><span data-i18n="fl_imp">Listing Import Date</span><select id="impSel"></select></label>
 <label class="fld" id="bankFld" hidden><span data-i18n="fl_bank">Bank (agent commission)</span><select id="bankSel"></select></label>
 <div class="fld"><span id="priceLbl"><span data-i18n="fl_price">Auction Price (RM) - your budget</span><button type="button" class="q" data-h="price" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="pr"><label class="pr-f"><span data-i18n="p_from_l">From</span><input id="pMin" type="text" inputmode="numeric" placeholder="e.g. 100,000" data-i18n-ph="p_from" autocomplete="off" aria-label="Minimum auction price in RM" data-i18n-al="p_from_al"></label><label class="pr-f"><span data-i18n="p_to_l">To</span><input id="pMax" type="text" inputmode="numeric" placeholder="e.g. 300,000" data-i18n-ph="p_to" autocomplete="off" aria-label="Maximum auction price in RM" data-i18n-al="p_to_al"></label></div></div>
+<div class="fld" id="szFld"><span><span data-i18n="fl_sz">Size (sq ft)</span><button type="button" class="q" data-h="size" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="pr"><label class="pr-f"><span data-i18n="p_from_l">From</span><input id="sMin" type="text" inputmode="numeric" placeholder="e.g. 800" data-i18n-ph="sz_from" autocomplete="off" aria-label="Minimum size in sq ft" data-i18n-al="sz_from_al"></label><label class="pr-f"><span data-i18n="p_to_l">To</span><input id="sMax" type="text" inputmode="numeric" placeholder="e.g. 1,500" data-i18n-ph="sz_to" autocomplete="off" aria-label="Maximum size in sq ft" data-i18n-al="sz_to_al"></label></div></div>
 <div class="fld" id="bmvFld"><span><span data-i18n="fl_bmv">Discount from market value (at least)</span><button type="button" class="q" data-h="bmv" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="bmvSeg"></div></div>
 <div class="fld"><span><span>LACA</span><button type="button" class="q" data-h="laca" aria-label="What does this mean?" data-i18n-al="what">?</button></span><div class="seg" id="lacaSeg"></div></div>
 <div class="fld" id="railFld" hidden><span data-i18n="f_rail">KTM / LRT / MRT</span><div class="seg"><button type="button" id="railToggle" aria-pressed="false" data-i18n="rail_walk">Verified walk below 1 km</button></div></div>
@@ -1946,6 +1951,10 @@ h_cy:'<p>Tahun bangunan siap dibina.</p><p>Hanya ada untuk Kondominium / Apartme
 }};
 function tx(k,v){let s=I18N[LANG][k];if(s==null)s=I18N.en[k];if(s==null)return k;
 return s.replace(/\{(\w+)\}/g,(m,n)=>n==='name'?AGENT.name:n==='phone'?AGENT.phone:(v&&v[n]!=null?String(v[n]):m))}
+Object.assign(I18N.en,{fl_sz:'Size (sq ft)',f_sz:'Size',sz_from:'e.g. 800',sz_to:'e.g. 1,500',sz_from_al:'Minimum size in sq ft',sz_to_al:'Maximum size in sq ft',h_size_t:'Size',
+h_size:'<p>The <b>built-up size</b> of the unit, in square feet.</p><p>Many houses and all land list no built-up size. For those the <b>land size</b> is used.</p><p>A unit with no size listed is left out while you filter by size.</p>'});
+Object.assign(I18N.ms,{fl_sz:'Saiz (kaki persegi)',f_sz:'Saiz',sz_from:'cth. 800',sz_to:'cth. 1,500',sz_from_al:'Saiz minimum dalam kaki persegi',sz_to_al:'Saiz maksimum dalam kaki persegi',h_size_t:'Saiz',
+h_size:'<p><b>Keluasan binaan</b> unit, dalam kaki persegi.</p><p>Banyak rumah dan semua tanah tidak menyatakan keluasan binaan. Untuk unit itu, <b>keluasan tanah</b> digunakan.</p><p>Unit tanpa maklumat saiz tidak dipaparkan semasa anda menapis ikut saiz.</p>'});
 Object.assign(I18N.en,{fp_st:'Status',fp_st_s:'choose one',fp_q:'Quick filter',fp_q_s:'tick one or more',fp_av:'Can still bid',fp_nb:'No bidder (30 days)',st_all:'All statuses',sd_all:'Search every box above at once',fp_show:'Showing {n} units',fp_show1:'Showing {n} unit',fp_dates:'Auction dates: {t}',fp_b:'30%+ below market',fp_n:'New in 3 days',fp_p:'With photo',fp_w:'With watermark',fp_more:'+{n} more',fp_clr:'Clear {n}',fp_clr_al:'Clear {n} filters',
 h_fp_t:'What the filters mean',h_fp:'<p><b>Status: choose one.</b> Tap a box to list only those units.</p><p><b>Can still bid</b> - Active, No bidder from the last 30 days, and Result pending, together.</p><p><b>Active</b> - the auction has not happened yet.</p><p><b>No bidder</b> - nobody bid at the last auction. The bank may auction it again.</p><p><b>Result pending</b> - the auction was in the last 30 days and the result is not in yet.</p><p><b>Sold</b> - someone bought it.</p><p><b>Cancelled</b> - the auction was stopped.</p><p><b>Non-LACA (date passed)</b> - the date passed and the result is not known. Ask the agent.</p><p><b>Quick filter: tick one or more.</b> The number shows how many units you get. Tap again to untick.</p><p><b>All statuses</b> - lists the units of every box together, each unit once. Use it to find an address when you do not know its status.</p><p><b>Clear</b> takes off every filter and keeps the status you chose.</p>',
 fpv_st:'What do you want to see?',fpv_available_s:'Upcoming, plus No bidder (last 30 days)',fpv_active:'Upcoming auction',fpv_active_s:'Date is fixed',fpv_unsold:'No bidder',fpv_unsold_s:'May return cheaper',fpv_sold:'Sold prices',fpv_sold_s:'What others paid',fpv_calloff:'Cancelled',fpv_calloff_s:'The auction was stopped',fpv_nonlaca:'Non-LACA (date passed)',fpv_nonlaca_s:'Result not known, ask the agent',fpv_all:'All units',fpv_all_s:'Everything, past results included',fpv_past:'Cancelled and other past results',fpv_past_x:'Hide past results',fpv_up:'upcoming',fpv_more:'More filters',
@@ -3198,15 +3207,20 @@ if(sharedId&&!skip)return DATA.filter(r=>r[20]===sharedId);
 if(favMode&&!skip)return DATA.filter(r=>FAV.has(r[20]));
 const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,bs=$('bankSel').value;
 const dadOwner=faOn()?$('dadOwner').value:'',dadState=faOn()?$('dadState').value:'',as=faOn()?$('aucSel').value:'';
-const lo=priceLo(),hi=priceHi(),im=$('impSel').value,ct=$('cat').value,rs=railSelected(),bks=bknSel(),ags=agSelected(),tdm=tdhSelected()?tdhOnly:'';
-const kept=FQ,key=kept&&JSON.stringify([n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,skip==='aucSel'?'':as,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bks,bmv,laca,status,NEWONLY,agOnly,agCx,agWm,agDay,skip==='tdh'?'':tdm]);if(kept&&kept.has(key))return kept.get(key);
-const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(!bks||BKN.has(r[SID]))&&(skip==='tdh'||tdhOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'?stOf(r)!=='expired'||pendR(r):status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status));
+const lo=priceLo(),hi=priceHi(),im=$('impSel').value,ct=$('cat').value,rs=railSelected(),bks=bknSel(),ags=agSelected(),tdm=tdhSelected()?tdhOnly:'',sz=szR();
+const kept=FQ,key=kept&&JSON.stringify([sz,n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,skip==='aucSel'?'':as,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bks,bmv,laca,status,NEWONLY,agOnly,agCx,agWm,agDay,skip==='tdh'?'':tdm]);if(kept&&kept.has(key))return kept.get(key);
+const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!sz||szOk(r,sz))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(!bks||BKN.has(r[SID]))&&(skip==='tdh'||tdhOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'?stOf(r)!=='expired'||pendR(r):status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status));
 if(kept)kept.set(key,rows);return rows;
 }
+const szNum=v=>{const m=/([\d,.]+)\s*(sq\.?\s*ft|sq\.?\s*m|acres?|hectares?)\b/i.exec(String(v||''));return m?Math.floor((parseFloat(m[1].replace(/,/g,''))||0)*(/^a/i.test(m[2])?43560:/^h/i.test(m[2])?107639:/m$/i.test(m[2])?10.7639:1)+.5):0};
+const SZC=new WeakMap(),szOf=r=>{let v=SZC.get(r);if(v===undefined)SZC.set(r,v=szNum(r[11])||(isHigh(r)?0:szNum(r[10])));return v};
+const szR=()=>{const a=num($('sMin').value),b=num($('sMax').value);return a||b?[a,b]:null},szOk=(r,z)=>{const v=szOf(r);return v>0&&v>=z[0]&&(!z[1]||v<=z[1])};
+const szTxt=(a,b)=>(a&&b?a.toLocaleString('en-US')+' – '+b.toLocaleString('en-US'):a?'≥ '+a.toLocaleString('en-US'):'≤ '+b.toLocaleString('en-US'))+' sq ft';
+const szClr=()=>{$('sMin').value='';$('sMax').value=''};
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
 const inPrice=(r,lo=priceLo(),hi=priceHi())=>{if(!lo&&!hi)return true;const p=num(r[7]);return p>0&&p>=lo&&(!hi||p<=hi)};
 const fmtNum=v=>{const d=String(v||'').replace(/[^0-9]/g,'');return d?Number(d).toLocaleString('en-US'):''};
-function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),bknSel(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi(),fpOn()&&phOnly,fpOn()&&wmOnly].filter(Boolean).length}
+function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),bknSel(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi(),szR(),fpOn()&&phOnly,fpOn()&&wmOnly].filter(Boolean).length}
 function calUrl(r){const d0=dt(r[12]);if(!d0)return '';const d=new Date(d0),p2=n=>String(n).padStart(2,'0'),ymd=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate());
 let dates;const m=/(\d{1,2})[:.](\d{2})\s*([ap])?/i.exec(ok(r[13])?r[13]:'');
 if(m){let h=+m[1];const mi=+m[2];if(m[3]){const pm=m[3].toLowerCase()==='p';if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}
@@ -4089,9 +4103,9 @@ const cal=!ex&&dt(r[12])>=T0?calUrl(r):'';
 let hz=hero(r);if(i<2)hz=hz.replace('loading="lazy"','loading="eager" fetchpriority="high"');
 const onPhoto=!!(hz&&bt&&!ex);
 const adsFl=adsFlagHtml(r[SID]),adsSt=adsFl?adsFl.split('"')[1].split(' ')[1]:'';
-return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+(r[20]&&r[20]===pickedId()&&faOn()?' picked':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'"'+(adsSt?' data-ads="'+adsSt+'"':'')+'>'+adsFl+pcTop(hz,r)+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
+return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+(r[20]&&r[20]===pickedId()&&faOn()?' picked':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'"'+(adsSt?' data-ads="'+adsSt+'"':'')+'>'+adsFl+pcTop(hz,r)+(!hz&&faOn()?'<div class="pc-np">'+pcBtn(r)+'</div>':'')+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
 +kindLine(r,cn)
-+'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+(hz?'':pcBtn(r))+'</div>'
++'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+'</div>'
 +bknNote(r)+railWalkNote(r)+priceBox(r,ex,fire,bt,onPhoto)
 +(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')
 +whenRows(r,ex,cn,cal)
@@ -4184,6 +4198,7 @@ if($('jenis').value)add('jenis',$('jenis').value);
 if(selT.size)add('tarikh',selT.size===1?fmtDay([...selT][0]):tx('n_dates',{n:selT.size}));
 if(selY.size)add('cy',selY.size===1?tx('f_cy')+' '+[...selY][0]:tx('n_years',{n:selY.size}));
 const lo=priceLo(),hi=priceHi();if(lo||hi)add('harga',lo&&hi?rmF(lo)+' – '+rmF(hi):lo?'≥ '+rmF(lo):'≤ '+rmF(hi));
+const sz=szR();if(sz)add('sz',szTxt(...sz));
 if(bmv)add('bmv',tx('st_bmv',{p:bmv}));
 if(laca)add('laca',laca);
 if($('dadOwner').value)add('dadOwner',$('dadOwner').value);
@@ -4213,7 +4228,7 @@ const body=L.map(([lab,f,v,dir])=>{const cells=rs.map(f);if(cells.every(empty))r
 if(v){const xs=rs.map(v).filter(x=>x>0);if(xs.length>1&&new Set(xs).size>1)best=dir<0?Math.min(...xs):Math.max(...xs)}
 return '<tr><th scope="row">'+esc(lab)+'</th>'+rs.map((r,k)=>{const b=best!=null&&v(r)===best;return '<td'+(b?' class="best"':'')+'>'+(b?'★ ':'')+cells[k]+'</td>'}).join('')+'</tr>'}).join('');
 return '<div class="cmpw"><table class="cmp"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div><p class="cmp-note">'+esc(tx('cmp_best'))+(ROWS.length>4?' '+esc(tx('cmp_more')):'')+'</p>'}
-const PCT={en:{pick:'Pick To Compare',on:'Picked to compare',n:'{n} picked',go:'Submit: AI Compare',clr:'Clear',all:'Pick all',min:'Pick at least 2 units to compare.',t:'AI Compare: {n} units, best first',
+const PCT={en:{pick:'Tick to compare with AI',on:'Picked to compare with AI',n:'{n} picked',go:'Submit: AI Compare',clr:'Clear',all:'Pick all',min:'Pick at least 2 units to compare.',t:'AI Compare: {n} units, best first',
 best:'Best choice',pts:'/100',see:'See unit',rm:'Remove',why1:'Why number 1',why:'Why number {n}',good:'Strengths',bad:'Watch out',
 g1:'Open for bidding, or waiting for a new date',g2:'Auction date passed, result not known',g3:'No longer open for bidding',
 hi:', the best of these units',rk:', number {k} of {n}',disc:'{p}% below market value, RM {v} saved',disc0:'No discount from market value',yield:'Gross rental yield {y}% (rent RM {r} a month)',
@@ -4226,7 +4241,7 @@ str:'Strong on {a}. ',same:'Same marks as number {k}, but {w}.',s_hi:'it saves m
 lead:'It leads number 2 by {d} marks, mostly on {a}.',close:'Very close: only {d} marks ahead of number 2. Compare both in person.',lose:'{d} marks behind number {k}, mostly on {a}.',tie:'Almost level with number {k} ({d} marks apart).',grp:'Placed here because it cannot be bid on now: {s}.',
 w_disc:'discount',w_yield:'rental yield',w_area:'price per sq ft',w_cf:'monthly cash flow',w_ten:'tenure',w_adj:'the risks listed',
 note:'Worked out from the figures on this site: discount 35, rental yield 20, price per sq ft 15, cash flow 15, tenure 10, less risks. It is a guide, not financial advice. Check the POS, caveats and the unit before bidding.',gone:'{n} picked units are no longer in the list.'},
-ms:{pick:'Pick To Compare',on:'Dipilih untuk dibandingkan',n:'{n} dipilih',go:'Submit: AI Compare',clr:'Kosongkan',all:'Pilih semua',min:'Pilih sekurang-kurangnya 2 unit untuk dibandingkan.',t:'AI Compare: {n} unit, terbaik di atas',
+ms:{pick:'Tick untuk banding dengan AI',on:'Dipilih untuk dibandingkan dengan AI',n:'{n} dipilih',go:'Submit: AI Compare',clr:'Kosongkan',all:'Pilih semua',min:'Pilih sekurang-kurangnya 2 unit untuk dibandingkan.',t:'AI Compare: {n} unit, terbaik di atas',
 best:'Pilihan terbaik',pts:'/100',see:'Lihat unit',rm:'Buang',why1:'Kenapa nombor 1',why:'Kenapa nombor {n}',good:'Kelebihan',bad:'Perlu berhati-hati',
 g1:'Boleh dibida, atau menunggu tarikh baharu',g2:'Tarikh lelong sudah lepas, keputusan belum diketahui',g3:'Tidak lagi dibuka untuk bidaan',
 hi:', terbaik antara unit ini',rk:', nombor {k} daripada {n}',disc:'{p}% di bawah nilai pasaran, jimat RM {v}',disc0:'Tiada diskaun daripada nilai pasaran',yield:'Hasil sewa kasar {y}% (sewa RM {r} sebulan)',
@@ -4296,9 +4311,10 @@ return h+'<section class="pc-u'+(top?' pc-no1':'')+'" data-id="'+id+'"><div clas
 let PCS=null;
 function pcSet(){if(!PCS){let a=[];try{a=JSON.parse(localStorage.getItem(KP+'cmpick')||'[]')}catch(e){}PCS=new Set(Array.isArray(a)?a.map(String):[])}return PCS}
 function pcSave(){try{localStorage.setItem(KP+'cmpick',JSON.stringify([...pcSet()]))}catch(e){}pcUI()}
-function pcInner(on){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(on?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M12 3v18M8 21h8M4 7h16M4 7l-2.5 6.5h5zM20 7l-2.5 6.5h5z" stroke-width="2"/>')+'</svg>'}
+const AILG='<span class="ai-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 2l2.3 6.7L20 11l-6.7 2.3L11 20l-2.3-6.7L2 11l6.7-2.3zM19 15l1.1 2.9L23 19l-2.9 1.1L19 23l-1.1-2.9L15 19l2.9-1.1z"/></svg>AI</span>';
+function pcInner(on){return AILG+'<span class="ai-bx" aria-hidden="true">'+(on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+'</span>'}
 function pcTop(hz,r){return hz&&faOn()?'<div class="pc-ph">'+hz+pcBtn(r)+'</div>':hz}
-function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]));return '<button type="button" class="pc-pick" data-id="'+esc(r[20])+'" aria-pressed="'+on+'" aria-label="'+esc(pcT('pick'))+'" title="'+esc(pcT(on?'on':'pick'))+'">'+pcInner(on)+'</button>'}
+function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]));return '<button type="button" class="pc-pick ai" data-id="'+esc(r[20])+'" aria-pressed="'+on+'" aria-label="'+esc(pcT('pick'))+'" title="'+esc(pcT(on?'on':'pick'))+'">'+pcInner(on)+'</button>'}
 function pcUI(){if(!faOn())return;const S=pcSet();
 document.querySelectorAll('#list .pc-pick').forEach(b=>{const on=S.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.title=pcT(on?'on':'pick');b.innerHTML=pcInner(on)});
 let b=G('pcBar');if(!b){b=document.createElement('div');b.id='pcBar';b.setAttribute('role','region');b.setAttribute('aria-label',pcT('pick'));document.body.appendChild(b);
@@ -4392,10 +4408,10 @@ function favUI(){const fr=DATA.filter(r=>FAV.has(r[20])),n=fr.length;
 $('favBtn').textContent=tx('fav_btn',{n});$('favBtn').setAttribute('aria-pressed',String(favMode));
 $('favBar').hidden=!favMode;$('favCmp').hidden=n<2;
 if(favMode){$('favBarT').textContent=txn('fav_count',n);$('favSend').hidden=!n;$('favPrint').hidden=!n;$('favSend').textContent=tx('fav_send');$('favSend').href=n?AGENT.wa+'?text='+encodeURIComponent(favMsg(fr)):'#'}}
-const snapNow=()=>({q:$('q').value,n:$('negeri').value,d:[...selD],c:$('cat').value,pg:$('pegangan').value,im:$('impSel').value,bk:$('bankSel').value,j:$('jenis').value,t:[...selT],y:[...selY],lo:$('pMin').value,hi:$('pMax').value,b:bmv,l:laca,rail:railSelected(),bkn:bknSel(),tdh:tdhSelected()?tdhOnly:'',owner:$('dadOwner').value,adsState:$('dadState').value});
+const snapNow=()=>({q:$('q').value,n:$('negeri').value,d:[...selD],c:$('cat').value,pg:$('pegangan').value,im:$('impSel').value,bk:$('bankSel').value,j:$('jenis').value,t:[...selT],y:[...selY],lo:$('pMin').value,hi:$('pMax').value,zlo:$('sMin').value,zhi:$('sMax').value,b:bmv,l:laca,rail:railSelected(),bkn:bknSel(),tdh:tdhSelected()?tdhOnly:'',owner:$('dadOwner').value,adsState:$('dadState').value});
 function saveLast(){if(sharedId||favMode)return;
 const s=snapNow();
-if(s.q||s.n||s.d.length||s.c||s.j||s.t.length||s.y.length||s.lo||s.hi||s.b||s.l||s.rail||s.tdh||s.owner||s.adsState)ls.set('last',JSON.stringify(s));else ls.del('last')}
+if(s.q||s.n||s.d.length||s.c||s.j||s.t.length||s.y.length||s.lo||s.hi||s.zlo||s.zhi||s.b||s.l||s.rail||s.tdh||s.owner||s.adsState)ls.set('last',JSON.stringify(s));else ls.del('last')}
 function restoreLast(){let s=null;try{s=JSON.parse(ls.get('last')||'null')}catch(e){}if(!s||typeof s!=='object')return false;
 const arr=a=>Array.isArray(a)?a.map(String):[];
 $('q').value=typeof s.q==='string'?s.q:'';
@@ -4403,7 +4419,7 @@ if(s.n&&[...$('negeri').options].some(o=>o.value===s.n))$('negeri').value=s.n;
 arr(s.d).forEach(x=>selD.add(x));daerahOpts();
 PEND.cat=typeof s.c==='string'?s.c:'';PEND.jenis=typeof s.j==='string'?s.j:'';PEND.pegangan=typeof s.pg==='string'?s.pg:'';PEND.imp=typeof s.im==='string'?s.im:'';PEND.bank=typeof s.bk==='string'?s.bk:'';
 arr(s.t).forEach(x=>selT.add(x));arr(s.y).forEach(x=>selY.add(x));
-$('pMin').value=fmtNum(s.lo);$('pMax').value=fmtNum(s.hi);
+$('pMin').value=fmtNum(s.lo);$('pMax').value=fmtNum(s.hi);$('sMin').value=fmtNum(s.zlo);$('sMax').value=fmtNum(s.zhi);
 bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;bknOnly=bknOn()&&s.bkn===true;tdhOnly=!tdhFilterOn()?'':s.tdh===true?'any':['exact','range','any'].includes(s.tdh)?s.tdh:'';
 if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
 return true}
@@ -4426,7 +4442,7 @@ $('emptyMsg').innerHTML=esc(tx(!DAD.sourceReady()?'dad_source_error':DAD.status(
 }else if(!rows.length){
 const lbl=status==='all'?'':fpV()&&status==='active'?tx('fpv_up'):stName(status);
 const tot=status==='available'?STN.available:status==='pending'?(STN.pending||0):(cnt[status]||0);
-const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[bknSel(),'bkn_only'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new'],[fpOn()&&phOnly,'fp_p'],[fpOn()&&wmOnly,'fp_w']].filter(f=>f[0]).map(f=>tx(f[1]));
+const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[szR(),'f_sz'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[bknSel(),'bkn_only'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new'],[fpOn()&&phOnly,'fp_p'],[fpOn()&&wmOnly,'fp_w']].filter(f=>f[0]).map(f=>tx(f[1]));
 $('emptyMsg').innerHTML=tx('empty1',{s:'<b>'+esc(lbl)+'</b>'})+(on.length?' ('+esc(on.join(', '))+')':'')+'.'
 +(tot&&on.length?'<small>'+tx('empty2',{n:tot,s:esc(lbl)})+'</small>':'')
 +((status==='sold'||status==='calloff'||status==='unsold')&&selT.size?'<small>'+tx('empty3')+'</small>':'');
@@ -4439,7 +4455,7 @@ $('lastBar').hidden=!(LASTON&&a>0&&!favMode&&!sharedId);
 saveLast();
 }
 function clearShared(){if(!sharedId&&!GONE)return;sharedId=null;GONE=false;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
-function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';bmv=0;laca='';railOnly=false;bknOnly=false;tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
+function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';szClr();bmv=0;laca='';railOnly=false;bknOnly=false;tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
 $('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render();dadFilterUI()};
 $('dadRetry').onclick=dadRefresh;
 $('dadLedger').onclick=()=>dadOpenLedger($('dadOwner').value);
@@ -4587,6 +4603,7 @@ $('q').addEventListener('focus',()=>document.querySelector('.top').classList.add
 $('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('q'))document.querySelector('.top').classList.remove('qopen')},300));
 $('cat').addEventListener('input',()=>cyFlag(false));
 ['pMin','pMax'].forEach(id=>$(id).addEventListener('input',e=>{const el=e.target;el.value=fmtNum(el.value);track('filter_price',{from:priceLo(),to:priceHi()});render()}));
+['sMin','sMax'].forEach(id=>$(id).addEventListener('input',e=>{const el=e.target;el.value=fmtNum(el.value);track('filter_size',{from:num($('sMin').value),to:num($('sMax').value)});render()}));
 $('tarikhList').addEventListener('change',e=>{const c=e.target;if(!c||c.type!=='checkbox')return;c.checked?selT.add(c.value):selT.delete(c.value);track('filter_date',{count:selT.size});render()});
 $('tarikhClear').onclick=()=>{selT.clear();render()};
 $('tarikhBtn').onclick=()=>tarikhToggle($('tarikhPanel').hidden);
@@ -4618,7 +4635,7 @@ if(f==='all'){reset();return}
 if(f==='q')$('q').value='';else if(f==='new')NEWONLY=false;else if(f==='negeri'){$('negeri').value='';daerahOpts()}
 else if(f==='daerah'){b.dataset.v!=null?selD.delete(b.dataset.v):selD.clear();daerahOpts()}
 else if(f==='cat'){$('cat').value='';cyFlag(false)}else if(f==='pegangan')$('pegangan').value='';else if(f==='impSel')$('impSel').value='';else if(f==='bankSel')$('bankSel').value='';else if(f==='aucSel')$('aucSel').value='';else if(f==='jenis')$('jenis').value='';else if(f==='tarikh')selT.clear();else if(f==='cy')selY.clear();
-else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='bkn')bknOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
+else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='sz')szClr();else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='bkn')bknOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
 paint();render()};
 $('stats').onclick=e=>{const b=e.target.closest('.stat');if(!b)return;const k=b.dataset.st;track('stats_click',{stat:k});
 if(k==='st_bmv'&&TRIAL){gtrack('premium_click',{from:'stats'});location.href=reqUrl();return}
@@ -4686,10 +4703,10 @@ const alIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platfor
 const alCall=(o,k)=>fetch(AL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:!!k,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json().catch(()=>({})).then(j=>({st:r.status,j})));
 const alReg=()=>navigator.serviceWorker.getRegistration('./').then(r=>r&&r.active&&/\/alert-sw\.js$/.test(r.active.scriptURL)?r:null);
 const alSub=()=>alReg().then(r=>r?r.pushManager.getSubscription():null);
-function alCrit(){const s=snapNow(),o={};if(s.q.trim())o.q=s.q.trim();['n','c','j','pg','l'].forEach(k=>{if(s[k])o[k]=s[k]});if(s.d.length)o.d=s.d;if(s.y.length)o.y=s.y;const lo=num(s.lo),hi=num(s.hi);if(lo)o.lo=lo;if(hi)o.hi=hi;if(s.b)o.b=s.b;return Object.keys(o).length?o:null}
+function alCrit(){const s=snapNow(),o={};if(s.q.trim())o.q=s.q.trim();['n','c','j','pg','l'].forEach(k=>{if(s[k])o[k]=s[k]});if(s.d.length)o.d=s.d;if(s.y.length)o.y=s.y;const lo=num(s.lo),hi=num(s.hi);if(lo)o.lo=lo;if(hi)o.hi=hi;const zl=num(s.zlo),zh=num(s.zhi);if(zl)o.zl=zl;if(zh)o.zh=zh;if(s.b)o.b=s.b;return Object.keys(o).length?o:null}
 const alPart=()=>{const s=snapNow();return !!(s.t.length||s.im||s.bk||s.rail||s.bkn||s.tdh||s.owner||s.adsState||NEWONLY||agSelected()||$('aucSel').value)};
 function alWords(o){const w=[];if(o.q)w.push('“'+o.q+'”');if(o.n)w.push(o.n);if(o.d)w.push(o.d.slice(0,3).join(', ')+(o.d.length>3?' +'+(o.d.length-3):''));if(o.c)w.push(catName(o.c));if(o.j)w.push(o.j);if(o.pg)w.push(o.pg);if(o.l)w.push(o.l);
-if(o.y)w.push(tx('f_cy')+' '+(o.y.length>3?o.y.slice().sort()[0]+' – '+o.y.slice().sort().pop():o.y.join(', ')));if(o.lo||o.hi)w.push(o.lo&&o.hi?rmF(o.lo)+' – '+rmF(o.hi):o.lo?'≥ '+rmF(o.lo):'≤ '+rmF(o.hi));if(o.b)w.push(tx('st_bmv',{p:o.b}));return w.join(' · ')}
+if(o.y)w.push(tx('f_cy')+' '+(o.y.length>3?o.y.slice().sort()[0]+' – '+o.y.slice().sort().pop():o.y.join(', ')));if(o.lo||o.hi)w.push(o.lo&&o.hi?rmF(o.lo)+' – '+rmF(o.hi):o.lo?'≥ '+rmF(o.lo):'≤ '+rmF(o.hi));if(o.zl||o.zh)w.push(szTxt(o.zl||0,o.zh||0));if(o.b)w.push(tx('st_bmv',{p:o.b}));return w.join(' · ')}
 const alFavs=()=>DATA.filter(r=>FAV.has(r[20])).map(r=>r[SID]||r[20]).filter(x=>/^[0-9a-f]{16}$/.test(x)).sort();
 const alBody=(sub,o)=>{const k=sub.toJSON().keys||{};return {a:'set',e:sub.endpoint,p:k.p256dh,h:k.auth,n:!!o.n,v:!!o.v,s:o.s,c:TRIAL?'':ACODE,f:o.v?alFavs():[],l:LANG==='ms'?'ms':'en',g:KP==='stg.'}};
 const alMark=b=>JSON.stringify(Object.assign({},b,{c:b.c?1:0,p:0,h:0}))+new Date().toDateString();
@@ -4837,7 +4854,7 @@ const aiActive=r=>isAvail(r)&&dt(r[12])>=T0;
 function aiUnitLine(r,i){const d=fmtDay(r[12]),tm=ok(r[13])?' '+r[13]:'',b=TRIAL&&/^XX/.test(String(r[6]||''))?'':(bmvv(r)>=10?aiT('disc',{v:Math.round(bmvv(r))+'%'}):'');
 return '<li data-id="'+esc(r[20])+'"><b>'+esc(pv(r[7]))+'</b> - '+esc(typeName(r))+', '+esc(pv(r[1]))+' - '+esc(d+tm)+(b?'<i>'+esc(b.trim())+'</i>':'')+'</li>'}
 function aiSort(rows,mode){const a=rows.slice();if(mode==='cheap')a.sort((x,y)=>(num(x[7])||9e15)-(num(y[7])||9e15));else if(mode==='pricey')a.sort((x,y)=>num(y[7])-num(x[7]));else if(mode==='bmv')a.sort((x,y)=>bmvv(y)-bmvv(x));else a.sort((x,y)=>(dt(x[12])||9e15)-(dt(y[12])||9e15));return a}
-function aiApplyUI(f){$('negeri').value=f.states[0]||'';daerahOpts();$('cat').value=f.cats[0]||'';$('pegangan').value='';$('impSel').value='';$('bankSel').value='';$('aucSel').value='';$('jenis').value='';$('pMin').value=f.price.lo?String(f.price.lo):'';$('pMax').value=f.price.hi?String(f.price.hi):'';$('q').value=f.districts[0]||(f.banks[0]||'');$('sort').value=f.mode==='cheap'?'harga':f.mode==='bmv'?(TRIAL?'rich':'bmv'):f.mode==='pricey'?'hharga':'tarikh';favMode=false;clearShared();render();}
+function aiApplyUI(f){$('negeri').value=f.states[0]||'';daerahOpts();$('cat').value=f.cats[0]||'';$('pegangan').value='';$('impSel').value='';$('bankSel').value='';$('aucSel').value='';$('jenis').value='';$('pMin').value=f.price.lo?String(f.price.lo):'';$('pMax').value=f.price.hi?String(f.price.hi):'';szClr();$('q').value=f.districts[0]||(f.banks[0]||'');$('sort').value=f.mode==='cheap'?'harga':f.mode==='bmv'?(TRIAL?'rich':'bmv'):f.mode==='pricey'?'hharga':'tarikh';favMode=false;clearShared();render();}
 function aiAnswer(q0){const q=aiNorm(q0),has=(...w)=>w.some(x=>q.includes(x)),acts=[],prem=()=>TRIAL?{label:aiT('unlock'),run:()=>{location.href=reqUrl()}}:null;
 if(!q)return {html:aiT('hi'),acts};
 if(/^(hi|hai|helo|hello|salam|assalamualaikum|hey|selamat (pagi|petang|malam)|good (morning|afternoon|evening))\b/.test(q)||has('terima kasih','thanks','thank you','tq'))return {html:aiT('hi'),acts};
