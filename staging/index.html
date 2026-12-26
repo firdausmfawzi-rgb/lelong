@@ -4679,7 +4679,7 @@ ok_on:'Alert sudah hidup',ok_off:'Alert sudah dimatikan',ok_test:'Alert percubaa
 no:'Notifikasi disekat untuk laman ini. Buka tetapan pelayar, kemudian Tetapan tapak, Notifikasi, dan benarkan lelongbidgroup.com.',
 ios:'<p>Pada iPhone, alert berfungsi selepas laman ini ada di Skrin Utama (iOS 16.4 atau lebih baharu):</p><ol><li>Buka laman ini dalam <b>Safari</b>.</li><li>Tekan <b>Share</b>, kemudian <b>Add to Home Screen</b>.</li><li>Buka laman dari ikon <b>LelongBid</b> yang baharu.</li><li>Tekan <b>Menu</b>, kemudian <b>Alert</b>.</li></ol><p>Jika anda ada kod akses, masukkan sekali lagi di situ.</p>',
 old:'Pelayar ini tidak boleh menerima alert. Buka lelongbidgroup.com dalam Chrome, kemudian Menu, Alert.',priv:'Kami simpan alamat notifikasi pelayar ini, carian dan unit simpanan anda sahaja. Tiada nama atau nombor telefon. Matikan alert akan memadamnya.'}};
-const ALON=KP==='stg.';
+const ALON=KP==='lelong.'||KP==='stg.';
 const alT=k=>(AL_TXT[LANG]||AL_TXT.en)[k],alGet=()=>{try{const o=JSON.parse(ls.get('alert')||'null');return o&&typeof o==='object'?o:null}catch(e){return null}},alPut=o=>o?ls.set('alert',JSON.stringify(o)):ls.del('alert');
 const AL_URL=PORTAL+'/api/alert',alOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const alIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
