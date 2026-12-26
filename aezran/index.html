@@ -2090,10 +2090,17 @@ const qb=k=>'<button type="button" class="q" data-h="'+k+'" aria-label="'+esc(tx
 const typeName=r=>GENT[r[5]]?r[28]:r[5];
 function toast(m){const el=$('toast');el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2500)}
 const bmvTxt=(r,sh)=>{if(TRIAL&&/^XX%/.test(String(r[6]||'')))return sh?tx('bmv_chip',{p:'XX'}):tx('bmv_lock');const v=suspect(r)||!ok(r[6])?'':String(r[6]);if(!v||/^\s*0%/.test(v))return '';const m=/^\s*(\d+(?:\.\d+)?)%\s*(?:BMV)?\s*$/i.exec(v);return m?tx(sh?'bmv_chip':'bmv_txt',{p:m[1]}):v};
-function shareUnitText(r,b){const ms=LANG==='ms',L=[],has=v=>ok(v)&&!locked(v)&&!locked2(v);
+const xxAddr=a=>{const D=s=>s.replace(/\d/g,'X'),B=s=>s.replace(/\([^()]*\d[^()]*\)/g,D),ROAD=/^(Off\s+)?(Jalan|Jln|Lorong|Lrg|Persiaran|Lebuh|Lebuhraya|Lintang|Lintasan|Solok|Laluan|Pesiaran)\b/i,
+AREA=/^(Taman|Tmn|Bandar|Kampung|Kg\.?|Desa|Pekan|Mukim|Seksyen|Section|Sek\.?|Presint|Precinct|Fasa|Phase|Daerah|Zon|Zone|Batu|Km|Pusat|Medan|Dataran|Blok|Block|Tower|Menara|Residensi|Pangsapuri|Apartment|Apartmen|Kondominium|Condominium|Perumahan|Flat|Rumah\s+Pangsa)\b/i,
+HOUSE=/^(\d+[A-Za-z]?(-\d+[A-Za-z]?)*)(\s*[,&]?\s*\d+[A-Za-z]?)*\s+(?=(Off\s+)?(Jalan|Jln|Lorong|Lrg|Persiaran|Lebuh|Lintang|Lintasan|Solok)\b)/i,PLAIN=/^\d{1,4}[A-Za-z]?$/,ROADNUM=/^[A-Za-z]{0,3}\d{1,4}[A-Za-z]?(\/\d{1,4}[A-Za-z]?)?$/;
+return String(a||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>{if(/^\d{5}$/.test(s))return s;if(ROAD.test(s))return B(s.replace(HOUSE,D));
+if(AREA.test(s))return B(s).split(' ').map((t,i)=>{const u=t.replace(/^,+|,+$/g,'');return !/\d/.test(t)||PLAIN.test(u)||i>0&&ROADNUM.test(u)&&!t.includes('-')?t:D(t)}).join(' ');
+const m=/^(\d{5})\s+(.*)$/.exec(s);return m?m[1]+' '+D(m[2]):D(s)}).join(', ')};
+const shAddr=(r,url)=>ISAGENT&&!TRIAL||/[?&]c=/.test(url||'')?r[1]:xxAddr(r[1]);
+function shareUnitText(r,b,url){const ms=LANG==='ms',L=[],has=v=>ok(v)&&!locked(v)&&!locked2(v);
 const line=(e,en,bm,v)=>{if(v)L.push(e+' '+(ms?bm:en)+': '+v)};
 L.push('\u{1F3E0} *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+(ok(r[2])?', '+pv(r[2]):'')+'*','');
-line('\u{1F4CD}','Address','Alamat',pv(r[1]));
+line('\u{1F4CD}','Address','Alamat',pv(shAddr(r,url)));
 L.push('');
 const nb=stOf(r)==='unsold';
 if(nb)line('\u{1F4B0}','Last auction price','Harga lelong terakhir',pv(r[7]));else line('\u{1F4B0}','Auction price','Harga lelong',pv(r[7]));
@@ -2130,7 +2137,7 @@ async function doShare(kind,r){
 const url=shcUrl(BASE+'?utm_source=share&utm_medium='+(r?'unit':'list')+'&utm_campaign=client_share'+(r?'#'+(r[SID]||r[20]):''));
 const b=r?inEn(()=>bmvTxt(r)):'';
 const vip=!r&&/[?&]c=/.test(url);
-const text=r?inEn(()=>shareUnitText(r,b)):txEn(vip?'share_list_vip':'share_list');
+const text=r?inEn(()=>shareUnitText(r,b,url)):txEn(vip?'share_list_vip':'share_list');
 track('share_click',{share_type:kind,unit_id:r?r[20]:'list',category:r?(r[21]||''):''});
 if(r&&kind==='unit'&&ISAGENT&&!TRIAL&&await sharePhotos(r,text,url))return;
 if(navigator.share){try{await navigator.share(vip?{title:txEn('h1'),text:text+'\n'+url}:{title:txEn('h1'),text:text,url:url});track('share_done',{share_type:kind});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -2637,7 +2644,7 @@ if(!dry){g.fillStyle=C.bg;g.fillRect(0,0,W,c.height);g.fillStyle=C.ac;g.fillRect
 y+=6;para(tx('sb_t'),44,800,C.fg,54);y+=34;
 font(120,800);const sw=g.measureText(String(S.o.sc)).width;y+=100;
 if(!dry){g.fillStyle=C.ac;g.textAlign='left';g.fillText(String(S.o.sc),P,y);font(40,700);g.fillStyle=C.mu;g.fillText('/100 · '+tx('score_'+scBand(S.o.sc)),P+sw+20,y)}
-y+=14;if(ok(r[1]))para(pv(r[1]),30,400,C.mu,42);y+=30;
+y+=14;if(ok(r[1]))para(pv(shAddr(r)),30,400,C.mu,42);y+=30;
 S.rows.forEach(w=>{rule(C.ln,2);y+=18;
 font(36,800);const pw=g.measureText(w.p).width;if(!dry){g.fillStyle=w.neg?C.wn:C.ac;g.textAlign='right';g.fillText(w.p,W-P,y+46)}
 para(w.t,36,800,C.fg,46,IW-pw-30);y+=20;
@@ -4887,6 +4894,7 @@ if(e==='expired')expired=true;if(!e&&LIVE_ERR&&!wait)wait=c;if(!e&&!LIVE_ERR&&c=
 good.sort((a,b)=>rank(b.e)-rank(a.e));
 for(const g of good){const c=g.c;let e=g.e;if(good.length>1){e=await checkCode(c);if(!e||e==='expired')continue}
 CLIENT=e.label||'';TIER=e.tier==='sip'?'sip':'premium';ISAGENT=!!e.agent;ACODE=normCode(c);try{gtag('set','user_properties',{client:CLIENT,tier:TIER})}catch(x){}try{localStorage.setItem('aezran.code',normCode(c));localStorage.setItem('lelong.hadcode','1')}catch(x){}gtrack('access_ok',{client:CLIENT});return true}
+if(expired&&!code&&SHAREH){gtrack('shared_free_open',{});return 'free'}
 if(expired){openGate('gate_exp');renewMode();return false}
 if(!code&&!wait){gtrack(SHAREH?'shared_free_open':'free_open',{});return 'free'}
 if(wait){openGate('gate_wait');G('gateCode').value=wait;GATE_BUSY=true;waitCode(wait,!!stored&&normCode(wait)===normCode(stored));gtrack('access_gate',{});return false}
@@ -5063,7 +5071,7 @@ pb.onclick=async()=>{let t='';try{t=(await navigator.clipboard.readText()||'').t
 if(t){inp.value=t.slice(0,32);inp.dispatchEvent(new Event('input',{bubbles:true}));gtrack('gate_paste',{ok:1});toOpen()}else{gtrack('gate_paste',{ok:0});byHand()}};
 swap(pb,LANG==='ms'?'Tekan \u201C'+pw+'\u201D untuk menampal kod akses yang anda salin tadi.':'Press \u201C'+pw+'\u201D to paste the access code you copied.');
 gtrack('gate_paste_spot',{})}
-function shareGate(){if((location.hash||'').length<2)return;let had='';try{had=localStorage.getItem('lelong.hadcode')||''}catch(e){}if(had)return;
+function shareGate(){if((location.hash||'').length<2||!/[?&]reg=1(&|$)/.test(location.search))return;let had='';try{had=localStorage.getItem('lelong.hadcode')||''}catch(e){}if(had)return;
 setTimeout(()=>{openGate('gate_share');gtrack('shared_code_ask',{})},300)}
 function goCode(){gtrack('have_code_click',{});if(RTRIAL){G('gateBack').hidden=false;G('gateBack').onclick=()=>{G('gate').hidden=true};openGate('');return}location.href=(PAID_SITE||BASE)+'?gate=1'+(FROMPROSES?'&dari=proses&lang='+LANG+'&t='+Date.now().toString(36):'')}
 function freeShare(){freeMode();try{sessionStorage.removeItem('lelong.welcome')}catch(e){}G('haveCode').hidden=false;G('haveCode').onclick=goCode;G('gateBack').hidden=false;G('gateBack').onclick=()=>{G('gate').hidden=true};
