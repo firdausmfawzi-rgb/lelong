@@ -1244,6 +1244,7 @@ html.fpv .count-status.fp-0 #fpSum>small{display:none}:root[data-theme="dark"].f
 #fpMoreDd{border:1px solid var(--line);animation:none;box-shadow:none}#fpMoreDd .agdd-b{gap:14px;padding-top:4px}
 @media (min-width:700px){html.fpv #fpQuick,#fpPastBox{grid-template-columns:repeat(2,minmax(0,290px))}}
 @media (min-width:900px){html.fpv .stdd #statusSeg.stc{grid-template-columns:minmax(260px,1.5fr) repeat(3,minmax(0,1fr))}}
+.al-row{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0;cursor:pointer}.al-row input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--accent)}.al-row b{display:block}.al-row small{display:block;color:var(--muted);font-size:.92rem;margin-top:3px;overflow-wrap:anywhere}.al-cur{display:block;width:100%;height:auto;padding:8px 12px;text-align:left}.al-cur small{display:block;font-weight:600;color:var(--muted)}.al-n{color:var(--muted);font-size:.9rem}.al-msg{font-weight:700;min-height:1.4em;margin:8px 0}.al-ask{display:block;min-height:44px;width:100%;margin:6px 0;border:1px dashed var(--accent);background:var(--surface);color:var(--accent);border-radius:10px;font-weight:700;font-size:.95rem;padding:6px 12px}.al-ask[hidden]{display:none}@media (min-width:700px){.al-ask{width:auto}}@media print{.al-ask{display:none!important}}
 </style>
 <style id="hdsCss">
 .hds-s{display:none}
@@ -4664,7 +4665,93 @@ $('qfBtn').onclick=()=>{QF.step=1;QF.state='';QF.cat='';qfRender();track('quick_
 ONLANG=()=>{const nv=$('negeri').value;fill($('negeri'),uniq(2).filter(v=>v!=='-'),tx('all_states'));$('negeri').value=nv;segUI();paint();daerahOpts();updLine();themeUI();render()};
 segUI();
 daerahOpts();
+const AL_TXT={en:{menu:'Alerts',ask:'🔔 Alert me when a new unit matches',t:'Alerts on this phone',intro:'We send a notification to this phone, at most once a day for each, at about 7:30 pm.',
+n:'New units that match my search',v:'A unit in My list is up for auction within 3 days',w:'Watching',cur:'Use my current search',none:'No search yet. Close this window, choose for example a state and a price, then open Alerts again.',
+part:'Date, station, bank and other extra filters are not part of the alert.',fav0:'My list is empty. Press the heart on a unit to save it.',fav:'{n} units in My list',fav1:'1 unit in My list',on:'Turn on alerts',save:'Save',test:'Send a test alert',off:'Turn off',
+ok_on:'Alerts are on',ok_off:'Alerts are off',ok_test:'Test alert sent. It arrives in a few seconds.',pick:'Tick at least one alert first',wait:'One moment…',err:'That did not work. Please try again in a while.',
+no:'Notifications are blocked for this site. Open your browser settings, then Site settings, Notifications, and allow lelongbidgroup.com.',
+ios:'<p>On an iPhone, alerts work after this page is on your Home Screen (iOS 16.4 or newer):</p><ol><li>Open this page in <b>Safari</b>.</li><li>Press <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Open the page from the new <b>LelongBid</b> icon.</li><li>Press <b>Menu</b>, then <b>Alerts</b>.</li></ol><p>If you have an access code, enter it once more there.</p>',
+old:'This browser cannot receive alerts. Open lelongbidgroup.com in Chrome, then Menu, Alerts.',priv:'We keep only this browser\'s notification address, your search and your saved units. No name or phone number. Turning alerts off deletes it.'},
+ms:{menu:'Alert',ask:'🔔 Beritahu saya bila ada unit baharu yang padan',t:'Alert pada telefon ini',intro:'Kami hantar notifikasi ke telefon ini, paling banyak sekali sehari bagi setiap satu, sekitar 7:30 malam.',
+n:'Unit baharu yang padan dengan carian saya',v:'Unit dalam Senarai saya akan dilelong dalam 3 hari',w:'Dipantau',cur:'Guna carian semasa saya',none:'Belum ada carian. Tutup tetingkap ini, pilih contohnya negeri dan harga, kemudian buka Alert semula.',
+part:'Tarikh, stesen, bank dan penapis tambahan lain tidak termasuk dalam alert.',fav0:'Senarai saya masih kosong. Tekan tanda hati pada unit untuk simpan.',fav:'{n} unit dalam Senarai saya',fav1:'1 unit dalam Senarai saya',on:'Hidupkan alert',save:'Simpan',test:'Hantar alert percubaan',off:'Matikan',
+ok_on:'Alert sudah hidup',ok_off:'Alert sudah dimatikan',ok_test:'Alert percubaan dihantar. Ia sampai dalam beberapa saat.',pick:'Tandakan sekurang-kurangnya satu alert dahulu',wait:'Sekejap…',err:'Tidak berjaya. Sila cuba lagi sebentar nanti.',
+no:'Notifikasi disekat untuk laman ini. Buka tetapan pelayar, kemudian Tetapan tapak, Notifikasi, dan benarkan lelongbidgroup.com.',
+ios:'<p>Pada iPhone, alert berfungsi selepas laman ini ada di Skrin Utama (iOS 16.4 atau lebih baharu):</p><ol><li>Buka laman ini dalam <b>Safari</b>.</li><li>Tekan <b>Share</b>, kemudian <b>Add to Home Screen</b>.</li><li>Buka laman dari ikon <b>LelongBid</b> yang baharu.</li><li>Tekan <b>Menu</b>, kemudian <b>Alert</b>.</li></ol><p>Jika anda ada kod akses, masukkan sekali lagi di situ.</p>',
+old:'Pelayar ini tidak boleh menerima alert. Buka lelongbidgroup.com dalam Chrome, kemudian Menu, Alert.',priv:'Kami simpan alamat notifikasi pelayar ini, carian dan unit simpanan anda sahaja. Tiada nama atau nombor telefon. Matikan alert akan memadamnya.'}};
+const ALON=KP==='stg.';
+const alT=k=>(AL_TXT[LANG]||AL_TXT.en)[k],alGet=()=>{try{const o=JSON.parse(ls.get('alert')||'null');return o&&typeof o==='object'?o:null}catch(e){return null}},alPut=o=>o?ls.set('alert',JSON.stringify(o)):ls.del('alert');
+const AL_URL=PORTAL+'/api/alert',alOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const alIos=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const alCall=(o,k)=>fetch(AL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:!!k,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json().catch(()=>({})).then(j=>({st:r.status,j})));
+const alReg=()=>navigator.serviceWorker.getRegistration('./').then(r=>r&&r.active&&/\/alert-sw\.js$/.test(r.active.scriptURL)?r:null);
+const alSub=()=>alReg().then(r=>r?r.pushManager.getSubscription():null);
+function alCrit(){const s=snapNow(),o={};if(s.q.trim())o.q=s.q.trim();['n','c','j','pg','l'].forEach(k=>{if(s[k])o[k]=s[k]});if(s.d.length)o.d=s.d;if(s.y.length)o.y=s.y;const lo=num(s.lo),hi=num(s.hi);if(lo)o.lo=lo;if(hi)o.hi=hi;if(s.b)o.b=s.b;return Object.keys(o).length?o:null}
+const alPart=()=>{const s=snapNow();return !!(s.t.length||s.im||s.bk||s.rail||s.bkn||s.tdh||s.owner||s.adsState||NEWONLY||agSelected()||$('aucSel').value)};
+function alWords(o){const w=[];if(o.q)w.push('“'+o.q+'”');if(o.n)w.push(o.n);if(o.d)w.push(o.d.slice(0,3).join(', ')+(o.d.length>3?' +'+(o.d.length-3):''));if(o.c)w.push(catName(o.c));if(o.j)w.push(o.j);if(o.pg)w.push(o.pg);if(o.l)w.push(o.l);
+if(o.y)w.push(tx('f_cy')+' '+(o.y.length>3?o.y.slice().sort()[0]+' – '+o.y.slice().sort().pop():o.y.join(', ')));if(o.lo||o.hi)w.push(o.lo&&o.hi?rmF(o.lo)+' – '+rmF(o.hi):o.lo?'≥ '+rmF(o.lo):'≤ '+rmF(o.hi));if(o.b)w.push(tx('st_bmv',{p:o.b}));return w.join(' · ')}
+const alFavs=()=>DATA.filter(r=>FAV.has(r[20])).map(r=>r[SID]||r[20]).filter(x=>/^[0-9a-f]{16}$/.test(x)).sort();
+const alBody=(sub,o)=>{const k=sub.toJSON().keys||{};return {a:'set',e:sub.endpoint,p:k.p256dh,h:k.auth,n:!!o.n,v:!!o.v,s:o.s,c:TRIAL?'':ACODE,f:o.v?alFavs():[],l:LANG==='ms'?'ms':'en',g:KP==='stg.'}};
+const alMark=b=>JSON.stringify(Object.assign({},b,{c:b.c?1:0,p:0,h:0}))+new Date().toDateString();
+async function alSync(k){const o=alGet();if(!o||!alOk()||o.m&&TRIAL)return;
+try{const sub=await alSub();if(Notification.permission!=='granted'||!sub){alPut(null);alAsk();return}
+const b=alBody(sub,o),h=alMark(b);if(o.h===h)return;const r=await alCall(b,k);if(r.st===200&&r.j.ok){o.h=h;o.m=!TRIAL;alPut(o)}}catch(e){}}
+let ALC=null;
+function alHtml(){const o=alGet(),nf=alFavs().length,on=!!o;
+const sw=(id,l,x,c,d)=>'<label class="al-row"><input type="checkbox" id="'+id+'"'+(c&&!d?' checked':'')+(d?' disabled':'')+'><span><b>'+esc(l)+'</b><small>'+x+'</small></span></label>';
+const cur=alCrit(),dif=cur&&ALC&&JSON.stringify(cur)!==JSON.stringify(ALC);
+return '<p>'+esc(alT('intro'))+'</p>'+sw('alN',alT('n'),ALC?esc(alT('w'))+': '+esc(alWords(ALC)):esc(alT('none')),on?o.n:true,!ALC)
++(dif?'<button type="button" class="btn al-cur" data-al="cur">'+esc(alT('cur'))+'<small>'+esc(alWords(cur))+'</small></button>':'')+(ALC&&!dif&&alPart()?'<p class="al-n">'+esc(alT('part'))+'</p>':'')
++sw('alV',alT('v'),esc(nf?nf===1?alT('fav1'):alT('fav').replace('{n}',nf):alT('fav0')),on?o.v:nf>0,false)
++'<p class="al-msg" id="alMsg" role="status"></p><p class="al-n">'+esc(alT('priv'))+'</p>'}
+const alFoot=()=>{const on=!!alGet();return (on?'<button type="button" class="btn" data-al="off">'+esc(alT('off'))+'</button><button type="button" class="btn" data-al="test">'+esc(alT('test'))+'</button>':'')+'<button type="button" class="btn primary" data-al="on">'+esc(alT(on?'save':'on'))+'</button>'};
+const alSay=(k)=>{const m=G('alMsg');if(m)m.textContent=k?alT(k):''};
+function alOpen(){track('alert_open');
+if(alIos()&&!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='alert.webmanifest';document.head.appendChild(l)}
+if(!alOk()){openModal(alT('t'),alIos()?alT('ios'):'<p>'+esc(alT('old'))+'</p>','<button class="btn primary" type="button" data-close>'+tx('ok')+'</button>');return}
+const o=alGet();ALC=o&&o.s&&Object.keys(o.s).length?o.s:alCrit();
+openModal(alT('t'),alHtml(),alFoot(),{onClick:alClick})}
+let ALBUSY=false;
+async function alClick(e){const b=e.target.closest('[data-al]');if(!b||ALBUSY)return;const k=b.dataset.al;
+if(k==='cur'){const v=G('alV').checked;ALC=alCrit();G('mdlB').innerHTML=alHtml();G('alN').checked=true;G('alV').checked=v;return}
+ALBUSY=true;const all=[...G('mdlF').querySelectorAll('button')];all.forEach(x=>x.disabled=true);alSay('wait');let say='err';
+try{say=k==='on'?await alOn():k==='off'?await alOff():await alTest()}catch(x){}
+ALBUSY=false;if(!G('alMsg'))return;G('mdlF').innerHTML=alFoot();alSay(say)}
+async function alOn(){const n=!!ALC&&G('alN').checked,v=G('alV').checked;if(!n&&!v)return alGet()?alOff():'pick';
+if(await Notification.requestPermission()!=='granted'){track('alert_denied');return 'no'}
+const kr=await alCall({a:'key'});if(kr.st!==200||!kr.j.k)return 'err';
+const raw=Uint8Array.from(atob(kr.j.k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+await navigator.serviceWorker.register('alert-sw.js',{scope:'./'});let reg=null;for(let i=0;i<60&&!(reg=await alReg());i++)await new Promise(y=>setTimeout(y,150));if(!reg)return 'err';
+let sub=await reg.pushManager.getSubscription();
+if(sub){const h=sub.options&&sub.options.applicationServerKey,a=h?new Uint8Array(h):null;if(a&&(a.length!==raw.length||a.some((x,i)=>x!==raw[i]))){await sub.unsubscribe();sub=null}}
+if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
+const o={n,v,s:ALC||{},m:!TRIAL},body=alBody(sub,o),r=await alCall(body);if(r.st!==200||!r.j.ok)return 'err';
+o.h=alMark(body);alPut(o);alAsk();track('alert_on',{search:n,saved:v});return 'ok_on'}
+async function alOff(){const reg=await alReg(),sub=reg&&await reg.pushManager.getSubscription();
+if(sub){const r=await alCall({a:'off',e:sub.endpoint});if(r.st!==200)return 'err';await sub.unsubscribe()}
+if(reg)await reg.unregister();alPut(null);alAsk();track('alert_off');return 'ok_off'}
+async function alTest(){const sub=await alSub();if(!sub){alPut(null);return 'err'}let r=await alCall({a:'test',e:sub.endpoint});
+if(r.st===404){const o=alGet();if(!o)return 'err';const s=await alCall(alBody(sub,o));if(s.st!==200)return 'err';r=await alCall({a:'test',e:sub.endpoint})}
+return r.st===200&&r.j.ok?'ok_test':'err'}
+function alAsk(){const b=G('alAsk');if(!b)return;b.textContent=alT('ask');b.hidden=!!alGet()||favMode||!!sharedId||!alCrit();const f=G('alFav');if(f)f.textContent='🔔 '+alT('menu');
+document.querySelectorAll('.al-menu span').forEach(x=>{x.textContent=alT('menu')})}
+function alMenu(){['cgm','agm'].forEach(k=>{const p=G(k+'Panel');if(!p||p.querySelector('.al-menu'))return;const a=p.querySelector('[data-'+k+'-go="list"]');if(!a)return;
+const b=document.createElement('button');b.type='button';b.className='agm-i al-menu';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span></span>';
+b.onclick=()=>{(k==='cgm'?cgmShut:agmShut)();setTimeout(alOpen,120)};a.after(b)});alAsk()}
+if(ALON){
+if(!I18N.en.h_privacy.includes('<p><b>Alerts on your phone.</b>'))I18N.en.h_privacy+='<p><b>Alerts on your phone.</b> Only if you turn them on: we keep the notification address your browser makes, your search and the units in My list, to send you a notification. No name, phone number or access code is kept with them. The message passes through your browser\'s own service (Google, Apple, Mozilla or Microsoft), sealed so that only your phone can read it. Turning alerts off deletes it.</p>';
+if(!I18N.ms.h_privacy.includes('<p><b>Alert pada telefon anda.</b>'))I18N.ms.h_privacy+='<p><b>Alert pada telefon anda.</b> Hanya jika anda menghidupkannya: kami simpan alamat notifikasi yang dibuat oleh pelayar anda, carian anda dan unit dalam Senarai saya, untuk menghantar notifikasi. Tiada nama, nombor telefon atau kod akses disimpan bersamanya. Mesej itu melalui perkhidmatan pelayar anda sendiri (Google, Apple, Mozilla atau Microsoft), dimeterai supaya hanya telefon anda boleh membacanya. Matikan alert akan memadamnya.</p>';
+const b=document.createElement('button');b.type='button';b.id='alAsk';b.className='al-ask';b.hidden=true;b.onclick=alOpen;$('fchips').after(b);
+const f=document.createElement('button');f.type='button';f.id='alFav';f.onclick=alOpen;$('favBack').before(f);
+new MutationObserver(alAsk).observe($('fchips'),{childList:true,attributes:true});new MutationObserver(alAsk).observe($('favBar'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('.agm-btn,[data-l]'))setTimeout(alMenu,0);if(alGet()&&e.target.closest('.fav')){clearTimeout(alSync.t);alSync.t=setTimeout(alSync,4000)}},true);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&alGet())alSync(true)});
+alMenu();if(alGet())setTimeout(alSync,6000)}
+const ALGO=ALON?(/[?&]alert=(new|fav)(&|$)/.exec(location.search)||[])[1]:'';
+if(ALGO){const o=alGet();if(ALGO==='new'&&o&&o.s)ls.set('last',JSON.stringify(Object.assign({q:'',n:'',d:[],c:'',pg:'',j:'',t:[],y:[],lo:'',hi:'',b:0,l:''},o.s)));
+try{history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])alert=(new|fav)(&|$)/,(m,a,x,z)=>z?a:'')+location.hash)}catch(e){}}
 LASTON=restoreLast();
+if(ALGO==='new'){NEWONLY=true;status='available'}else if(ALGO==='fav')favMode=true;
 if(sharedId)track('shared_unit_open',{unit_id:sharedId});
 viewUI();paint();render();LASTSNAP=JSON.stringify(snapNow());
 if(faOn())DAD.start(dadSync);
