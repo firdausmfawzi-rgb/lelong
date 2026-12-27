@@ -2,11 +2,11 @@
   "updated": "2026-12-27",
   "built": "2026-12-27",
   "totals": {
-    "active": 4565,
+    "active": 4564,
     "listed": 7133,
     "bmv30": 893,
     "next7": 813,
-    "next30": 2288,
+    "next30": 2287,
     "new3": 157
   },
   "by_state": {
@@ -88,12 +88,12 @@
       }
     },
     "Johor": {
-      "active": 426,
+      "active": 425,
       "next7": 42,
       "median_price": 390000,
       "median_bmv": 19.0,
       "kinds": {
-        "Terrace House": 186,
+        "Terrace House": 185,
         "Apartment": 87,
         "Serviced Apartment": 65,
         "Condominium": 20,
@@ -144,8 +144,8 @@
       "median_price": 303090,
       "median_bmv": 19.0,
       "kinds": {
-        "Apartment": 69,
-        "Flat": 50,
+        "Apartment": 68,
+        "Flat": 51,
         "Terrace House": 41,
         "Condominium": 27,
         "Semi-D / Bungalow": 14,
@@ -344,14 +344,14 @@
   },
   "by_kind": {
     "Terrace House": {
-      "active": 1573,
+      "active": 1572,
       "median_price": 300000,
       "median_bmv": 19.0
     },
     "Apartment": {
-      "active": 877,
+      "active": 876,
       "median_price": 216000,
-      "median_bmv": 24.5
+      "median_bmv": 25.0
     },
     "Serviced Apartment": {
       "active": 503,
@@ -378,15 +378,15 @@
       "median_price": 226800,
       "median_bmv": 27.0
     },
+    "Flat": {
+      "active": 115,
+      "median_price": 144000,
+      "median_bmv": 28.0
+    },
     "Office": {
       "active": 115,
       "median_price": 324000,
       "median_bmv": 27.0
-    },
-    "Flat": {
-      "active": 114,
-      "median_price": 144000,
-      "median_bmv": 28.0
     },
     "Semi-Detached House": {
       "active": 108,
@@ -491,7 +491,7 @@
     },
     {
       "bank": "Ambank (M) Berhad",
-      "active": 196
+      "active": 195
     },
     {
       "bank": "CIMB Islamic Bank",
@@ -499,7 +499,7 @@
     },
     {
       "bank": "Alliance Bank Malaysia Berhad",
-      "active": 181
+      "active": 182
     },
     {
       "bank": "RHB Bank Berhad",
@@ -517,12 +517,12 @@
   "price_bands": {
     "<200k": 1221,
     "200k-400k": 1855,
-    "400k-700k": 1017,
+    "400k-700k": 1016,
     "700k-1M": 225,
     ">1M": 246
   },
   "rounds": {
-    "1st": 1306,
+    "1st": 1305,
     "2nd": 891,
     "3rd+": 2368
   },
@@ -533,7 +533,7 @@
   },
   "laca": {
     "laca": 2016,
-    "non_laca": 2547
+    "non_laca": 2546
   },
   "market": {}
 }
