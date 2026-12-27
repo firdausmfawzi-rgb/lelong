@@ -1537,7 +1537,7 @@ html.ax .card .ax-st{display:flex;gap:7px;aspect-ratio:auto;height:138px;overflo
 .ax-ad1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;padding:6px 6px 6px 11px;border:1px solid var(--ln);border-radius:12px}.ax-ad1 b{font-size:.95rem;line-height:1.25}
 .ax-cp{min-width:92px;min-height:44px;padding:4px 12px;border:0;border-radius:10px;background:var(--a1);color:var(--a1t);font-size:.92rem;font-weight:800}.ax-cp.on{background:var(--gnb);color:var(--gn);box-shadow:inset 0 0 0 1.5px var(--gnl)}html.ax .ax-ad1 .ax-vw{width:auto;min-height:44px;padding:4px 11px;border:1px solid var(--ln);border-radius:10px;background:var(--surface);color:var(--fg);font-size:.9rem;font-weight:700;text-align:center;box-shadow:none;animation:none}html.ax .ax-ad1 .ax-vw::before,html.ax .ax-ad1 .ax-vw::after{display:none}
 html.ax #axP[data-t="ads"] .ax-cp1{display:none}html.ax #axs-ph:has(.hero-dl){grid-template-columns:minmax(0,1fr) 124px;align-items:stretch}#axs-ph>:is(h3,.ax-warn){grid-column:1/-1}html.ax #axs-ph .ax-st{height:84px}html.ax #axs-ph .ax-th{flex:1 0 104px;width:auto}html.ax #axs-ph .ax-th.map{flex:0 0 84px;font-size:.74rem}html.ax #axs-ph .hero-dl{min-height:84px;padding:6px 8px;font-size:.9rem}
-#axs-txt{grid-template-columns:repeat(2,minmax(0,1fr))}#axs-txt>:is(h3,.ax-warn){grid-column:1/-1}#axs-txt .ax-ad1{grid-template-columns:minmax(0,1fr) auto;gap:5px 6px;padding:7px 8px 8px}#axs-txt .ax-ad1 b{grid-column:1/-1;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#axs-txt .ax-cp{min-width:0;padding-inline:6px}html.ax #axs-txt .ax-vw{padding-inline:9px}
+#axs-txt{grid-template-columns:repeat(2,minmax(0,1fr))}#axs-txt>:is(h3,.ax-warn){grid-column:1/-1}#axs-txt .ax-ad1{grid-template-columns:minmax(0,1fr) auto;gap:5px 6px;padding:7px 8px 8px}#axs-txt .ax-ad1 b{grid-column:1/-1;font-size:.84rem;letter-spacing:-.015em;overflow-wrap:anywhere}#axs-txt .ax-cp{min-width:0;padding-inline:6px}html.ax #axs-txt .ax-vw{padding-inline:9px}
 .mdl .ax-w:has(#axP[data-t="ads"]) .ax-hd{padding-block:7px}.ax-w:has(#axP[data-t="ads"]) .ax-hd p{display:none}
 html.ax #axs-dad .dad-card{margin:0;padding:0;border:0;background:none;box-shadow:none;animation:none}html.ax #axs-dad .dad-card>summary{display:none}html.ax #axs-dad .dad-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0}html.ax #axs-dad .dad-body>:not(.dad-row){grid-column:1/-1}
 html.ax #axs-dad .dad-row{display:flex;align-items:center;gap:9px;min-width:0;margin:0;padding:8px 9px;border:1.5px solid var(--ln);border-radius:12px;background:var(--surface);cursor:pointer}html.ax #axs-dad .dad-row input{flex:none;width:26px;height:26px;margin:0;accent-color:#16803f}html.ax #axs-dad .dad-row:has(input:checked){border-color:var(--gnl);background:var(--gnb)}html.ax #axs-dad .dad-row[data-expired="true"]{border-color:var(--rd);background:var(--rdb)}
@@ -1574,7 +1574,9 @@ html.ax .list{gap:18px}
 @media (min-width:700px) and (max-width:999px){html.ax .top{flex-wrap:wrap}html.ax .top>:first-child{flex:1 1 100%}html.ax .top #sort{flex:1 1 auto;max-width:none}}
 @media (prefers-reduced-motion:reduce){html.ax .card.ax-c{transition:none}}
 @media print{#axRole,#axAdm,#axQk,.ax-go,.ax-map,.ax-see{display:none!important}}
-html.ax #toast{z-index:60}html.ax .dad-history-row .ax-lo{margin-left:6px;border-color:var(--a1);background:var(--a1);color:var(--a1t)}
+html.ax #toast{z-index:60}html.ax .dad-history-row .ax-lo{margin-left:6px;border-color:var(--a1);background:var(--a1);color:var(--a1t)}html.ax .ax-lc.cd{background:#0f2747;color:#fff}html.ax .ax-lc.of{background:var(--gnb);color:var(--gn)}
+@media (max-width:339px){html.ax #axQk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:500px){html.ax .mdl:has(.ax-w){inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;transform:none}html.ax .mdl:has(.ax-w) .mdl-head{padding-block:2px}html.ax .mdl:has(.ax-w) #mdlX{min-height:40px}html.ax .mdl:has(.ax-w) .mdl-foot{padding-block:3px}html.ax .mdl:has(.ax-w) .mdl-foot .btn{min-height:42px}html.ax .ax-hd{padding-block:4px!important}html.ax .ax-hd .head,html.ax .ax-hd p{display:none}html.ax .ax-tabs{padding-block:3px}}
 </style>
 </head>
 <body>
@@ -4382,7 +4384,7 @@ ad_no:'Not posted',ad_ok:'Until {d}',ad_ex:'Expired',ad_wait:'Loading',ad_err:'N
 s_price:'Price',s_auc:'Auction',s_fact:'Property facts',s_room:'Room rental',s_inv:'Investment numbers',s_hist:'Past auctions',
 v_auc:'Auction price',v_last:'Last price',v_sold:'Sold price',v_mv:'Market value',v_dev:'First owner paid the developer (TEDUH)',v_dev_e:'First owner paid the developer (TEDUH, estimate)',
 w_mv:'{v} ({p}%) below market value',miss:'Not on record: {l}',
-s_com:'Your commission',c_how:'{r} x {p}',c_no:'This bank and case are not in the commission table.',s_tdh:'Developer price (TEDUH)',tdh_no:'No TEDUH price for this unit yet.',
+s_com:'Your commission',c_abt:'about {r} of {p}',who_err:'The auctioneer and lawyer details did not load.',cp_of:'Copy the {k} text',vw_of:'View the {k} text',c_how:'{r} x {p}',c_no:'This bank and case are not in the commission table.',s_tdh:'Developer price (TEDUH)',tdh_no:'No TEDUH price for this unit yet.',
 s_pos:'POS document',pos_go:'Download POS',s_who:'Who to call',who_no:'No auctioneer or lawyer on record yet.',s_more:'More for you',ask:'Ask Firdaus Jay about this unit',watch:'Watch the next auction',
 s_send:'Send to your client',s_copy:'Copy',sh_unit:'This unit',sh_unit_s:'Photos, price, date and the link',sh_reg:'Bidding registration link',sh_reg_s:'The client registers on the phone',sh_flip:'Resell calculator',sh_flip_s:'Profit if the client buys and sells again',
 sh_flipa:'Resell calculator, client {n}',sh_flipa_s:'Agent fee fixed at RM2,000',sh_dep:'Deposit structure',sh_dep_s:'The cash needed, from the bid to the keys',sh_score:'Investor score picture',sh_score_s:'Why this unit scores {n}/100',cp_addr:'Address',cp_link:'Link of this unit',copied:'Copied',copy:'Copy',view:'View',
@@ -4403,7 +4405,7 @@ ad_no:'Belum iklan',ad_ok:'Hingga {d}',ad_ex:'Luput',ad_wait:'Memuatkan',ad_err:
 s_price:'Harga',s_auc:'Lelong',s_fact:'Maklumat hartanah',s_room:'Sewa bilik',s_inv:'Kiraan pelaburan',s_hist:'Lelong terdahulu',
 v_auc:'Harga lelong',v_last:'Harga lepas',v_sold:'Harga terjual',v_mv:'Nilai pasaran',v_dev:'Pemilik pertama beli dari pemaju (TEDUH)',v_dev_e:'Pemilik pertama beli dari pemaju (TEDUH, anggaran)',
 w_mv:'{v} ({p}%) bawah nilai pasaran',miss:'Tiada rekod: {l}',
-s_com:'Komisen anda',c_how:'{r} x {p}',c_no:'Bank dan kes ini tiada dalam jadual komisen.',s_tdh:'Harga pemaju (TEDUH)',tdh_no:'Belum ada harga TEDUH untuk unit ini.',
+s_com:'Komisen anda',c_abt:'kira-kira {r} daripada {p}',who_err:'Maklumat pelelong dan peguam tidak dapat dimuatkan.',cp_of:'Salin teks {k}',vw_of:'Lihat teks {k}',c_how:'{r} x {p}',c_no:'Bank dan kes ini tiada dalam jadual komisen.',s_tdh:'Harga pemaju (TEDUH)',tdh_no:'Belum ada harga TEDUH untuk unit ini.',
 s_pos:'Dokumen POS',pos_go:'Muat turun POS',s_who:'Siapa nak dihubungi',who_no:'Belum ada pelelong atau peguam dalam rekod.',s_more:'Lagi untuk anda',ask:'Tanya Firdaus Jay tentang unit ini',watch:'Pantau lelong seterusnya',
 s_send:'Hantar kepada klien',s_copy:'Salin',sh_unit:'Unit ini',sh_unit_s:'Gambar, harga, tarikh dan pautan',sh_reg:'Link daftar bidding',sh_reg_s:'Klien daftar terus dari telefon',sh_flip:'Resell calculator',sh_flip_s:'Untung kalau klien beli dan jual semula',
 sh_flipa:'Resell calculator, klien {n}',sh_flipa_s:'Fi ejen tetap RM2,000',sh_dep:'Struktur deposit',sh_dep_s:'Tunai yang perlu, dari bida hingga dapat kunci',sh_score:'Gambar skor pelabur',sh_score_s:'Kenapa unit ini dapat {n}/100',cp_addr:'Alamat',cp_link:'Pautan unit ini',copied:'Disalin',copy:'Salin',view:'Lihat',
@@ -4439,8 +4441,9 @@ const axWm=r=>!!(BW&&BW.has(r[SID]))||!!(PH2&&String((PH2.get(r[SID])||[])[2])==
 const axMap=r=>/^https:\/\//i.test(r[4]||'')?satUrl(r[4]):'';
 const axPic=(s,h)=>' data-photo="'+esc(IMG+'tg/'+h+'.webp')+'"'+(s.L.length>1?' data-photos="'+esc(s.L.join(' '))+'"':'')+' data-cap="'+esc(tx('hero_cap_'+s.k))+'"';
 const AXOK=' onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')"';
+const axFrom=r=>stOf(r)==='sold'&&num(r[27])>0?num(r[27]):num(r[7]),axOff=r=>{if(stOf(r)!=='sold'||!(num(r[27])>0))return Math.round(bmvv(r));const mv=suspect(r)?0:num(r[8]),p=axFrom(r);return mv>p?Math.round((mv-p)/mv*100):0};
 function axPhoto(r,i){const s=axShots(r),k=artOf(r);if(!s.L.length&&!k)return '';
-const m=axMap(r),{end,open}=axSt(r),live=!end||open,b=live?Math.round(bmvv(r)):0,d=dt(r[12]),n=Math.round((d-T0)/864e5),cd=live&&d>=T0?cdChip(r[12]).replace(/<[^>]*>/g,''):'';
+const m=axMap(r),{end,open}=axSt(r),live=!end||open,b=live?axOff(r):0,d=dt(r[12]),n=Math.round((d-T0)/864e5),cd=live&&d>=T0?cdChip(r[12]).replace(/<[^>]*>/g,''):'';
 return '<div class="hero ax-ph"><img src="'+IMG+(s.L.length?'tg/'+s.L[0]:k)+'.webp" width="960" height="540" alt="" '+(i<2?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"'+AXOK+'>'
 +'<button type="button" class="ax-see"'+(s.L.length?axPic(s,s.L[0])+' aria-label="'+esc(tx('hero_photo'))+'"':' data-ax="" aria-label="'+esc(tx('detail_t'))+'"')+'></button>'
 +'<span class="ax-tags">'+(b>0?'<b class="g">'+axT('below',{p:b})+'</b>':'')+(cd?'<b class="d'+(n<=1?' now':n<=7?' soon':'')+'">'+esc(cd)+'</b>':'')+(isNew(r)?'<b class="n">'+tx('new_tag')+'</b>':'')+'</span>'+pcBtn(r)
@@ -4453,15 +4456,17 @@ const m=/class="tdh-gap (dn|up|eq)">([^<]*)</.exec(tdhGap(r,t)),lo=Math.min(...d
 const axK=v=>v>=1e6?(Math.round(v/1e4)/100)+'j':Math.round(v/1e3)+'k',axK2=v=>LANG==='ms'?axK(v):axK(v).replace('j','m');
 const axDevV=d=>d.lo===d.hi?winRm(d.lo):'RM '+axK2(d.lo)+'–'+axK2(d.hi);
 const axDevW=t=>LANG==='ms'?t:t.replace('harga SPA unit','SPA price of unit').replace('harga jualan pemaju unit',"developer's price of unit");
-const axDevG=d=>d.c&&d.g.length?/dn|up/.test(d.c)?axT(d.c,{p:d.g[d.g.length-1]}):d.g[d.g.length-1]:'';
+const axRg=g=>g.length>1&&g[0]!==g[g.length-1]?g[0].replace('%','')+'–'+g[g.length-1]:g[g.length-1];
+const axDevG=d=>d.c&&d.g.length?/dn|up/.test(d.c)?axT(d.c,{p:axRg(d.g)}):axRg(d.g):'';
 const axCom=r=>{const c=faC(r);return c?faComShort(c).split(': ').slice(1).join(': '):''};
-function axPrice(r,ex,st){const p=num(r[7]),mv=suspect(r)?0:num(r[8]),s=p&&mv>p?mv-p:0;
+function axPrice(r,ex,st){const p=num(r[7]),q=axFrom(r),mv=suspect(r)?0:num(r[8]),s=q&&mv>q?mv-q:0;
 return '<div class="ax-pr"><b>'+dash(r[7])+'</b>'+(st==='unsold'?'<small>'+axT('last')+'</small>':'')+(mv?'<span>'+axT('mkt',{v:winRm(mv)})+'</span>':'')+(s?ex?'<span>'+axT('below',{p:Math.round(s/mv*100)})+'</span>':'<em>'+axT('sv',{v:winRm(s)})+'</em>':'')+'</div>'
 +(st==='unsold'&&liveUnsold(r)&&p?'<div class="ax-nx">'+axT('next',{v:winRm(Math.round(p*.9))})+'</div>':'')}
+const axBare=r=>{if(axShots(r).L.length||artOf(r))return '';const {end,open}=axSt(r),live=!end||open,b=live?axOff(r):0,cd=live&&dt(r[12])>=T0?cdChip(r[12]).replace(/<[^>]*>/g,''):'';return (cd?' <i class="ax-lc cd">'+esc(cd)+'</i>':'')+(b>0?' <i class="ax-lc of">'+axT('below',{p:b})+'</i>':'')};
 function axLines(r){const hi=isHigh(r),rr=((ADS&&ADS.units&&ADS.units[r[SID]])||{}).rr,R=axRooms(r),rs=axRs(r),tr=listingTrain(r),sq=v=>esc(String(v)).replace(/\s*sq\.?\s*ft\.?/i,' sq.ft'),
 sz=(hi?[ok(r[11])?sq(r[11]):'',R.b?axT('bed',{n:esc(R.b)}):'',R.t?axT('bath',{n:esc(R.t)}):'',R.c?axT('car',{n:esc(R.c)}):'']:[ok(r[10])?axT('land',{v:sq(r[10])}):'',ok(r[11])?axT('bu',{v:sq(r[11])}):'']).concat(ok(r[19])?esc(r[19]):'').filter(Boolean),
 L=(k,h)=>h?'<p>'+axS(k)+'<span>'+h+'</span></p>':'';
-return '<div class="ax-l">'+L('size',sz.join(' · '))+L('cal','<b>'+esc(fmtDay(r[12]))+'</b>'+(ok(r[13])?' · '+esc(r[13]):'')+(ok(r[17])?' <i class="ax-lc'+(r[17]==='LACA'?'':' no')+'">'+esc(r[17])+'</i>':''))+L('bank',ok(r[16])?esc(r[16]):'')
+return '<div class="ax-l">'+L('size',sz.join(' · '))+L('cal','<b>'+esc(fmtDay(r[12]))+'</b>'+(ok(r[13])?' · '+esc(r[13]):'')+(ok(r[17])?' <i class="ax-lc'+(r[17]==='LACA'?'':' no')+'">'+esc(r[17])+'</i>':'')+axBare(r))+L('bank',ok(r[16])?esc(r[16]):'')
 +(tr?L('rail',esc(tx('rail_card_walk',{metres:tr.walking_m,station:tr.official_name}))):'')+(rr&&rr.n?L('room',esc(axT('room',{n:rr.n,v:winRm(rr.lo)+(rr.hi>rr.lo?' – '+winRm(rr.hi):'')}))):'')+(rs?'<p class="'+rs[1]+'"><i class="ax-rs">'+esc(rs[0])+'</i></p>':'')+'</div>'}
 function axTag(r,st){const L=pendR(r)?[axT('tg_wait'),axT('tg_ask'),likelyU(r)?tx('tag_likely'):'',relistTxt(r).replace(/^ · /,'')]:st==='sold'?[tx('tag_sold')+(ok(r[27])?' '+dash(r[27]):'')]:st==='nonlaca'?[axT('tg_nl'),axT('tg_ask')]:tagText(r,st).split(' · '),t=L.slice(1).filter(Boolean).join(' · ');
 return '<div class="ax-tag '+(pendR(r)?'wait':st)+'"><b>'+L[0]+'</b>'+(t?'<span>'+t+'</span>':'')+'</div>'}
@@ -4484,9 +4489,11 @@ const AXEND=['unsold','calloff','sold','nonlaca','all'];
 function axLd(){return AXL>0}
 function axGone(ids){return AXL>0&&[...ids].some(id=>!axR(id))}
 function axWait(ids){if(!axGone(ids))return false;toast(axT(AXL===1?'ld_old':'ld_err'));return true}
-function axJoin(L){
-if(L){const n=META.listings.slice(0,META.n0).filter(META.ok).length,have=new Set(DATA.slice(0,n).map(r=>r[20])),rows=L.filter(r=>!have.has(r[20])&&META.ok({outcome:r[26],laca:r[17],auction_date:r[12]})),ids=new Set(rows.map(r=>r[20])),tail=DATA.splice(n);
-for(const r of rows){axTidy(r);r[21]=catOf(r);cnt[stOf(r)]++;DATA.push(r)}
+async function axPrep(L){if(!L)return axJoin(null);const ok=new Set();for(let i=0;i<L.length;i+=1000){for(const r of L.slice(i,i+1000))if(META.ok({outcome:r[26],laca:r[17],auction_date:r[12]})){axTidy(r);r[21]=catOf(r);ok.add(r)}await new Promise(f=>setTimeout(f,0))}axJoin(L,ok);axHay()}
+function axHay(){const I=window.requestIdleCallback;if(!I)return;let i=0;const go=d=>{while(i<DATA.length&&d.timeRemaining()>4)for(let n=0;n<40&&i<DATA.length;n++)hay(DATA[i++]);if(i<DATA.length)I(go)};I(go)}
+function axJoin(L,ok){
+if(L){const n=META.listings.slice(0,META.n0).filter(META.ok).length,have=new Set(DATA.slice(0,n).map(r=>r[20])),rows=L.filter(r=>!have.has(r[20])&&(ok?ok.has(r):META.ok({outcome:r[26],laca:r[17],auction_date:r[12]}))),ids=new Set(rows.map(r=>r[20])),tail=DATA.splice(n);
+for(const r of rows){if(!ok){axTidy(r);r[21]=catOf(r)}cnt[stOf(r)]++;DATA.push(r)}
 for(const r of tail){if(ids.has(r[20])){cnt[stOf(r)]--;BKN.delete(r[SID])}else DATA.push(r)}
 for(let i=n;i<DATA.length;i++){POS.set(DATA[i],i);if(!CATS.includes(DATA[i][21]))CATS.push(DATA[i][21])}
 AXL=0;axSpan();axFav();AXMAP=AXTR=null;AGSIG='';META.vip_days=365;
@@ -4495,14 +4502,18 @@ const ng=$('negeri'),v=ng.value;if(rows.some(r=>r[2]&&r[2]!=='-'&&![...ng.option
 }else AXL=2;
 FPN.k='';stCards();paint();if(L&&(AXEND.includes(status)||favMode))render();else{fpUI();favUI();axUI()}
 if(L&&ALON&&alGet())alSync()}
-function axAsk(){AXL=1;META.rest().then(axJoin,()=>axJoin(null))}
+function axAsk(){AXL=1;META.rest().then(axPrep).catch(()=>axJoin(null))}
 if(AXL)setTimeout(axAsk,250);
 function axShut(){return axOn()&&$('sheet').hidden}
 function axSkip(){if(!axShut()||Object.values(PEND).some(Boolean)||selT.size||selY.size||['cat','jenis','pegangan','bankSel','aucSel','impSel'].some(k=>$(k).value))return false;
 if(!AXF0){AXF0=true;const S=$('sort');if(ADS&&ADS.units&&!S.querySelector('[value="komisen"]')){const o=document.createElement('option');o.value='komisen';o.dataset.i18n='s_com';o.textContent=tx('s_com');S.appendChild(o);if(S.value==='rich')S.value='komisen'}}
 railUI();bknUI();dadFilterUI();return true}
 function axList(){if(axOn()&&!$('sheet').hidden){AXDR=true;return}AXDR=false;drawList()}
-function axSh(o){if(!axOn())return;if(o){const k=FQ;FQ=k||new Map();try{daerahOpts();facetOpts()}finally{FQ=k}}else if(AXDR)axList()}
+let AXSF=null;
+function axSh(o){if(!axOn())return;if(!o){axInert(!!axW());if(AXSF&&AXSF.isConnected&&!axW())AXSF.focus({preventScroll:true});AXSF=null;if(AXDR)axList();return}
+if(!AXSF)AXSF=document.activeElement;axInert(true);const f=()=>{if($('sheet').hidden)return;const k=FQ;FQ=k||new Map();try{daerahOpts();facetOpts()}finally{FQ=k}fitSels()};
+if(!AXF1){AXF1=true;$('close').focus({preventScroll:true});requestAnimationFrame(()=>setTimeout(()=>{AXF1=false;f()},0))}}
+let AXF1=false;
 let AXTR=null;const axNear=r=>{if(!AXTR)AXTR=new Set(DATA.filter(listingTrain));return AXTR.has(r)};
 const axW=()=>MDL&&MDL.ax||null;
 const AXTABS=[['unit','unit'],['agent','agent'],['share','sh'],['ads','ads']];
@@ -4523,24 +4534,26 @@ const h=histHtml(r),sp=sipHtml(r),inv=scoreChip(r,ex)+saveRow(r,ex)+(sp?'<dl cla
 return axStrip(r)+bknNote(r)+railWalkNote(r)+axCols(axSec('price','tag',axT('s_price'),price)+axSec('fact','unit',axT('s_fact'),f),axSec('auc','cal',axT('s_auc'),'<div class="ax-when"><b>'+esc(fmtDay(r[12]))+'</b>'+(ok(r[13])?'<span>'+esc(r[13])+'</span>':'')+cdChip(r[12])+'</div><div class="ax-ch">'+(nthTxt(r)?'<span class="cnt">'+nthTxt(r)+qb('count')+'</span>':'')+chips(r)+'</div>'+(cal?'<a class="ax-btn calbtn" href="'+esc(cal)+'" target="_blank" rel="noopener">'+axS('cal')+tx('cal_add')+'</a>':''))
 +axSec('score','chart',axT('s_inv'),inv)+(faRooms(a)?axSec('room','room',axT('s_room'),'<div class="specs">'+faRooms(a)+'</div>'):'')+(h?axSec('hist','hist',axT('s_hist'),h.replace(/<details class="hist"><summary>[\s\S]*?<\/summary>/,'<div class="hist">').replace('</details>','</div>')):''))
 +simBtn(r)+'<p class="lgnote">'+tx('risk_note')+' <button type="button" class="lnk" data-legal="disc">'+tx('lg_disc')+' ›</button></p>'}
+const axStep2=(c,p)=>{const g=p*c.r[0]/100,a=c.a[0];return !c.f&&c.a.length===1&&c.r.length===1&&Math.abs(g-a)>2&&Math.abs(g-a)<=g*.01};
 function axFee(c,p){const q=c.r[0],g=p*q/100,a=c.a[0];return c.f&&p&&c.a.length===1&&c.r[c.r.length-1]===q&&Math.abs(g*(1-c.f/100)-a)<2?axT('c_fee',{g:winRm(Math.round(g)),f:c.f,a:winRm(Math.round(a))}):''}
+let AXIF=null;const axInfo=()=>{if(AXIF===null){AXIF=false;if(AGINFO)for(const a of AGINFO.values())if(a&&(a.ag_src||a.ag_lawyer||a.ag_plaintiff)){AXIF=true;break}}return AXIF};
 function axAgent(r){const st=stOf(r),c=faC(r),d=axDev(r),a=AGINFO&&AGINFO.get(String(r[SID]))||{},id=esc(r[20]),notes=[];
 if(c){if(c.s==='approve')notes.push(tx('fa_c_n_approve'));if(c.k)notes.push(tx('fa_c_n_cap').replace('{v}',faRm(c.k)));if(c.f)notes.push(tx('fa_c_n_fee').replace('{v}',c.f));if(c.p)notes.push(tx('fa_c_n_parent'));if(c.g)notes.push(tx(c.g===2?'fa_c_n_both':'fa_c_n_venue'));if(c.a&&c.a.length)notes.push(tx(c.sp?'fa_c_n_sold':'fa_c_n_reserve'),tx('fa_c_n_sst'))}
 const row=(k,v)=>v?'<div><span>'+k+'</span><b>'+esc(v)+'</b></div>':'';
-const com=c?'<div class="ax-big">'+esc(axCom(r))+'</div>'+(c.r&&c.r.length&&c.a&&c.a.length?'<p class="ax-how">'+esc(axT('c_how',{r:faPct(c.r[0],c.r[c.r.length-1]),p:String((c.sp?r[27]:r[7])||'-')})+axFee(c,num(c.sp?r[27]:r[7])))+'</p>':'')
+const com=c?'<div class="ax-big">'+esc(axCom(r))+'</div>'+(c.r&&c.r.length&&c.a&&c.a.length?'<p class="ax-how">'+esc(axT(axStep2(c,num(c.sp?r[27]:r[7]))?'c_abt':'c_how',{r:faPct(c.r[0],c.r[c.r.length-1]),p:String((c.sp?r[27]:r[7])||'-')})+axFee(c,num(c.sp?r[27]:r[7])))+'</p>':'')
 +'<div class="ax-f one">'+row(tx('bank'),r[16])+row(tx('fa_c_case_t'),[r[17],nthTxt(r).replace(/&amp;/g,'&'),r[2]].filter(ok).join(' · '))+row(axT('c_rule'),(ADS.rules||[])[c.w])+'</div>'+(notes.length?'<ul class="fa-notes">'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'<p class="fa-src">'+esc(tx('fa_c_src').replace('{d}',/^\d{4}-\d\d-\d\d$/.test(ADS.pdf||'')?dadDate(ADS.pdf):ADS.pdf||''))+'</p>':ADS&&ADS.units?'<p class="ax-mute">'+axT('c_no')+'</p>':'<p class="ax-warn">'+axT('c_wait')+'</p><button type="button" class="ax-btn" data-axo="1">'+axT('reload')+'</button>';
 const who=[['ag_auct',a.ag_auctioneer],['ag_law',a.ag_lawyer],['ag_venue',a.ag_venue],['ag_dep',a.ag_deposit],['ag_bank',a.ag_plaintiff]].filter(x=>x[1]).map(([k,v])=>{const p=tel(v).split(/(<a href="tel:[^"]+">[^<]*<\/a>)/),cut=x=>x.replace(/^[\s\/,;|.-]+|[\s\/,;|-]+$/g,'').replace(/(?:\s*(?:\(?tel|no\.? tel|h\/p|hp)[:. ]*)$/i,''),t=p.map((x,i)=>i%2?x.replace('<a ','<a class="ax-btn" ').replace('">','">'+axS('tel')).replace('</a>',(cut(p[i+1])?' '+cut(p[i+1]):'')+'</a>'):'').join('');
 return '<div class="ax-who"><span>'+tx(k)+'</span><b>'+(cut(p[0])||(p.length>1?tx(k):'-'))+'</b>'+(t?'<div>'+t+'</div>':'')+'</div>'}).join('');
 const watch=(KP==='lelong.'||KP==='stg.')&&st!=='sold'&&/^[a-f0-9]{16}$/.test(r[SID]);
 return axCols(axSec('com','com',axT('s_com'),com,'gold')+axSec('pos','pos',axT('s_pos'),'<button type="button" class="ax-btn main posdl" data-id="'+id+'">'+axS('pos')+'<span>'+axT('pos_go')+'</span></button>'),axSec('tdh','dev',axT('s_tdh'),d?'<div class="ax-big dev">'+axDevV(d)+'</div>'+axDevW(tdhLine(r).replace(/<b>RM[\d,]+(?: - RM[\d,]+)? · /,'<b>')):'<p class="ax-mute">'+axT('tdh_no')+'</p>','blue')
-+axSec('who','tel',axT('s_who'),who?who+'<p class="ax-mute">'+tx('ag_note')+'</p>':'<p class="ax-mute">'+axT('who_no')+'</p>','agbox')
++axSec('who','tel',axT('s_who'),who?who+'<p class="ax-mute">'+tx('ag_note')+'</p>':axInfo()?'<p class="ax-mute">'+axT('who_no')+'</p>':'<p class="ax-warn">'+axT('who_err')+'</p><button type="button" class="ax-btn" data-axo="1">'+axT('reload')+'</button>','agbox')
 +axSec('more','bell',axT('s_more'),(watch?'<button type="button" class="ax-li" data-watch-sid="'+r[SID]+'">'+axS('bell')+'<span><b>'+axT('watch')+'</b></span>'+axS('fwd')+'</button>':'')+'<a class="ax-li wa-unit" href="'+esc(waUnit(r,st))+'" target="_blank" rel="noopener">'+axS('wa')+'<span><b>'+axT('ask')+'</b></span>'+axS('fwd')+'</a>'))}
 function axShare(r){const {ex}=axSt(r),id=' data-id="'+esc(r[20])+'"',flip=!!num(r[7]),reg=!!((!ex&&dt(r[12])>=T0)||regNext(r)),v=ex?null:invScore(r);
 return axSec('send','sh',axT('s_send'),axLi('sh main',id,'sh',axT('sh_unit'),axT('sh_unit_s'))+(reg?axLi('ag-opt',id+' data-k="reg"','reg',axT('sh_reg'),axT('sh_reg_s')):'')+(flip?axLi('ag-opt',id+' data-k="dep"','cash',axT('sh_dep'),axT('sh_dep_s'))+axLi('ag-opt',id+' data-k="flip"','calc',axT('sh_flip'),axT('sh_flip_s'))+axLi('ag-opt',id+' data-k="flipa"','calc',axT('sh_flipa',{n:tx('fag_flip_a').split(/ (?:klien|client) /i).pop()}),axT('sh_flipa_s')):'')+(v!=null?axLi('scbtn',id,'star',axT('sh_score'),axT('sh_score_s',{n:v})):''))
 +axSec('copy','copy',axT('s_copy'),axLi('cpy',id,'pin',axT('cp_addr'),pv(r[1]))+axLi('',' data-axl="1"','link',axT('cp_link'),''))}
 const axAd=(r,kind)=>kind==='telegram'?faTelegram(r):kind==='social'?faSocial(r):kind==='iprop'?(/^(active|unsold)$/.test(stOf(r))&&faNewTpl(r)?faTplAd(r,false):faIprop(r)):faAd(r,kind);
 function axAds(r){const {end}=axSt(r),s=axShots(r),id=esc(r[20]),nm=esc(String(r[1]||'photo')),n=s.L.length,miss=axAd(r,'mudah').miss,dad=dadCard(r,end);
-const row=(k,t)=>{const on=AXC.has(r[20]+'/'+k);return '<div class="ax-ad1 '+k+'"><b>'+t+'</b><button type="button" class="ax-cp'+(on?' on':'')+'" data-axc="'+k+'">'+(on?'✓ '+axT('copied'):axT('copy'))+'</button><button type="button" class="fa-opt ax-vw" data-k="'+k+'" data-id="'+id+'">'+axT('view')+'</button></div>'};
+const row=(k,t)=>{const on=AXC.has(r[20]+'/'+k);return '<div class="ax-ad1 '+k+'"><b>'+t+'</b><button type="button" class="ax-cp'+(on?' on':'')+'" data-axc="'+k+'" aria-label="'+esc(axT('cp_of',{k:t}))+'">'+(on?'✓ '+axT('copied'):axT('copy'))+'</button><button type="button" class="fa-opt ax-vw" data-k="'+k+'" data-id="'+id+'" aria-label="'+esc(axT('vw_of',{k:t}))+'">'+axT('view')+'</button></div>'};
 return adsFlagHtml(r[SID])+axSec('ph','cam','1. '+axT('a1'),(n?axStrip(r)+(axWm(r)?'<p class="ax-warn">'+axT('a_wm')+'</p>':'')+'<button type="button" class="ax-btn main hero-dl" data-dl="'+esc(s.L.join(' '))+'" data-dln="'+nm+'">⬇ '+(n>1?axT('a_dl',{n}):axT('a_dl1'))+'</button>':'<p class="ax-mute">'+axT('a_nophoto')+'</p>'))
 +axSec('txt','copy','2. '+axT('a2'),(miss.length?'<p class="ax-warn">'+axT('a_miss',{l:miss.map(k=>esc(tx(k))).join(', ')})+'</p>':'')+row('mudah',axT('a_mudah'))+row('iprop',axT('a_iprop'))+row('telegram',axT('a_telegram'))+row('social',axT('a_social')))
 +axSec('dad','ads','3. '+axT('a3'),(end?'<p class="ax-mute">'+axT('a_ended')+'</p>':'')+(dad?'<p class="ax-ow">'+axOw(r)+'</p>'+dad.replace('<details class="dad-card','<details open class="dad-card').replace('<b>iProperty</b>','<b>'+axT('a_iprop')+'</b>'):''))}
@@ -4555,22 +4568,21 @@ f.querySelectorAll('.dad-row').forEach(x=>{const i=x.querySelector('input'),p=i.
 const w=!f.hasAttribute('data-ended')&&!i.disabled&&(x.dataset.expired==='true'||AXAG.has(k)&&!i.checked)?axAg(p,k):'';if(i.checked)AXAG.delete(k);if(had&&n.outerHTML!==w)n.remove();if(w&&!(had&&n.isConnected))x.insertAdjacentHTML('afterend',w)});
 if(t){const d=AXRM.get(sid);if(d!=null&&t.value!==d&&!t.dataset.dirty){t.value=d;t.dataset.dirty='1'}else if(d!=null&&!t.dataset.dirty)AXRM.delete(sid);const n=f.querySelector('.dad-rmk-s');if(n&&t.dataset.dirty&&!n.textContent)n.textContent=axT('rm_no')}}
 const AXP={unit:axUnit,agent:axAgent,share:axShare,ads:axAds};
-function axWin(s){const r=s.r,p=num(r[7]),mv=suspect(r)?0:num(r[8]),b=p&&mv>p?Math.round((1-p/mv)*100):0,{st,end}=axSt(r);
+function axWin(s){const r=s.r,p=axFrom(r),mv=suspect(r)?0:num(r[8]),b=p&&mv>p?Math.round((1-p/mv)*100):0,{st,end}=axSt(r);
 return '<div class="card ax-w" data-id="'+esc(r[20])+'"><div class="ax-hd"><div class="ax-k">'+kindLine(r,nthTxt(r))+'<span class="ax-of"></span></div>'+'<div class="head"><div class="addr">'+esc(r[1])+'</div><button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'">'+axS('copy')+'</button></div><p><b>'+dash(r[7])+'</b>'+(b?'<em>'+axT('below',{p:b})+'</em>':'')+'<span>'+esc(fmtDay(r[12]))+'</span></p></div>'
-+(end?axTag(r,st):'')+'<div class="ax-tabs" role="tablist">'+AXTABS.map(([k,i])=>'<button type="button" role="tab" id="axt-'+k+'" data-axt="'+k+'" aria-controls="axP" aria-selected="'+(k===s.t)+'">'+axS(i)+'<span>'+axT('t_'+k)+'</span></button>').join('')+'</div><div id="axP" role="tabpanel" data-t="'+s.t+'">'+AXP[s.t](r)+'</div></div>'}
-const AXOUT=new Map();
-function axTo(s,d){const i=ROWS.indexOf(s.r),o=AXOUT.get(s.r);if(d<0&&o){if(i>=0)s.i=i;return o}if(i>=0){s.i=i;return ROWS[i+d]}return s.i==null?null:ROWS[d>0?s.i:s.i-1]}
++(end?axTag(r,st):'')+'<div class="ax-tabs" role="tablist">'+AXTABS.map(([k,i])=>'<button type="button" role="tab" id="axt-'+k+'" data-axt="'+k+'" aria-controls="axP" aria-selected="'+(k===s.t)+'">'+axS(i)+'<span>'+axT('t_'+k)+'</span></button>').join('')+'</div><div id="axP" role="tabpanel" aria-labelledby="axt-'+s.t+'" data-t="'+s.t+'">'+AXP[s.t](r)+'</div></div>'}
+function axTo(s,d){const i=ROWS.indexOf(s.r),w=d<0?s.tr:s.fw;if(w.length){if(i>=0)s.i=i;return w[w.length-1]}if(i>=0){s.i=i;return ROWS[i+d]}return s.i==null?null:ROWS[d>0?s.i:s.i-1]}
 function axFoot(s){const r=s.r,id=esc(r[20]),fav=FAV.has(r[20]),nav=(d,k,l)=>'<button type="button" class="btn ax-nv" data-axn="'+d+'" aria-label="'+esc(axT(l))+'" title="'+esc(axT(l))+'">'+axS(k)+'</button>';
 return nav(-1,'back','prev')+'<button type="button" class="btn fav hrt" data-id="'+id+'" aria-pressed="'+fav+'" aria-label="'+esc(favWord(fav))+'">'+axS('fav')+'<span>'+axT('b_save')+'</span></button><button type="button" class="btn posdl" data-id="'+id+'">'+axS('pos')+'<span>POS</span></button><button type="button" class="btn primary sh" data-id="'+id+'">'+axS('sh')+'<span>'+tx('share')+'</span></button>'+nav(1,'fwd','nxt')}
 function axNav(){const s=axW();if(!s)return;G('mdlF').querySelectorAll('[data-axn]').forEach(b=>{b.disabled=!axTo(s,+b.dataset.axn)});const o=G('mdlB').querySelector('.ax-of'),i=ROWS.indexOf(s.r),v={i:(i+1).toLocaleString('en-MY'),n:ROWS.length.toLocaleString('en-MY')};if(o){o.textContent=i<0?'':v.i+' / '+v.n;o.setAttribute('aria-label',i<0?'':axT('of',v))}}
 function axJump(g){const x=g&&G('axs-'+g),B=G('mdlB');if(!x)return;const t=B.querySelector('.ax-tabs');B.scrollTop+=x.getBoundingClientRect().top-B.getBoundingClientRect().top-t.offsetHeight-10;x.classList.add('hit')}
-const axAfter=s=>{axTick(s);axNav();axInert(true)},axInert=on=>{const w=document.querySelector('.wrap');if(w)w.inert=on};
+const axAfter=s=>{axTick(s);axNav();axInert(true)},axInert=on=>{on=on||!$('sheet').hidden;document.querySelectorAll('.wrap,.about,footer.legal,.dock,#aiFab,#pcBar').forEach(w=>{w.inert=on});$('sheet').inert=!!axW()};
 function axDraw(s,top){G('mdlT').textContent=axName(s.r);G('mdlB').innerHTML=axWin(s);G('mdlF').innerHTML=axFoot(s);G('mdlB').scrollTop=top||0;axAfter(s)}
-function axOpen(r,t,g){if(!r)return;AXOUT.clear();const s={r,t:t||(AXR==='admin'?'ads':'unit'),from:r};openModal(axName(r),axWin(s),axFoot(s),{wide:true,onClick:axWinClick,onClose:()=>{if(s.r!==s.from)axSeen(s.r)}});MDL.ax=s;axAfter(s);if(g)setTimeout(()=>axJump(g),30);track('detail_open',{unit_id:r[20],tab:s.t})}
+function axOpen(r,t,g){if(!r)return;const s={tr:[],fw:[],r,t:t||(AXR==='admin'?'ads':'unit'),from:r};openModal(axName(r),axWin(s),axFoot(s),{wide:true,onClick:axWinClick,onClose:()=>{if(s.r!==s.from)axSeen(s.r)}});MDL.ax=s;axAfter(s);if(g)setTimeout(()=>axJump(g),30);track('detail_open',{unit_id:r[20],tab:s.t})}
 let AXLG=null;const axLedger=()=>{const v=G('dadExpiryStatus');if(!v||!AXLG)return;v.value=AXLG.v;v.onchange=()=>{G('dadHistoryList').dataset.limit='50';dadRefreshLedger()};dadRefreshLedger();G('mdlB').scrollTop=AXLG.y;AXLG=null};
-AXMDL=back=>{if(!back){axInert(false);return}axLedger();const s=axW();if(s)axDraw(s,G('mdlB').scrollTop)};AXMDL.o=sid=>axOn()?'<button type="button" class="btn ax-lo" data-axo="'+esc(sid)+'">'+axT('lg_open')+'</button>':'';
-function axTab(k){const s=axW(),B=G('mdlB');if(!s||!AXP[k])return;s.t=k;B.querySelectorAll('[data-axt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.axt===k)));const p=G('axP'),h=B.querySelector('.ax-tabs').previousElementSibling,up=h.getBoundingClientRect().bottom-B.getBoundingClientRect().top;p.innerHTML=AXP[k](s.r);p.dataset.t=k;axTick(s);if(up<0)B.scrollTop+=up;track('detail_tab',{tab:k})}
-function axStep(d){const s=axW(),r=s&&axTo(s,d);if(!r)return;if(d>0){if(ROWS.includes(s.r))AXOUT.delete(r);else AXOUT.set(r,s.r)}else if(d<0&&AXOUT.get(s.r)===r){const i=ROWS.indexOf(s.r);if(i>=0)s.i=i}s.r=r;axDraw(s);const b=G('mdlF').querySelector('[data-axn="'+d+'"]');(b.disabled?G('mdlX'):b).focus({preventScroll:true});track('detail_step',{d})}
+AXMDL=back=>{if(!back){axInert(false);return}axLedger();const s=axW();if(s)axDraw(s,G('mdlB').scrollTop)};AXMDL.o=sid=>axOn()?'<button type="button" class="btn ax-lo" data-axlo="'+esc(sid)+'">'+axT('lg_open')+'</button>':'';
+function axTab(k){const s=axW(),B=G('mdlB');if(!s||!AXP[k])return;s.t=k;B.querySelectorAll('[data-axt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.axt===k)));const p=G('axP'),h=B.querySelector('.ax-tabs').previousElementSibling,up=h.getBoundingClientRect().bottom-B.getBoundingClientRect().top;p.innerHTML=AXP[k](s.r);p.dataset.t=k;p.setAttribute('aria-labelledby','axt-'+k);axTick(s);if(up<0)B.scrollTop+=up;track('detail_tab',{tab:k})}
+function axStep(d){const s=axW(),r=s&&axTo(s,d);if(!r)return;const w=d<0?s.tr:s.fw;if(w.length)w.pop();(d<0?s.fw:s.tr).push(s.r);s.r=r;axDraw(s);const b=G('mdlF').querySelector('[data-axn="'+d+'"]');(b.disabled?G('mdlX'):b).focus({preventScroll:true});track('detail_step',{d})}
 function axSeen(r){const i=ROWS.indexOf(r);if(i<0)return;while(i>=SHOWN&&!$('more').hidden)$('more').click();setTimeout(()=>{const c=$('list').querySelector('.card[data-id="'+CSS.escape(String(r[20]))+'"]');if(c){pickCard(c);c.scrollIntoView({block:'center'});axBars()}},60)}
 async function axCopy(r,k,b){const ad=axAd(r,k);if(!await copyText(ad.text)){faOpen(r,k);return}AXC.add(r[20]+'/'+k);b.classList.add('on');b.textContent='✓ '+axT('copied');toast(tx('fa_copied'));track('admin_ad_copy',{kind:k})}
 function axWinClick(e){const t=e.target,s=axW();if(!s||!t.closest)return;
@@ -4591,7 +4603,7 @@ function axTop(){const H=document.documentElement,mk=(id,h)=>{const d=document.c
 const sp=document.createElement('div');sp.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'+Object.keys(AXI).map(k=>'<symbol id="axi-'+k+'" viewBox="0 0 24 24">'+AXI[k]+'</symbol>').join('')+'</svg>';document.body.appendChild(sp.firstChild);
 const rl=mk('axRole',[['agent','agent','ag'],['admin','ads','ad']].map(([v,i,k])=>'<button type="button" data-r="'+v+'">'+axS(i)+'<span><b data-axi="'+k+'"></b><small data-axi="'+k+'_s"></small></span></button>').join(''));rl.setAttribute('role','group');
 rl.onclick=e=>{const b=e.target.closest('[data-r]');if(b)axMode(b.dataset.r)};
-const ad=mk('axAdm','<div class="ax-q1"><b data-axi="who"></b><div id="axOwn" role="group">'+[['','all',''],['Faezah','','hi'],['Suhaila','','lo']].map(([v,k,s])=>'<button type="button" data-o="'+v+'"><b'+(k?' data-axi="'+k+'">':'>'+v)+'</b>'+(s?'<small data-axi="'+s+'"></small>':'')+'</button>').join('')+'</div></div>'
+const ad=mk('axAdm','<div class="ax-q1"><b data-axi="who"></b><div id="axOwn" role="group" aria-label="'+axT('who')+'">'+[['','all',''],['Faezah','','hi'],['Suhaila','','lo']].map(([v,k,s])=>'<button type="button" data-o="'+v+'"><b'+(k?' data-axi="'+k+'">':'>'+v)+'</b>'+(s?'<small data-axi="'+s+'"></small>':'')+'</button>').join('')+'</div></div>'
 +'<div class="ax-q1"><div class="ax-qh"><b data-axi="what"></b><button type="button" id="axExp">'+axS('hist')+'<span data-axi="exp"></span></button></div><div id="axSt" role="group">'+AXQ.map(k=>'<button type="button" data-s1="'+k+'"><span data-axi="q_'+k+'"></span><b></b></button>').join('')+'</div></div><div class="ax-q2"><small id="axNote" role="status"></small><button type="button" class="btn" id="axTry" hidden></button></div>');
 ad.onclick=e=>{const o=e.target.closest('[data-o]'),s=e.target.closest('[data-s1]');if(o)axPick('dadOwner',o.dataset.o);else if(s){const v=s.dataset.s1===$('dadState').value?'':s.dataset.s1;axPick('dadState',v);if(v)axSee()}else if(e.target.closest('#axTry'))dadRefresh();else if(e.target.closest('#axExp'))dadOpenLedger($('dadOwner').value)};
 document.querySelector('.hd-title').after(rl);(G('fpH1')||row).before(ad);if(G('fpH1'))G('fpH1').children[1].after($('fpNote'));const o=document.createElement('option');o.value='todo';o.dataset.i18n='dad_todo';o.textContent=tx('dad_todo');$('dadState').options[0].after(o);
@@ -4600,10 +4612,11 @@ x.onclick=e=>{const b=e.target.closest('[data-x]');if(b)(b.dataset.x==='t'?$('td
 const pl=$('hdsPlay');if(pl)$('hdsHide').before(pl);
 const ld=mk('axLd',axS('hist')+'<span data-axi="ld_old"></span><span data-axi="ld_err"></span><button type="button" class="btn primary" data-axi="ld_try"></button>');ld.setAttribute('role','status');ld.lastChild.onclick=()=>{axAsk();axUI()};$('list').before(ld);updLine();document.body.appendChild($('toast'));
 for(const b of ['favSend','favPrint','favCmp'])$(b).addEventListener('click',e=>{if(axWait(FAV)){e.preventDefault();e.stopImmediatePropagation()}},true);
-const sb=document.createElement('button');sb.type='button';sb.id='axStB';sb.innerHTML='<span></span><b></b><em></em>'+axS('fwd');sb.onclick=()=>{H.classList.toggle('ax-sto');axUI()};(G('fpH1')||row).before(sb);$('statusSeg').addEventListener('click',e=>{if(e.target.closest('[data-v]'))H.classList.remove('ax-sto')});
+const sb=document.createElement('button');sb.type='button';sb.id='axStB';sb.innerHTML='<span></span><b></b><em></em>'+axS('fwd');sb.onclick=()=>{H.classList.toggle('ax-sto');axUI()};(G('fpH1')||row).before(sb);$('statusSeg').addEventListener('click',e=>{if(e.target.closest('[data-v]')&&H.classList.contains('ax-sto')){H.classList.remove('ax-sto');setTimeout(()=>G('axStB').focus({preventScroll:true}),0)}});
 const al=document.createElement('button');al.type='button';al.id='axAll';al.className='btn primary';al.hidden=true;al.onclick=()=>{const q=$('q').value;reset(true);$('q').value=q;status=al.dataset.st;paint();render();setTimeout(toFirst,160)};$('emptyReset').before(al);
-G('mdlB').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-axo]');if(!b)return;e.stopPropagation();const r=DATA.find(x=>x[SID]===b.dataset.axo);if(!r){toast(axT(AXL?'ld_old':'lg_none'));return}AXLG={v:G('dadExpiryStatus').value,y:G('mdlB').scrollTop};axOpen(r,'ads')});
+G('mdlB').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-axlo]');if(!b)return;e.stopPropagation();const r=DATA.find(x=>x[SID]===b.dataset.axlo);if(!r){toast(axT(AXL?'ld_old':'lg_none'));return}AXLG={v:G('dadExpiryStatus').value,y:G('mdlB').scrollTop};axOpen(r,'ads')});
 const tc=TOPCLOSE;TOPCLOSE=()=>(tc?tc():false)||axBack();
+G('mdlB').addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('.dad-row input');if(i)AXFC='.dad-row input[data-portal="'+i.dataset.portal+'"]'},true);G('mdlB').addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.dad-rmk-save'))AXFC='.dad-rmk-save'},true);
 G('mdlB').addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('.dad-rmk-t'),s=axW();if(t&&s){AXRM.set(s.r[SID],t.value);const n=t.closest('.dad-card').querySelector('.dad-rmk-s');if(n)n.textContent=axT('rm_no')}});H.classList.add('ax','ax-on')}
 const axSee=()=>setTimeout(()=>{const c=$('list').firstElementChild;if(c&&c.getBoundingClientRect().top>innerHeight*.6){toFirst();axBars()}},180);
 const axBars=()=>{let t=0;const f=()=>{removeEventListener('scrollend',f);clearTimeout(t);setTimeout(()=>{const d=document.querySelector('.dock');if(d)d.dispatchEvent(new Event('focusin'))},60)};t=setTimeout(f,900);addEventListener('scrollend',f)};
@@ -4624,7 +4637,7 @@ const mq=matchMedia('(min-width:700px)'),put=()=>{if(mq.matches)$('axListTop').b
 const axWords=()=>document.querySelectorAll('[data-axi]').forEach(x=>{const t=axT(x.dataset.axi);if(x.textContent!==t)x.textContent=t});
 const axN=(e,n)=>{if(e){e.hidden=!n;e.textContent=Number(n||0).toLocaleString('en-MY')}};
 function axFavN(){if(!AXB||!axOn())return;const n=axGone(FAV)?0:DATA.filter(r=>FAV.has(r[20])).length;[G('axList'),G('axListTop')].forEach(b=>{axN(b.querySelector('em'),n);b.setAttribute('aria-pressed',String(favMode));b.setAttribute('aria-label',axT('list')+' ('+n+')')})}
-function axNone(){const q=$('q').value.trim(),b=G('axAll');b.hidden=true;if(ROWS.length||!q||favMode||sharedId)return;const w=qToks(),H=DATA.filter(r=>w.every(t=>qHit(hay(r),t))&&(stOf(r)!=='expired'||pendR(r))),A=H.filter(isAvail),L=A.length?A:H;if(!L.length)return;b.hidden=false;b.dataset.st=A.length?'available':'all';b.textContent=axT('all_q',{q,n:L.length.toLocaleString('en-MY')})}
+function axNone(){if(!ROWS.length&&!favMode&&!sharedId&&scrollY>0&&$('sheet').hidden)setTimeout(()=>{if(!ROWS.length){scrollTo(0,0);axBars()}},140);const q=$('q').value.trim(),b=G('axAll');b.hidden=true;if(ROWS.length||!q||favMode||sharedId)return;const w=qToks(),H=DATA.filter(r=>w.every(t=>qHit(hay(r),t))&&(stOf(r)!=='expired'||pendR(r))),A=H.filter(isAvail),L=A.length?A:H;if(!L.length)return;b.hidden=false;b.dataset.st=A.length?'available':'all';b.textContent=axT('all_q',{q,n:L.length.toLocaleString('en-MY')})}
 function axSync(){const W=axN,adm=AXR==='admin';axWords();axNone();axNav();
 G('axRole').setAttribute('aria-label',axT('role'));G('axRole').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===AXR)));
 {const b=G('axStB'),o=document.documentElement.classList.contains('ax-sto');b.children[0].textContent=tx('fp_st')+':';b.children[1].textContent=fpName(status);b.children[2].textContent=(STN[status]==null?0:STN[status]).toLocaleString('en-MY');b.setAttribute('aria-expanded',String(o))}
@@ -4640,7 +4653,9 @@ G('axSt').querySelectorAll('button').forEach(b=>{const k=b.dataset.s1;b.disabled
 const e=DAD.status()==='error';G('axNote').textContent=ready?'':e?tx('dad_error'):DAD.status()==='ready'?tx('dad_source_error'):'';G('axTry').hidden=!e&&DAD.status()!=='ready'||ready;G('axTry').textContent=tx('dad_retry')}
 const adsFlagSet2=r=>{const p=G('axP'),f=p.querySelector(':scope>.ads-flag'),h=adsFlagHtml(r[SID]);if((f?f.outerHTML:'')===h)return;if(f)f.remove();if(h)p.insertAdjacentHTML('afterbegin',h)};
 const AXER=new Set();
-function axDad(){if(!axOn()||!AXB)return;const w=axW();for(const k of dadErrors)if(!AXER.has(k)){AXER.add(k);const s=k.split('/')[0],r=w&&w.r[SID]===s?null:DATA.find(x=>x[SID]===s);if(r)setTimeout(()=>toast(axT('err_u',{u:axName(r)})),50)}for(const k of [...AXER])if(!dadErrors.has(k))AXER.delete(k);if(w){if(w.t==='ads'){axTick(w);adsFlagSet2(w.r)}axNav()}
+let AXFC='';
+function axFocus(){if(!AXFC||document.activeElement!==document.body)return;const x=G('mdlB').querySelector(AXFC);if(x&&!x.disabled){x.focus({preventScroll:true});AXFC=''}}
+function axDad(){if(!axOn()||!AXB)return;setTimeout(axFocus,0);const w=axW();for(const k of dadErrors)if(!AXER.has(k)){AXER.add(k);const s=k.split('/')[0],r=w&&w.r[SID]===s?null:DATA.find(x=>x[SID]===s);if(r)setTimeout(()=>toast(axT('err_u',{u:axName(r)})),50)}for(const k of [...AXER])if(!dadErrors.has(k))AXER.delete(k);if(w){if(w.t==='ads'){axTick(w);adsFlagSet2(w.r)}axNav()}
 if(AXR!=='admin')return;axAdmUI();$('list').querySelectorAll(':scope>.ax-c').forEach(c=>{const r=axR(c.dataset.id),t=c.querySelector('.ax-t');if(r&&t){const h=axAdTiles(r);if(t.outerHTML!==h)t.outerHTML=h}})}
 function axUI(){const H=document.documentElement;if(!axOn()){H.classList.remove('ax','ax-adm');return}
 if(!AXB){AXB=true;axTop();axSheet();axDock();$('list').addEventListener('click',axClick);if(G('agmPanel'))AXMENU();setTimeout(axHelp,0)}
