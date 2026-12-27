@@ -2103,10 +2103,12 @@ return String(a||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>{if(/^\d
 if(AREA.test(s))return B(s).split(' ').map((t,i)=>{const u=t.replace(/^,+|,+$/g,'');return !/\d/.test(t)||PLAIN.test(u)||i>0&&ROADNUM.test(u)&&!t.includes('-')?t:D(t)}).join(' ');
 const m=/^(\d{5})\s+(.*)$/.exec(s);return m?m[1]+' '+D(m[2]):D(s)}).join(', ')};
 const shAddr=(r,url)=>ISAGENT&&!TRIAL||/[?&]c=/.test(url||'')?r[1]:xxAddr(r[1]);
+let WALKTXT=null;
 function shareUnitText(r,b,url){const ms=LANG==='ms',L=[],has=v=>ok(v)&&!locked(v)&&!locked2(v);
 const line=(e,en,bm,v)=>{if(v)L.push(e+' '+(ms?bm:en)+': '+v)};
 L.push('\u{1F3E0} *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+(ok(r[2])?', '+pv(r[2]):'')+'*','');
 line('\u{1F4CD}','Address','Alamat',pv(shAddr(r,url)));
+const wk=WALKTXT&&WALKTXT(r);if(wk)L.push('\u{1F686} '+(ms?'Bawah 1 KM jalan kaki ke ':'Below 1 KM walk to ')+wk);
 L.push('');
 const nb=stOf(r)==='unsold';
 if(nb)line('\u{1F4B0}','Last auction price','Harga lelong terakhir',pv(r[7]));else line('\u{1F4B0}','Auction price','Harga lelong',pv(r[7]));
@@ -2971,7 +2973,7 @@ if(x)HD.L=[x,...HD.L.filter(y=>y.r!==x.r)].slice(0,HDN)}
 function hdUnit(){sharedId=HDSH;HDSH=null;HD.stop=false;paint();render();setTimeout(()=>toFirst(true),350)}
 function hdStart(){if(!HDUP){hdsUI();return}if(HDSH){HD.stop=true;document.documentElement.classList.remove('hds-min')}hdWire();hdSub();const E=['pointerdown','keydown','wheel','touchmove'],on=()=>{HD.busy=true;E.forEach(k=>removeEventListener(k,on))};E.forEach(k=>addEventListener(k,on,{passive:true}));
 const late=(p,ms,v)=>Promise.race([p,new Promise(ok=>setTimeout(()=>ok(v),ms))]);
-Promise.all([late(HDUP,12e3,null),late(hdNames(),12e3,{})]).then(v=>new Promise(ok=>window.requestIdleCallback?requestIdleCallback(()=>ok(v),{timeout:1500}):setTimeout(()=>ok(v),200))).then(([j,names])=>{HD.wait=false;try{if(j&&j.v===2&&Array.isArray(j.u)&&Array.isArray(j.b)){HD.L=hdPick(j,names);if(HDSH)hdFirst(j,names);HD.n=Math.max(j.n||0,HD.L.length)}}catch(e){HD.L=[]}if(HD.L.length<2&&!HDSH)HD.L=[];
+Promise.all([late(HDUP,12e3,null),late(hdNames(),12e3,{})]).then(v=>new Promise(ok=>window.requestIdleCallback?requestIdleCallback(()=>ok(v),{timeout:1500}):setTimeout(()=>ok(v),200))).then(([j,names])=>{HD.wait=false;HD.nm=names;try{if(j&&j.v===2&&Array.isArray(j.u)&&Array.isArray(j.b)){HD.L=hdPick(j,names);if(HDSH)hdFirst(j,names);HD.n=Math.max(j.n||0,HD.L.length)}}catch(e){HD.L=[]}if(HD.L.length<2&&!HDSH)HD.L=[];
 if(HDSH&&!(HD.L[0]&&HD.L[0].r[20]===HDSH))hdUnit();
 if(HD.L.length){hdDraw();const p=ONLANG;ONLANG=()=>{if(p)p();hdDraw();hdHold()}}hdsUI();hdHold();if(HD.L.length&&!HDSH)hdAuto()}).catch(()=>{HD.L=[];HD.wait=false;if(HDSH)hdUnit();hdsUI()})}
 function segUI(){
@@ -3148,6 +3150,12 @@ if (!train) return '';
 const label = tx('rail_card_walk', {metres: train.walking_m, station: train.official_name});
 return '<div class="rail-walk-note"><span aria-hidden="true">🚆</span><span>'+esc(label)+'</span></div>';
 }
+const wkSame=(nm,ad)=>{const T=/\b(?:residen\w*|condo\w*|kondo\w*|pangsapuri|apart\w*)\b/gi,N=t=>' '+String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ',k=N(String(nm).replace(T,' ')),w=k.trim().split(' '),a=N(ad),q=w.join(' ');if(!w[0])return false;
+const f=w.length>1?q:'(?:residen\\w* '+q+'|'+q+' residen\\w*)',m=new RegExp('(\\S+) '+f+' ').exec(w.length>1?N(String(ad).replace(T,' ')):a);return !!m&&!/^(?:jalan|jln|taman|tmn|bandar|kampung|kg|lorong|persiaran|seksyen|mukim)$/.test(m[1])};
+const wkPc=a=>(String(a||'').match(/\b\d{5}\b/g)||['']).pop();
+const wkHdu=r=>{const U=HD.nm&&HD.nm.u||{};if(U[r[SID]])return U[r[SID]];if(r[21]!==CATS[0])return null;for(const k in U)if(U[k][0]&&wkSame(U[k][0],r[1])){const o=DATA.find(x=>x[SID]===k);if(o&&wkPc(o[1])&&wkPc(o[1])===wkPc(r[1]))return U[k]}return null};
+const wkOf=r=>{if(!faOn()||AVIEW!=='agent')return '';const u=wkHdu(r),t=listingTrain(r),n=u&&u[1]&&u[1][0]&&u[1][0][0]||(t&&t.walking_m<1000?t.official_name:'');return n?String(n).replace(/\bKlcc\b/g,'KLCC')+(/ station$/i.test(n)?'':' station'):''};
+WALKTXT=wkOf;
 function agHas(){return !!((PH2&&PH2.size)||(CX&&CX.size))}
 function agSelected(){return agHas()&&(agOnly||agCx||agWm!==''||agDay!=='')}
 function agDayOf(o){return /^\d{4}-\d\d-\d\d$/.test(o[3]||'')?o[3]:'-'}
