@@ -93,11 +93,11 @@
     y += 5 * s; f(800, 34, HD); c.fillText(cut(c, u.price, w), x, y + 32 * s);
     var t, tw;
     if (u.was) {   // Jay 24/12/2026: a unit with no bidder shows its old price struck through beside the new one, or under it in a narrow box
-      tw = c.measureText(cut(c, u.price, w)).width; f(600, 18, TXT); t = c.measureText(u.was).width;
+      tw = c.measureText(cut(c, u.price, w)).width; f(700, 20, TXT); t = c.measureText(u.was).width;   // 28/12/2026: the line first, the number over it, so it can be read
       if (tw + 12 * s + t <= w) {
-        c.fillStyle = '#5E6B63'; c.fillText(u.was, x + tw + 12 * s, y + 31 * s); c.fillRect(x + tw + 12 * s, y + 24.5 * s, t, 1.8 * s); c.fillStyle = INK;
+        c.fillStyle = '#F08A6C'; c.fillRect(x + tw + 10 * s, y + 23.5 * s, t + 4 * s, 2 * s); c.fillStyle = INK; c.fillText(u.was, x + tw + 12 * s, y + 31 * s);
       } else {
-        y += 23 * s; c.fillStyle = '#5E6B63'; c.fillText(u.was, x, y + 33 * s); c.fillRect(x, y + 26.5 * s, t, 1.8 * s); c.fillStyle = INK;
+        y += 23 * s; c.fillStyle = '#F08A6C'; c.fillRect(x - 2 * s, y + 25.5 * s, t + 4 * s, 2 * s); c.fillStyle = INK; c.fillText(u.was, x, y + 33 * s);
       }
     }
     y += 41 * s;
@@ -153,7 +153,11 @@
   }
 
   function el(tag, cls, text, host) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; if (host) host.appendChild(n); return n; }
-  function phone() { var d = navigator.userAgentData, ua = navigator.userAgent; return !!(d && d.mobile) || /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); }
+  // 28/12/2026: with 'Desktop site' on, an Android phone calls itself a Linux computer, and the brochure stayed behind
+  function phone() {
+    var d = navigator.userAgentData, ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
+    return !!(d && d.mobile) || /Android|iPhone|iPad|iPod/i.test(ua) || (touch && (/Macintosh/.test(ua) || (/X11|Linux|CrOS/.test(ua) && (!!navigator.canShare || matchMedia('(pointer: coarse)').matches))));
+  }
   function copyPic(cv) {   // the promise goes into the item itself: Safari only allows the copy inside the tap
     try { return navigator.clipboard.write([new ClipboardItem({ 'image/png': cv.then(function (x) { return blob(x, 'image/png'); }) })]); } catch (e) { return Promise.reject(e); }
   }
@@ -201,7 +205,7 @@
       say(o.t.wait);
       return copyPic(make().then(function (cvs) { return cvs[0]; })).then(function () { return true; }, function () { return false; }).then(function (ok) {
         return make().then(function (cvs) {
-          if (phone()) { say(o.t.hand); showPics(cvs); openWa(o.url); return; }
+          if (phone()) { say(o.t.hand); showPics(cvs); return; }   // 28/12/2026: WhatsApp does not open by itself with the words alone; its button is under the pictures
           // Jay 16/12/2026: the text alone was sent when Ctrl+V was missed, so WhatsApp no longer opens by itself: three numbered
           // steps, the brochure, then the Open WhatsApp button
           say(ok ? o.t.s1 : o.t.s1b); el('p', 'br-say', o.t.s2, panel); el('p', 'br-say br-key', cvs.length > 1 ? o.t.s3m : o.t.s3, panel);
