@@ -1558,6 +1558,7 @@ html.ax #axCl{background:var(--gn);border-color:var(--gn);color:var(--surface);f
 html.ax .hds-ht .ax-near{display:block;flex:0 1 auto;margin:0;font-size:.8rem;font-weight:700;line-height:1.25;color:#ffe28a}@media (max-width:699px){html.ax .hds-ht .ax-near{flex:1 0 100%;padding-bottom:2px}}
 html.ax:lang(ms) .hds-c .hds-w i{width:56px}html.ax:lang(ms) .hds-c .hds-w small{letter-spacing:-.01em}@media (max-width:374px){html.ax .hds-c .hds-w i,html.ax:lang(ms) .hds-c .hds-w i{width:50px}}
 html.ax .hl-p figure{width:min(150px,42%)}
+html.ax .wrap>#empty{order:11}
 </style>
 </head>
 <body>
@@ -4355,7 +4356,7 @@ again:'Posted again today',again_ok:'Saved. The new expiry date is on.',again_no
 a_mudah:'Mudah',a_iprop:'iProperty / PropertyGuru',a_telegram:'Telegram',a_social:'Threads / Facebook',a_miss:'Not in the text yet, check first: {l}',a_ended:'This auction has ended, so there is nothing new to tick.',
 prev:'Previous unit',nxt:'Next unit',of:'{i} of {n}',
 who:'Which units',all:'All',hi:'Highrise',lo:'Landed, shop, land',what:'What to do',q_todo:'To do',q_relist:'Back at auction',q_expired:'Expired',q_pending:'Not posted',q_posted:'Posted',q_reposted:'Reposted',exp:'Expiry dates',
-q_t:'Developer price',q_r:'Near train',sort:'Sort',list:'My list',menu:'Menu',filter:'Filter',
+q_t:'Dev. price',q_r:'Near train',sort:'Sort',list:'My list',menu:'Menu',filter:'Filter',
 g_loc:'Location',g_prop:'Property',g_price:'Price',g_auc:'Auction',g_agent:'For agents',
 m_tools:'Quick tools',m_ai:'AI Compare',m_ai0:'Press the scales on two units first',m_find:'Quick Find',m_share:'Share page',m_exp:'Ad expiry dates',m_admin:'Done Ads',f_now:'{n} on',hd_all:'See all'},
 ms:{ag:'For Agent',ag_s:'Cari, kongsi, komisen',ad:'For Ads',ad_s:'Buat iklan, Done Ads',role:'Mod kerja',
@@ -4488,9 +4489,9 @@ return '<div class="hero ax-st">'+(s.L.length?s.L.map((h,j)=>'<button type="butt
 +(m?'<a class="ax-th map" href="'+esc(m)+'" target="_blank" rel="noopener">'+axS('pin')+'<span>'+tx('hero_note')+'</span></a>':'')+'</div><p class="ax-cp1">'+(s.L.length?tx('hero_cap_'+s.k):tx('hero_cap'))+(s.L.length>1?' · '+s.L.length:'')+'</p>'}
 function axUnit(r){const {st,ex}=axSt(r),sold=st==='sold'&&num(r[27])>0,p=sold?num(r[27]):num(r[7]),mv=suspect(r)?0:num(r[8]),d=axDev(r),cal=!ex&&dt(r[12])>=T0?calUrl(r):'',R=axRooms(r),rs=axRs(r),a=(ADS&&ADS.units&&ADS.units[r[SID]])||{},hi=isHigh(r),none=[];
 const top=Math.max(p,mv,d?d.hi:0)||1,bar=(c,l,v,t)=>v?'<div class="ax-bar '+c+'"><span>'+l+'</span><b>'+t+'</b><i style="--w:'+Math.max(3,Math.round(v/top*100))+'%"></i></div>':'';
-const price=bar('a',axT(sold?'v_sold':st==='unsold'?'v_last':'v_auc'),p,winRm(p))+bar('m',axT('v_mv'),mv,winRm(mv))+(d?bar('d',axT(d.own?'v_dev':'v_dev_e'),d.hi,axDevV(d)):'')
+const price=bar('a',axT(sold?'v_sold':st==='unsold'?'v_last':'v_auc')+(sold?'':qb('price')),p,winRm(p))+bar('m',axT('v_mv')+qb('bmv'),mv,winRm(mv))+(d?bar('d',axT(d.own?'v_dev':'v_dev_e'),d.hi,axDevV(d)):'')
 +(p&&mv>p?'<p class="ax-win">'+axT('w_mv',{v:winRm(mv-p),p:Math.round((1-p/mv)*100)})+'</p>':'')+(d&&d.c==='dn'?'<p class="ax-win">'+esc(d.say.replace(/^\W+/,''))+'</p>':'')+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+psfDrop(r,ex);
-const cell=(k,v,src)=>{if(!v||!ok(v)){none.push(tx(k).toLowerCase());return ''}return '<div><span>'+tx(k)+'</span><b>'+esc(v)+(src?' <i class="sp-src">'+tx(src)+'</i>':'')+'</b></div>'};
+const cell=(k,v,src)=>{if(!v||!ok(v)){none.push(tx(k).toLowerCase());return ''}return '<div><span>'+tx(k)+(k==='cmp_ten'?qb('tenure'):'')+'</span><b>'+esc(v)+(src?' <i class="sp-src">'+tx(src)+'</i>':'')+'</b></div>'};
 const f='<div class="ax-f">'+cell('f_type',typeName(r))+cell('cmp_ten',r[9])+(hi?'':cell('land',r[10]))+cell('built_up',r[11])+(hi?cell('bed',R.b,R.bp?'fa_src_p':'fa_src_l')+cell('bath',R.t,R.tp?'fa_src_p':'fa_src_l')+cell('car',R.c,R.cp?'fa_src_p':'fa_src_l'):'')+cell('cy',r[19])
 +(rs?'<div class="'+rs[1]+'"><span>'+tx('fa_restr')+'</span><b>'+esc(rs[0])+' <i class="sp-src">'+tx(rs[2])+'</i></b></div>':'')+cell('bank',r[16])+cell('borrower',r[30])+cell('district',r[3])+cell('state',r[2])+'</div>'+(none.length?'<p class="ax-mute">'+axT('miss',{l:esc(none.join(', '))})+'</p>':'');
 const h=histHtml(r),sp=sipHtml(r),inv=scoreChip(r,ex)+saveRow(r,ex)+(sp?'<dl class="more open">'+sp+'</dl>':'');
