@@ -150,7 +150,7 @@ button#countPh{font:inherit;font-size:.78rem;line-height:1.15;min-height:0;min-w
 .lbox-n{right:max(8px,env(safe-area-inset-right,0px))}
 .lbox-nav:hover,.lbox-nav:focus-visible{background:rgba(0,0,0,.18)}.lbox-nav:active{transform:translateY(-50%) scale(.94)}
 .hero,.hero img,.lbox,.lbox img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
-html.nopix .hero img,html.nopix .lbox img{filter:blur(30px) brightness(.6)}
+html.nopix:not(.agv) .hero img,html.nopix:not(.agv) .lbox img{filter:blur(30px) brightness(.6)}
 @media print{.hero img,.lbox img{visibility:hidden!important}}
 html:not(.agv) .lbox::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='160'%3E%3Ctext x='155' y='85' text-anchor='middle' transform='rotate(-24 155 80)' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%23fff' fill-opacity='.55' stroke='%23000' stroke-opacity='.35' stroke-width='.8'%3Ehaidirazman.lelongbidgroup.com%3C/text%3E%3C/svg%3E") 0 0/310px 160px repeat}
 .lbox::after{z-index:2}.lbox-x,.lbox-nav{z-index:3}
@@ -3342,7 +3342,7 @@ row.querySelector('.dad-note').textContent=dadNote(sid,portal,ended);
 axDad();
 }
 function dadRefresh(){if(dadOn())DAD.refresh()}
-function dadShut(){DADON=false;const f=$('dadOwner').value||$('dadState').value;dadFilterUI();if(f)render();document.querySelectorAll('.dad-card,.ads-flag').forEach(x=>x.remove())}
+function dadShut(){DADON=false;const f=$('dadOwner').value||$('dadState').value;dadFilterUI();if(f)render();document.querySelectorAll('.dad-card,.ads-flag').forEach(x=>x.remove());if(axOn())axNoDad()}
 function railFilterOn(){return faOn()&&!!(ADS&&ADS.units)}
 function listingTrain(r){
 if (!railFilterOn()) return null;
@@ -4642,7 +4642,9 @@ const AXT_TXT={en:{ax_role:['Two ways to work','For Agent: find units, share the
 ax_go:['Five buttons on every unit','Details, Share, Ads, POS and Save.','They are always in the same place.'],ax_tab:['Four tabs in one window','Unit: price and facts. Agent: commission, developer price, POS, phone numbers. Share: all you can send to a client. Ads: photos, text and ticks.','The arrows at the bottom open the next unit without closing the window.'],ax_dk:['At the bottom of the screen','Filter, Sort, My list and Menu. They hide while you scroll down.','Scroll up a little and they are back.'],ax_dw:['Beside the search','Quick Find, Sort, My list and Filter. Menu is at the top right.','They hide while you scroll down. Scroll up a little and they are back.']},
 ms:{ax_role:['Dua cara bekerja','For Agent: cari unit, kongsi dan lihat komisen. For Ads: buat iklan.','Setiap bahagian hanya tunjuk apa yang kerja itu perlukan.'],ax_st:['Pilih status dahulu','Masih boleh bida sudah dipilih untuk anda. Tekan kotak lain untuk tukar.','Nombor itu ialah jumlah unit dalam kotak tersebut.'],ax_tl:['Nombor yang anda perlukan','Komisen, harga pemilik pertama beli dari pemaju dan skor pelabur. Tekan satu untuk lihat cara kiraannya.','Anda boleh jawab soalan klien terus dari senarai.'],
 ax_go:['Lima butang pada setiap unit','Butiran, Kongsi, Iklan, POS dan Simpan.','Tempatnya sentiasa sama.'],ax_tab:['Empat tab dalam satu tetingkap','Unit: harga dan maklumat. Ejen: komisen, harga pemaju, POS, nombor telefon. Kongsi: semua yang boleh dihantar kepada klien. Iklan: gambar, teks dan tick.','Anak panah di bawah membuka unit seterusnya tanpa menutup tetingkap.'],ax_dk:['Di bawah skrin','Tapis, Susun, Senarai dan Menu. Ia sembunyi semasa anda skrol ke bawah.','Skrol naik sedikit, ia muncul semula.'],ax_dw:['Di sebelah kotak carian','Carian Mudah, Susun, Senarai dan Tapis. Menu ada di atas sebelah kanan.','Ia sembunyi semasa anda skrol ke bawah. Skrol naik sedikit, ia muncul semula.']}};
-if(!DADON){AX_TXT.en.ad_s='Photos and text';AX_TXT.ms.ad_s='Gambar dan teks';AXG_TXT.en[1][2]='Press Ads on a unit: download the photos, then copy the text.';AXG_TXT.ms[1][2]='Tekan Iklan pada unit: muat turun gambar, kemudian salin teks.';for(const [l,a,b] of [['en','photos, text and ticks','photos and text'],['ms','gambar, teks dan tick','gambar dan teks']]){AXG_TXT[l][3][2]=AXG_TXT[l][3][2].replace(a,b);AXT_TXT[l].ax_tab[1]=AXT_TXT[l].ax_tab[1].replace(a,b)}}
+function axNoDad(){AX_TXT.en.ad_s='Photos and text';AX_TXT.ms.ad_s='Gambar dan teks';AXG_TXT.en[1][2]='Press Ads on a unit: download the photos, then copy the text.';AXG_TXT.ms[1][2]='Tekan Iklan pada unit: muat turun gambar, kemudian salin teks.';for(const [l,a,b] of [['en','photos, text and ticks','photos and text'],['ms','gambar, teks dan tick','gambar dan teks']]){AXG_TXT[l][3][2]=AXG_TXT[l][3][2].replace(a,b);AXT_TXT[l].ax_tab[1]=AXT_TXT[l].ax_tab[1].replace(a,b)};
+if(AXB){G('axAdm').style.display='none';G('axs-dad')?.remove();axHelp();drawList();axUI()}}
+if(!DADON)axNoDad();
 function axHelp(){for(const l in AXG_TXT){I18N[l].guide='<ol class="steps ax-gd">'+AXG_TXT[l].map(([i,t,d])=>'<li>'+axS(i)+'<div><strong>'+t+'</strong>'+d+'</div></li>').join('')+'</ol>'}
 const w=matchMedia('(min-width:700px)').matches;Object.assign(AIG,{filter:[[w?'#openTop':'#openFab','click'],['#negeri','focus'],['#apply','click']],map:[['#list .card .ax-map','point']],cal:[['#list .card .detbtn','click'],['#mdl .calbtn','point']],wa:[['#list .card .detbtn','click'],['#mdl [data-axt="agent"]','click'],['#mdl .wa-unit','point']]})}
 if(faOn()){for(const l in AXT_TXT)Object.assign(AT_TXT[l],AXT_TXT[l]);
