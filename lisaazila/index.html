@@ -418,6 +418,7 @@ background:linear-gradient(105deg,transparent 35%,rgba(0,229,255,.28) 50%,transp
 .ap-btn .ap-t{display:flex;flex-direction:column;text-shadow:0 0 6px rgba(0,229,255,.9)}.ap-btn .ap-t small{font-size:.56rem;letter-spacing:.2em;color:#9ef3ff;opacity:.85}
 .ap-btn .ap-dot{width:7px;height:7px;border-radius:50%;background:#39ff88;box-shadow:0 0 8px #39ff88;animation:apBlink 1.4s steps(2) infinite}
 .ap-btn:hover,.ap-btn:focus-visible{color:#fff;box-shadow:0 0 14px rgba(0,229,255,.8),0 0 34px rgba(124,77,255,.6),inset 0 0 14px rgba(0,229,255,.3)}
+.ap-acad{display:inline-flex;align-items:center;gap:7px;min-height:44px;width:100%;box-sizing:border-box;margin-top:4px;padding:0 10px;border:1px solid #c9934a;border-radius:12px;background:linear-gradient(90deg,#070b12,#0c1420);color:#f4eddd;font:700 .8rem/1.1 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;text-decoration:none}.ap-acad svg{width:22px;height:22px;flex:none}.ap-acad em{display:block;font-style:normal;font-weight:400;font-size:.86em;letter-spacing:.12em;color:#e9c07c}.ap-acad:hover{border-color:#f6d79d}
 .ap-help{border:0;background:none;padding:2px 4px;font:700 .7rem/1 system-ui,sans-serif;color:#6a3df0;text-decoration:underline dotted;cursor:pointer;min-height:20px}
 :root[data-theme="dark"] .ap-help{color:#b39dff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ap-help{color:#b39dff}}
@@ -1145,7 +1146,7 @@ const I18N={en:{
 title:'Auction List | {name}',h1:'Auction List',updated:'Updated {d} · from official auction notices',eyebrow:'Members-only list',save_lbl:'You save {v}',pv_price:'Price {p}%',pv_save:'Save {p}%',pv_below:'{p}% below market value',win_lbl:'If you win at',win_base:'auction price',win_below:'{p}% below market value · you save {v}',win_over:'At or above market value',win_up:'Instalment goes up {v} / month',mo_lbl:'Installment ≈ {v} / month',mo_line:'Loan {l} · Downpayment {d}',mo_note:'Estimate only: banks usually lend 90% for a first or second home and 70% from the third. Ask your bank for the real figure.',mo_mar:'Loan margin',mo_m:'Loan {n}%',mo_ten:'Loan tenure',mo_rate:'Interest rate a year',mo_y:'{n} yrs',mo_y1:'{n} yr',mo_avg:'avg',new_tag:'NEW',psf:'RM {v} / sq ft',drop:'Price cut {n} times',drop1:'Price cut once',since:' since {d}',st_av:'units you can still bid on',st_bmv:'{p}%+ below market value',st_new:'new in the last 3 days',totop:'Back to top',st_tap:'Show these units',s_psf:'Lowest price per sq ft',f_new:'New (last 3 days)',chip_rm:'Remove filter: {f}',chip_all:'Clear all',cmp_btn:'⚖ Compare',cmp_t:'Compare saved units',cmp_more:'Showing the first 4 units of your list.',cmp_best:'★ = best in that row.',cmp_disc:'Below market value',cmp_psf:'Price per sq ft',cmp_ten:'Tenure',cmp_nth:'Auction round',sim:'🔍 {n} other {c} units for sale in {d}',sim1:'🔍 1 other {c} unit for sale in {d}',copy_al:'Copy address',addr_copied:'Address copied',pos_dl:'Download POS',pos_only:'Only agents can see this button. VIP clients only see the "Request POS from agent" button.',pos_wait:'Opening the POS in a new tab… (a few seconds)',loading:'Loading listings…',load_err:'Could not load listings. Refresh the page to try again.',
 banner:'Interested? Contact {name}: {phone}',banner_k:'Interested? Contact',call:'📞 Call',wa_hi:'Hi {name}, I would like to know more about the auction list.',
 qf_btn:'🔎 Quick Find',qf_sub:'3 easy questions',guide_btn:'❓ How to use',guide_sub:'this page',
-search_ph:'Address or bank',search_ph_s:'Address / bank',search_al:'Search address or bank',sort_by:'Sort by:',search_go_al:'Search and go to the first listing',aview_note:'This view is for your client',at_info_al:'Watch the agent guide again',c_info_al:'Open the guide',c_info_lbl:'Need help?',aview_agent:'Only agents can see this menu and every gold-marked part. VIP and Free clients cannot see them.',wel_agent_flag:'Only agents can see this message. VIP and Free clients cannot see it.',aview_al:'Switch the view: agent, VIP client or free visitor',have_code:'I have an access code',gate_back:'Back to the free preview',filter:'Filter',shared_t:'Showing a shared unit',view_all:'View all listings',status_al:'Listing status',
+search_ph:'Address or bank',search_ph_s:'Address / bank',search_al:'Search address or bank',search_ph_f:'Address',search_ph_s_f:'Address',search_al_f:'Search by address',sort_by:'Sort by:',search_go_al:'Search and go to the first listing',aview_note:'This view is for your client',at_info_al:'Watch the agent guide again',c_info_al:'Open the guide',c_info_lbl:'Need help?',aview_agent:'Only agents can see this menu and every gold-marked part. VIP and Free clients cannot see them.',wel_agent_flag:'Only agents can see this message. VIP and Free clients cannot see it.',aview_al:'Switch the view: agent, VIP client or free visitor',have_code:'I have an access code',gate_back:'Back to the free preview',filter:'Filter',shared_t:'Showing a shared unit',view_all:'View all listings',status_al:'Listing status',
 fav_btn:'♥ My list ({n})',fav_lbl:'♥ My list',fav_count:'My list: {n} units',fav_send:'💬 Send my list to {name}',print:'🖨 Print',back_all:'Back to all units',
 fav_empty:'Your list is empty. Tap <b>♡ Save</b> on a unit to keep it here.',fav_wa:'Hi {name}, I am interested in these auction units:',fav_more:'(+{n} more in my list)',
 fav_added:'Saved to My list',fav_removed:'Removed from My list',save:'♡ Save',saved:'♥ Saved',
@@ -1240,7 +1241,7 @@ h_cy:'<p>The year the building was completed.</p><p>It is only available for Con
 title:'Senarai Lelong | {name}',h1:'Senarai Lelong',updated:'Dikemas kini {d} · daripada notis lelong rasmi',eyebrow:'Senarai eksklusif ahli',save_lbl:'Jimat {v}',pv_price:'Harga {p}%',pv_save:'Jimat {p}%',pv_below:'{p}% bawah nilai pasaran',win_lbl:'Kalau menang pada harga',win_base:'harga lelong',win_below:'{p}% bawah nilai pasaran · jimat {v}',win_over:'Sama atau lebih daripada nilai pasaran',win_up:'Ansuran naik {v} / bulan',mo_lbl:'Ansuran ± {v} / bulan',mo_line:'Pinjaman {l} · Bayaran pendahuluan {d}',mo_note:'Anggaran sahaja: bank biasanya beri pinjaman 90% untuk rumah pertama dan kedua, 70% untuk rumah ketiga. Semak angka sebenar dengan bank.',mo_mar:'Margin pinjaman',mo_m:'Margin {n}%',mo_ten:'Tempoh pinjaman',mo_rate:'Kadar faedah setahun',mo_y:'{n} thn',mo_y1:'{n} thn',mo_avg:'purata',new_tag:'BAHARU',psf:'RM {v} / kps',drop:'Harga sudah turun {n} kali',drop1:'Harga sudah turun sekali',since:' sejak {d}',st_av:'unit masih boleh dibida',st_bmv:'≥{p}% bawah nilai pasaran',st_new:'unit baharu (3 hari)',totop:'Kembali ke atas',st_tap:'Tunjuk unit ini',s_psf:'Harga sekaki terendah',f_new:'Baharu (3 hari)',chip_rm:'Buang penapis: {f}',chip_all:'Kosongkan semua',cmp_btn:'⚖ Banding',cmp_t:'Banding unit simpanan',cmp_more:'Menunjukkan 4 unit pertama dalam senarai anda.',cmp_best:'★ = terbaik dalam baris itu.',cmp_disc:'Bawah nilai pasaran',cmp_psf:'Harga sekaki',cmp_ten:'Pegangan',cmp_nth:'Pusingan lelong',sim:'🔍 {n} unit {c} lain dijual di {d}',sim1:'🔍 1 unit {c} lain dijual di {d}',copy_al:'Salin alamat',addr_copied:'Alamat disalin',pos_dl:'Muat turun POS',pos_only:'Hanya ejen nampak butang ini. Klien VIP hanya nampak butang "Minta POS daripada ejen".',pos_wait:'Membuka POS di tab baharu… (beberapa saat)',loading:'Memuatkan senarai…',load_err:'Senarai tidak dapat dimuatkan. Muat semula halaman dan cuba lagi.',
 banner:'Berminat? Hubungi {name}: {phone}',banner_k:'Berminat? Hubungi',call:'📞 Telefon',wa_hi:'Hi {name}, saya nak tahu lebih lanjut tentang senarai lelong.',
 qf_btn:'🔎 Carian Mudah',qf_sub:'3 soalan mudah',guide_btn:'❓ Cara guna',guide_sub:'laman ini',
-search_ph:'Alamat atau bank',search_ph_s:'Alamat / bank',search_al:'Cari alamat atau bank',sort_by:'Susun ikut:',search_go_al:'Cari dan pergi ke listing pertama',aview_note:'Paparan ini untuk klien anda',at_info_al:'Tonton semula panduan ejen',c_info_al:'Buka panduan',c_info_lbl:'Perlu bantuan?',aview_agent:'Hanya ejen nampak menu ini dan semua bahagian bertanda emas. Klien VIP dan Free tidak nampak.',wel_agent_flag:'Hanya ejen nampak mesej ini. Klien VIP dan Free tidak nampak.',aview_al:'Tukar paparan: agent, klien VIP atau pelawat percuma',have_code:'Saya ada kod akses',gate_back:'Kembali ke paparan percuma',filter:'Tapis',shared_t:'Menunjukkan unit yang dikongsi',view_all:'Lihat semua senarai',status_al:'Status senarai',
+search_ph:'Alamat atau bank',search_ph_s:'Alamat / bank',search_al:'Cari alamat atau bank',search_ph_f:'Alamat',search_ph_s_f:'Alamat',search_al_f:'Cari ikut alamat',sort_by:'Susun ikut:',search_go_al:'Cari dan pergi ke listing pertama',aview_note:'Paparan ini untuk klien anda',at_info_al:'Tonton semula panduan ejen',c_info_al:'Buka panduan',c_info_lbl:'Perlu bantuan?',aview_agent:'Hanya ejen nampak menu ini dan semua bahagian bertanda emas. Klien VIP dan Free tidak nampak.',wel_agent_flag:'Hanya ejen nampak mesej ini. Klien VIP dan Free tidak nampak.',aview_al:'Tukar paparan: agent, klien VIP atau pelawat percuma',have_code:'Saya ada kod akses',gate_back:'Kembali ke paparan percuma',filter:'Tapis',shared_t:'Menunjukkan unit yang dikongsi',view_all:'Lihat semua senarai',status_al:'Status senarai',
 fav_btn:'♥ Senarai saya ({n})',fav_lbl:'♥ Senarai saya',fav_count:'Senarai saya: {n} unit',fav_send:'💬 Hantar senarai kepada {name}',print:'🖨 Cetak',back_all:'Kembali ke semua unit',
 fav_empty:'Senarai anda kosong. Tekan <b>♡ Simpan</b> pada unit untuk menyimpannya di sini.',fav_wa:'Hi {name}, saya berminat dengan unit lelong berikut:',fav_more:'(+{n} lagi dalam senarai saya)',
 fav_added:'Disimpan dalam Senarai saya',fav_removed:'Dibuang dari Senarai saya',save:'♡ Simpan',saved:'♥ Disimpan',
@@ -1349,7 +1350,7 @@ if(big&&s.closest('.fld')){if(!m){m=document.createElement('span');m.className='
 let FITQ=0;const FITO=window.ResizeObserver?new ResizeObserver(()=>fitSels()):null;
 function fitSels(){if(!FITQ)FITQ=requestAnimationFrame(()=>{FITQ=0;document.querySelectorAll('select').forEach(s=>{try{fitSel(s);if(FITO&&!s.fitO){s.fitO=1;FITO.observe(s)}}catch(e){}})})}
 addEventListener('resize',fitSels);document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')fitSels()});try{document.fonts.ready.then(fitSels)}catch(e){}
-function applyI18n(){fitSels();document.documentElement.lang=LANG;const qq=document.getElementById('q');if(qq)qq.dataset.i18nPh=window.innerWidth<=420?'search_ph_s':'search_ph';
+function applyI18n(){fitSels();document.documentElement.lang=LANG;const qq=document.getElementById('q');if(qq){qq.dataset.i18nPh=(window.innerWidth<=420?'search_ph_s':'search_ph')+(TRIAL?'_f':'');qq.dataset.i18nAl=TRIAL?'search_al_f':'search_al'}
 document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=tx(el.dataset.i18n)});
 document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=tx(el.dataset.i18nPh)});
 document.querySelectorAll('[data-i18n-al]').forEach(el=>{el.setAttribute('aria-label',tx(el.dataset.i18nAl))});
@@ -1558,28 +1559,30 @@ const PEND={cat:'',jenis:'',pegangan:'',bank:'',imp:''};
 const tenOf=r=>/^\s*freehold/i.test(r[9])?'Freehold':/^\s*leasehold/i.test(r[9])?'Leasehold':'';
 function facetOpts(){
 railUI();dadFilterUI();
+daerahOpts();
 const cur={imp:PEND.imp||$('impSel').value,cat:PEND.cat||$('cat').value,jenis:PEND.jenis||$('jenis').value,pegangan:PEND.pegangan||$('pegangan').value,bank:PEND.bank||$('bankSel').value};PEND.cat=PEND.jenis=PEND.pegangan=PEND.bank=PEND.imp='';
-const count=(skip,idx)=>{const m=new Map();filtered(skip).forEach(r=>{const v=r[idx];if(v)m.set(v,(m.get(v)||0)+1)});return m};
+const count=(skip,idx)=>{const m=new Map();filtered(skip).forEach(r=>{const v=r[idx];if(v&&v!=='-')m.set(v,(m.get(v)||0)+1)});return m};
+const held=(list,keep,known)=>keep&&!list.includes(keep)&&known(keep)?list.concat(keep):list;
 const fillOpt=(id,all,list,m,keep,lab)=>{const el=$(id);
-el.innerHTML='<option value="">'+esc(all)+'</option>'+list.map(v=>'<option value="'+esc(v)+'">'+esc(lab?lab(v):v)+' ('+m.get(v)+')</option>').join('');
+el.innerHTML='<option value="">'+esc(all)+'</option>'+list.map(v=>'<option value="'+esc(v)+'">'+esc(lab?lab(v):v)+' ('+(m.get(v)||0)+')</option>').join('');
 el.value=list.includes(keep)?keep:''};
 const cm=count('cat',21);
-fillOpt('cat',tx('all_cat',{n:filtered('cat').length}),CATS.filter(c=>cm.get(c)),cm,cur.cat,catName);
+fillOpt('cat',tx('all_cat',{n:filtered('cat').length}),CATS.filter(c=>cm.get(c)||c===cur.cat),cm,cur.cat,catName);
 const nm=new Map();filtered('pegangan').forEach(r=>{const v=tenOf(r);if(v)nm.set(v,(nm.get(v)||0)+1)});
-fillOpt('pegangan',tx('all_tenure',{n:filtered('pegangan').length}),['Freehold','Leasehold'].filter(v=>nm.get(v)),nm,cur.pegangan);
+fillOpt('pegangan',tx('all_tenure',{n:filtered('pegangan').length}),['Freehold','Leasehold'].filter(v=>nm.get(v)||v===cur.pegangan),nm,cur.pegangan);
 if((faOn()&&ADS&&ADS.units)||(comOn()&&COMS&&COMS.units)){const m=new Map();filtered('bankSel').forEach(r=>{const c=faC(r);if(!c)return;const g=m.get(c.b)||{n:0,lo:1e9,hi:0,sum:0,k:0,token:false,unl:false};g.n++;if(c.s==='token')g.token=true;if(c.s==='unlisted')g.unl=true;if(c.r&&c.r.length){g.lo=Math.min(g.lo,c.r[0]);g.hi=Math.max(g.hi,c.r[c.r.length-1]);g.sum+=(c.r[0]+c.r[c.r.length-1])/2;g.k++}m.set(c.b,g)});
-const avg=g=>g.k?g.sum/g.k:(g.token?-1:-2),list=[...m.keys()].sort((a,b)=>avg(m.get(b))-avg(m.get(a))||a.localeCompare(b));
-$('bankSel').innerHTML='<option value="">'+esc(tx('all_bank',{n:filtered('bankSel').length}))+'</option>'+list.map(b=>{const g=m.get(b);return '<option value="'+esc(b)+'">'+esc(b)+' - '+esc(g.k?faPct(g.lo,g.hi):tx(g.token?'fa_c_token':g.unl?'fa_c_unl':'fa_c_nil'))+' ('+g.n+')</option>'}).join('');
+const avg=g=>g.k?g.sum/g.k:(g.token?-1:-2),none={n:0,k:0,sum:0},list=held([...m.keys()],cur.bank,v=>DATA.some(r=>(faC(r)||{}).b===v)).sort((a,b)=>avg(m.get(b)||none)-avg(m.get(a)||none)||a.localeCompare(b));
+$('bankSel').innerHTML='<option value="">'+esc(tx('all_bank',{n:filtered('bankSel').length}))+'</option>'+list.map(b=>{const g=m.get(b)||none;return '<option value="'+esc(b)+'">'+esc(b)+(g===none?'':' - '+esc(g.k?faPct(g.lo,g.hi):tx(g.token?'fa_c_token':g.unl?'fa_c_unl':'fa_c_nil')))+' ('+g.n+')</option>'}).join('');
 $('bankSel').value=list.includes(cur.bank)?cur.bank:'';$('bankFld').hidden=false;
 if(!$('sort').querySelector('[value="komisen"]')){const o=document.createElement('option');o.value='komisen';o.dataset.i18n='s_com';o.textContent=tx('s_com');$('sort').appendChild(o);if($('sort').value==='rich')$('sort').value='komisen'}}
 {const fi=filtered('imp'),ages=fi.map(impAge),byD=new Map();fi.forEach((r,k)=>{if(ages[k]>=2&&ages[k]<=29){const d=String(r[22]).slice(0,10);byD.set(d,(byD.get(d)||0)+1)}});
-const cnt=f=>ages.filter(f).length,o=[['today',tx('imp_today'),cnt(a=>a===0)],['yday',tx('imp_yday'),cnt(a=>a===1)]].concat([3,7,14,30].map(n=>['l'+n,tx('imp_last',{n}),cnt(a=>a>=0&&a<n)])).filter(x=>x[2]),dl=[...byD.keys()].sort().reverse(),vals=o.map(x=>x[0]).concat(dl.map(d=>'d'+d));
-$('impSel').innerHTML='<option value="">'+esc(tx('all_imp',{n:fi.length}))+'</option>'+o.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+' ('+x[2]+')</option>').join('')+(dl.length?'<optgroup label="'+esc(tx('imp_g'))+'">'+dl.map(d=>'<option value="d'+d+'">'+esc(fmtDay(d))+' ('+byD.get(d)+')</option>').join('')+'</optgroup>':'');
+const cnt=f=>ages.filter(f).length,o=[['today',tx('imp_today'),cnt(a=>a===0)],['yday',tx('imp_yday'),cnt(a=>a===1)]].concat([3,7,14,30].map(n=>['l'+n,tx('imp_last',{n}),cnt(a=>a>=0&&a<n)])).filter(x=>x[2]||x[0]===cur.imp),dl=held([...byD.keys()],/^d\d{4}/.test(cur.imp)?cur.imp.slice(1):'',()=>true).sort().reverse(),vals=o.map(x=>x[0]).concat(dl.map(d=>'d'+d));
+$('impSel').innerHTML='<option value="">'+esc(tx('all_imp',{n:fi.length}))+'</option>'+o.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+' ('+x[2]+')</option>').join('')+(dl.length?'<optgroup label="'+esc(tx('imp_g'))+'">'+dl.map(d=>'<option value="d'+d+'">'+esc(fmtDay(d))+' ('+(byD.get(d)||0)+')</option>').join('')+'</optgroup>':'');
 $('impSel').value=vals.includes(cur.imp)?cur.imp:''}
 const tm=count('jenis',28);
-fillOpt('jenis',tx('all_type',{n:filtered('jenis').length}),[...tm.keys()].sort((a,b)=>a.localeCompare(b)),tm,cur.jenis);
-const dm=count('tarikh',12),dl=[...dm.keys()].sort((a,b)=>dt(a)-dt(b));
-[...selT].forEach(x=>{if(!dm.has(x))selT.delete(x)});
+fillOpt('jenis',tx('all_type',{n:filtered('jenis').length}),held([...tm.keys()],cur.jenis,v=>DATA.some(r=>r[28]===v&&(!$('cat').value||r[21]===$('cat').value))).sort((a,b)=>a.localeCompare(b)),tm,cur.jenis);
+const dm=count('tarikh',12);if(selT.size){const v=new Set(DATA.map(r=>r[12]));[...selT].forEach(x=>{if(!v.has(x))selT.delete(x);else if(!dm.has(x))dm.set(x,0)})}
+const dl=[...dm.keys()].sort((a,b)=>dt(a)-dt(b));
 const tl=$('tarikhList'),top=tl.scrollTop;
 tl.innerHTML=dl.length?dl.map(v=>'<label><input type="checkbox" value="'+esc(v)+'"'+(selT.has(v)?' checked':'')+'><span>'+esc(fmtDay(v))+' ('+dm.get(v)+')</span></label>').join(''):'<div class="none">'+tx('no_dates')+'</div>';
 tl.scrollTop=top;
@@ -1591,8 +1594,8 @@ if(!isCondoCat&&selY.size)selY.clear();
 if(!isCondoCat)cyFlag(false);
 {
 const ym=new Map();filtered('catcy').forEach(r=>{const v=r[19];if(r[21]===CATS[0]&&v&&v!=='-'&&!locked(v))ym.set(v,(ym.get(v)||0)+1)});
+if(selY.size){const v=new Set(DATA.map(r=>r[19]));[...selY].forEach(x=>{if(!v.has(x))selY.delete(x);else if(!ym.has(x))ym.set(x,0)})}
 const yl=[...ym.keys()].sort((a,b)=>(parseInt(b)||0)-(parseInt(a)||0));
-[...selY].forEach(x=>{if(!ym.has(x))selY.delete(x)});
 const yl0=$('cyList'),yt=yl0.scrollTop;
 yl0.innerHTML=yl.length?yl.map(v=>'<label><input type="checkbox" value="'+esc(v)+'"'+(selY.has(v)?' checked':'')+'><span>'+esc(v)+' ('+ym.get(v)+')</span></label>').join(''):'<div class="none">'+tx('no_years')+'</div>';
 yl0.scrollTop=yt;
@@ -2121,14 +2124,13 @@ const selD=new Set();
 function daerahMeta(){const a=[...selD].sort((x,y)=>x.localeCompare(y));
 $('daerahN').textContent=!a.length?tx('all_districts'):a.length<=2?a.join(', '):tx('n_districts',{n:a.length});
 $('daerahClear').hidden=!a.length}
-function daerahToggle(open){const p=$('daerahPanel');p.hidden=!open;$('daerahBtn').setAttribute('aria-expanded',String(open));if(open){setTimeout(()=>{try{p.scrollIntoView({block:'nearest'})}catch(e){}},30)}}
+function daerahToggle(open){const p=$('daerahPanel');p.hidden=!open;$('daerahBtn').setAttribute('aria-expanded',String(open));if(open){daerahOpts();setTimeout(()=>{try{p.scrollIntoView({block:'nearest'})}catch(e){}},30)}}
 function daerahOpts(){const n=$('negeri').value;
-const v=[...new Set(DATA.filter(r=>!n||r[2]===n).map(r=>r[3]).filter(x=>x&&/^[A-Za-z]/.test(x)))].sort((a,b)=>a.localeCompare(b));
-[...selD].forEach(x=>{if(!v.includes(x))selD.delete(x)});
-const q=$('daerahQ').value.trim().toLowerCase();
-const show=v.filter(x=>!q||x.toLowerCase().includes(q));
-$('daerah').innerHTML=show.length?show.map(x=>'<label><input type="checkbox" value="'+esc(x)+'"'+(selD.has(x)?' checked':'')+'><span>'+esc(x)+'</span></label>').join(''):'<div class="none">'+tx('no_district')+'</div>';
-daerahMeta()}
+if(selD.size){const v=new Set(DATA.filter(r=>!n||r[2]===n).map(r=>r[3]));[...selD].forEach(x=>{if(!v.has(x))selD.delete(x)})}
+daerahMeta();if($('daerahPanel').hidden)return;
+const m=new Map(),el=$('daerah'),top=el.scrollTop,q=$('daerahQ').value.trim().toLowerCase(),nq=normQ(q).trim();filtered('daerah').forEach(r=>m.set(r[3],(m.get(r[3])||0)+1));selD.forEach(x=>{if(!m.has(x))m.set(x,0)});
+const show=[...m.keys()].filter(x=>x&&/^[A-Za-z]/.test(x)&&(!q||x.toLowerCase().includes(q)||normQ(x).includes(QMANY[nq]||nq))).sort((a,b)=>a.localeCompare(b));
+el.innerHTML=show.length?show.map(x=>'<label><input type="checkbox" value="'+esc(x)+'"'+(selD.has(x)?' checked':'')+'><span>'+esc(x)+' ('+m.get(x)+')</span></label>').join(''):'<div class="none">'+tx('no_district')+'</div>';el.scrollTop=top}
 const FAV=new Set();try{const a=JSON.parse(ls.get('fav')||'[]');if(Array.isArray(a))a.forEach(x=>{if(typeof x==='string')FAV.add(x)})}catch(e){}
 const saveFav=()=>{while(FAV.size>300)FAV.delete(FAV.values().next().value);ls.set('fav',JSON.stringify([...FAV]))};
 let favMode=false,PRINTING=false,LASTON=false,LASTSNAP=null;
@@ -2140,8 +2142,8 @@ if(favMode&&!skip)return DATA.filter(r=>FAV.has(r[20]));
 const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,bs=$('bankSel').value;
 const dadOwner=faOn()?$('dadOwner').value:'',dadState=faOn()?$('dadState').value:'';
 const lo=priceLo(),hi=priceHi(),im=$('impSel').value,ct=$('cat').value,rs=railSelected();
-const kept=FQ,key=kept&&JSON.stringify([n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bmv,laca,status,NEWONLY]);if(kept&&kept.has(key))return kept.get(key);
-const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):stOf(r)===status)));
+const kept=FQ,key=kept&&JSON.stringify([n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,skip==='daerah'?[]:[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bmv,laca,status,NEWONLY]);if(kept&&kept.has(key))return kept.get(key);
+const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(skip==='daerah'||!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'||(status==='available'?isAvail(r):stOf(r)===status)));
 if(kept)kept.set(key,rows);return rows;
 }
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
@@ -2603,15 +2605,81 @@ if(TRIAL)return '<div class="ulk"><b>'+LOCKI+'<span>'+tx('ulk_t')+'</span></b><s
 if(!canSip())return '<div class="ulk vip"><b>'+LOCKI+'<span>'+tx('ulk_t2')+'</span></b><small>'+tx('ulk_s2')+'</small><a class="ulk-go" href="'+esc(sipUrl())+'">'+tx('lock2')+'</a></div>';
 return ''}
 function openDetail(r){if(!r)return;openModal(tx('detail_t'),detailHtml(r),'<button class="btn primary" type="button" data-close>'+esc(tx('close'))+'</button>',{onClick:listClick,wide:true});track('detail_open',{unit_id:r[20]})}
-const QABBR={jln:'jalan',tmn:'taman',bdr:'bandar',kg:'kampung',kpg:'kampung',sg:'sungai',bkt:'bukit',lrg:'lorong',ppr:'ppr',apt:'apartment',kdm:'kondominium',kondo:'kondominium',condo:'kondominium'};
-const QSTOP=new Set(['no','lot','unit','&','-','@']);
-const normQ=s=>String(s||'').toLowerCase().replace(/[,.()#]+/g,' ').replace(/\b[a-z]+\b/g,w=>QABBR[w]||w);
-const QNUM=/^\d{1,4}[a-z]?(\/\d{1,4}[a-z]?)*$/;
-const qJoin=a=>a.reduce((o,w)=>{const p=o[o.length-1];if(p&&QNUM.test(w)&&/^[^\d]+$/.test(p))o[o.length-1]=p+' '+w;else o.push(w);return o},[]);
-const qToks=()=>qJoin(normQ($('q').value).split(/\s+/).filter(w=>w&&!QSTOP.has(w)));
-const qRx=new Map(),qRe=w=>{let x=qRx.get(w);if(!x){x=new RegExp('(^|[^a-z0-9])'+w.split(' ').map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[^a-z0-9]+(?:(?:no|lot|unit)[^a-z0-9]+)*')+(/^[a-z]{1,2}$/.test(w)||w.includes(' ')?'(?![a-z0-9])':''),'g');qRx.set(w,x)}return x};
-const qHit=(h,w)=>{const x=qRe(w);x.lastIndex=0;return x.test(h)||(/^\d{1,5}[a-z]?$/.test(w)&&/(^|\s)x+(\s|$)/.test(h))};
-const HAY=new Map(),hay=r=>{let h=HAY.get(r);if(h==null){h=normQ([r[1],r[3],r[2],r[5],r[28],locked(r[16])?'':r[16]].join(' '));HAY.set(r,h)}return h};
+const BANK_AKA=[[/united overseas/i,'uob'],[/simpanan nasional/i,'bsn'],[/perumahan sektor awam/i,'lppsa'],[/building society/i,'mbsb'],[/malayan banking/i,'maybank'],[/maybank|malayan banking/i,'mbb'],[/public (?:islamic )?bank/i,'public bank pbb'],[/hong leong/i,'hlb hlbb'],[/rhb/i,'rhb'],[/cimb/i,'cimb'],[/ambank|amislamic/i,'ambank'],[/ocbc/i,'ocbc'],[/hsbc/i,'hsbc'],[/bank islam\b/i,'bimb'],[/muamalat/i,'muamalat'],[/pertanian/i,'agrobank'],[/kerjasama rakyat/i,'bank rakyat'],[/standard chartered/i,'scb'],[/kuwait finance/i,'kfh']];
+const bankAka=b=>BANK_AKA.filter(x=>x[0].test(String(b||''))).map(x=>x[1]).join(' ');
+const QABBR={jln:'jalan',jl:'jalan',tmn:'taman',bdr:'bandar',bndr:'bandar',kg:'kampung',kpg:'kampung',kampong:'kampung',sg:'sungai',sungei:'sungai',bkt:'bukit',lrg:'lorong',psn:'persiaran',psrn:'persiaran',lbh:'lebuh',
+apt:'apartment',apts:'apartment',apartmen:'apartment',apartments:'apartment',appartment:'apartment',kdm:'condominium',kondo:'condominium',condo:'condominium',condos:'condominium',kondominium:'condominium',condominiums:'condominium',
+residence:'residensi',residences:'residensi',residency:'residensi',section:'seksyen',sek:'seksyen',sec:'seksyen',precinct:'presint',precint:'presint',block:'blok',blk:'blok',phase:'fasa',seri:'sri',tanjong:'tanjung',telok:'teluk',
+ayer:'air',ulu:'hulu',bahru:'baru',bharu:'baru',baharu:'baru',kelang:'klang',malacca:'melaka',johore:'johor',trengganu:'terengganu',centre:'center',height:'heights',suite:'suites',garden:'gardens',villas:'villa',tower:'menara',towers:'menara',dato:'datuk',hj:'haji',
+georgetown:'george town',ttdi:'taman tun dr ismail',tkt:'tingkat',tgkt:'tingkat',setingkat:'1 tingkat',storeys:'storey',stories:'storey'};
+const QMANY={'pulau pinang':'penang','port klang':'pelabuhan klang','old klang road':'jalan klang lama',tg:'tanjung',kl:'kuala lumpur',pj:'petaling jaya',jb:'johor baru',kk:'kota kinabalu',pd:'port dickson'};
+const QMX=/ (?:pulau pinang|port klang|old klang road|wilayah persekutuan|w p(?= (?:kuala|putrajaya|labuan))|wp(?= (?:kuala|putrajaya|labuan))|darul [a-z]+|tg(?= [a-z]{4}))(?= )/g,QSHORT=/( ,| \d+|^)( (?:kl|pj|jb|kk|pd))(?= )(?! \d)/g;
+const normQ=s=>{const a=String(s||'').toLowerCase().replace(/[,;|]+/g,' , ').split(/[^a-z0-9_,]+/);let t=' ';for(let i=0;i<a.length;i++)if(a[i])t+=(QABBR[a[i]]||a[i])+' ';
+return t.replace(QMX,m=>{const v=QMANY[m.slice(1)];return v?' '+v:''}).replace(QSHORT,(m,a,b)=>a+' '+QMANY[b.slice(1)])};
+const QSTOP=new Set(['no','lot','unit','di','dekat','in','near','area','lelong','auction','untuk','for','dan','and','atau','or','off']);
+const qTxt=s=>normQ(s).replace(/ (?:(?:no|lot|unit) )+/g,' ').replace(/ ,(?! \d)/g,'');
+const QKIND={'Terrace House':'te ld hm','Townhouse':'tw ld hm','Cluster House':'cl ld hm','Semi-Detached House':'se ld hm','Bungalow':'bu ld hm','Semi-D / Bungalow':'se bu ld hm','House':'ld hm','Apartment':'ap hr hm','Condominium':'co hr hm','Serviced Apartment':'sa ap hr hm',
+'SOHO / SOFO':'so hr hm','Penthouse':'hr hm','Flat':'fl hr hm','Shop Office':'sx sh of cm','Shop House':'sy sh cm','Shop Lot':'sh cm','Retail Lot':'re sh cm','Office':'of cm','Commercial':'cm','Factory':'fa','Warehouse':'fa','Land':'la','Agricultural Land':'ag la'};
+const QCAT={'Condominium / Apartment / SOHO':'hr hm','Terrace / Linkhouse / Townhouse':'te ld hm','Bungalow / Semi-Detached':'se bu ld hm','Factory / Warehouse':'fa','Shoplot / Offices':'sh of cm','Flat':'fl hr hm','Land':'la'};
+const QTYPE=[['klang valley|lembah klang|kv','!kv'],['non laca|nonlaca|bukan laca','!nl'],['laca','!lc'],['freehold|(?:pegangan |milik )?kekal','!fh'],['leasehold|(?:pegangan )?pajakan','!lh'],['bank islam(?: malaysia)?|bimb','!bi'],
+['(?:service[sd]?|servis(?:ed)?) (?:apartment|residensi|suites|condominium|pangsapuri)|(?:apartment|pangsapuri|residensi) (?:servis|service[sd]?|perkhidmatan)','sa'],
+['(?:shop|kedai) ?(?:office|pejabat)','sx'],['shop ?houses?','sy'],['(?:rumah |lot )?kedai(?: lot)?|shop ?lots?|shops?','sh'],['retail(?: lot| unit)?','re'],['office(?: lot| suites| unit)?|pejabat','of'],['commercial(?: lot| unit)?|komersial|(?:ruang |lot )?niaga','cm'],
+['factory|factories|kilang|warehouses?|gudang|industrial|industri|workshop|bengkel','fa'],['agricultural(?: land)?|(?:tanah )?(?:pertanian|kebun|ladang)','ag'],['(?:vacant |empty |bungalow |lot )?(?:land|tanah)(?: lot| kosong| banglo)?|(?:vacant|empty|bungalow|banglo) lot|lot (?:kosong|bungalow|banglo)','la'],
+['(?:rumah )?(?:semi ?d(?:etached)?|semi|berkembar|kembar)(?: house)?','se'],['(?:rumah )?(?:bungalows?|banglo|detached)(?: house)?','bu'],['(?:rumah )?(?:cluster|kluster)(?: house)?','cl'],['(?:rumah )?town ?houses?','tw'],
+['(?:rumah )?(?:terraced?|teres|link ?house|super ?link|berangkai)(?: house)?','te'],['(?:rumah )?(?:flats?|pangsa)','fl'],['soho|sofo|sovo','so'],['condominium','co'],['apartment|pangsapuri','ap'],['landed','ld'],['high ?rise','hr'],['rumah|houses?|homes?|kediaman|residential','hm']]
+.map(([x,t])=>[new RegExp(' (?:'+x+')(?= )','g'),t]);
+const QSTY={single:1,double:2,triple:3,satu:1,dua:2,tiga:3},QSTX=/ (?:(\d)( 5| 1[ _]2)?|(single|double|triple|satu|dua|tiga)) (?:storey|story|sty|tingkat(?! \d))(?= )/g;
+const HAY=new Map(),QMEM=new Map(),qMem=(s,f)=>{let v=QMEM.get(s);if(v==null){v=(f||normQ)(s);QMEM.set(s,v)}return v},qTags=t=>t.slice(0,-2).trim().split(/ +/).map(x=>'~'+x).join(' ')+' ^',qBank=b=>normQ(b+' '+bankAka(b))+(/bank islam\b/i.test(b)?'~bi ':'');
+function hay(r){let h=HAY.get(r);if(h!=null)return h;const a=qTxt(r[1]),k=typeName(r),bk=locked(r[16])?'':String(r[16]||'');let t=QKIND[r[28]]||QCAT[r[21]]||'';
+if(/hr/.test(t)&&/ (?:condominium|apartment|pangsa|flat|so[hfv]o|servi)/.test(a)){if(/ condominium /.test(a))t+=' co';if(/ (?:apartment|pangsapuri) /.test(a))t+=' ap';if(/ (?:flat|rumah pangsa) /.test(a))t+=' fl';if(/ so[hfv]o /.test(a))t+=' so';if(/ servi(?:ce[sd]?|s|sed) (?:apartment|residensi|suites) | (?:apartment|pangsapuri|residensi) servi(?:ce[sd]?|s) /.test(a))t+=' sa'}
+const st=/^(\d(?:\.5)?) storey/i.exec(r[5]||''),te=tenOf(r);if(st)t+=' '+st[1]+'s';if(te)t+=te==='Freehold'?' fh':' lh';if(r[17]==='LACA')t+=' lc';else if(r[17]==='Non-LACA')t+=' nl';if(/ x+ /.test(a))t+=' x';
+const pc=a.match(/ \d{5}(?= )/g),z=pc?+pc[pc.length-1]:0;if(/^(?:kuala lumpur|putrajaya)$/i.test(String(r[2]).trim())||/^selangor$/i.test(String(r[2]).trim())&&(z>=40000&&z<44000||z>=46000&&z<48100||z>=68000&&z<68200))t+=' kv';h=a+','+qMem(r[3])+','+qMem(r[2])+','+qMem(k===r[28]?k:k+' '+r[28])+','+(bk?qMem(bk,qBank):' ')+qMem(t+' ~',qTags).slice(0,-1)+'$'+Math.round(num(r[7]))+' ^'+(pc?pc[pc.length-1].slice(1):'-----');HAY.set(r,h);return h}
+const QHEAD=new Set('jalan lorong persiaran lebuh lebuhraya lintang laluan lengkok susur solok taman bandar kampung desa bukit sungai kota kuala batu pulau tanjung teluk puncak sri air alor padang parit pasir permatang pekan simpang laman lembah residensi menara wisma plaza kompleks medan pusat blok seksyen fasa presint mont the villa vista hulu genting batang'.split(' '));
+const QROAD=/ (?:jalan|lorong|persiaran|lebuh|lebuhraya)$/,QOTH=/ (?:jalan|lorong|persiaran|lebuh|lebuhraya|hulu|genting|batang)$/,QNUM=/^\d{1,4}[a-z]?(?:_\d{1,4}[a-z]?)*$/;
+const qAt=(h,s)=>{const [n,c]=s.split(':'),p=' '+n+' ',z=h.slice(-5);let i=h.indexOf(p);if(i<0)return false;for(;i>=0;i=h.indexOf(p,i+1)){const b=h.slice(Math.max(0,i-12),i);if(!QOTH.test(b)&&(!b.endsWith(' bukit')||c&&(' '+c).includes(' '+z.slice(0,2))))return true}return !!c&&c.includes(z)},qCost=(h,s)=>{const [a,z]=s.split(':'),p=+h.slice(h.lastIndexOf('$')+1,-7);return p>0&&p>=a&&(!+z||p<=z)};
+const qHit=(h,t)=>t.some(a=>a[0]==='@'?qAt(h,a.slice(1)):a[0]==='$'?qCost(h,a.slice(1)):h.includes(a));
+const qEnd=w=>/\d/.test(w)||w.length<4?' ':'';
+const QFLIP=/^ (residensi|menara) (.+?)( ?)$|^ (.+) (residensi|menara)( ?)$/,qFlip=s=>{const m=QFLIP.exec(s);return !m?[]:m[1]?[' '+m[2]+' '+m[1]]:[' '+m[5]+' '+m[4]+qEnd(m[4].split(' ').pop())]};
+const QSPL=new Map(),qSplit=w=>{if(QSPL.has(w))return QSPL.get(w);let v=null;for(let j=3;j<w.length-2&&!v;j++){const s=' '+w.slice(0,j)+' '+w.slice(j);if(DATA.some(r=>hay(r).includes(s)))v=s}QSPL.set(w,v);return v};
+const QPR=/(?:^| )(?:(?:harga|price|budget|bajet|antara|between|dari|from) )*(?:(bawah|below|under|kurang|max|maksimum|maximum|tak lebih|not more than|<|atas|above|over|lebih|min|minimum|more than|>)=? ?(?:(?:dari|daripada|than|harga) )?)?(rm ?)?(\d+(?:\.\d+)?) ?(k|ribu|rb|juta|jt|mil|million|m)?(?: ?(?:-|hingga|sampai|to|dan|and) ?(?:rm ?)?(\d+(?:\.\d+)?) ?(k|ribu|rb|juta|jt|mil|million|m)?)?(?= |$)(?! ?(?:km|kilometer|meter|metre|sq|sf|kaki|psf|tingkat|storey|bilik|room|bed|%|minit|min|hari|day|seksyen|lot))/;
+const qRM=(n,u)=>Math.round(n*(/^(?:k|ribu|rb)$/.test(u||'')?1e3:u?1e6:n<1e4?1e3:1)),qCosts=raw=>{const s=String(raw).toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/ +/g,' ').trim(),m=QPR.exec(s);if(!m)return [raw,null];const before=(/([a-z]+)[^a-z0-9]*$/.exec(s.slice(0,m.index))||[])[1],up=/^(?:atas|above|over|lebih|min|minimum|more than|>)$/.test(m[1]||''),ask=!!(m[1]||m[2]||/^ ?(?:harga|price|budget|bajet|antara|between)/.test(m[0]));let a=qRM(+m[3],m[4]||m[5]&&m[6]&&+m[3]<+m[5]*(m[4]?1:1e3)&&m[6]),z=m[5]?qRM(+m[5],m[6]||m[4]):0;
+if(!(ask?(m[4]||m[2]||+m[3]>=50):/^(?:k|ribu|rb|juta|jt|mil|million)$/.test(m[4]||m[6]||'')&&(a>=1e5||!/^(?:no|lot|unit|blok|block|blk|jalan|jln|lorong|persiaran|tingkat|level|batu|plot|pt|seksyen)$/.test(before||'')&&!/^ *,/.test(s.slice(m.index+m[0].length))))||a<2e4||m[5]&&z<a)return [raw,null];return [(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).trim(),['$'+(z?a+':'+z:up?a+':0':'0:'+a)]]};
+let QPL=null,QPN=-1,QCK='',QCV=[];const QWR=new Map(),qRows=w=>{let v=QWR.get(w);if(!v){if(QWR.size>50)QWR.clear();v=DATA.filter(r=>hay(r).includes(' '+w));QWR.set(w,v)}return v};
+function qPlaces(){if(QPN!==DATA.length){QPN=DATA.length;QPL=new Set();QCK='';QAR.clear();QWR.clear();QSPL.clear();const s=new Set();DATA.forEach(r=>{s.add(r[2]);s.add(r[3])});s.forEach(x=>{const p=normQ(x).trim();if(/^[a-z][a-z ]{2,}$/.test(p))QPL.add(p)})}return QPL}
+const QAR=new Map();
+function qArea(p){let v=QAR.get(p);if(v==null){const all={},own={};for(const r of DATA){const h=hay(r),c=h.slice(-5);if(c==='-----')continue;all[c]=(all[c]||0)+1;if(h.includes(' '+p+' ')&&qAt(h,p))own[c]=(own[c]||0)+1}
+const C=Object.keys(own).filter(c=>own[c]>2),core=C.filter(c=>own[c]>=all[c]*.5);v='@'+p+':'+Object.keys(all).filter(c=>C.includes(c)&&own[c]>=all[c]*.1||core.some(x=>Math.abs(x-c)<=200)).sort().join(' ');
+const F=DATA.filter(r=>hay(r).includes(' '+p+' ')),N=F.filter(r=>qAt(hay(r),v.slice(1))).length;if(F.length>2*N)v=' '+p+' ';QAR.set(p,v)}return v}
+function qParse(raw,n){if(!n){const [q0,c]=qCosts(raw);if(c)return (/[a-z0-9]/i.test(q0)?qParse(q0,0):[]).concat([c])}
+const P=qPlaces(),tags=[],T=[],any=(L,f)=>(L||DATA).some(r=>f(hay(r))),low=W=>{const N=W.filter(w=>!QHEAD.has(w));return (N.length?N:W).map(qRows).reduce((a,b)=>b.length<a.length?b:a)};
+let q=normQ(String(raw).toLowerCase().replace(/(\d)(?=(?:storeys?|story|stories|sty|tingkat|tkt|tgkt)\b)/g,'$1 ').replace(/[a-z0-9]+(?:[-\/][a-z0-9]+)+/g,c=>/\d/.test(c)&&!/stor|sty|tingkat/.test(c)?c.replace(/[-\/]/g,'_'):c)).replace(/ (n9|kl|pj|jb|kk|pd)(?= )(?! \d)/g,(m,a,i,t)=>{const w=t.slice(0,i).split(' ').pop(),v=(/^ ([a-z]+)(?= )/.exec(t.slice(i+m.length))||[])[1];return QHEAD.has(w)&&any(qRows(a),h=>h.includes(' '+w+' '+a+' '))||v&&!P.has(v)&&any(qRows(a),h=>h.includes(' '+a+' '+v))?m:' '+(QMANY[a]||'negeri sembilan')});
+const PRE=[],also=[],flr=[];if(n<2){for(let k=4;k>1;k--){const w=q.split(' ');for(let i=1;i+k<w.length;i++){const p=w.slice(i,i+k).join(' ');if(P.has(p)&&!QROAD.test(' '+w[i-1]))w.splice(i,k,p.replace(/ /g,'_'))}q=w.join(' ')}
+if(!n)q=q.replace(/ (apartment|pangsapuri|condominium|flat) ([a-z]{2,})(?= )(?! [a-z])| ([a-z]{2,}) (apartment|pangsapuri|condominium|flat)(?= )/g,(m,a,b,c,d,i)=>{const v=b||c,k=a||d;if(P.has(v)||QHEAD.has(v)||QTYPE.some(x=>(' '+v+' ').search(x[0])===0)||c&&/^[a-z]+$/.test(q.slice(0,i).split(' ').pop()))return m;
+const S=(k==='flat'?['flat','rumah pangsa']:['apartment','pangsapuri','condominium']).flatMap(x=>[' '+x+' '+v+' ',' '+v+' '+x+' ']),F=qRows(v),A=F.filter(r=>S.some(x=>hay(r).includes(x))).length;if(!A||A<.1*F.filter(r=>/~hr/.test(hay(r))).length)return m;PRE.push(S);return ' #'+(PRE.length-1)});
+q=q.replace(QSTX,(m,d,x,s)=>{tags.push('!'+(d||QSTY[s])+(x?'.5':'')+'s');if(d&&!x)flr.push(' '+d+' tingkat ');return ' ;'});for(const [x,t] of QTYPE)q=q.replace(x,(m,i,z)=>{const w=q.slice(0,i).split(' ').pop();if(QHEAD.has(w)&&any(qRows(w),h=>h.includes(' '+w+m+' ')))return m;
+const v=(/^ ([a-z]{2,})(?= )/.exec(q.slice(i+m.length))||[])[1],name=x=>/^[a-z]{2,}$/.test(x||'')&&!P.has(x)&&!QHEAD.has(x)&&!QSTOP.has(x)&&!QTYPE.some(y=>(' '+x+' ').search(y[0])===0);if(name(v))also.push(m+' '+v);if(name(w))also.push(' '+w+m);tags.push(t);return ' ;'})}
+const W=q.split(' ').filter(w=>w&&!QSTOP.has(w));if(!n&&W.length>7&&/\d/.test(raw)){const s=qTxt(raw).replace(/^[ ,]+|[ ,]+$/g,'');if(any(0,h=>h.includes(' '+s+' ')))return [[' '+s+' ']]}
+const word=w=>w&&/^[a-z0-9]+$/.test(w)&&!QNUM.test(w);
+for(let i=0;i<W.length;i++){const w=W[i];if(w===','||w===';')continue;if(w[0]==='#'){T.push(PRE[+w.slice(1)]);continue}
+if(QNUM.test(w)){const p=T[T.length-1],v=w.replace(/_/g,' '),o=W[i-1];if(p&&o&&word(o)&&!/\d/.test(o)&&p[0][0]!=='@')T[T.length-1]=p.flatMap(a=>[a.trimEnd()+' '+v+' '].concat(o.length<5&&!QHEAD.has(o)&&a.trimEnd().endsWith(' '+o)?a.trimEnd()+v+' ':[],/ (?:residensi|menara) ?$/.test(a)&&/^ \S+ /.test(a)?a.trimEnd().replace(/ (\S+)$/,' '+v+' $1'):[]));else T.push(/^\d{1,5}[a-z]?$/.test(w)?[' '+v+' ',' ~x ']:[' '+v+' ']);continue}
+if(w.includes('_')){T.push([/\d/.test(w)?' '+w.replace(/_/g,' ')+' ':qArea(w.replace(/_/g,' '))]);continue}
+if(/^\d{5}$/.test(w)){T.push([' '+w+' ',' ~x ']);continue}
+let done=0;if(n<1)for(let k=4;k>1&&!done;k--){const L=W.slice(i,i+k);if(L.length<k||!L.every(word))continue;const s=' '+L.join(' ')+qEnd(L[k-1]),one=k===2&&!QHEAD.has(w),S=[s].concat(one?' '+L.join('')+qEnd(L[1]):[],qFlip(s)),f=h=>S.some(x=>h.includes(x));
+if(QHEAD.has(L[k-1])&&word(W[i+k]))continue;let bad=false;for(let j=1;j<k;j++)if(P.has(L.slice(j).join(' '))&&!(j===1&&QHEAD.has(w)))bad=true;if(bad)continue;
+const F=one?qRows(w):low(L),A=F.filter(r=>f(hay(r))).length;if(!A||(!QHEAD.has(w)&&A<.2*F.filter(r=>L.every(x=>hay(r).includes(' '+x))).length))continue;T.push(S);done=k}
+if(done){i+=done-1;continue}
+if(n<2&&P.has(w)){T.push([qArea(w)]);continue}
+const m=/^(u|[a-z]{2,4})(\d{1,3}[a-z]?)$/.exec(w);if(m){T.push([' '+w+' ',' '+m[1]+' '+m[2]+' ']);continue}
+const e=qEnd(w);if(e&&any(qRows(w),h=>h.includes(' '+w+' '))){T.push([' '+w+' ']);continue}
+T.push([w.length>5&&!qRows(w).length&&qSplit(w)||' '+w])}
+let t=[...new Set(tags.filter(x=>x[0]!=='!'))];const big=['hm','ld','hr'];if(t.includes('la')||t.includes('ag'))t=t.filter(x=>x==='la'||x==='ag');else if(t.includes('fa'))t=['fa'];if(t.some(x=>!big.includes(x)))t=t.filter(x=>!big.includes(x));
+const R=T.slice(),fit=L=>any(0,h=>L.every(x=>qHit(h,x)));tags.filter(x=>x[0]==='!').forEach(x=>T.push([' ~'+x.slice(1)+' '].concat(/\ds$/.test(x)?flr:[])));if(t.length)T.push(t.map(x=>' ~'+x+' ').concat(also));
+if(n>1||!T.length||fit(T))return T;
+if(tags.length&&(!R.length||fit(R))){const U=T.slice(0,-1).concat([[' ~hr ']]);return t.length&&t.every(x=>/^(?:co|ap|sa|so|fl)$/.test(x))&&R.some(x=>x[0][0]!=='@')&&fit(U)?U:T}
+return qParse(raw,n+1)}
+const qToks=()=>{const q=$('q').value.trim(),k=DATA.length+'|'+q;qPlaces();if(QCK!==k){QCV=q?qParse(q,0):[];QCK=k}return QCV};
+const QVAR={};for(const k in QABBR)(QVAR[QABBR[k]]=QVAR[QABBR[k]]||[]).push(k);for(const k in QMANY)(QVAR[QMANY[k]]=QVAR[QMANY[k]]||[]).push(k.replace(/ /g,'[^a-z0-9]+'));
+const qRx=new Map(),qRe=a=>{let x=qRx.get(a);if(!x){const s=a.replace(/^@|:.*$/g,'').trim(),g='[^a-z0-9]*(?:(?:no|lot|unit)[^a-z0-9]+)*';x=new RegExp('(^|[^a-z0-9])(?:'+[s.split(' ').map(w=>'(?:'+[w].concat(s===w?[]:QVAR[w]||[]).join('|')+')').join(g)].concat(QVAR[s]||[]).join('|')+')'+(/^@| $/.test(a)?'(?![a-z0-9])':''),'g');qRx.set(a,x)}return x};
 let QTOKS=[],QDEB=0,NEWONLY=false,AUTO=0,DAYN=null,SIMN=null;
 function hlAddr(s){s=String(s||'');const low=s.toLowerCase();if(!QTOKS.length||low.length!==s.length)return esc(s);const on=new Uint8Array(s.length);
 QTOKS.forEach(w=>{const x=qRe(w);x.lastIndex=0;let m;while((m=x.exec(low))){const i=m.index+m[1].length;on.fill(1,i,m.index+m[0].length);if(x.lastIndex<=m.index)x.lastIndex=m.index+1}});
@@ -2741,7 +2809,7 @@ arr(s.d).forEach(x=>selD.add(x));daerahOpts();
 PEND.cat=typeof s.c==='string'?s.c:'';PEND.jenis=typeof s.j==='string'?s.j:'';PEND.pegangan=typeof s.pg==='string'?s.pg:'';PEND.imp=typeof s.im==='string'?s.im:'';PEND.bank=typeof s.bk==='string'?s.bk:'';
 arr(s.t).forEach(x=>selT.add(x));arr(s.y).forEach(x=>selY.add(x));
 $('pMin').value=fmtNum(s.lo);$('pMax').value=fmtNum(s.hi);
-bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;
+bmv=+s.b>0&&+s.b<90?Math.round(+s.b):0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;
 if(faOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired'].includes(s.adsState)?s.adsState:''}
 return true}
 function render(){FQ=new Map();try{renderNow()}finally{FQ=null}}
@@ -2749,7 +2817,7 @@ function renderNow(){facetOpts();
 let rows=filtered();const s=$('sort').value;
 const rk=s==='rich'?new Map(rows.map(r=>[r,richK(r)])):null;
 rows=rows.slice().sort((a,b)=>s==='komisen'?((faAmt(b)-faAmt(a))||(dkey(a)-dkey(b))):s==='rich'?((rk.get(a)-rk.get(b))||(dkey(a)-dkey(b))):s==='score'?(invScore(b)??-1)-(invScore(a)??-1):s==='bmv'?bmvv(b)-bmvv(a):s==='lbmv'?bmvv(a)-bmvv(b):s==='harga'?num(a[7])-num(b[7]):s==='psf'?psfK(a)-psfK(b):s==='hharga'?num(b[7])-num(a[7]):s==='new'?((b[22]||'').localeCompare(a[22]||'')||POS.get(b)-POS.get(a)):dkey(a)-dkey(b));
-ROWS=rows;SHOWN=favMode?rows.length:Math.min(PAGE,rows.length);QTOKS=favMode||sharedId?[]:qToks();DAYN=grpOn()?dayCounts(rows):null;AUTO=0;drawList();moreBtn();fchipsUI();
+ROWS=rows;SHOWN=favMode?rows.length:Math.min(PAGE,rows.length);QTOKS=favMode||sharedId?[]:qToks().flat().filter(a=>a[1]!=='~'&&a[0]!=='$');DAYN=grpOn()?dayCounts(rows):null;AUTO=0;drawList();moreBtn();fchipsUI();
 unitCounter.reset();
 const a=activeN();
 document.querySelectorAll('.badge').forEach(b=>{b.hidden=!a||favMode;b.textContent=a});
@@ -3002,24 +3070,45 @@ m_state:'Unit aktif paling banyak ikut negeri:',m_bank:'Bank dengan unit aktif p
 fab:'Tanya pembantu',name:'Pembantu Lelong',sub:'Jawab tentang senarai ini sahaja',send:'Hantar',ph:'Tanya tentang unit lelong...',close:'Tutup',look:'Rupa'}};
 const aiT=(k,o)=>{const W=AIX[LANG]||AIX.en;let s=W[k]!=null?W[k]:AIX.en[k];if(Array.isArray(s))return s;s=String(s==null?k:s);return o?s.replace(/\{(\w+)\}/g,(m,n)=>o[n]!=null?String(o[n]):m):s};
 const aiNorm=s=>String(s||'').toLowerCase().replace(/(\d)[,.](?=\d{3}(?!\d))/g,'$1').replace(/[^a-z0-9%./\-\s]/g,' ').replace(/\s+/g,' ').trim();
-const STATE_ALIAS={kl:'kuala lumpur','k.l':'kuala lumpur',n9:'negeri sembilan',penang:'pulau pinang',malacca:'melaka'};
-function aiStates(q){const out=[];for(const s of uniq(2)){const low=s.toLowerCase();let hit=q.includes(low);if(!hit)for(const a in STATE_ALIAS){if(new RegExp('\\b'+a.replace('.','\\.')+'\\b').test(q)&&low.includes(STATE_ALIAS[a]))hit=true}if(!hit&&low.includes('kuala lumpur')&&/\bkl\b/.test(q))hit=true;if(hit)out.push(s)}return out}
-const KIND_RX=[[/kondo|condo|apartment|apartmen|soho|pangsapuri|servis|service apartment|flat/,/condo|apart|soho|flat/],[/teres|terrace|link|townhouse|rumah teres|rumah/,/terrace|link|town/],[/banglo|bungalow|semi|villa/,/bungalow|semi/],[/kilang|factory|warehouse|gudang|industri/,/factory|warehouse|indust/],[/kedai|shop|retail|office|pejabat|komersial|commercial|ruang niaga/,/shop|office|retail|commerc/],[/tanah|land\b|lot kosong/,/land/]];
-function aiCats(q){const out=[];for(const [qr,cr] of KIND_RX){if(qr.test(q)){const c=CATS.find(x=>cr.test(x.toLowerCase()));if(c&&!out.includes(c))out.push(c)}}return out}
+const AIBANK=/ (?:maybank|malayan banking|cimb|rhb|uob|hsbc|ocbc|hlb|hong leong|public bank|ambank|affin|alliance|bsn|lppsa|mbsb|bimb|bank islam|bank rakyat|muamalat|agrobank|al rajhi|standard chartered|kuwait finance|citibank)(?= )/g,
+AIAT=new Set('di dekat dkt kat in at near area kawasan sekitar around'.split(' ')),
+AINO=new Set(('ada tak takde tiada ke kah boleh bole saya sy aku i we nak hendak mahu want need cari carikan carian find search tunjuk tunjukkan bagi beri give show senarai senaraikan list me my apa apakah what which berapa brp banyak how many much mana sini sana situ siapa bila when '+
+'ini itu tu yang yg dan and atau or untuk for dengan with is are was the a an of on to by from dari daripada than this that there any some all semua total paling most least best cheap cheapest murah termurah mahal termahal expensive highest lowest tertinggi terendah terbaik terbesar biggest besar big kecil small luas size saiz '+
+'harga price prices rm budget bajet bawah below under atas above over kurang lebih minimum maksimum max min antara between hingga sampai diskaun discount bmv nilai value market pasaran percent peratus '+
+'lelong lelongan auction auctions bida bid bidding jualan jual sale unit units rumah hartanah property properties listing listings iklan bank loan pinjaman deposit bayar pay bayaran yuran fee komisen commission sewa rental rent yield pelaburan invest investment investor '+
+'hari day days minggu week weeks bulan month months tahun year years esok lusa today tomorrow semalam next depan hadapan last lepas lalu ni now sekarang latest terkini terbaru new baru lama old januari january jan februari february feb mac march mar april apr mei may jun june julai july jul ogos august aug september sept sep oktober october oct november nov disember december dec isnin selasa rabu khamis jumaat sabtu ahad monday tuesday wednesday thursday friday saturday sunday '+
+'cantik menarik bagus elok best good nice okay macam bagaimana cara tapis filter ikut pilih negeri daerah negara state district place location lokasi tempat map peta simpan save kongsi share daftar register login kod code access akses whatsapp hubungi contact ejen agent premium vip bilik bilik2 room rooms bedroom tandas bathroom corner lot hujung tepi tengah kosong vacant empty siap completed renovated furnished terdekat nearest soonest awal earliest '+
+'know tell about info information maklumat tahu tanya ask could would should can cannot you your u got have has had do does did will shall be been am im its interested berminat minat looking look let see tengok lihat check semak kira count number nombor quick cepat urgent terus orang people person client klien pelanggan family keluarga own stay duduk tinggal beli buy buying purchase guna use one two three satu dua tiga first pertama dapat kena perlu nampak ingat rasa agak kalau if so very sangat betul real sebenar page website app '+
+'dalam luar luas sqft sq ft kaki persegi meter km train lrt mrt ktm stesen station jalan walk sahaja je jer only lagi more less juga jgk please tolong sila thanks bukan not no belum sudah dah masih still hanya semasa current upcoming akan datang').split(' ')),
+AIWD=new Set('selama kota hulu pekan parit jeram pulau bukit pusat batu kuala taman bandar kampung sungai'.split(' '));
+function aiWhat(q){const P=qPlaces(),t=normQ(qCosts(q)[0]).replace(/ (n9|kl|pj|jb|kk|pd)(?= )/g,(m,a)=>' '+(QMANY[a]||'negeri sembilan')).replace(/ ,(?= )/g,''),W=t.trim().split(' '),on=[],mark=(i,n)=>{for(let k=0;k<n;k++)on[i+k]=1},free=(i,n)=>{for(let k=0;k<n;k++)if(on[i+k])return false;return true};let cue=false,miss=false;
+const has=p=>qRows(p.split(' ')[0]).some(r=>hay(r).includes(' '+p+' ')),each=(x,f)=>t.replace(x,(m,...a)=>{const i=t.slice(0,a.find(v=>typeof v==='number')).split(' ').length-1,n=m.trim().split(' ').length;if(free(i,n)){mark(i,n);f&&f()}return m});
+for(let k=4;k;k--)for(let i=0;i+k<=W.length;i++){const p=W.slice(i,i+k).join(' ');if(!P.has(p)||p.length<3||!free(i,k)||k===1&&AIWD.has(p)&&!AIAT.has(W[i-1]))continue;const road=/^(?:jalan|lorong|persiaran|lebuh)$/.test(W[i-1]||'');mark(road?i-1:i,road?k+1:k);cue=true}
+if(!TRIAL)each(AIBANK,()=>{cue=true});
+QTYPE.forEach(([x,g])=>each(x,g[0]==='!'&&g!=='!kv'?null:()=>{cue=true}));each(QSTX);
+for(let i=0;i<W.length;i++){const at=AIAT.has(W[i-1])||/^(?:jalan|lorong|persiaran|lebuh)$/.test(W[i]),w=W[i];if(on[i]||!/^[a-z]{2,}$/.test(w)||AINO.has(w)&&!/^(?:jalan|lot)$/.test(w)||AIAT.has(w))continue;
+let k=4;for(;k;k--)if(i+k<=W.length&&free(i,k)&&(k>1||!QHEAD.has(w)&&!AIWD.has(w)||AIAT.has(W[i-1]))&&!(k>1&&AINO.has(W[i+k-1]))&&has(W.slice(i,i+k).join(' ')))break;
+if(k){mark(i,k);cue=true}else if(at&&w.length>3&&!AIAT.has(w)&&!qRows(w).length)miss=true}
+for(let i=1;i<W.length;i++)if(on[i-1]&&!on[i]&&QNUM.test(W[i])&&/^[a-z]+$/.test(W[i-1])&&(has(W[i-1]+' '+W[i])||has(W[i-1]+W[i])))on[i]=1;
+return {what:W.filter((w,i)=>on[i]).join(' '),cue,miss:miss&&!cue}}
 function aiMoney(s){const m=/(\d+(?:[.,]\d+)?)\s*(k|ribu|juta|m|million|mil)?\b/.exec(s);if(!m)return 0;let v=parseFloat(m[1].replace(',','.'));const u=(m[2]||'').toLowerCase();if(u==='k'||u==='ribu')v*=1e3;else if(u)v*=1e6;else if(v<10000)v*=1000;return Math.round(v)}
 function aiPrice(q){const o={lo:0,hi:0};let m;if((m=/(?:antara|between|dari|from)\s*(?:rm)?\s*([\d.,]+\s*(?:k|ribu|juta|m)?)\s*(?:dan|and|hingga|to|-|sampai)\s*(?:rm)?\s*([\d.,]+\s*(?:k|ribu|juta|m)?)/.exec(q))){o.lo=aiMoney(m[1]);o.hi=aiMoney(m[2]);return o}
 if((m=/(?:bawah|under|below|kurang|maksimum|max|tak lebih|not more than|<)\s*(?:dari|daripada|than)?\s*(?:rm)?\s*([\d.,]+\s*(?:k|ribu|juta|m|million)?)/.exec(q)))o.hi=aiMoney(m[1]);
 if((m=/(?:atas|above|over|lebih|minimum|min|>)\s*(?:dari|daripada|than)?\s*(?:rm)?\s*([\d.,]+\s*(?:k|ribu|juta|m|million)?)/.exec(q)))o.lo=aiMoney(m[1]);
 if(!o.lo&&!o.hi&&(m=/rm\s*([\d.,]+\s*(?:k|ribu|juta|m|million)?)/.exec(q)))o.hi=aiMoney(m[1]);return o}
 function aiBmvMin(q){const m=/(\d{1,2})\s*%/.exec(q);if(m&&/diskaun|discount|bmv|bawah nilai|below market|murah/.test(q))return +m[1];if(/diskaun besar|big discount|diskaun tinggi|deep discount/.test(q))return 30;return 0}
-function aiDays(q){if(/hari ini|today/.test(q))return 0;if(/esok|tomorrow/.test(q))return 1;if(/minggu depan|next week|minggu hadapan/.test(q))return 14;if(/bulan depan|next month|bulan hadapan/.test(q))return 60;if(/minggu ini|this week|\b7 hari\b|\b7 days\b|seminggu/.test(q))return 7;if(/2 minggu|dua minggu|14 hari|two weeks|14 days/.test(q))return 14;if(/bulan ini|this month|\b30 hari\b|\b30 days\b|sebulan/.test(q))return 30;const m=/(\d{1,3})\s*(hari|days?)/.exec(q);return m?+m[1]:-1}
-function aiDistricts(q){const out=[];for(const d of uniq(3)){const low=d.toLowerCase();if(low.length>=4&&q.includes(low))out.push(d)}return out.sort((a,b)=>b.length-a.length).slice(0,1)}
-function aiBanks(q){if(TRIAL)return [];const out=[];for(const b of uniq(16)){const low=b.toLowerCase();if(low==='-')continue;const key=low.replace(/\b(bank|berhad|bhd|malaysia|\(m\))\b/g,'').trim();if(key.length>=3&&q.includes(key))out.push(b)}return out}
+const AIMON=['januari|january|jan','februari|february|feb','mac|march','april|apr','mei|(?:in|bulan|month of) may','jun|june','julai|july|jul','ogos|august|aug','september|sept|sep','oktober|october|oct','november|nov','disember|december|dec'].map(x=>new RegExp('(?:^| )(?:'+x+')(?= |$)'));
+function aiDays(q){const d=new Date(T0),wk=(7-d.getDay())%7,end=n=>Math.round((new Date(d.getFullYear(),d.getMonth()+n+1,0)-T0)/864e5);let m;
+if(/hari ini|today/.test(q))return [0,0];if(/lusa|day after tomorrow/.test(q))return [2,2];if(/esok|tomorrow/.test(q))return [1,1];if(/minggu depan|next week|minggu hadapan/.test(q))return [wk+1,wk+7];if(/bulan depan|next month|bulan hadapan/.test(q))return [end(0)+1,end(1)];
+if(/2 minggu|dua minggu|two weeks/.test(q))return [0,14];if(/minggu ini|this week/.test(q))return [0,wk];if(/seminggu/.test(q))return [0,7];if(/bulan ini|this month/.test(q))return [0,end(0)];if(/sebulan/.test(q))return [0,30];if((m=/(\d{1,3})\s*(hari|days?)/.exec(q)))return [0,+m[1]];
+const k=AIMON.findIndex(x=>x.test(q));if(k<0)return null;const n=(k-d.getMonth()+12)%12;return [n?end(n-1)+1:0,end(n)]}
 const aiActive=r=>isAvail(r)&&dt(r[12])>=T0;
 function aiUnitLine(r,i){const d=fmtDay(r[12]),tm=ok(r[13])?' '+r[13]:'',b=TRIAL&&/^XX/.test(String(r[6]||''))?'':(bmvv(r)>=10?aiT('disc',{v:Math.round(bmvv(r))+'%'}):'');
 return '<li data-id="'+esc(r[20])+'"><b>'+esc(pv(r[7]))+'</b> - '+esc(typeName(r))+', '+esc(pv(r[1]))+' - '+esc(d+tm)+(b?'<i>'+esc(b.trim())+'</i>':'')+'</li>'}
 function aiSort(rows,mode){const a=rows.slice();if(mode==='cheap')a.sort((x,y)=>(num(x[7])||9e15)-(num(y[7])||9e15));else if(mode==='pricey')a.sort((x,y)=>num(y[7])-num(x[7]));else if(mode==='bmv')a.sort((x,y)=>bmvv(y)-bmvv(x));else a.sort((x,y)=>(dt(x[12])||9e15)-(dt(y[12])||9e15));return a}
-function aiApplyUI(f){$('negeri').value=f.states[0]||'';daerahOpts();$('cat').value=f.cats[0]||'';$('pegangan').value='';$('impSel').value='';$('bankSel').value='';$('jenis').value='';$('pMin').value=f.price.lo?String(f.price.lo):'';$('pMax').value=f.price.hi?String(f.price.hi):'';$('q').value=f.districts[0]||(f.banks[0]||'');$('sort').value=f.mode==='cheap'?'harga':f.mode==='bmv'?(TRIAL?'rich':'bmv'):f.mode==='pricey'?'hharga':'tarikh';favMode=false;clearShared();render();}
+function aiApplyUI(f){const t=f.days||[0,9999];reset(true);$('q').value=f.what;$('pMin').value=f.price.lo?String(f.price.lo):'';$('pMax').value=f.price.hi?String(f.price.hi):'';bmv=f.bmv;
+if(f.days||f.rows.length!==filtered().length)filtered().forEach(r=>{const d=dt(r[12]);if(d>=T0+t[0]*864e5&&d<=T0+t[1]*864e5)selT.add(r[12])});
+$('sort').value=f.mode==='cheap'?'harga':f.mode==='bmv'?(TRIAL?'rich':'bmv'):f.mode==='pricey'?'hharga':'tarikh';paint();render()}
 function aiAnswer(q0){const q=aiNorm(q0),has=(...w)=>w.some(x=>q.includes(x)),acts=[],prem=()=>TRIAL?{label:aiT('unlock'),run:()=>{location.href=reqUrl()}}:null;
 if(!q)return {html:aiT('hi'),acts};
 if(/^(hi|hai|helo|hello|salam|assalamualaikum|hey|selamat (pagi|petang|malam)|good (morning|afternoon|evening))\b/.test(q)||has('terima kasih','thanks','thank you','tq'))return {html:aiT('hi'),acts};
@@ -3032,14 +3121,14 @@ if(/bida|bid|lelong\b.*(cara|how)|beli rumah lelong|buy at auction/.test(q))retu
 let um;if((um=/unit\s*(?:no\.?|nombor|number|ke-?)?\s*(\d{1,3})\b/.exec(q))||has('unit ini','this unit','unit tu','unit itu','yang ini')){const r=um?ROWS[+um[1]-1]:AI.last;if(!r)return {html:aiT('nounit'),acts};const n=um?+um[1]:(ROWS.indexOf(r)+1||'');const bm=TRIAL&&/^XX/.test(String(r[6]||''))?'':(bmvv(r)>=10?aiT('disc',{v:Math.round(bmvv(r))+'%'}):'');
 const a=[{label:aiT('open'),run:()=>openDetail(r)},{label:aiT('wa'),run:()=>window.open(waUnit(r,stOf(r)),'_blank','noopener')}];if(!TRIAL)a.push({label:aiT('getpos'),run:()=>window.open(waPos(r),'_blank','noopener')});
 return {html:esc(aiT('atunit',{n:n,t:typeName(r),a:pv(r[1]),d:fmtDay(r[12]),tm:ok(r[13])?' '+r[13]:'',p:pv(r[7]),b:bm,l:r[17]==='LACA'?aiT('laca'):ok(r[17])?aiT('nonlaca'):''})),acts:a}}
-const f={states:aiStates(q),cats:aiCats(q),price:aiPrice(q),bmv:aiBmvMin(q),days:aiDays(q),districts:aiDistricts(q),banks:aiBanks(q),mode:/termurah|cheapest|paling murah|lowest price|murah/.test(q)?'cheap':/termahal|most expensive|paling mahal|highest price/.test(q)?'pricey':/diskaun terbesar|biggest discount|paling besar|highest discount|best deal|paling untung|diskaun tertinggi/.test(q)?'bmv':/terdekat|soonest|paling awal|paling dekat|nearest date|earliest/.test(q)?'soon':''};
+const f={...aiWhat(q),price:aiPrice(q),bmv:aiBmvMin(q),days:aiDays(q),mode:/termurah|cheapest|paling murah|lowest price|murah/.test(q)?'cheap':/termahal|most expensive|paling mahal|highest price/.test(q)?'pricey':/diskaun terbesar|biggest discount|paling besar|highest discount|best deal|paling untung|diskaun tertinggi/.test(q)?'bmv':/terdekat|soonest|paling awal|paling dekat|nearest date|earliest/.test(q)?'soon':''};
 const ended=/terjual|sold|tiada pembida|no bidder|dibatal|cancel|keputusan|result/.test(q);
-const topical=/lelong|auction|unit|bida|jualan|rumah|hartanah|property|kondo|condo|teres|banglo|kedai|kilang|tanah/.test(q);if(f.days>=0&&!topical)f.days=-1;
-const cue=f.states.length||f.cats.length||f.price.lo||f.price.hi||f.bmv||f.days>=0||f.districts.length||f.banks.length||f.mode||has('berapa unit','how many','senarai','list','unit yang','units','ada tak','is there','any unit','tunjuk unit','show units');
-if(cue&&!ended){let rows=DATA.filter(r=>aiActive(r)&&(!f.states.length||f.states.includes(r[2]))&&(!f.cats.length||f.cats.includes(r[21]))&&(!f.price.lo||num(r[7])>=f.price.lo)&&(!f.price.hi||(num(r[7])>0&&num(r[7])<=f.price.hi))&&(!f.bmv||bmvv(r)>=f.bmv)&&(!f.districts.length||f.districts.includes(r[3]))&&(!f.banks.length||f.banks.includes(r[16]))&&(f.days<0||(dt(r[12])>=T0&&dt(r[12])<=T0+(f.days+1)*864e5)));
+const topical=/lelong|auction|unit|bida|jualan|rumah|hartanah|property|kondo|condo|teres|banglo|kedai|kilang|tanah/.test(q);if(f.days&&!topical&&!f.cue)f.days=null;
+const cue=f.cue||f.price.lo||f.price.hi||f.bmv||f.days||f.mode||has('berapa unit','how many','senarai','list','unit yang','units','ada tak','is there','any unit','tunjuk unit','show units');
+if(cue&&!ended){const T=f.what?qParse(f.what,0):[];let rows=f.miss?[]:DATA.filter(r=>aiActive(r)&&T.every(t=>qHit(hay(r),t))&&(!f.price.lo||num(r[7])>=f.price.lo)&&(!f.price.hi||(num(r[7])>0&&num(r[7])<=f.price.hi))&&(!f.bmv||bmvv(r)>=f.bmv)&&(!f.days||(dt(r[12])>=T0+f.days[0]*864e5&&dt(r[12])<=T0+f.days[1]*864e5)));f.rows=rows;
 if(TRIAL&&f.bmv&&!DATA.some(r=>/\d/.test(String(r[6]||''))))return {html:aiT('prem'),acts:prem()?[prem()]:[]};
 if(!rows.length)return {html:aiT('none'),acts};
-const mode=f.mode||(f.days>=0?'soon':'soon');rows=aiSort(rows,mode);const top=rows.slice(0,3);
+const mode=f.mode||'soon';rows=aiSort(rows,mode);const top=rows.slice(0,3);
 const head=aiT(mode==='cheap'?'cheapest':mode==='bmv'?'biggest':mode==='pricey'?'priciest':'soonest');
 const html='<b>'+esc(rows.length===1?aiT('found1'):aiT('found',{n:rows.length.toLocaleString('en-MY')}))+'.</b> '+esc(head)+'<ol class="ai-units">'+top.map(aiUnitLine).join('')+'</ol>'+aiSrc();
 return {html,acts:[{label:aiT('more'),run:()=>{aiApplyUI(f);aiGuideRows()}}]}}
@@ -3451,8 +3540,8 @@ const apT=()=>AP_TXT[LANG]||AP_TXT.en;
 function apI18n(){const b=G('apBtn'),h=G('apHelp');if(b)b.querySelector('small').textContent=apT().sub;if(h)h.textContent=apT().help}
 function apInit(){if(!apOn()){const w=G('apWrap');if(w)w.remove();return}
 if(!G('apWrap')){const acts=document.querySelector('.hd .hd-acts');if(!acts)return;const w=document.createElement('div');w.className='ap-wrap';w.id='apWrap';
-w.innerHTML='<a class="ap-btn" id="apBtn" href="'+AP_URL+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l3 2-3 2M12 13h4"/></svg><span class="ap-t">Agent Portal<small></small></span><i class="ap-dot" aria-hidden="true"></i></a><button type="button" class="ap-help" id="apHelp"></button>';
-acts.appendChild(w);G('apHelp').onclick=()=>apTour(true);G('apBtn').addEventListener('click',e=>{e.preventDefault();gtrack('agent_portal_open',{});apGo()})}
+w.innerHTML='<a class="ap-btn" id="apBtn" href="'+AP_URL+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l3 2-3 2M12 13h4"/></svg><span class="ap-t">Agent Portal<small></small></span><i class="ap-dot" aria-hidden="true"></i></a><a class="ap-acad" id="apAcad" href="https://academy.lelongbidgroup.com/" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="acGold" x1="10" y1="54" x2="46" y2="7" gradientUnits="userSpaceOnUse"><stop stop-color="#D49A48"/><stop offset=".43" stop-color="#F8CC82"/><stop offset="1" stop-color="#FFEAB7"/></linearGradient></defs><path d="M5 57V33l12-7v31zm18 0V22l12-7v42zm18 0V11l12-7v53z" fill="url(#acGold)"/><path d="M53 4l6 4v49h-6V4Z" fill="#B17F43"/><path fill="#0C1A27" d="m29 33 14 9-14 9z"/></svg><span>LelongBid <em>ACADEMY</em></span></a><button type="button" class="ap-help" id="apHelp"></button>';
+acts.appendChild(w);G('apAcad').addEventListener('click',()=>gtrack('academy_open',{}));G('apHelp').onclick=()=>apTour(true);G('apBtn').addEventListener('click',e=>{e.preventDefault();gtrack('agent_portal_open',{});apGo()})}
 apI18n();
 if(ls.get('aptour_'+ACODE)!=='done')setTimeout(()=>{if(!AT&&!agTourDue()&&!G('apTour')&&apOn())apTour(false)},1500)}
 function apGo(){if(!ACODE){window.open(AP_URL,'_blank','noopener');return}
