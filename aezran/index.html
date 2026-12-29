@@ -3213,7 +3213,7 @@ const dadPortals=['iproperty','mudah'];
 const dadSaving=new Set(),dadErrors=new Set();
 let dadLastStatus='loading';
 const dadDate=iso=>iso.split('-').reverse().join('/');
-var USADS=false;
+var USADS=true;
 let USM=null,USD=null,USN=-1;
 const usIso=v=>{if(/^\d{4}-\d\d-\d\d/.test(v))return v.slice(0,10);const t=dt(v),d=new Date(t);return t>0?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):''};
 function usRow(sid){if(USD!==DATA||USN!==DATA.length){USD=DATA;USN=DATA.length;USM=new Map();const on=new Set();for(const r of DATA){const s=stOf(r);if(!r[SID])continue;if(s==='active')on.add(r[SID]);else if(s==='unsold'&&!r[NBU]&&!(USM.has(r[SID])&&dt(USM.get(r[SID])[12])>dt(r[12])))USM.set(r[SID],r)}on.forEach(s=>USM.delete(s))}return USM.get(sid)||null}
