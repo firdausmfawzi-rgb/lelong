@@ -1404,6 +1404,9 @@ html.ax .hds-c .hds-go{position:absolute;inset:0;z-index:6;width:100%;height:100
 #axOwn b{display:block;font-size:.92rem}#axOwn small{display:block;font-size:.72rem;color:var(--muted);line-height:1.2}#axSt span{display:block;font-size:.8rem;font-weight:700}#axSt b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums}
 #axOwn [aria-pressed="true"],#axSt [aria-pressed="true"]{border-color:#8a5c00;background:#8a5c00;color:#fff}#axOwn [aria-pressed="true"] small{color:#fff}#axSt button:disabled{opacity:.6}
 #axSt [data-s1="relist"]:not([aria-pressed="true"]) b,#axSt [data-s1="expired"]:not([aria-pressed="true"]) b{color:var(--rd)}
+#axUs{display:flex;align-items:center;gap:11px;width:100%;min-height:62px;margin:0 0 7px;padding:8px 13px;border:2px solid #b3261e;border-radius:13px;background:#b3261e;color:#fff;text-align:left;box-shadow:0 0 0 3px rgba(179,38,30,.2)}#axUs .axi{flex:none;width:26px;height:26px}#axUs span{flex:1;min-width:0}#axUs strong{display:block;font-size:1rem;font-weight:800;line-height:1.2}#axUs small{display:block;margin-top:2px;font-size:.79rem;line-height:1.28}#axUs b{flex:none;font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums}#axUs[aria-pressed="true"]{background:#7d1410;border-color:#7d1410;box-shadow:0 0 0 3px rgba(179,38,30,.45)}
+#axUs.nil:not([aria-pressed="true"]){min-height:46px;border:1.5px solid var(--gdl);background:var(--surface);color:var(--fg);box-shadow:none}#axUs.nil small:empty{display:none}#axUs:disabled{opacity:.6}
+html.ax .ads-flag.bump{background:#b3261e;color:#fff}html.ax .ads-flag.bump .af-i{background:rgba(255,255,255,.22)}html.ax .card.ax-c[data-ads="bump"]{border-color:#b3261e!important}html.ax .dad-relist.us{background:var(--rdb);color:var(--rd);border-color:#b3261e}html.ax .dad-repost.us{background:#b3261e!important;border-color:#b3261e!important;color:#fff!important}
 .ax-q2{display:none;flex-wrap:wrap;align-items:center;gap:6px}.ax-q2 small{flex:1 1 100%;font-size:.82rem;color:var(--fg)}.ax-q2:has(small:not(:empty)){display:flex}.ax-q2 .btn{min-height:44px;border-color:var(--gdl);font-size:.88rem;font-weight:700}
 html.ax #fpH1{display:flex;align-items:center;gap:8px;margin:0 0 5px;min-height:26px}html.ax #fpH1 b{font-size:.92rem}html.ax #fpH1 small{display:none}html.ax #fpH1 .q{flex:none;width:26px;height:26px;min-height:0;margin-left:auto;font-size:.8rem;border-width:1.5px}
 html.ax.agm .stdd #statusSeg.stc{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;padding:0;border:0;border-radius:0;background:none!important;box-shadow:none!important}
@@ -1856,7 +1859,7 @@ a.ulk-go.reqbtn{min-height:54px;font-size:1.06rem}
 <label for="dadOwner">Done Ads</label>
 <select id="dadOwner"><option value="" data-i18n="dad_all_owners">Highrise and landed</option><option value="Faezah" data-i18n="dad_high">Highrise</option><option value="Suhaila" data-i18n="dad_land">Landed</option></select>
 <label for="dadState" data-i18n="dad_state">Posting status</label>
-<select id="dadState"><option value="" data-i18n="dad_all">All statuses</option><option value="posted" data-i18n="dad_posted">Posted on at least one portal</option><option value="pending" data-i18n="dad_pending">Still to post on at least one portal</option><option value="expired" data-i18n="dad_expired">Expired on at least one portal</option><option value="relist" data-i18n="dad_relist">Back at auction: repost the ads</option><option value="reposted" data-i18n="dad_reposted_f">Done Reposted</option></select>
+<select id="dadState"><option value="" data-i18n="dad_all">All statuses</option><option value="posted" data-i18n="dad_posted">Posted on at least one portal</option><option value="pending" data-i18n="dad_pending">Still to post on at least one portal</option><option value="expired" data-i18n="dad_expired">Expired on at least one portal</option><option value="unsold" data-i18n="dad_unsold">Unsold: edit and bump</option><option value="relist" data-i18n="dad_relist">Back at auction: repost the ads</option><option value="reposted" data-i18n="dad_reposted_f">Done Reposted</option></select>
 <small id="dadFilterNote" role="status"></small><button id="dadRetry" type="button" class="btn" data-i18n="dad_retry" hidden>Retry</button>
 <button id="dadLedger" type="button" class="btn" data-i18n="dad_ledger">Ad expiry dates</button>
 </div></details></div>
@@ -1999,7 +2002,7 @@ dad_state:"Posting status",
 dad_all:"All statuses",
 dad_posted:"Posted on at least one portal",
 dad_pending:"Still to post on at least one portal",
-dad_expired:"Expired on at least one portal",dad_relist:"Back at auction: repost the ads",dad_reposted_f:"Done Reposted",
+dad_expired:"Expired on at least one portal",dad_unsold:"Unsold: edit and bump the ads",dad_relist:"Back at auction: repost the ads",dad_reposted_f:"Done Reposted",
 dad_tick:"Tick when posted · {days} days",
 dad_date:"Posted {date}",
 dad_until:"Expires {date}",
@@ -2096,7 +2099,7 @@ dad_state:"Status iklan",
 dad_all:"Semua status",
 dad_posted:"Dah iklan di sekurang-kurangnya satu portal",
 dad_pending:"Belum iklan di sekurang-kurangnya satu portal",
-dad_expired:"Luput di sekurang-kurangnya satu portal",dad_relist:"Masuk lelong semula: post semula iklan",dad_reposted_f:"Sudah Done Reposted",
+dad_expired:"Luput di sekurang-kurangnya satu portal",dad_unsold:"Unsold: edit dan bump iklan",dad_relist:"Masuk lelong semula: post semula iklan",dad_reposted_f:"Sudah Done Reposted",
 dad_tick:"Tanda bila dah iklan · {days} hari",
 dad_date:"Diiklankan {date}",
 dad_until:"Luput {date}",
@@ -2619,10 +2622,11 @@ relist.clear();nextR.forEach((v,k)=>relist.set(k,v));reposted.clear();nextP.forE
 }
 function relistOf(sid){return relist.get(canonical(sid))||null}
 function repostsOf(sid){return reposted.get(canonical(sid))||[]}
-async function repost(sid){
-const rl=relistOf(sid);
-if(state!=='ready'||!sourceReady||blocked.has(sid)||!validSid(sid)||!rl)throw new Error('Repost unavailable');
+async function repost(sid,ended){
+const rl=ended?{round:ended}:relistOf(sid);
+if(state!=='ready'||!sourceReady||blocked.has(sid)||!validSid(sid)||!rl||!iso(rl.round))throw new Error('Repost unavailable');
 try{
+if(ended&&repostsOf(sid).some(x=>x.round===ended&&!x.cleared)){const {data}=await request('PUT',{sid,round:ended,done:false},'/repost');writeRevision++;takeRelist(data)}
 const {data,conflict}=await request('PUT',{sid,round:rl.round},'/repost');
 writeRevision++;takeRelist(data);if(iso(data.today))stamp=data.today;changed();
 if(conflict)throw new Error('Auction date changed');
@@ -3209,6 +3213,16 @@ const dadPortals=['iproperty','mudah'];
 const dadSaving=new Set(),dadErrors=new Set();
 let dadLastStatus='loading';
 const dadDate=iso=>iso.split('-').reverse().join('/');
+var USADS=false;
+let USM=null,USD=null,USN=-1;
+const usIso=v=>{if(/^\d{4}-\d\d-\d\d/.test(v))return v.slice(0,10);const t=dt(v),d=new Date(t);return t>0?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):''};
+function usRow(sid){if(USD!==DATA||USN!==DATA.length){USD=DATA;USN=DATA.length;USM=new Map();const on=new Set();for(const r of DATA){const s=stOf(r);if(!r[SID])continue;if(s==='active')on.add(r[SID]);else if(s==='unsold'&&!r[NBU]&&!(USM.has(r[SID])&&dt(USM.get(r[SID])[12])>dt(r[12])))USM.set(r[SID],r)}on.forEach(s=>USM.delete(s))}return USM.get(sid)||null}
+function dadUnsold(sid){
+if(!USADS||!faOn()||DAD.status()!=='ready'||!DAD.sourceReady()||DAD.blocked(sid)||DAD.relist(sid))return '';
+const r=usRow(sid),d=r?usIso(r[12]):'';
+if(!d||d>DAD.today()||!dadPortals.some(p=>{const c=DAD.get(sid,p);return c&&c.posted<=d}))return '';
+return DAD.reposts(sid).some(x=>!x.cleared&&x.round===d&&x.on>=d)?'':d;
+}
 function dadMatch(row,owner,state,forFacet){
 if(!owner&&!state)return true;
 const assigned=DAD.owner(row);
@@ -3219,7 +3233,8 @@ if(ended && (DAD.status()!=='ready'||!DAD.sourceReady()||DAD.blocked(row[SID])||
 if(!state)return true;
 if(DAD.status()!=='ready'||!DAD.sourceReady())return !!forFacet;
 if(DAD.blocked(row[SID])||(ended&&state==='pending'))return false;
-if(state==='todo')return !ended&&(!!DAD.relist(row[SID])||dadPortals.some(p=>{const c=DAD.get(row[SID],p);return !c||c.expires<=DAD.today()}));
+if(state==='unsold')return usRow(row[SID])===row&&!!dadUnsold(row[SID]);
+if(state==='todo')return !ended&&(!!DAD.relist(row[SID])||!!dadUnsold(row[SID])||dadPortals.some(p=>{const c=DAD.get(row[SID],p);return !c||c.expires<=DAD.today()}));
 if(state==='relist')return !!DAD.relist(row[SID]);
 if(state==='reposted')return DAD.reposts(row[SID]).some(x=>!x.cleared);
 const records=dadPortals.map(p=>DAD.get(row[SID],p));
@@ -3229,6 +3244,7 @@ return records.some(Boolean);
 }
 function dadFilterUI(){
 const enabled=dadOn();
+if(!USADS){const o=$('dadState').querySelector('[value="unsold"]');if(o)o.remove()}
 $('dadFld').hidden=!enabled;
 if(!enabled){$('dadOwner').value='';$('dadState').value='';return}
 const status=DAD.status();
@@ -3277,6 +3293,12 @@ if(rl)return '<div class="dad-relist" role="alert">\u26A0\uFE0F '+esc(dadLedgerT
 'BACK AT AUCTION: new date '+dadDate(rl.round)+' (the ads were done for the auction on '+dadDate(rl.prev)+'). Repost the ads, then press Done Reposted.'))+'</div>'+
 '<button type="button" class="btn dad-repost"'+(dadSaving.has(key)?' disabled':'')+'>\u2713 Done Reposted</button>'+
 (dadErrors.has(key)?'<small class="dad-note">'+esc(tx('dad_save_error'))+'</small>':'');
+const us=dadUnsold(sid);
+if(us){const p=Math.round(num(usRow(sid)[7])*.9),np=p>0?'RM'+p.toLocaleString('en-US'):'',on=dadPortals.filter(x=>DAD.get(sid,x)).map(x=>x==='mudah'?'Mudah':'iProperty').join(' + ');
+return '<div class="dad-relist us" role="alert">'+esc(dadLedgerText('UNSOLD pada '+dadDate(us)+'. Edit iklan di '+on+(np?' (anggaran harga baharu '+np+')':'')+', bump, kemudian tekan Done Edit & Bump.',
+'UNSOLD on '+dadDate(us)+'. Edit the ad on '+on+(np?' (estimated new price '+np+')':'')+', bump it, then press Done Edit & Bump.'))+'</div>'+
+'<button type="button" class="btn dad-repost us" data-round="'+us+'"'+(dadSaving.has(key)?' disabled':'')+'>\u2713 Done Edit &amp; Bump</button>'+
+(dadErrors.has(key)?'<small class="dad-note">'+esc(tx('dad_save_error'))+'</small>':'')}
 if(!last||last.cleared)return '';
 const ukey=sid+'/unrepost';
 return '<small class="dad-reposted">\u2713 '+esc(dadLedgerText('Repost '+dadDate(last.on)+' · lelongan '+dadDate(last.round),'Reposted '+dadDate(last.on)+' · auction '+dadDate(last.round)))+'</small>'+
@@ -3309,6 +3331,7 @@ function adsState(sid){
 if(!faOn()||!sid||DAD.status()!=='ready'||!DAD.sourceReady()||DAD.blocked(sid))return null;
 const rl=DAD.relist(sid);
 if(rl)return {st:'relist',i:'\u27F3',t:dadLedgerText('MASUK LELONG SEMULA · POST SEMULA IKLAN','BACK AT AUCTION · REPOST THE ADS'),d:dadLedgerText('Lelongan ','Auction ')+dadDate(rl.round)};
+const us=dadUnsold(sid);if(us)return {st:'bump',i:'\u27F3',t:dadLedgerText('UNSOLD · EDIT DAN BUMP IKLAN','UNSOLD · EDIT AND BUMP THE AD'),d:dadLedgerText('Lelongan ','Auction ')+dadDate(us)};
 const nm=p=>p==='mudah'?'Mudah':'iProperty',recs=dadPortals.map(p=>[p,DAD.get(sid,p)]).filter(x=>x[1]),live=recs.filter(x=>x[1].expires>DAD.today());
 if(live.length===dadPortals.length)return {st:'done',i:'✓',t:dadLedgerText('IKLAN SIAP','ADS DONE'),d:live.map(x=>nm(x[0])).join(' + ')};
 if(live.length)return {st:'part',i:live.length+'/'+dadPortals.length,t:dadLedgerText('IKLAN SEPARUH SIAP','ADS PARTLY DONE'),d:live.map(x=>nm(x[0])).join(' + ')+dadLedgerText(' sahaja',' only')};
@@ -3435,7 +3458,7 @@ const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,b
 const dadOwner=dadOn()?$('dadOwner').value:'',dadState=dadOn()?$('dadState').value:'',as=faOn()?$('aucSel').value:'';
 const lo=priceLo(),hi=priceHi(),im=$('impSel').value,ct=$('cat').value,rs=railSelected(),ags=agSelected(),tdm=dvpSelected()?dvpOnly:'';
 const kept=FQ,key=kept&&JSON.stringify([n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,skip==='aucSel'?'':as,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bmv,laca,status,NEWONLY,agOnly,agCx,agDay,skip==='dvp'?'':tdm]);if(kept&&kept.has(key))return kept.get(key);
-const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(skip==='dvp'||dvpOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(status==='all'?stOf(r)!=='expired'||pendR(r):status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status));
+const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(skip==='dvp'||dvpOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(dadState==='unsold'||(status==='all'?stOf(r)!=='expired'||pendR(r):status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
 if(kept)kept.set(key,rows);return rows;
 }
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
@@ -4376,7 +4399,7 @@ sh_flipa:'Resell calculator, client {n}',sh_flipa_s:'Other fee filled in: RM2,00
 again:'Posted again today',again_ok:'Saved. The new expiry date is on.',again_no:'The old tick is off and the new one is not saved yet. Press the button again.',again_re:'Save the tick again',lg_open:'Open the unit',lg_none:'This unit is not in the list.',rm_no:'Not saved yet',err_u:'{u}: the tick was not saved. Open the unit and tick again.',c_fee:' = {g}, less the {f}% system fee = {a}',dn:'{p} cheaper',up:'{p} dearer',ow:'{a}',ow_g:'Group',ow_n:'{n}/2 live',ow_x:'{n} expired',c_wait:'The commission table did not load.',reload:'Reload the page',c_rule:'From the table',all_q:'Search "{q}" in every unit ({n})',room:'{n} room rental ads · {v}',a1:'Photos',a2:'Ad text',a3:'Tick after posting',a_dl:'Download all ({n})',a_dl1:'Download photo',a_nophoto:'No real photo yet. The picture on the card is an illustration.',a_wm:'This photo carries a watermark. Check it before you post.',
 a_mudah:'Mudah',a_iprop:'iProperty / PropertyGuru',a_telegram:'Telegram',a_social:'Threads / Facebook',a_miss:'Not in the text yet, check first: {l}',a_ended:'This auction has ended, so there is nothing new to tick.',
 prev:'Previous unit',nxt:'Next unit',of:'{i} of {n}',
-who:'Which units',all:'All',hi:'Highrise',lo:'Landed, shop, land',what:'What to do',q_todo:'To do',q_relist:'Back at auction',q_expired:'Expired',q_pending:'Not posted',q_posted:'Posted',q_reposted:'Reposted',exp:'Expiry dates',
+who:'Which units',all:'All',hi:'Highrise',lo:'Landed, shop, land',what:'What to do',q_todo:'To do',q_unsold:'Unsold: edit and bump',q_unsold_s:'Do these first. The ad is up, nobody bid, the next auction is coming.',q_unsold_0:'None left. Every unsold ad is edited and bumped.',q_relist:'Back at auction',q_expired:'Expired',q_pending:'Not posted',q_posted:'Posted',q_reposted:'Reposted',exp:'Expiry dates',
 q_t:'Dev. price',q_r:'Near train',sort:'Sort',list:'My list',menu:'Menu',filter:'Filter',
 g_loc:'Location',g_prop:'Property',g_price:'Price',g_auc:'Auction',g_agent:'For agents',
 m_tools:'Quick tools',m_ai:'AI Compare',m_ai0:'Press the scales on two units first',m_find:'Quick Find',m_share:'Share page',m_exp:'Ad expiry dates',m_admin:'Done Ads',f_now:'{n} on',hd_all:'See all'},
@@ -4397,7 +4420,7 @@ sh_flipa:'Resell calculator, klien {n}',sh_flipa_s:'Fi lain sudah diisi: RM2,000
 again:'Dah post semula hari ini',again_ok:'Disimpan. Tarikh luput baharu sudah masuk.',again_no:'Tick lama sudah dibuang tetapi tick baharu belum disimpan. Tekan butang ini sekali lagi.',again_re:'Simpan semula tick',lg_open:'Buka unit',lg_none:'Unit ini tiada dalam senarai.',rm_no:'Belum disimpan',err_u:'{u}: tick tidak disimpan. Buka unit itu dan tick semula.',c_fee:' = {g}, tolak yuran sistem {f}% = {a}',dn:'{p} lebih murah',up:'{p} lebih mahal',ow:'{a}',ow_g:'Kumpulan',ow_n:'{n}/2 siap',ow_x:'{n} luput',c_wait:'Jadual komisen tidak dapat dimuatkan.',reload:'Muat semula laman',c_rule:'Petikan jadual (Inggeris)',all_q:'Cari "{q}" dalam semua unit ({n})',room:'{n} iklan sewa bilik · {v}',a1:'Gambar',a2:'Teks iklan',a3:'Tick selepas siar',a_dl:'Muat turun semua ({n})',a_dl1:'Muat turun gambar',a_nophoto:'Belum ada gambar sebenar. Gambar pada kad hanyalah hiasan.',a_wm:'Gambar ini ada watermark. Semak sebelum siar.',
 a_mudah:'Mudah',a_iprop:'iProperty / PropertyGuru',a_telegram:'Telegram',a_social:'Threads / Facebook',a_miss:'Belum ada dalam teks, semak dahulu: {l}',a_ended:'Lelong ini sudah tamat, jadi tiada tick baharu.',
 prev:'Unit sebelum',nxt:'Unit seterusnya',of:'{i} daripada {n}',
-who:'Unit mana',all:'Semua',hi:'Highrise',lo:'Landed, kedai, tanah',what:'Apa nak dibuat',q_todo:'Perlu dibuat',q_relist:'Lelong semula',q_expired:'Luput',q_pending:'Belum iklan',q_posted:'Dah iklan',q_reposted:'Dah repost',exp:'Tarikh luput',
+who:'Unit mana',all:'Semua',hi:'Highrise',lo:'Landed, kedai, tanah',what:'Apa nak dibuat',q_todo:'Perlu dibuat',q_unsold:'Unsold: edit dan bump',q_unsold_s:'Buat ini dahulu. Iklan sudah ada, tiada pembida, menunggu lelong seterusnya.',q_unsold_0:'Tiada baki. Semua iklan unsold sudah diedit dan di-bump.',q_relist:'Lelong semula',q_expired:'Luput',q_pending:'Belum iklan',q_posted:'Dah iklan',q_reposted:'Dah repost',exp:'Tarikh luput',
 q_t:'Harga pemaju',q_r:'Dekat tren',sort:'Susun',list:'Senarai',menu:'Menu',filter:'Tapis',
 g_loc:'Lokasi',g_prop:'Hartanah',g_price:'Harga',g_auc:'Lelong',g_agent:'Untuk ejen',
 m_tools:'Alat pantas',m_ai:'AI Compare',m_ai0:'Tekan butang penimbang pada dua unit dahulu',m_find:'Carian Mudah',m_share:'Kongsi laman',m_exp:'Tarikh luput iklan',m_admin:'Done Ads',f_now:'{n} dipilih',hd_all:'Lihat semua'}};
@@ -4596,7 +4619,7 @@ const sp=document.createElement('div');sp.innerHTML='<svg xmlns="http://www.w3.o
 const rl=mk('axRole',[['agent','agent','ag'],['admin','ads','ad']].map(([v,i,k])=>'<button type="button" data-r="'+v+'">'+axS(i)+'<span><b data-axi="'+k+'"></b><small data-axi="'+k+'_s"></small></span></button>').join(''));rl.setAttribute('role','group');
 rl.onclick=e=>{const b=e.target.closest('[data-r]');if(b)axMode(b.dataset.r)};
 const ad=mk('axAdm','<div class="ax-q1"><b data-axi="who"></b><div id="axOwn" role="group" aria-label="'+axT('who')+'">'+[['','all',''],['Faezah','hi',''],['Suhaila','lo','']].map(([v,k,s])=>'<button type="button" data-o="'+v+'"><b'+(k?' data-axi="'+k+'">':'>'+v)+'</b>'+(s?'<small data-axi="'+s+'"></small>':'')+'</button>').join('')+'</div></div>'
-+'<div class="ax-q1"><div class="ax-qh"><b data-axi="what"></b><button type="button" id="axExp">'+axS('hist')+'<span data-axi="exp"></span></button></div><div id="axSt" role="group">'+AXQ.map(k=>'<button type="button" data-s1="'+k+'"><span data-axi="q_'+k+'"></span><b></b></button>').join('')+'</div></div><div class="ax-q2"><small id="axNote" role="status"></small><button type="button" class="btn" id="axTry" hidden></button></div>');
++'<div class="ax-q1"><div class="ax-qh"><b data-axi="what"></b><button type="button" id="axExp">'+axS('hist')+'<span data-axi="exp"></span></button></div>'+(USADS?'<button type="button" id="axUs" data-s1="unsold">'+axS('ads')+'<span><strong data-axi="q_unsold"></strong><small></small></span><b></b></button>':'')+'<div id="axSt" role="group">'+AXQ.map(k=>'<button type="button" data-s1="'+k+'"><span data-axi="q_'+k+'"></span><b></b></button>').join('')+'</div></div><div class="ax-q2"><small id="axNote" role="status"></small><button type="button" class="btn" id="axTry" hidden></button></div>');
 if(!dadOn())ad.style.display='none';
 ad.onclick=e=>{const o=e.target.closest('[data-o]'),s=e.target.closest('[data-s1]');if(o)axPick('dadOwner',o.dataset.o);else if(s){const v=s.dataset.s1===$('dadState').value?'':s.dataset.s1;axPick('dadState',v);if(v)axSee()}else if(e.target.closest('#axTry'))dadRefresh();else if(e.target.closest('#axExp'))dadOpenLedger($('dadOwner').value)};
 document.querySelector('.hd-title').after(rl);(G('fpH1')||row).before(ad);if(G('fpH1'))G('fpH1').children[1].after($('fpNote'));const o=document.createElement('option');o.value='todo';o.dataset.i18n='dad_todo';o.textContent=tx('dad_todo');$('dadState').options[0].after(o);
@@ -4643,7 +4666,8 @@ const g={loc:[$('negeri').value,selD.size],prop:[$('cat').value,$('jenis').value
 for(const k in g){const c=g[k].filter(Boolean).length,e=G('axGn').querySelector('[data-g="'+k+'"] em');W(e,c)}}
 function axAdmUI(){if(!dadOn())return;const ready=DAD.status()==='ready'&&DAD.sourceReady(),o=$('dadOwner').value,s=$('dadState').value;
 G('axOwn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===o)));
-let N=null;if(ready){const k=$('dadState');k.value='';let base;try{base=filtered()}finally{k.value=s}N={};AXQ.forEach(q=>{N[q]=base.filter(r=>dadMatch(r,o,q)).length})}
+let N=null;if(ready){const k=$('dadState');k.value='';let base;try{base=filtered()}finally{k.value=s}N={};AXQ.forEach(q=>{N[q]=base.filter(r=>dadMatch(r,o,q)).length});k.value='unsold';try{N.unsold=filtered().length}finally{k.value=s}}
+{const b=G('axUs');if(b){b.disabled=!ready;b.classList.toggle('nil',!N||!N.unsold);b.setAttribute('aria-pressed',String(s==='unsold'));b.querySelector('small').textContent=N?axT(N.unsold?'q_unsold_s':'q_unsold_0'):'';b.lastElementChild.textContent=N?N.unsold.toLocaleString('en-MY'):'–'}}
 G('axSt').querySelectorAll('button').forEach(b=>{const k=b.dataset.s1;b.disabled=!ready;b.setAttribute('aria-pressed',String(k===s));b.querySelector('b').textContent=N?N[k].toLocaleString('en-MY'):'–'});
 const e=DAD.status()==='error';G('axNote').textContent=ready?'':e?tx('dad_error'):DAD.status()==='ready'?tx('dad_source_error'):'';G('axTry').hidden=!e&&DAD.status()!=='ready'||ready;G('axTry').textContent=tx('dad_retry')}
 const adsFlagSet2=r=>{const p=G('axP'),f=p.querySelector(':scope>.ads-flag'),h=adsFlagHtml(r[SID]);if((f?f.outerHTML:'')===h)return;if(f)f.remove();if(h)p.insertAdjacentHTML('afterbegin',h)};
@@ -4936,7 +4960,7 @@ PEND.cat=typeof s.c==='string'?s.c:'';PEND.jenis=typeof s.j==='string'?s.j:'';PE
 arr(s.t).forEach(x=>selT.add(x));arr(s.y).forEach(x=>selY.add(x));
 $('pMin').value=fmtNum(s.lo);$('pMax').value=fmtNum(s.hi);
 bmv=[0,10,20,30,40,50].includes(+s.b)?+s.b:0;laca=['','LACA','Non-LACA'].includes(s.l)?s.l:'';railOnly=railFilterOn()&&s.rail===true;dvpOnly=!dvpFilterOn()?'':s.dvp===true?'any':['exact','range','any'].includes(s.dvp)?s.dvp:'';
-if(dadOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired','relist','reposted','todo'].includes(s.adsState)?s.adsState:''}
+if(dadOn()){$('dadOwner').value=['Faezah','Suhaila'].includes(s.owner)?s.owner:'';$('dadState').value=['posted','pending','expired','relist','reposted','todo','unsold'].includes(s.adsState)?s.adsState:''}
 return true}
 function render(){FQ=new Map();try{renderNow()}finally{FQ=null}}
 function renderNow(){if(!axSkip())facetOpts();
@@ -4989,7 +5013,7 @@ catch(err){st.textContent=dadLedgerText('Tidak dapat disimpan. Cuba lagi.','Coul
 dadTap('click',async e=>{const b=e.target.closest('.dad-repost');if(!b||!faOn())return;
 const d=b.closest('.dad-card'),sid=d&&d.dataset.sid,key=sid+'/repost';if(!sid||dadSaving.has(key))return;
 dadSaving.add(key);dadErrors.delete(key);dadSync();
-try{await DAD.repost(sid)}catch{dadErrors.add(key);toast(tx('dad_save_error'))}finally{dadSaving.delete(key);dadSync()}});
+try{await DAD.repost(sid,b.dataset.round)}catch{dadErrors.add(key);toast(tx('dad_save_error'))}finally{dadSaving.delete(key);dadSync()}});
 dadTap('click',async e=>{const b=e.target.closest('.dad-unrepost');if(!b||!faOn())return;
 const d=b.closest('.dad-card'),sid=d&&d.dataset.sid,key=sid+'/unrepost';if(!sid||dadSaving.has(key))return;
 if(!confirm(dadLedgerText('Buang tick Done Reposted untuk unit ini? Tick dan untick kekal dalam Sejarah iklan.','Untick Done Reposted for this unit? The tick and the untick stay in the posting history.')))return;
