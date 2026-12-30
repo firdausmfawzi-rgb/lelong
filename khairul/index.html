@@ -4709,7 +4709,7 @@ if(!AXF0){AXF0=true;const S=$('sort');if(ADS&&ADS.units&&!S.querySelector('[valu
 railUI();dadFilterUI();return true}
 function axList(){if(axOn()&&!$('sheet').hidden){AXDR=true;return}AXDR=false;drawList()}
 let AXSF=null;
-function axSh(o){if(!axOn())return;if(!o){axInert(!!axW());if(AXSF&&AXSF.isConnected&&!axW())AXSF.focus({preventScroll:true});AXSF=null;if(AXDR)axList();if(!ROWS.length)axNone();return}
+function axSh(o){if(!axOn()){if(!o)axInert(false);return}if(!o){axInert(!!axW());if(AXSF&&AXSF.isConnected&&!axW())AXSF.focus({preventScroll:true});AXSF=null;if(AXDR)axList();if(!ROWS.length)axNone();return}
 if(!AXSF)AXSF=document.activeElement;axInert(true);const f=()=>{if($('sheet').hidden)return;const k=FQ;FQ=k||new Map();try{daerahOpts();facetOpts()}finally{FQ=k}fitSels()};
 if(!AXF1){AXF1=true;$('close').focus({preventScroll:true});requestAnimationFrame(()=>setTimeout(()=>{AXF1=false;f()},0))}}
 let AXF1=false;
@@ -4775,7 +4775,7 @@ function axFoot(s){const r=s.r,id=esc(r[20]),fav=FAV.has(r[20]),nav=(d,k,l)=>'<b
 return nav(-1,'back','prev')+'<button type="button" class="btn fav hrt" data-id="'+id+'" aria-pressed="'+fav+'" aria-label="'+esc(favWord(fav))+'">'+axS('fav')+'<span>'+axT('b_save')+'</span></button><button type="button" class="btn posdl" data-id="'+id+'">'+axS('pos')+'<span>POS</span></button><button type="button" class="btn primary sh" data-id="'+id+'">'+axS('sh')+'<span>'+tx('share')+'</span></button>'+nav(1,'fwd','nxt')}
 function axNav(){const s=axW();if(!s)return;G('mdlF').querySelectorAll('[data-axn]').forEach(b=>{b.disabled=!axTo(s,+b.dataset.axn)});const o=G('mdlB').querySelector('.ax-of'),i=ROWS.indexOf(s.r),v={i:(i+1).toLocaleString('en-MY'),n:ROWS.length.toLocaleString('en-MY')};if(o){o.textContent=i<0?'':v.i+' / '+v.n;o.setAttribute('aria-label',i<0?'':axT('of',v))}}
 function axJump(g){const x=g&&G('axs-'+g),B=G('mdlB');if(!x)return;const t=B.querySelector('.ax-tabs');B.scrollTop+=x.getBoundingClientRect().top-B.getBoundingClientRect().top-t.offsetHeight-10;x.classList.add('hit')}
-const axAfter=s=>{axTick(s);axNav();axInert(true)},axInert=on=>{on=on||!$('sheet').hidden;document.querySelectorAll('.wrap,.about,footer.legal,.dock,#aiFab,#pcBar').forEach(w=>{w.inert=on});$('sheet').inert=!!axW()};
+const axAfter=s=>{axTick(s);axNav();axInert(true)},axInert=on=>{on=axOn()&&(on||!$('sheet').hidden);document.querySelectorAll('.wrap,.about,footer.legal,.dock,#aiFab,#pcBar').forEach(w=>{w.inert=on});$('sheet').inert=axOn()&&!!axW()};
 function axDraw(s,top){G('mdlT').textContent=axName(s.r);G('mdlB').innerHTML=axWin(s);G('mdlF').innerHTML=axFoot(s);G('mdlB').scrollTop=top||0;axAfter(s)}
 let AXHOLD=false,AXPEND=false;
 function axHeld(){if(!AXHOLD||!axOn())return false;AXPEND=true;return true}
