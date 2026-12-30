@@ -5638,7 +5638,7 @@ function clDetBtn(){const c=[...document.querySelectorAll('#list .card[data-id]'
 function clToast(m){const el=G('toast');el.textContent=m;el.hidden=false;clearTimeout(clToast.t);clToast.t=setTimeout(()=>{el.hidden=true},4000)}
 function clSteps(){const c='#list .card ',pl=clPlan(),S=(id,ch,sel,kind)=>({id,ch,v:AVIEW,kind:kind||'info',sel,txt:id}),X=k=>'#mdl '+k;
 const near=()=>{const e=document.querySelector('.sub');return e&&e.getBoundingClientRect().top+scrollY<innerHeight*3?e:null};
-return [S('c_hi_'+pl,'','','intro'),S('c_qf','find','#qfBtn'),S('c_q','find','#q'),S('c_filter','find',()=>G('openTop').getClientRects().length?G('openTop'):G('openFab')),S('c_tabs','find','#stDd'),S('c_price','read',c+'.pricebox'),S('c_when','read',c+'.when')].concat(
+return [S('c_hi_'+pl,'','','intro'),S('c_qf','find','#qfBtn'),S('c_q','find','#q'),S('c_filter','find',()=>G('openTop').getClientRects().length?G('openTop'):G('openFab')),S('c_tabs','find','#stDd'),S('c_price','read',c+':is(.pricebox,.ax-pr)'),S('c_when','read',c+':is(.when,.ax-l)')].concat(
 pl==='f'?[S('c_xx','read',c+'.addr')]:[S('c_det','read',c+'.detbtn'),S('c_win','read',X('.wcalc'))],
 pl==='f'?[]:[S('c_pos','next',X('.posrow'))],[S(pl==='f'?'c_icons_f':'c_icons','next',X('.acts.v3')),S('c_wa','next',X('.wa-unit')),S('c_call','next',near)],
 pl==='f'?[S('c_open','plan','#trialBar')]:pl==='p'?[S('c_lock','plan',X('.xxbox'))]:[S('c_score','plan',X('.score:not(.na)')),S('c_hist','plan','#mdl .hist'),S('c_sort','plan','#sort')],
