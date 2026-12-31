@@ -2042,7 +2042,7 @@ d.querySelectorAll('select[data-k]').forEach(function(s){s.onchange=function(){L
 setW(w);try{gtag('event','kira_open',{price:p})}catch(e){}}
 </script>
 <script>
-const FIELDS=["no", "address", "state", "district", "maps", "type", "bmv", "price", "market_value", "tenure", "land", "built_up", "auction_date", "auction_time", "auction_count", "restrictions", "bank", "laca","category","completion_year","id","_cat","first_seen","bedroom","bathroom","carpark","outcome","sold_price","kind","history","borrower","rental","photo","rental_ads","sid","pin","nb_unproven","was","photos","restr_pos","photo_p","ten_est","restr_dev"];
+const FIELDS=["no", "address", "state", "district", "maps", "type", "bmv", "price", "market_value", "tenure", "land", "built_up", "auction_date", "auction_time", "auction_count", "restrictions", "bank", "laca","category","completion_year","id","_cat","first_seen","bedroom","bathroom","carpark","outcome","sold_price","kind","history","borrower","rental","photo","rental_ads","sid","pin","nb_unproven","was","photos","restr_pos","photo_p","ten_est","restr_dev","photo_b"];
 const NBU=FIELDS.indexOf('nb_unproven');
 const PHS=FIELDS.indexOf('photos'),PHP=FIELDS.indexOf('photo_p');
 const WAS=FIELDS.indexOf('was');
@@ -2414,6 +2414,7 @@ if(AREA.test(s))return B(s).split(' ').map((t,i)=>{const u=t.replace(/^,+|,+$/g,
 const m=/^(\d{5})\s+(.*)$/.exec(s);return m?m[1]+' '+D(m[2]):D(s)}).join(', ')};
 const shAddr=(r,url)=>ISAGENT&&!TRIAL||/[?&]c=/.test(url||'')?r[1]:xxAddr(r[1]);
 let WALKTXT=null;
+const rm1=t=>String(t).replace(/\bRM\s+(?=[\dX])/g,'RM\u00a0');
 function shareUnitText(r,b,url){const ms=LANG==='ms',L=[],has=v=>ok(v)&&!locked(v)&&!locked2(v);
 const line=(e,en,bm,v)=>{if(v)L.push(e+' '+(ms?bm:en)+': '+v)};
 L.push('\u{1F3E0} *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+(ok(r[2])?', '+pv(r[2]):'')+'*','');
@@ -2422,6 +2423,7 @@ const wk=WALKTXT&&WALKTXT(r);if(wk)L.push('\u{1F686} '+(ms?'Bawah 1 KM jalan kak
 L.push('');
 const nb=stOf(r)==='unsold';
 if(nb)line('\u{1F4B0}','Last auction price','Harga lelong terakhir',pv(r[7]));else line('\u{1F4B0}','Auction price','Harga lelong',pv(r[7]));
+if(nb&&has(r[7])&&num(r[7])>0)line('\u{1F4C9}','Estimate next price','Anggaran harga seterusnya','RM '+Math.round(num(r[7])*.9).toLocaleString('en-US')+' (-10%)');
 if(!suspect(r))line('\u{1F3F7}\uFE0F','Market value','Nilai pasaran',pv(r[8]));
 const p=num(r[7]),mv=num(r[8]);
 if(!nb&&has(r[7])&&has(r[8])&&!suspect(r)&&mv>p&&p>0)line('\u2705','You save','Jimat','RM '+Math.round(mv-p).toLocaleString('en-US')+(b?' ('+b+')':''));
@@ -2432,7 +2434,7 @@ if(ok(r[10]))line('\u{1F33F}','Land size','Keluasan tanah',pv(r[10]));
 if(ok(r[19]))line('\u{1F3D7}\uFE0F','Completion year','Tahun siap',pv(r[19]));
 if(ok(r[9]))line('\u{1F4DC}','Tenure','Pegangan',tenOwn(r)?pv(r[9]):String(r[9]).slice(0,-1)+(ms?' (ikut unit lain dalam bangunan yang sama, semak POS)':' (as other units in the building, check the POS)'));
 L.push('',ms?'\u{1F449} Lihat butiran penuh:':'\u{1F449} See the full details:');
-return L.join('\n')}
+return rm1(L.join('\n'))}
 function unitPhotoUrls(r){const o2=(PH2&&PH2.get(r[SID]))||(BW&&BW.get(r[SID])),p0=o2?o2[0]:r[32],a0=o2?o2[1]:r[PHS];
 const ph=/^[ub]:[0-9a-f]{20}$/.test(p0||'')?p0:'';if(!ph)return [];
 const alb=ph[0]==='u'&&PHS>=0&&Array.isArray(a0)?a0.filter(h=>/^[0-9a-f]{20}$/.test(h)):[];
@@ -2451,12 +2453,25 @@ openModal(tx('sh_ph_t'),'<p>'+tx('sh_ph_ready',{n:files.length})+'</p>','<button
 G('shPhGo').onclick=()=>{go().then(()=>closeModal()).catch(()=>{})};return true}
 function inEn(f){const l=LANG;LANG='en';try{return f()}finally{LANG=l}}
 const txEn=k=>inEn(()=>tx(k));
+const bldPic=async r=>{const p=String(r[32]||'');if(r[FIELDS.indexOf('photo_b')]!==true||!/^[ub]:[0-9a-f]{20}$/.test(p))return '';let h=p.slice(2);return h?IMG+'tg/'+h+'.webp':''};
+async function shFile(u){const bl=await (await fetch(u,{cache:'force-cache'})).blob(),bm=await createImageBitmap(bl),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);
+const j=await new Promise(y=>c.toBlob(y,'image/jpeg',.9));return j?new File([j],'lelong.jpg',{type:'image/jpeg'}):null}
+function shWhere(r,text,url,chat){const ms=LANG==='ms',b=(id,cl,t,s)=>'<button class="btn '+cl+'" type="button" id="'+id+'" style="display:block;width:100%;margin:0 0 12px;padding:14px 16px;text-align:left;height:auto;white-space:normal"><b style="display:block">'+t+'</b><small style="display:block;font-weight:400;margin-top:3px">'+s+'</small></button>';let F=null;
+openModal(ms?'Kongsi ke mana?':'Share to where?','<div id="shStP" style="margin:0 0 12px;text-align:center" hidden></div>'+b('shSt','primary','WhatsApp Status',ms?'Menyediakan gambar bangunan\u2026':'Preparing the building photo\u2026')+b('shCh','','WhatsApp chat',ms?'Semua gambar unit dan butiran':'Every photo of the unit and the details'));
+const S=G('shSt'),say=t=>{const e=S&&S.isConnected&&S.querySelector('small');if(e)e.textContent=t};S.disabled=true;
+(async()=>{try{const u=await bldPic(r);if(u)F=await shFile(u);if(F&&!(navigator.canShare&&navigator.canShare({files:[F]})))F=null;const P=G('shStP');if(F&&P){P.innerHTML='<img src="'+u+'" alt="" style="max-width:100%;max-height:190px;border-radius:12px">';P.hidden=false}}catch(e){F=null}
+say(F?ms?'1 gambar bangunan dan butiran':'1 building photo and the details':ms?'Tiada gambar bangunan untuk unit ini: butiran sahaja':'No building photo for this unit: the details only');S.disabled=false})();
+S.onclick=()=>{const t=text+'\n'+url;navigator.share(F?{files:[F],text:t}:{text:t}).then(()=>{track('share_done',{share_type:'status',n:F?1:0});closeModal()}).catch(()=>{})};
+G('shCh').onclick=()=>{closeModal();chat()}}
 async function doShare(kind,r,hd){
 const url=shcUrl(BASE+'?'+(hd?'hd=1&':'')+'utm_source=share&utm_medium='+(r?'unit':'list')+'&utm_campaign=client_share'+(r&&!BKN.has(r[SID])?'#'+(r[SID]||r[20]):''));
 const b=r?inEn(()=>bmvTxt(r)):'';
 const vip=!r&&/[?&]c=/.test(url);
 const text=r?inEn(()=>shareUnitText(r,b,url)):txEn(vip?'share_list_vip':'share_list');
 track('share_click',{share_type:kind,unit_id:r?r[20]:'list',category:r?(r[21]||''):''});
+if(r&&kind==='unit'&&ISAGENT&&!TRIAL&&navigator.share){shWhere(r,text,url,()=>shSend(kind,r,text,url,vip));return}
+return shSend(kind,r,text,url,vip)}
+async function shSend(kind,r,text,url,vip){
 if(r&&kind==='unit'&&ISAGENT&&!TRIAL&&await sharePhotos(r,text,url))return;
 if(navigator.share){try{await navigator.share(vip?{title:txEn('h1'),text:text+'\n'+url}:{title:txEn('h1'),text:text,url:url});track('share_done',{share_type:kind});return}catch(e){if(e&&e.name==='AbortError')return}}
 const wa='https://wa.me/?text='+encodeURIComponent(text+'\n'+url);
@@ -4195,7 +4210,7 @@ const depOf=r=>{const ds=String((AGINFO&&AGINFO.get(String(r[SID]))||{}).ag_depo
 const resOf=r=>HOME_CATS().includes(r[21])?'1':[CATS[3],CATS[4],CATS[6],'Resort / Hotel / Chalet'].includes(r[21])?'0':'';
 async function flipShare(r,fee){const p=r?(stOf(r)==='sold'&&num(r[27])||num(r[7])):0;if(!p)return;const mv=suspect(r)||locked(r[8])?0:num(r[8]);
 const url=shcUrl(fcLink({a:String(r[1]||''),t:String(typeName(r)||''),w:[r[3],r[2]].filter(ok).join(', '),p:p,mv:mv,fee:+fee||0,n:ok(r[14])?String(r[14]):'',l:'en',dr:depOf(r).r,est:depOf(r).est?1:0,res:resOf(r)}));
-const text=inEn(()=>[tx('fc_share_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4B0} '+tx('fc_res')+': '+pv(r[7]),''].join('\n'));
+const text=inEn(()=>[tx('fc_share_text'),'','\u{1F3E0} '+pv(typeName(r))+', '+pv(r[1]),'\u{1F4B0} '+tx('fc_res')+': '+rm1(pv(r[7])),''].join('\n'));
 if(navigator.share){try{await navigator.share({title:txEn('fc_t'),text:text,url:url});return}catch(e){if(e&&e.name==='AbortError')return}}
 try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
 window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')}
@@ -4923,7 +4938,7 @@ function axClick(e){const t=e.target,b=t.closest('[data-ax]');if(b){axOpen(axEl(
 const c=t.closest('.ax-c');if(c&&!t.closest('a,button,select,input,textarea,label,summary')&&!String(window.getSelection&&getSelection()||''))openDetail(axEl(c))}
 const AXQ=['todo','relist','expired','pending','posted','reposted'];
 function axClient(){const A=DATA.filter(r=>FAV.has(r[20])),L=A.slice(0,15);if(!L.length)return;if(A.length>15)toast(axT('fav_15',{n:A.length}));const q='?utm_source=share&utm_medium=list&utm_campaign=client_share',u=shcUrl(BASE+q),
-text=inEn(()=>['\u{1F3E0} *'+L.length+(L.length>1?' auction properties':' auction property')+' for you*',''].concat(...L.map((r,i)=>{const b=bmvTxt(r),w=WALKTXT&&WALKTXT(r),ns=stOf(r)==='unsold';return [(i+1)+'. *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+'*','\u{1F4CD} '+pv(r[1]),w?'\u{1F686} Below 1 KM walk to '+w:'','\u{1F4B0} '+(stOf(r)==='sold'?axFrom(r)!==num(r[7])?'Sold for '+winRm(axFrom(r)):'Reserve '+pv(r[7]):pv(r[7]))+(b&&!ns&&stOf(r)==='active'?' ('+b+')':''),'\u{1F4C6} '+(stOf(r)==='active'?fmtDay(r[12])+(ok(r[13])?', '+r[13]:''):stOf(r)==='unsold'?'next date to be announced':'this auction has ended'),'\u{1F449} '+u+(BKN.has(r[SID])?'':'#'+(r[SID]||r[20])),''].filter((x,j)=>x||j===6)})).join('\n').trim());
+text=rm1(inEn(()=>['\u{1F3E0} *'+L.length+(L.length>1?' auction properties':' auction property')+' for you*',''].concat(...L.map((r,i)=>{const b=bmvTxt(r),w=WALKTXT&&WALKTXT(r),ns=stOf(r)==='unsold';return [(i+1)+'. *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+'*','\u{1F4CD} '+pv(r[1]),w?'\u{1F686} Below 1 KM walk to '+w:'','\u{1F4B0} '+(stOf(r)==='sold'?axFrom(r)!==num(r[7])?'Sold for '+winRm(axFrom(r)):'Reserve '+pv(r[7]):ns?'Last auction price: '+pv(r[7])+(num(r[7])>0?'\n\u{1F4C9} Estimate next price: RM '+Math.round(num(r[7])*.9).toLocaleString('en-US')+' (-10%)':''):pv(r[7]))+(b&&!ns&&stOf(r)==='active'?' ('+b+')':''),'\u{1F4C6} '+(stOf(r)==='active'?fmtDay(r[12])+(ok(r[13])?', '+r[13]:''):stOf(r)==='unsold'?'next date to be announced':'this auction has ended'),'\u{1F449} '+u+(BKN.has(r[SID])?'':'#'+(r[SID]||r[20])),''].filter((x,j)=>x||j===6)})).join('\n').trim()));
 track('share_click',{share_type:'fav_client',n:L.length});if(navigator.share)navigator.share({text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 function axBack(){const h=history.state||{};if(!axOn()||h.guard||h.ov||MDL||AT||document.documentElement.classList.contains('agm-open')||!favMode&&!$('q').value.trim())return false;try{history.pushState({guard:1},'')}catch(e){}if(favMode)$('favBack').click();else{$('q').value='';render()}scrollTo(0,0);axBars();return true}
 function axSprite(){const sp=document.createElement('div');sp.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'+Object.keys(AXI).map(k=>'<symbol id="axi-'+k+'" viewBox="0 0 24 24">'+AXI[k]+'</symbol>').join('')+'</svg>';document.body.appendChild(sp.firstChild)}
