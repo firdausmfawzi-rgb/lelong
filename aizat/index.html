@@ -5836,15 +5836,19 @@ s.au=(['__playwright__binding__','__pwInitScripts','callPhantom','_phantom','__n
 try{const c=document.createElement('canvas').getContext('webgl'),d=c&&c.getExtension('WEBGL_debug_renderer_info');s.gl=d?String(c.getParameter(d.UNMASKED_RENDERER_WEBGL)).slice(0,60):''}catch(e){s.gl=''}
 s.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,40)}catch(e){}return s}
 async function bgAsk(view,fid){const nn=bgHex(crypto.getRandomValues(new Uint8Array(8)));
-const r=await fetch(BG_API,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:view,f:fid||'',d:bgDev(),n:nn,h:bgTrap(),s:bgSig(),c:BGCID,b:BGPASS,p:(location.host+location.pathname).slice(0,120)})});
-if(!r.ok)throw new Error('net');const j=await r.json(),k=b64(j.k);
+const r=await fetch(BG_API,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:view,f:fid||'',d:bgDev(),n:nn,h:bgTrap(),s:bgSig(),c:BGCID,b:BGPASS,p:(location.host+location.pathname).slice(0,120)}),signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(15e3):undefined});
+if(!r.ok)throw Object.assign(new Error('net'),{s:r.status});const j=await r.json(),k=b64(j.k);
 const mac=new Uint8Array(await crypto.subtle.sign('HMAC',await crypto.subtle.importKey('raw',k,{name:'HMAC',hash:'SHA-256'},false,['sign']),new TextEncoder().encode('ok|'+nn)));
 return {k:j.k,ok:bgHex(mac.slice(0,8))===j.t}}
 async function bgPaid(){let r=null;try{r=await bgAsk(ISAGENT?'a':(TIER==='sip'?'v':'p'),'')}catch(e){return}if(!r.ok)throw new Error('load')}
+const FKW=[1.5,3,5,8,12,15,15,15,15,15,15,15,15];
+async function freeKey(fid){for(let i=0;;i++){
+try{const r=await bgAsk('f',fid);if(!r.ok)throw new Error('load');try{localStorage.setItem('lelong.fk',JSON.stringify([fid,r.k]))}catch(e){}return r.k}
+catch(e){if(e.message==='load')throw e;
+try{const c=JSON.parse(localStorage.getItem('lelong.fk')||'[]');if(c[0]===fid&&c[1])return c[1]}catch(x){}
+if(i>=FKW.length||e.s<500)throw new Error('load');await new Promise(ok=>setTimeout(ok,FKW[i]*1e3))}}}
 async function freeOpen(j){if(!j||!j.ct||!j.fid){setTimeout(()=>bgAsk('f','').catch(()=>{}),2500);return j}
-let k='';try{const r=await bgAsk('f',j.fid);if(!r.ok)throw new Error('load');k=r.k;try{localStorage.setItem('lelong.fk',JSON.stringify([j.fid,k]))}catch(e){}}
-catch(e){if(e.message==='load')throw e;try{const c=JSON.parse(localStorage.getItem('lelong.fk')||'[]');if(c[0]===j.fid)k=c[1]}catch(x){}if(!k)throw new Error('load')}
-const dk=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+const dk=await crypto.subtle.importKey('raw',b64(await freeKey(j.fid)),'AES-GCM',false,['decrypt']);
 return JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},dk,b64(j.ct))))}
 function axFetch(){const F=window.fetch.bind(window);if(TRIAL||!ISAGENT||!DKEY3||!faOn())return F;const H={},up=axUp();{const c=document.documentElement.classList;c.add('ax');try{history.scrollRestoration='manual'}catch(e){}try{if(localStorage.getItem(KP+'axr')==='admin')c.add('ax-adm')}catch(e){}}
 for(const n of ['ads','sold_old','photos2'])H[n]=F(up+'agent/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
