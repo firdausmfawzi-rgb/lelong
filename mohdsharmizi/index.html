@@ -1132,7 +1132,7 @@ html:not(.agv) .consent .btn{min-height:36px;padding:4px 12px;font-size:.82rem}
 </div>
 
 <script>
-const FIELDS=["no", "address", "state", "district", "maps", "type", "bmv", "price", "market_value", "tenure", "land", "built_up", "auction_date", "auction_time", "auction_count", "restrictions", "bank", "laca","category","completion_year","id","_cat","first_seen","bedroom","bathroom","carpark","outcome","sold_price","kind","history","borrower","rental","photo","rental_ads","sid","pin","nb_unproven","photos"];
+const FIELDS=["no", "address", "state", "district", "maps", "type", "bmv", "price", "market_value", "tenure", "land", "built_up", "auction_date", "auction_time", "auction_count", "restrictions", "bank", "laca","category","completion_year","id","_cat","first_seen","bedroom","bathroom","carpark","outcome","sold_price","kind","history","borrower","rental","photo","rental_ads","sid","pin","nb_unproven","photos","photo_b"];
 const PHS=FIELDS.indexOf('photos');
 const NBU=FIELDS.indexOf('nb_unproven');
 const SID=FIELDS.indexOf('sid');
@@ -1464,30 +1464,47 @@ return String(a||'').split(',').map(s=>s.trim()).filter(Boolean).map(s=>{if(/^\d
 if(AREA.test(s))return B(s).split(' ').map((t,i)=>{const u=t.replace(/^,+|,+$/g,'');return !/\d/.test(t)||PLAIN.test(u)||i>0&&ROADNUM.test(u)&&!t.includes('-')?t:D(t)}).join(' ');
 const m=/^(\d{5})\s+(.*)$/.exec(s);return m?m[1]+' '+D(m[2]):D(s)}).join(', ')};
 const shAddr=(r,url)=>ISAGENT&&!TRIAL||/[?&]c=/.test(url||'')?r[1]:xxAddr(r[1]);
+const rm1=t=>String(t).replace(/\bRM\s+(?=[\dX])/g,'RM\u00a0');
 function shareUnitText(r,b,url){const ms=LANG==='ms',L=[],has=v=>ok(v)&&!locked(v)&&!locked2(v);
 const line=(e,en,bm,v)=>{if(v)L.push(e+' '+(ms?bm:en)+': '+v)};
 L.push('\u{1F3E0} *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+(ok(r[2])?', '+pv(r[2]):'')+'*','');
 line('\u{1F4CD}','Address','Alamat',pv(shAddr(r,url)));
-line('\u{1F4B0}','Auction price','Harga lelong',pv(r[7]));
+const nb=stOf(r)==='unsold';
+if(nb)line('\u{1F4B0}','Last auction price','Harga lelong terakhir',pv(r[7]));else line('\u{1F4B0}','Auction price','Harga lelong',pv(r[7]));
+if(nb&&has(r[7])&&num(r[7])>0)line('\u{1F4C9}','Estimate next price','Anggaran harga seterusnya','RM '+Math.round(num(r[7])*.9).toLocaleString('en-US')+' (-10%)');
 if(!suspect(r))line('\u{1F3F7}\uFE0F','Market value','Nilai pasaran',pv(r[8]));
 const p=num(r[7]),mv=num(r[8]);
-if(has(r[7])&&has(r[8])&&!suspect(r)&&mv>p&&p>0)line('\u2705','You save','Jimat','RM '+Math.round(mv-p).toLocaleString('en-US')+(b?' ('+b+')':''));
-line('\u{1F4C6}','Auction date','Tarikh lelong',fmtDay(r[12])+(ok(r[13])?', '+r[13]:''));
+if(!nb&&has(r[7])&&has(r[8])&&!suspect(r)&&mv>p&&p>0)line('\u2705','You save','Jimat','RM '+Math.round(mv-p).toLocaleString('en-US')+(b?' ('+b+')':''));
+line('\u{1F4C6}','Auction date','Tarikh lelong',nb?(ms?'akan diumumkan (tiada pembida pada ':'to be announced (no bidder on ')+fmtDay(r[12])+')':fmtDay(r[12])+(ok(r[13])?', '+r[13]:''));
 L.push('');
 line('\u{1F4D0}','Built-up','Keluasan binaan',pv(r[11]));
 if(ok(r[10]))line('\u{1F33F}','Land size','Keluasan tanah',pv(r[10]));
 if(ok(r[19]))line('\u{1F3D7}\uFE0F','Completion year','Tahun siap',pv(r[19]));
 line('\u{1F4DC}','Tenure','Pegangan',pv(r[9]));
 L.push('',ms?'\u{1F449} Lihat butiran penuh:':'\u{1F449} See the full details:');
-return L.join('\n')}
+return rm1(L.join('\n'))}
 function inEn(f){const l=LANG;LANG='en';try{return f()}finally{LANG=l}}
 const txEn=k=>inEn(()=>tx(k));
+const bldPic=async r=>{const p=String(r[32]||'');if(r[FIELDS.indexOf('photo_b')]!==true||!/^[ub]:[0-9a-f]{20}$/.test(p))return '';let h=p.slice(2);try{const m=(await (await fetch('https://lelongbidgroup.com/img/tg/own.json?v='+Math.floor(Date.now()/6e5))).json()).p||{};if(Object.prototype.hasOwnProperty.call(m,h))h=/^[0-9a-f]{20}$/.test(m[h])?m[h]:''}catch(e){return ''}
+return h?IMG+'tg/'+h+'.webp':''};
+async function shFile(u){const bl=await (await fetch(u,{cache:'force-cache'})).blob(),bm=await createImageBitmap(bl),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);
+const j=await new Promise(y=>c.toBlob(y,'image/jpeg',.9));return j?new File([j],'lelong.jpg',{type:'image/jpeg'}):null}
+function shWhere(r,text,url,chat){const ms=LANG==='ms',b=(id,cl,t,s)=>'<button class="btn '+cl+'" type="button" id="'+id+'" style="display:block;width:100%;margin:0 0 12px;padding:14px 16px;text-align:left;height:auto;white-space:normal"><b style="display:block">'+t+'</b><small style="display:block;font-weight:400;margin-top:3px">'+s+'</small></button>';let F=null;
+openModal(ms?'Kongsi ke mana?':'Share to where?','<div id="shStP" style="margin:0 0 12px;text-align:center" hidden></div>'+b('shSt','primary','WhatsApp Status',ms?'Menyediakan gambar bangunan\u2026':'Preparing the building photo\u2026')+b('shCh','','WhatsApp chat',ms?'Butiran dan pautan unit':'The details and the link of the unit'));
+const S=G('shSt'),say=t=>{const e=S&&S.isConnected&&S.querySelector('small');if(e)e.textContent=t};S.disabled=true;
+(async()=>{try{const u=await bldPic(r);if(u)F=await shFile(u);if(F&&!(navigator.canShare&&navigator.canShare({files:[F]})))F=null;const P=G('shStP');if(F&&P){P.innerHTML='<img src="'+u+'" alt="" style="max-width:100%;max-height:190px;border-radius:12px">';P.hidden=false}}catch(e){F=null}
+say(F?ms?'1 gambar bangunan dan butiran':'1 building photo and the details':ms?'Tiada gambar bangunan untuk unit ini: butiran sahaja':'No building photo for this unit: the details only');S.disabled=false})();
+S.onclick=()=>{const t=text+'\n'+url;navigator.share(F?{files:[F],text:t}:{text:t}).then(()=>{track('share_done',{share_type:'status',n:F?1:0});closeModal()}).catch(()=>{})};
+G('shCh').onclick=()=>{closeModal();chat()}}
 async function doShare(kind,r){
 const url=shcUrl(BASE+'?utm_source=share&utm_medium='+(r?'unit':'list')+'&utm_campaign=client_share'+(r?'#'+(r[SID]||r[20]):''));
 const b=r?inEn(()=>bmvTxt(r)):'';
 const vip=!r&&/[?&]c=/.test(url);
 const text=r?inEn(()=>shareUnitText(r,b,url)):txEn(vip?'share_list_vip':'share_list');
 track('share_click',{share_type:kind,unit_id:r?r[20]:'list',category:r?(r[21]||''):''});
+if(r&&kind==='unit'&&ISAGENT&&!TRIAL&&navigator.share){shWhere(r,text,url,()=>shSend(kind,r,text,url,vip));return}
+return shSend(kind,r,text,url,vip)}
+async function shSend(kind,r,text,url,vip){
 if(navigator.share){try{await navigator.share(vip?{title:txEn('h1'),text:text+'\n'+url}:{title:txEn('h1'),text:text,url:url});track('share_done',{share_type:kind});return}catch(e){if(e&&e.name==='AbortError')return}}
 const wa='https://wa.me/?text='+encodeURIComponent(text+'\n'+url);
 try{await navigator.clipboard.writeText(url);toast(tx('link_copied'))}catch(e){}
