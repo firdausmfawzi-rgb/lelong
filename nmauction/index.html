@@ -3,6 +3,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){var own=function(x){return /(^|\.)lelongbidgroup\.com$|(^|-)lelongbidgroup-com\.translate\.goog$|^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(x)},bad=!own(location.hostname);
+if(!bad&&window.top!==window){try{var a=location.ancestorOrigins,o=a&&a.length?a[a.length-1]:document.referrer;if(o&&o!=='null')bad=!own(new URL(o).hostname)}catch(e){}}
+if(bad)document.write('<p style="font:600 18px/1.6 system-ui,sans-serif;margin:12vh 24px;text-align:center">Salinan tanpa kebenaran. Sila buka laman asal.<br>Unauthorised copy. Please open the original site.<plaintext hidden>')})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auction List | NM Auction</title>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('set',{site:'nmauction'});gtag('set','user_properties',{site:'nmauction'});
@@ -188,6 +192,8 @@ button.stat{font:inherit;color:inherit;text-align:left;cursor:pointer;transition
 .sbdata{margin-top:2px}.sbdata summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-weight:700;font-size:.85rem;list-style:none}.sbdata summary::-webkit-details-marker{display:none}.sbdata summary::after{content:"▾"}.sbdata[open] summary::after{content:"▴"}.sbdata p{font-size:.85rem;margin:8px 0 6px;line-height:1.4}.sbads{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}.sbads th,.sbads td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}.sbads th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.sbads td:first-child{font-weight:700}.sbads tr.mid td{background:var(--ok-bg)}.rentok{color:var(--save);font-weight:700}
 .sb-tot{border-top:2px solid var(--gold);padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-weight:800}
 @media print{.scbtn{display:none}}
+html.nocp body{-webkit-user-select:none;user-select:none}html.nocp :is(input,textarea,select,[contenteditable=true]){-webkit-user-select:text;user-select:text}html.nocp img:not([src^="blob:"],[src^="data:"]){-webkit-touch-callout:none}
+@media print{html.nocp:not(.prok) body>*{display:none!important}html.nocp:not(.prok) body::after{content:"Cetakan dikunci. Buka Senarai saya untuk mencetak unit pilihan. / Printing is locked. Open My list to print the units you saved."!important;display:block!important;position:static!important;padding:40px;font:600 16px/1.6 system-ui,sans-serif;color:#000;background:none}}
 .list>.card{content-visibility:auto;contain-intrinsic-size:auto 1150px}
 @media print{.totop,.stats,.skel,.fchips,.cpy,.simbtn{display:none!important}.hero img{opacity:1!important}.list>.card{content-visibility:visible}}
 .hero-cap{position:absolute;left:8px;bottom:7px;padding:2px 7px;border-radius:6px;background:rgba(14,20,24,.6);font-size:.72rem;font-weight:600;letter-spacing:.02em}
@@ -2891,6 +2897,21 @@ if(many){const nx=new Image();nx.src=LB.list[(LB.i+1)%n]}}
 function lbStep(d){const n=LB.list.length;if(n<2)return;LB.i=(LB.i+d+n)%n;lbShow();track('photo_next',{})}
 function openPhoto(src,cap,list){if(G('lbox').hidden)histPush('photo');const L=Array.isArray(list)&&list.length?list:[src];LB={list:L,i:Math.max(0,L.indexOf(src)),cap:cap||''};lbShow();G('lbox').hidden=false;document.documentElement.style.overflow='hidden';track('photo_open',{n:L.length})}
 function closePhoto(fromBack){G('lbox').hidden=true;G('lboxImg').removeAttribute('src');LB={list:[],i:0,cap:''};document.documentElement.style.overflow='';if(!fromBack)histDone('photo')}
+let CPN={},CPT=0,CPS=0;
+function cpTell(w){CPN[w]=Math.min((CPN[w]||0)+1,5);clearTimeout(CPT);CPT=setTimeout(()=>{const n=CPN;CPN={};if(!BGCID||CPS>=20)return;CPS++;
+fetch(BG_API+'/c',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:ISAGENT?'a':TIER==='sip'?'v':'p',c:BGCID,d:bgDev(),w:n,b:BGPASS})}).catch(()=>{})},1200)}
+(()=>{if(/[?&](kira|deposit-structure|resell-calculator)\b/.test(location.search))return;const D=document,H=D.documentElement;if(!window.cpOwn)H.classList.add('nocp');
+const on=()=>H.classList.contains('nocp'),fld=t=>{t=t&&t.nodeType===3?t.parentElement:t;return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=true]'))};
+const made=t=>!!t&&t.tagName==='IMG'&&/^(blob|data):/.test(t.src);
+const stop=(e,w)=>{e.preventDefault();toast(LANG==='ms'?'Salinan dikunci. Guna butang Salin atau Kongsi pada unit.':'Copying is locked. Use the Copy or Share button on the unit.');cpTell(w)};
+for(const k of ['copy','cut'])D.addEventListener(k,e=>{if(on()&&!fld(e.target))stop(e,'copy')},true);
+D.addEventListener('dragstart',e=>{if(on()&&!fld(e.target)&&!made(e.target))e.preventDefault()},true);
+D.addEventListener('contextmenu',e=>{const t=e.target;if(on()&&!fld(t)&&!made(t)&&!(t.tagName!=='IMG'&&t.closest&&t.closest('a[href]')))e.preventDefault()},true);
+D.addEventListener('keydown',e=>{if(!on())return;const k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+if(k==='f12'||(m&&(e.shiftKey||e.altKey)&&/^[ijc]$/.test(k)&&!(e.altKey&&e.ctrlKey)))stop(e,'tools');
+else if(m&&!e.shiftKey&&!e.altKey&&k==='u')stop(e,'source');else if(m&&!e.shiftKey&&!e.altKey&&k==='s')stop(e,'save');
+else if(m&&k==='p'&&!favMode)stop(e,'print')},true);
+addEventListener('beforeprint',()=>{H.classList.toggle('prok',!!favMode);if(on()&&!favMode)cpTell('print')})})();
 let lbSwiped=false;
 G('lbox').onclick=e=>{if(lbSwiped){lbSwiped=false;return}if(e.target.closest('.lbox-nav'))return;closePhoto()};
 G('lboxP').onclick=e=>{e.stopPropagation();lbStep(-1)};G('lboxN').onclick=e=>{e.stopPropagation();lbStep(1)};
