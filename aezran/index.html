@@ -3638,7 +3638,7 @@ return h+'<details><summary>'+tx('rr_see')+'</summary><table><thead><tr><th>'+tx
 function faSpecs(r){if(!faOn())return '';const a=(ADS&&ADS.units&&ADS.units[r[SID]])||{},num=x=>/^\d{1,2}(\s*\+\s*\d)?$/.test(String(x||'').trim())?String(x).trim():'';
 const pos=a.src==='pos',bed=pos?String(a.bed):num(r[23]),bath=a.bath?String(a.bath):num(r[24]),car=a.car?String(a.car):num(r[25]);
 const tag=k=>'<i class="sp-src">'+tx(k)+'</i>',cell=(k,val,src)=>'<div><span>'+tx(k)+'</span><b>'+(val?esc(val)+tag(src):'<em>'+tx('fa_na')+'</em>')+'</b></div>';
-const rs=a.rs,rsv=rs&&rs.l?'<b class="sp-red">'+esc(rs.l)+tag(rs.s==='pos'?'fa_src_p':rs.s==='dev'?'fa_src_d':rs.s==='list'?'fa_src_l':'fa_src_b')+'</b>':rs&&rs.c?'<b class="sp-amber">'+tx('fa_rs_check')+tag('fa_src_p')+'</b>':'<b><em>'+tx('fa_na')+'</em></b>';
+const rs=a.rs,rsv=rs&&rs.l?'<b class="sp-red">'+esc(rs.l)+tag(rs.s==='pos'?'fa_src_p':rs.s==='dev'?'fa_src_d':rs.s==='list'?'fa_src_l':'fa_src_b')+'</b>':rs&&rs.c?'<b class="sp-amber">'+tx('fa_rs_check')+tag(rs.d?'fa_src_d':'fa_src_p')+'</b>':'<b><em>'+tx('fa_na')+'</em></b>';
 const high=isHigh(r);
 return '<div class="sp-fa">'+(high?cell('bed',bed,pos?'fa_src_p':'fa_src_l')+cell('bath',bath,a.bath?'fa_src_p':'fa_src_l')+cell('car',car,a.car?'fa_src_p':'fa_src_l'):'')+'<div><span>'+tx('fa_restr')+'</span>'+rsv+'</div>'+faRooms(a)+'</div>'}
 function mapBtn(r,short){return /^https:\/\//i.test(r[4]||'')?'<a class="map" href="'+esc(satUrl(r[4]))+'" target="_blank" rel="noopener"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#e53935"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>'+(short?tx('map_short'):'Google Maps')+'</a>':''}
@@ -4680,7 +4680,7 @@ return '<div class="hero ax-ph"><img src="'+IMG+(s.L.length?'tg/'+s.L[0]:k)+'.we
 +'<span class="ax-pf"><span class="ax-cap">'+(s.L.length?axS('cam')+(s.L.length>1?s.L.length+' · ':'')+esc(tx('hero_cap_'+s.k).split(',')[0]):esc(tx('hero_cap').split(',')[0]))+'</span>'+(m?'<a class="ax-map" href="'+esc(m)+'" target="_blank" rel="noopener" aria-label="'+esc(tx('hero_note'))+'">'+axS('pin')+tx('map_short')+'</a>':'')+'</span></div>'}
 function axRooms(r){const a=(ADS&&ADS.units&&ADS.units[r[SID]])||{},n=x=>/^\d{1,2}(\s*\+\s*\d)?$/.test(String(x||'').trim())?String(x).trim():'',pos=a.src==='pos';
 return {b:pos?String(a.bed||''):n(r[23]),t:a.bath?String(a.bath):n(r[24]),c:a.car?String(a.car):n(r[25]),bp:pos,tp:!!a.bath,cp:!!a.car}}
-const axRs=r=>{const rs=((ADS&&ADS.units&&ADS.units[r[SID]])||{}).rs;return rs&&rs.l?[rs.l,'red',rs.s==='pos'?'fa_src_p':rs.s==='dev'?'fa_src_d':rs.s==='list'?'fa_src_l':'fa_src_b']:rs&&rs.c?[tx('fa_rs_check'),'amb','fa_src_p']:null};
+const axRs=r=>{const rs=((ADS&&ADS.units&&ADS.units[r[SID]])||{}).rs;return rs&&rs.l?[rs.l,'red',rs.s==='pos'?'fa_src_p':rs.s==='dev'?'fa_src_d':rs.s==='list'?'fa_src_l':'fa_src_b']:rs&&rs.c?[tx('fa_rs_check'),'amb',rs.d?'fa_src_d':'fa_src_p']:null};
 function axDev(r){const t=AGINFO&&!TRIAL?(AGINFO.get(String(r[SID]))||{}).ag_dev:'';if(!t)return null;const d=(String(t).split(' · ')[0].match(/RM[\d,]+/g)||[]).map(num).filter(v=>v>0);if(!d.length)return null;
 const m=/class="dvp-gap (dn|up|eq)">([^<]*)</.exec(dvpGap(r,t)),lo=Math.min(...d),hi=Math.max(...d);return {t,lo,hi,own:/ harga (SPJB|jualan pemaju) unit /.test(t),c:m?m[1]:'',g:m?(m[2].match(/\d+%/g)||[]):[],say:m?m[2]:''}}
 const axK=v=>v>=1e6?(Math.round(v/1e4)/100)+'j':Math.round(v/1e3)+'k',axK2=v=>LANG==='ms'?axK(v):axK(v).replace('j','m');
