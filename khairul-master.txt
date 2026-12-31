@@ -615,6 +615,10 @@ border:1px solid rgba(0,229,255,.5);box-shadow:0 0 24px rgba(0,229,255,.35),0 20
 .pc-pick::after{content:"";position:absolute;inset:-6px}.pc-pick svg{width:19px;height:19px;pointer-events:none}
 .pc-pick[aria-pressed="true"]{border-color:#2b2003;background:#ffd978;color:#2b2003;box-shadow:0 0 0 3px #ffd978}
 .pc-ph{position:relative}.pc-ph>.pc-pick{position:absolute;top:5px;right:8px;z-index:3}.pc-ph .hchip.due,.pc-ph .hchip.new{right:52px}
+.pc-pick.ai{display:flex;align-items:center;gap:7px;width:auto;height:38px;padding:0 6px 0 5px;border:2px solid #fff;border-radius:12px;background:#fff;color:#0b1b3f}.pc-pick.ai[aria-pressed="true"]{border-color:#16a34a;background:#eafff1;color:#0b1b3f;box-shadow:0 0 0 2px #16a34a}
+.ai-lg{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 7px 0 4px;border-radius:8px;background:linear-gradient(120deg,#5b21b6,#1d4ed8);color:#fff;font:800 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.03em;pointer-events:none}.pc-pick .ai-lg svg{width:15px;height:15px;fill:#ffd978}
+.ai-bx{display:grid;place-items:center;width:24px;height:24px;border:2.5px solid #475569;border-radius:6px;background:#fff;color:#fff;pointer-events:none}[aria-pressed="true"]>.ai-bx{border-color:#16a34a;background:#16a34a}.pc-pick .ai-bx svg{width:17px;height:17px}
+.pc-ph .hchip.due{right:auto;left:10px;top:37px}.pc-ph .hchip.gold+.hchip.new,.pc-ph .hchip.due+.hchip.new,.pc-ph .hchip.new{right:98px;top:10px}.pc-np{display:flex;justify-content:flex-end;margin:0 0 6px}
 .pc-pick:focus-visible,#pcBar button:focus-visible{outline:3px solid #ffd978;outline-offset:2px}
 #pcBar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:11;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 16px);padding:10px 12px 10px 18px;border-radius:16px;border:1px solid #22d3ee;background:#04131f;color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.5)}
 #pcBar[hidden]{display:none}#pcBar b{white-space:nowrap}#pcBar button{min-height:46px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;padding:6px 14px}
@@ -4216,9 +4220,9 @@ const cal=!ex&&dt(r[12])>=T0?calUrl(r):'';
 let hz=hero(r);if(i<2)hz=hz.replace('loading="lazy"','loading="eager" fetchpriority="high"');
 const onPhoto=!!(hz&&bt&&!ex);
 const adsFl=adsFlagHtml(r[SID]),adsSt=adsFl?adsFl.split('"')[1].split(' ')[1]:'';
-return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+(r[20]&&r[20]===pickedId()&&faOn()?' picked':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'"'+(adsSt?' data-ads="'+adsSt+'"':'')+'>'+adsFl+pcTop(hz,r)+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
+return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+(r[20]&&r[20]===pickedId()&&faOn()?' picked':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'"'+(adsSt?' data-ads="'+adsSt+'"':'')+'>'+adsFl+pcTop(hz,r)+(!hz&&faOn()?'<div class="pc-np">'+pcBtn(r)+'</div>':'')+(end?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
 +kindLine(r,cn)
-+'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+(hz?'':pcBtn(r))+'</div>'
++'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+'</div>'
 +railWalkNote(r)+priceBox(r,ex,fire,bt,onPhoto)
 +(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')
 +whenRows(r,ex,cn,cal)
@@ -4488,9 +4492,10 @@ return h+'<section class="pc-u'+(top?' pc-no1':'')+'" data-id="'+id+'"><div clas
 let PCS=null;
 function pcSet(){if(!PCS){let a=[];try{a=JSON.parse(localStorage.getItem(KP+'cmpick')||'[]')}catch(e){}PCS=new Set(Array.isArray(a)?a.map(String):[])}return PCS}
 function pcSave(){try{localStorage.setItem(KP+'cmpick',JSON.stringify([...pcSet()]))}catch(e){}pcUI()}
-function pcInner(on){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(on?'<path d="M5 12.5l4.5 4.5L19 7.5"/>':'<path d="M12 3v18M8 21h8M4 7h16M4 7l-2.5 6.5h5zM20 7l-2.5 6.5h5z" stroke-width="2"/>')+'</svg>'}
+const AILG='<span class="ai-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 2l2.3 6.7L20 11l-6.7 2.3L11 20l-2.3-6.7L2 11l6.7-2.3zM19 15l1.1 2.9L23 19l-2.9 1.1L19 23l-1.1-2.9L15 19l2.9-1.1z"/></svg>AI</span>';
+function pcInner(on){return AILG+'<span class="ai-bx" aria-hidden="true">'+(on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+'</span>'}
 function pcTop(hz,r){return hz&&faOn()?'<div class="pc-ph">'+hz+pcBtn(r)+'</div>':hz}
-function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]));return '<button type="button" class="pc-pick" data-id="'+esc(r[20])+'" aria-pressed="'+on+'" aria-label="'+esc(pcT('pick'))+'" title="'+esc(pcT(on?'on':'pick'))+'">'+pcInner(on)+'</button>'}
+function pcBtn(r){if(!faOn()||!r[20])return '';const on=pcSet().has(String(r[20]));return '<button type="button" class="pc-pick ai" data-id="'+esc(r[20])+'" aria-pressed="'+on+'" aria-label="'+esc(pcT('pick'))+'" title="'+esc(pcT(on?'on':'pick'))+'">'+pcInner(on)+'</button>'}
 function pcUI(){if(!faOn())return;const S=pcSet();
 document.querySelectorAll('#list .pc-pick').forEach(b=>{const on=S.has(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.title=pcT(on?'on':'pick');b.innerHTML=pcInner(on)});
 let b=G('pcBar');if(!b){b=document.createElement('div');b.id='pcBar';b.setAttribute('role','region');b.setAttribute('aria-label',pcT('pick'));document.body.appendChild(b);
