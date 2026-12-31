@@ -2248,6 +2248,7 @@ function setLang(l){if(l!=='en'&&l!=='ms')return;LANG=l;ls.set('lang',l);applyI1
 function sizeUI(){const s=document.documentElement.getAttribute('data-size')||'';document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)))}
 function setSize(s){if(s==='l'||s==='xl')document.documentElement.setAttribute('data-size',s);else{s='';document.documentElement.removeAttribute('data-size')}ls.set('size',s);sizeUI();gtrack('text_size',{size:s||'normal'})}
 let MDL=null;
+const rmOne=h=>String(h).replace(/(^|>)[^<]+/g,t=>t.replace(/RM (?=\d)/g,'RM\u00a0'));
 const MSTACK=[];
 function openModal(title,body,foot,o){o=o||{};
 if(MDL&&!MDL.nohist&&!o.nohist){MSTACK.push({t:G('mdlT').textContent,b:G('mdlB').innerHTML,f:G('mdlF').innerHTML,m:MDL,top:G('mdlB').scrollTop,wide:G('mdl').classList.contains('wide')})}
@@ -2255,7 +2256,7 @@ else if(MDL&&MDL.onClose){const f=MDL.onClose;MDL.onClose=null;f()}
 if(!MDL&&!o.nohist)histPush('modal');
 MDL={onClose:o.onClose||null,onClick:o.onClick||null,nohist:!!o.nohist,prev:MDL?MDL.prev:document.activeElement};
 G('mdl').classList.toggle('wide',!!o.wide);
-G('mdlT').textContent=title;G('mdlB').innerHTML=body;G('mdlF').innerHTML=foot||'';
+G('mdlT').textContent=title;G('mdlB').innerHTML=rmOne(body);G('mdlF').innerHTML=foot||'';
 G('mdl').hidden=false;G('mdlScrim').hidden=false;document.documentElement.style.overflow='hidden';G('mdlB').scrollTop=0;
 setTimeout(()=>{try{if(!G('mdl').hidden&&!G('mdl').contains(document.activeElement))G('mdlX').focus()}catch(e){}},30)}
 function closeModal(fromBack){if(!MDL)return;const m=MDL;MDL=null;if(AXMDL)AXMDL(false);
@@ -2437,7 +2438,7 @@ const loanSel=()=>'<span class="mo-s"><select class="lsel" data-loan="m" aria-la
 +'</select><select class="lsel" data-loan="r" aria-label="'+esc(tx('mo_rate'))+'">'
 +RATES.map(v=>'<option value="'+v+'"'+(v===LOAN.r?' selected':'')+'>'+v+'%'+(v===4?' '+tx('mo_avg'):'')+'</option>').join('')+'</select></span>';
 const HOME_CATS=()=>[CATS[0],CATS[1],CATS[2],CATS[5]];
-const winRm=v=>'RM '+Math.round(v).toLocaleString('en-MY');
+const winRm=v=>'RM\u00a0'+Math.round(v).toLocaleString('en-MY');
 const winOpts=(p,mv)=>{const seen=new Set([p]);let o='<option value="'+p+'">'+winRm(p)+' ('+tx('win_base')+')</option>';[2,5,10,15,20,25,30,40,50].forEach(s=>{const v=Math.round(p*(1+s/100)/1000)*1000;if(seen.has(v)||(mv&&v>mv*1.05))return;seen.add(v);o+='<option value="'+v+'">'+winRm(v)+' (+'+s+'%)</option>'});return o};
 const winRes=(p,w,mv,home)=>(mv?(w<mv?'<span class="w-b">'+tx('win_below',{p:Math.round((1-w/mv)*100),v:winRm(mv-w)})+'</span>':'<span class="w-o">'+tx('win_over')+'</span>'):'')+(home&&w>p?'<span class="w-u">'+tx('win_up',{v:winRm(moOf(w)-moOf(p))})+'</span>':'');
 function winPaint(b){const p=+b.dataset.p,mv=+b.dataset.mv,home=b.dataset.home==='1',w=+b.querySelector('.wsel').value||p;b.querySelector('.w-r').innerHTML=winRes(p,w,mv,home);
@@ -3249,7 +3250,7 @@ function hlText(L,url,max=1000){const one=L.length===1,top=['*Auction pick'+(one
 end=['\u261D\uFE0F *Tap the link above to view '+(one?'this unit':'all these units')+'*'],U=L.map((x,i)=>[(i+1)+'. *'+hlName(x)+'*','RM\u00a0'+num((x.q||x.r)[7]).toLocaleString('en-US')+(x.q?' (estimate, 10% less) \u00b7 '+HLNP:''),'']);
 for(let k=U.length;k>=0;k--){const t=[...top,...U.slice(0,k).flat(),...(k<U.length?['*+ '+(U.length-k)+' more unit'+(U.length-k>1?'s':'')+' in the link*','']:[]),...end].join('\n');if(t.length<=max||!k)return t}}
 const hlLim=r=>{const l=ok(r[RP])?String(r[RP]):'';return /malay|melayu/i.test(l)?'Malay Reserve':/native|anak negeri/i.test(l)?'Native Land':/bumi/i.test(l)&&!/non[- ]?bumi/i.test(l)?'Bumi Lot':''};
-const hlCom=x=>{const a=ADS&&ADS.units&&ADS.units[x.r[SID]],c=a&&(x.q?a.nc:a.c);return c?faComShort(c)+(x.q&&c.a&&c.a.length?hlT(' (estimate)',' (anggaran)'):''):''};
+const hlCom=x=>{const a=ADS&&ADS.units&&ADS.units[x.r[SID]],c=a&&(x.q&&a.nc||a.c);return c?faComShort(c)+(x.q&&c.a&&c.a.length?a.nc?hlT(' (estimate)',' (anggaran)'):hlT(' (last price)',' (harga terakhir)'):''):''};
 function hlLine(x){if(x.st)return {lead:'Under 1 km walk to',place:x.st[0].n||x.st[0].l+' station'};const r=x.q||x.r,p=num(r[7]),w=dataRent(r),y=p&&w?w*12/p*100:0;
 return y>=4&&y<=15?{lead:'',place:'Est. rental yield '+(Math.round(y*10)/10)+'% a year'}:{lead:'',place:[...new Set([r[3],r[2]].filter(v=>ok(v)&&v))].join(', ')}}
 function hlUnit(x){const r=x.q||x.r,b=Math.round(bmvv(r)),q=sqftOf(r);return {name:hlName(x),price:'RM '+num(r[7]).toLocaleString('en-US'),bmv:b>=1?b+'% below market value':'',...hlLine(x),
@@ -5066,7 +5067,7 @@ const body=L.map(([lab,f,v,dir])=>{const cells=rs.map(f);if(cells.every(empty))r
 if(v){const xs=rs.map(v).filter(x=>x>0);if(xs.length>1&&new Set(xs).size>1)best=dir<0?Math.min(...xs):Math.max(...xs)}
 return '<tr><th scope="row">'+esc(lab)+'</th>'+rs.map((r,k)=>{const b=best!=null&&v(r)===best;return '<td'+(b?' class="best"':'')+'>'+(b?'★ ':'')+cells[k]+'</td>'}).join('')+'</tr>'}).join('');
 return '<div class="cmpw"><table class="cmp"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div><p class="cmp-note">'+esc(tx('cmp_best'))+(ROWS.length>4?' '+esc(tx('cmp_more')):'')+'</p>'}
-const PCT={en:{pick:'Pick To Compare',on:'Picked to compare',n:'{n} picked',go:'Submit: AI Compare',clr:'Clear',all:'Pick all',min:'Pick at least 2 units to compare.',t:'AI Compare: {n} units, best first',sh:'Share to client',shn:'Cannot be shared: not open for bidding',sh0:'Tick units to make a poster',shg:'Make poster: {n} units',shg1:'Make poster: 1 unit',sha:'Tick all',shc:'Clear ticks',shi:'Tick the units for your client, then press Make poster. The marks and the notes here are for you only.',shm:'At most {n} units in one poster set.',
+const PCT={en:{pick:'Pick To Compare',on:'Picked to compare',n:'{n} picked',go:'Submit: AI Compare',clr:'Clear',all:'Pick all',min:'Pick at least 2 units to compare.',t:'AI Compare: {n} units, best first',sh:'Share to client',shn:'Cannot be shared: not open for bidding',sh0:'Tick units to make a poster',shg:'Make poster: {n} units',shg1:'Make poster: 1 unit',sha:'Tick all',shc:'Clear ticks',shi:'Tick the units for your client, then press Make poster. The marks, the notes and the commission here are for you only.',shm:'At most {n} units in one poster set.',
 best:'Best choice',pts:'/100',see:'See unit',rm:'Remove',why1:'Why number 1',why:'Why number {n}',good:'Strengths',bad:'Watch out',
 g1:'Open for bidding, or waiting for a new date',g2:'Auction date passed, result not known',g3:'No longer open for bidding',
 hi:', the best of these units',rk:', number {k} of {n}',disc:'{p}% below market value, RM {v} saved',disc0:'No discount from market value',yield:'Gross rental yield {y}% (rent RM {r} a month)',
@@ -5079,7 +5080,7 @@ str:'Strong on {a}. ',same:'Same marks as number {k}, but {w}.',s_hi:'it saves m
 lead:'It leads number 2 by {d} marks, mostly on {a}.',close:'Very close: only {d} marks ahead of number 2. Compare both in person.',lose:'{d} marks behind number {k}, mostly on {a}.',tie:'Almost level with number {k} ({d} marks apart).',grp:'Placed here because it cannot be bid on now: {s}.',
 w_disc:'discount',w_yield:'rental yield',w_area:'price per sq ft',w_cf:'monthly cash flow',w_ten:'tenure',w_adj:'the risks listed',
 note:'Worked out from the figures on this site: discount 35, rental yield 20, price per sq ft 15, cash flow 15, tenure 10, less risks. It is a guide, not financial advice. Check the POS, caveats and the unit before bidding.',gone:'{n} picked units are no longer in the list.'},
-ms:{pick:'Pick To Compare',on:'Dipilih untuk dibandingkan',n:'{n} dipilih',go:'Submit: AI Compare',clr:'Kosongkan',all:'Pilih semua',min:'Pilih sekurang-kurangnya 2 unit untuk dibandingkan.',t:'AI Compare: {n} unit, terbaik di atas',sh:'Kongsi kepada klien',shn:'Tidak boleh dikongsi: tidak dibuka untuk bidaan',sh0:'Tick unit untuk buat poster',shg:'Buat poster: {n} unit',shg1:'Buat poster: 1 unit',sha:'Tick semua',shc:'Buang tick',shi:'Tick unit untuk klien, kemudian tekan Buat poster. Markah dan catatan di sini untuk anda sahaja.',shm:'Paling banyak {n} unit satu set poster.',
+ms:{pick:'Pick To Compare',on:'Dipilih untuk dibandingkan',n:'{n} dipilih',go:'Submit: AI Compare',clr:'Kosongkan',all:'Pilih semua',min:'Pilih sekurang-kurangnya 2 unit untuk dibandingkan.',t:'AI Compare: {n} unit, terbaik di atas',sh:'Kongsi kepada klien',shn:'Tidak boleh dikongsi: tidak dibuka untuk bidaan',sh0:'Tick unit untuk buat poster',shg:'Buat poster: {n} unit',shg1:'Buat poster: 1 unit',sha:'Tick semua',shc:'Buang tick',shi:'Tick unit untuk klien, kemudian tekan Buat poster. Markah, catatan dan komisen di sini untuk anda sahaja.',shm:'Paling banyak {n} unit satu set poster.',
 best:'Pilihan terbaik',pts:'/100',see:'Lihat unit',rm:'Buang',why1:'Kenapa nombor 1',why:'Kenapa nombor {n}',good:'Kelebihan',bad:'Perlu berhati-hati',
 g1:'Boleh dibida, atau menunggu tarikh baharu',g2:'Tarikh lelong sudah lepas, keputusan belum diketahui',g3:'Tidak lagi dibuka untuk bidaan',
 hi:', terbaik antara unit ini',rk:', nombor {k} daripada {n}',disc:'{p}% di bawah nilai pasaran, jimat RM {v}',disc0:'Tiada diskaun daripada nilai pasaran',yield:'Hasil sewa kasar {y}% (sewa RM {r} sebulan)',
@@ -5141,7 +5142,7 @@ return L}
 function pcHtml(L,S){let g=-1;const multi=new Set(L.map(o=>o.g)).size>1;
 return '<div class="pc-res">'+(S?'<div class="pc-tb"><p>'+esc(pcT('shi'))+'</p><button type="button" class="btn" data-pcsa="1">'+esc(pcT('sha'))+'</button><button type="button" class="btn" data-pcsa="0">'+esc(pcT('shc'))+'</button></div>':'')+L.map((o,i)=>{const r=o.r,id=esc(r[20]),li=(t,a,cl)=>a.length?'<div class="pc-l '+cl+'"><b>'+esc(pcT(t))+'</b><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'';
 const h=multi&&o.g!==g?'<h3 class="pc-g">'+esc(pcT('g'+(o.g+1)))+'</h3>':'';g=o.g;const top=i===0&&o.g===0;
-return h+'<section class="pc-u'+(top?' pc-no1':'')+'" data-id="'+id+'"><div class="pc-h"><span class="pc-n">'+(i+1)+'</span><div class="pc-a">'+(top?'<i>🏆 '+esc(pcT('best'))+'</i>':'')+'<b>'+esc(pv(r[1]))+'</b><small>'+esc([pv(typeName(r)),num(r[7])?'RM '+pcN(num(r[7])):'',fmtDay(r[12])].filter(Boolean).join(' · '))+'</small>'+(()=>{const q=sqftOf(r),t=tenOf(r),s=[q?pcN(q)+' sq ft':'',t].filter(Boolean).join(' · ');return s?'<small>'+esc(s)+'</small>':''})()+'</div><div class="pc-s"><b>'+o.sc+'</b>'+pcT('pts')+'</div></div>'
+return h+'<section class="pc-u'+(top?' pc-no1':'')+'" data-id="'+id+'"><div class="pc-h"><span class="pc-n">'+(i+1)+'</span><div class="pc-a">'+(top?'<i>🏆 '+esc(pcT('best'))+'</i>':'')+'<b>'+esc(pv(r[1]))+'</b>'+(S&&S.lim&&S.lim(r)?'<em class="hl-lim">'+esc(S.lim(r))+'</em>':'')+'<small>'+esc([pv(typeName(r)),num(r[7])?'RM '+pcN(num(r[7])):'',fmtDay(r[12])].filter(Boolean).join(' · '))+'</small>'+(()=>{const q=sqftOf(r),t=tenOf(r),s=[q?pcN(q)+' sq ft':'',t].filter(Boolean).join(' · ');return s?'<small>'+esc(s)+'</small>':''})()+(S&&S.com&&S.com(r)?'<strong class="hl-com">'+esc(S.com(r))+'</strong>':'')+'</div><div class="pc-s"><b>'+o.sc+'</b>'+pcT('pts')+'</div></div>'
 +(S?S.can(r)?'<label class="pc-tk"><input type="checkbox" data-pcsh="'+id+'"'+(S.on.has(String(r[20]))?' checked':'')+'><span>'+esc(pcT('sh'))+'</span></label>':'<p class="pc-tn">'+esc(pcT('shn'))+'</p>':'')
 +(o.why?'<p class="pc-w"><b>'+esc(i?pcT('why',{n:i+1}):pcT('why1'))+':</b> '+esc(o.why)+'</p>':'')
 +li('good',o.G,'ok')+li('bad',o.B,'no')
@@ -5160,18 +5161,18 @@ b.addEventListener('click',e=>{if(e.target.closest('[data-pcall]')){const T=pcSe
 b.hidden=!S.size;document.body.classList.toggle('pc-on',S.size>0);
 b.innerHTML=S.size?'<b aria-live="polite">'+esc(pcT('n',{n:S.size}))+'</b>'+(ROWS.some(r=>r[20]&&!S.has(String(r[20])))?'<button type="button" class="pc-clr pc-all" data-pcall>'+esc(pcT('all'))+'</button>':'')+'<button type="button" class="pc-clr" data-pcclr>'+esc(pcT('clr'))+'</button><button type="button" class="pc-go" data-pcgo>✨ '+esc(pcT('go'))+'</button>':''}
 function pcRows(){const S=pcSet(),out=[],seen=new Set();for(const r of DATA){const id=String(r[20]);if(S.has(id)&&!seen.has(id)){seen.add(id);out.push(r)}}return out}
-function pcOpen(){if(!faOn())return;if(axWait(pcSet()))return;const rows=pcRows(),gone=pcSet().size-rows.length;if(rows.length<2){toast(pcT('min'));return}
-const on=new Set(),can=r=>stOf(r)==='active'?dt(r[12])>=T0:!!hdNext(r),share=hlOn(),
-body=()=>{const R=pcRows();return pcHtml(pcRank(R),share&&{on,can})+(gone>0?'<p class="cmp-note">'+esc(pcT('gone',{n:gone}))+'</p>':'')},
+function pcOpen(){if(!faOn())return;if(axWait(pcSet()))return;hlCss();const rows=pcRows(),gone=pcSet().size-rows.length;if(rows.length<2){toast(pcT('min'));return}
+const on=new Set(),can=r=>stOf(r)==='active'?dt(r[12])>=T0:!!hdNext(r),share=hlOn(),nx=r=>stOf(r)==='active'?null:hdNext(r),com=r=>hlCom({r,q:nx(r)}),
+body=()=>{const R=pcRows();return pcHtml(pcRank(R),share&&{on,can,com,lim:hlLim})+(gone>0?'<p class="cmp-note">'+esc(pcT('gone',{n:gone}))+'</p>':'')},
 foot=()=>(share?'<button class="btn primary" type="button" id="pcSh"'+(on.size?'':' disabled')+'>'+esc(on.size?pcT(on.size>1?'shg':'shg1',{n:on.size}):pcT('sh0'))+'</button>':'')+'<button class="btn'+(share?'':' primary')+'" type="button" data-close>'+esc(tx('close'))+'</button>',
 ticks=()=>{G('mdlB').querySelectorAll('[data-pcsh]').forEach(b=>{b.checked=on.has(b.dataset.pcsh);b.toggleAttribute('checked',b.checked)});G('mdlF').innerHTML=foot()};
 openModal(pcT('t',{n:rows.length}),body(),foot(),{wide:true,onClick:e=>{
 const q=k=>e.target.closest(k),s=q('[data-pcsee]'),x=q('[data-pcrm]'),t=q('[data-pcsh]'),a=q('[data-pcsa]');
 if(s){const r=DATA.find(q=>String(q[20])===s.dataset.pcsee);if(r)openDetail(r)}
-else if(q('#pcSh')){const T=new Map(HD.L.map(h=>[h.r[20],h.st])),L=pcRank(pcRows()).map(o=>o.r).filter(r=>on.has(String(r[20]))&&can(r)).map(r=>({r,q:stOf(r)==='active'?null:hdNext(r),name:'',st:T.get(r[20])||null,ai:1}));if(L.length)hlOpen(L)}
+else if(q('#pcSh')){const T=new Map(HD.L.map(h=>[h.r[20],h.st])),L=pcRank(pcRows()).map(o=>o.r).filter(r=>on.has(String(r[20]))&&can(r)).map(r=>({r,q:nx(r),name:'',st:T.get(r[20])||null,ai:1}));if(L.length)hlOpen(L)}
 else if(t){if(t.checked&&on.size>=HLMAX){t.checked=false;toast(pcT('shm',{n:HLMAX}));return}on[t.checked?'add':'delete'](t.dataset.pcsh);ticks()}
 else if(a){on.clear();if(a.dataset.pcsa==='1'){const A=pcRank(pcRows()).map(o=>o.r).filter(can);A.slice(0,HLMAX).forEach(r=>on.add(String(r[20])));if(A.length>HLMAX)toast(pcT('shm',{n:HLMAX}))}ticks()}
-else if(x){on.delete(x.dataset.pcrm);pcSet().delete(x.dataset.pcrm);pcSave();const n=pcRows().length;if(n<2){closeModal();return}const top=G('mdlB').scrollTop;G('mdlT').textContent=pcT('t',{n});G('mdlB').innerHTML=body();G('mdlF').innerHTML=foot();G('mdlB').scrollTop=top}}});
+else if(x){on.delete(x.dataset.pcrm);pcSet().delete(x.dataset.pcrm);pcSave();const n=pcRows().length;if(n<2){closeModal();return}const top=G('mdlB').scrollTop;G('mdlT').textContent=pcT('t',{n});G('mdlB').innerHTML=rmOne(body());G('mdlF').innerHTML=foot();G('mdlB').scrollTop=top}}});
 track('ai_compare',{n:rows.length})}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.pc-pick');if(!b||!faOn())return;const S=pcSet(),id=b.dataset.id;S.has(id)?S.delete(id):S.add(id);pcSave()});
 let ROWS=[],SHOWN=0,phOnly=false,PBASE=[];const PAGE=axOn()?24:60;
