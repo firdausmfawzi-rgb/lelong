@@ -3,6 +3,10 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){var own=function(x){return /(^|\.)lelongbidgroup\.com$|(^|-)lelongbidgroup-com\.translate\.goog$|^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(x)},bad=!own(location.hostname);
+if(!bad&&window.top!==window){try{var a=location.ancestorOrigins,o=a&&a.length?a[a.length-1]:document.referrer;if(o&&o!=='null')bad=!own(new URL(o).hostname)}catch(e){}}
+if(bad)document.write('<p style="font:600 18px/1.6 system-ui,sans-serif;margin:12vh 24px;text-align:center">Salinan tanpa kebenaran. Sila buka laman asal.<br>Unauthorised copy. Please open the original site.<plaintext hidden>')})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hartanah Lelong Malaysia | Bank Auction List | Haidir Azman</title>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('set',{site:'haidirazman'});gtag('set','user_properties',{site:'haidirazman'});
@@ -159,6 +163,8 @@ button#countPh{font:inherit;font-size:.78rem;line-height:1.15;min-height:0;min-w
 .hero,.hero img,.lbox,.lbox img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 html.nopix:not(.agv) .hero img,html.nopix:not(.agv) .lbox img{filter:blur(30px) brightness(.6)}
 @media print{.hero img,.lbox img{visibility:hidden!important}}
+html.nocp body{-webkit-user-select:none;user-select:none}html.nocp :is(input,textarea,select,[contenteditable=true]){-webkit-user-select:text;user-select:text}html.nocp img:not([src^="blob:"],[src^="data:"]){-webkit-touch-callout:none}
+@media print{html.nocp:not(.prok) body>*{display:none!important}html.nocp:not(.prok) body::after{content:"Cetakan dikunci. Buka Senarai saya untuk mencetak unit pilihan. / Printing is locked. Open My list to print the units you saved."!important;display:block!important;position:static!important;padding:40px;font:600 16px/1.6 system-ui,sans-serif;color:#000;background:none}}
 html:not(.agv) .lbox::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='160'%3E%3Ctext x='155' y='85' text-anchor='middle' transform='rotate(-24 155 80)' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%23fff' fill-opacity='.55' stroke='%23000' stroke-opacity='.35' stroke-width='.8'%3Ehaidirazman.lelongbidgroup.com%3C/text%3E%3C/svg%3E") 0 0/310px 160px repeat}
 .lbox::after{z-index:2}.lbox-x,.lbox-nav{z-index:3}
 .lbox-x{position:absolute;top:calc(10px + var(--sat));right:calc(10px + env(safe-area-inset-right,0px));width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.25rem;cursor:pointer}
@@ -5394,6 +5400,21 @@ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&k==='s')e.preventDefault()},true);
 document.addEventListener('keyup',e=>{if(e.key==='PrintScreen')hide(4000)},true);
 addEventListener('blur',()=>hide());addEventListener('focus',show);
 document.addEventListener('visibilitychange',()=>{document.hidden?hide():show()})})();
+let CPN={},CPT=0,CPS=0;
+function cpTell(w){CPN[w]=Math.min((CPN[w]||0)+1,5);clearTimeout(CPT);CPT=setTimeout(()=>{const n=CPN;CPN={};if(!BGCID||CPS>=20)return;CPS++;
+fetch(BG_API+'/c',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:ISAGENT?'a':TIER==='sip'?'v':'p',c:BGCID,d:bgDev(),w:n,b:BGPASS})}).catch(()=>{})},1200)}
+(()=>{if(/[?&](kira|deposit-structure|resell-calculator)\b/.test(location.search))return;const D=document,H=D.documentElement;if(!window.cpOwn)H.classList.add('nocp');
+const on=()=>H.classList.contains('nocp'),fld=t=>{t=t&&t.nodeType===3?t.parentElement:t;return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=true]'))};
+const made=t=>!!t&&t.tagName==='IMG'&&/^(blob|data):/.test(t.src);
+const stop=(e,w)=>{e.preventDefault();toast(LANG==='ms'?'Salinan dikunci. Guna butang Salin atau Kongsi pada unit.':'Copying is locked. Use the Copy or Share button on the unit.');cpTell(w)};
+for(const k of ['copy','cut'])D.addEventListener(k,e=>{if(on()&&!fld(e.target))stop(e,'copy')},true);
+D.addEventListener('dragstart',e=>{if(on()&&!fld(e.target)&&!made(e.target))e.preventDefault()},true);
+D.addEventListener('contextmenu',e=>{const t=e.target;if(on()&&!fld(t)&&!made(t)&&!(t.tagName!=='IMG'&&t.closest&&t.closest('a[href]')))e.preventDefault()},true);
+D.addEventListener('keydown',e=>{if(!on())return;const k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+if(k==='f12'||(m&&(e.shiftKey||e.altKey)&&/^[ijc]$/.test(k)&&!(e.altKey&&e.ctrlKey)))stop(e,'tools');
+else if(m&&!e.shiftKey&&!e.altKey&&k==='u')stop(e,'source');else if(m&&!e.shiftKey&&!e.altKey&&k==='s')stop(e,'save');
+else if(m&&k==='p'&&!favMode)stop(e,'print')},true);
+addEventListener('beforeprint',()=>{H.classList.toggle('prok',!!favMode);if(on()&&!favMode)cpTell('print')})})();
 let lbSwiped=false;
 G('lbox').onclick=e=>{if(lbSwiped){lbSwiped=false;return}if(e.target.closest('.lbox-nav'))return;closePhoto()};
 G('lboxP').onclick=e=>{e.stopPropagation();lbStep(-1)};G('lboxN').onclick=e=>{e.stopPropagation();lbStep(1)};G('lboxDl').onclick=e=>{e.stopPropagation();lbSave()};
@@ -6350,6 +6371,7 @@ fetch('https://agent.lelongbidgroup.com/api/agent-guard',{method:'POST',headers:
 .then(r=>r.ok?r.json():null).then(o=>{if(!o)return;
 if(o.blocked){try{localStorage.removeItem('haidirazman.code');sessionStorage.removeItem(KP+'aview');sessionStorage.setItem('lelong.gdev','1')}catch(e){}entDrop();location.replace(location.pathname);return}
 if(o.ok&&o.watch_pick===true&&!!FULLSITE)document.body.classList.add('watch-on');
+if(o.own===true){window.cpOwn=1;document.documentElement.classList.remove('nocp')}
 agMark(o.name)}).catch(()=>{})}
 var SHC='';
 function shcOn(){return REALAGENT&&ISAGENT&&!!ACODE&&!TRIAL}
