@@ -1,13 +1,29 @@
 {
  "v": 2,
  "updated": "2026-12-31",
- "kid": "bef62541",
- "akid": "c3affec4",
+ "kid": "2f776338",
+ "akid": "39aafdb4",
  "kdf": {
   "name": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "nZ4arDVVoGrkKtivjh0tmA=="
+  "salt": "tgpXNo67cgKQujZczkAFkA=="
  },
- "codes": {},
- "vps": 1
+ "codes": {
+  "4006af4198cac6f742fcb0a96b01c448": {
+   "label": "MNM648",
+   "exp": null,
+   "tier": "sip",
+   "agent": 1,
+   "iv": "Lbb3Vnt2oM3mtEQI",
+   "wk": "CKYIn3IJfDSDici+4ZdZ7qClVTdngv6gWQWwDxjQrGnkuweoS9oSeqC/wgfHfgAy",
+   "iv2": "PwD2vaKpYRb2lYm7",
+   "wk2": "tEAxBK/e28re8HhWxY7DZoxM7MtpoA1/oLv64ASmWh4X8owEL61V5gXPG+5/MNpp",
+   "iv3": "BtFWgfCzmRHFe+Lg",
+   "wk3": "OtYqre7r+xH/my0U+KXFKvsSwnfxQf/wR8j5nwCNpwNzbM7DB+XWxb/4Gjg/pDsQ",
+   "iv4": "JCRZiNUZRb0u/8xM",
+   "wk4": "OvPIMENtLOGo2374NWmbTBEs9ss/Its5KNEKJmRB6ZjGnZ6Hu8oSiSw5EuTivSoA",
+   "kid4": "fd0233e9",
+   "fexp": "2027-01-31T23:59:59+08:00"
+  }
+ }
 }
