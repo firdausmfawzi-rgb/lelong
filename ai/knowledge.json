@@ -2,11 +2,11 @@
   "updated": "2027-01-01",
   "built": "2027-01-01",
   "totals": {
-    "active": 4833,
+    "active": 4832,
     "listed": 7406,
     "bmv30": 898,
     "next7": 669,
-    "next30": 2107,
+    "next30": 2106,
     "new3": 460
   },
   "by_state": {
@@ -89,12 +89,12 @@
       }
     },
     "Johor": {
-      "active": 509,
+      "active": 508,
       "next7": 57,
       "median_price": 400000,
       "median_bmv": 19.0,
       "kinds": {
-        "Terrace House": 249,
+        "Terrace House": 248,
         "Apartment": 98,
         "Serviced Apartment": 67,
         "Condominium": 20,
@@ -353,8 +353,8 @@
   },
   "by_kind": {
     "Terrace House": {
-      "active": 1796,
-      "median_price": 303375,
+      "active": 1795,
+      "median_price": 303000,
       "median_bmv": 19.0
     },
     "Apartment": {
@@ -481,7 +481,7 @@
   "by_bank": [
     {
       "bank": "Ambank (M) Berhad",
-      "active": 376
+      "active": 375
     },
     {
       "bank": "Lembaga Pembiayaan Perumahan Sektor Awam",
@@ -521,7 +521,7 @@
     },
     {
       "bank": "Alliance Bank Malaysia Berhad",
-      "active": 180
+      "active": 181
     },
     {
       "bank": "RHB Islamic Bank Berhad",
@@ -531,12 +531,12 @@
   "price_bands": {
     "<200k": 1280,
     "200k-400k": 1949,
-    "400k-700k": 1096,
+    "400k-700k": 1095,
     "700k-1M": 246,
     ">1M": 261
   },
   "rounds": {
-    "1st": 1428,
+    "1st": 1427,
     "2nd": 958,
     "3rd+": 2447
   },
@@ -547,7 +547,7 @@
   },
   "laca": {
     "laca": 1851,
-    "non_laca": 2980
+    "non_laca": 2979
   },
   "market": {}
 }
