@@ -301,6 +301,24 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 .exp-tag{align-self:flex-start;background:var(--line);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .exp-tag.sold{background:var(--accent);color:var(--accent-fg);border-radius:10px;padding:7px 14px;font-size:1.05rem;font-weight:800;letter-spacing:.05em}
 .exp-tag.calloff{background:var(--red-bg);color:var(--red)}
+#srcFld[hidden],#srcReview[hidden]{display:none!important}
+#srcFld .seg{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#srcFld .seg button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border-radius:10px;padding:9px 12px}
+#srcFld b,#srcReviewList b{font-variant-numeric:tabular-nums}
+#srcFld b{margin-left:auto;flex:none}
+#srcReview{border-style:dashed;color:var(--warn);background:var(--warn-bg)}
+#srcWindow{background:var(--surface);color:var(--fg);width:min(640px,94vw);max-height:87vh;max-height:87dvh;border:1px solid var(--line);border-radius:16px;padding:0;margin:auto}
+#srcWindow[open]{display:flex;flex-direction:column}
+#srcWindow::backdrop{background:rgba(8,18,35,.56)}
+#srcWindow>header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px;gap:10px}
+#srcWindow h2{font:700 1.15rem/1.2 var(--body,system-ui);margin:0}
+#srcWindow p{font-size:.9rem;margin:0 16px 10px;color:var(--muted)}
+#srcWindow input{border:1px solid var(--line);background:var(--bg);color:inherit;margin:0 16px 10px;border-radius:10px;padding:10px 12px;min-height:44px;font:inherit;width:auto}
+#srcReviewList{overflow:auto;overscroll-behavior:contain;padding:0 16px 16px}
+#srcReviewList article{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:5px;overflow-wrap:anywhere;line-height:1.4}
+#srcReviewList small{color:var(--muted);font-size:.85rem}
+#srcReviewList span{color:var(--warn);font-size:.88rem}
+@media print{#srcWindow[open],#srcFld,.src-note{display:none!important}}
 .bkn{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.4}
 .bkn-l{margin-top:6px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)}
 .exp-tag.unsold,.exp-tag.nonlaca{background:var(--warn-bg);color:var(--warn)}
@@ -2421,7 +2439,7 @@ let HDSH=sharedId&&HDUP&&/[?&]hd=1(&|$)/.test(location.search)?sharedId:null;if(
 GONE=!sharedId&&!HDSH&&/^[a-z0-9]{12,}$/.test((location.hash||'').slice(1));
 const track=gtrack;
 const BASE=location.origin+location.pathname;
-const agentLink=r=>(TRIAL&&KP==='client.')?'https://lelongbidgroup.com/#'+r[20]:BASE+'#'+r[20];
+const agentLink=r=>JSRC&&JSRC.priv.has(r[SID])?BASE:(TRIAL&&KP==='client.')?'https://lelongbidgroup.com/#'+r[20]:BASE+'#'+r[20];
 const ok=v=>v&&v!=='-'&&v!=='N/A';
 const locked=v=>TRIAL&&v==='LOCKED';
 const locked2=v=>v==='LOCKED2';
@@ -2584,7 +2602,7 @@ const PEND={cat:'',jenis:'',pegangan:'',bank:'',imp:''};
 const tenOwn=r=>/\*$/.test(String(r[9]))?'':r[9];
 const tenOf=r=>/^\s*freehold/i.test(r[9])?'Freehold':/^\s*leasehold/i.test(r[9])?'Leasehold':'';
 function facetOpts(){
-railUI();bknUI();tdhUI(tdhCounts());agUI();dadFilterUI();
+railUI();bknUI();srcUI();tdhUI(tdhCounts());agUI();dadFilterUI();
 daerahOpts();
 const cur={imp:PEND.imp||$('impSel').value,cat:PEND.cat||$('cat').value,jenis:PEND.jenis||$('jenis').value,pegangan:PEND.pegangan||$('pegangan').value,bank:PEND.bank||$('bankSel').value};PEND.cat=PEND.jenis=PEND.pegangan=PEND.bank=PEND.imp='';
 const count=(skip,idx)=>{const m=new Map();filtered(skip).forEach(r=>{const v=r[idx];if(v&&v!=='-')m.set(v,(m.get(v)||0)+1)});return m};
@@ -3641,6 +3659,56 @@ if(!(CX&&CX.size))agCx=false;$('agCxToggle').parentNode.hidden=!(CX&&CX.size);$(
 const k=$('agDdN');k.hidden=!agSelected();k.textContent=agSelected()?tx('ag_on'):'';
 if(on&&!axShut())agDates()}
 function railSelected(){return railFilterOn()&&railOnly}
+let srcOnly='',srcCounts=null;
+function srcSel(){return JSRC&&srcCan()?srcOnly:''}
+function srcMatch(r,k){return !k||JSRC[k].has(r[SID])&&stOf(r)==='active'}
+function srcNote(r){if(!JSRC||!srcCan()||!JSRC.priv.has(r[SID]))return '';const party=JSRC.priv.get(r[SID])||r[16];return '<div class="bkn src-note">'+esc(JSRC.label_lt)+(ok(party)?' · '+esc(party):'')+'</div>'}
+function srcUI(){
+const f=$('srcFld');if(!f)return;f.hidden=!srcCan()||!JSRC;if(f.hidden){srcOnly='';return}
+if(!srcCounts||srcCounts.n!==DATA.length){
+srcCounts={n:DATA.length,bn:0,lt:0};
+for(const r of DATA){if(srcMatch(r,'bn'))srcCounts.bn++;if(srcMatch(r,'lt'))srcCounts.lt++}
+}
+$('srcTitle').textContent=(LANG==='ms'?'Sumber listing aktif':'Active listing sources')+(JSRC.as_at?' · '+fmtDay(JSRC.as_at):'');
+for(const [id,k] of [['srcBn','bn'],['srcLt','lt'],['srcReview','review']]){
+const b=$(id),rev=k==='review',n=rev?JSRC.review.length:srcCounts[k];
+b.innerHTML=esc(rev?'Perlu semak':JSRC['label_'+k])+' <b>'+n.toLocaleString('en-MY')+'</b>';
+if(!rev)b.setAttribute('aria-pressed',String(k===srcOnly));
+b.disabled=!n&&srcOnly!==k
+}
+}
+function srcChoose(k){
+if(!JSRC||!srcCan()||!['bn','lt'].includes(k))return;
+clearShared();favMode=false;srcOnly=srcOnly===k?'':k;
+if(srcOnly){bknOnly=false;status='available'}
+paint();render()
+}
+function srcOpen(){
+if(!JSRC||!srcCan()||$('srcWindow'))return;
+const d=document.createElement('dialog');d.id='srcWindow';d.setAttribute('aria-labelledby','srcHeading');
+const ms=LANG==='ms',find=ms?'Cari alamat, negeri, bank, ID atau sebab':'Search address, state, bank, ID or reason';
+d.innerHTML='<header><h2 id="srcHeading">Perlu semak</h2><button type="button" class="btn">'+(ms?'Tutup':'Close')+'</button></header>'+
+'<p>'+(ms?'Rekod ini diasingkan daripada Available. Semak maklumat sebelum digunakan.':'These records are separate from Available. Check details before use.')+'</p>'+
+'<input type="search" autocomplete="off" spellcheck="false" aria-label="'+esc(find)+'" placeholder="'+esc(find)+'"><p role="status"></p><div id="srcReviewList"></div>';
+document.body.appendChild(d);
+const q=d.querySelector('input'),list=$('srcReviewList'),summary=d.querySelector('[role="status"]');
+function show(){
+if(!JSRC||!srcCan()){d.close();return}
+const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+const out=JSRC.review.filter(x=>{const text=[x.ref,x.addr,x.state,x.bank,x.kind,x.reason,x.date,x.price].join(' ').toLowerCase();return words.every(w=>text.includes(w))});
+summary.textContent=out.length+' / '+JSRC.review.length+(ms?' rekod':' records');
+list.innerHTML=out.map(x=>'<article><small>'+esc([x.ref,x.state,x.kind].filter(Boolean).join(' · '))+'</small>'+
+'<b>'+esc(x.addr||'—')+'</b><div>'+esc([x.date?fmtDay(x.date):'—',Number(x.price)>0?'RM '+Number(x.price).toLocaleString('en-MY'):'—',x.bank].filter(Boolean).join(' · '))+
+'</div><span>'+esc(x.reason||'—')+'</span></article>').join('');list.scrollTop=0
+}
+q.oninput=show;d.querySelector('button').onclick=()=>d.close();
+d.onkeydown=e=>e.stopPropagation();d.onclose=()=>{d.remove();$('srcReview').focus({preventScroll:true})};
+show();d.showModal()
+}
+if(JSRC&&srcCan()){
+$('bknFld').insertAdjacentHTML('beforebegin','<div class="fld" id="srcFld" hidden><span id="srcTitle"></span><div class="seg"><button type="button" id="srcBn" aria-pressed="false"></button><button type="button" id="srcLt" aria-pressed="false"></button><button type="button" id="srcReview" aria-haspopup="dialog"></button></div></div>');
+$('srcBn').onclick=()=>srcChoose('bn');$('srcLt').onclick=()=>srcChoose('lt');$('srcReview').onclick=srcOpen
+}
 function bknOn(){return oldxCan()&&BKN.size>0}
 function bknSel(){return bknOn()&&bknOnly}
 function bknUI(){const on=bknOn();if(!on)bknOnly=false;$('bknFld').hidden=!on;if(!on)return;$('bknToggle').textContent=tx('bkn_only')+' ('+BKN.size.toLocaleString('en-MY')+')';$('bknToggle').setAttribute('aria-pressed',String(bknOnly))}
@@ -3654,7 +3722,7 @@ function tdhUI(n){const on=tdhFilterOn();if(!on)tdhOnly='';$('tdhFld').hidden=!o
 [...$('tdhSeg').children].forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',String(tdhOnly===v));if(n)b.textContent=tx('tdh_'+v)+' ('+n[v].toLocaleString('en-MY')+')';else if(!b.textContent)b.textContent=tx('tdh_'+v)})}
 function tdhCounts(){const n={exact:0,range:0,any:0};if(tdhFilterOn())filtered('tdh').forEach(r=>{const k=tdhKind(r);if(k){n[k]++;n.any++}});return n}
 function paint(){
-railUI();bknUI();tdhUI();agUI();
+railUI();bknUI();srcUI();tdhUI();agUI();
 [...$('bmvSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===bmv)));
 [...$('statusSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===status)));try{stBtnUI()}catch(e){}fitSels();
 [...$('lacaSeg').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===laca)));
@@ -3682,8 +3750,8 @@ if(favMode&&!skip)return DATA.filter(r=>FAV.has(r[20]));
 const qw=qToks(),n=$('negeri').value,j=$('jenis').value,pg=$('pegangan').value,bs=$('bankSel').value;
 const dadOwner=faOn()?$('dadOwner').value:'',dadState=faOn()?$('dadState').value:'',as=faOn()?$('aucSel').value:'';
 const lo=priceLo(),hi=priceHi(),im=$('impSel').value,ct=$('cat').value,rs=railSelected(),bks=bknSel(),ags=agSelected(),tdm=tdhSelected()?tdhOnly:'',sz=szR();
-const kept=FQ,key=kept&&JSON.stringify([sz,n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,skip==='aucSel'?'':as,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,skip==='daerah'?[]:[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bks,bmv,laca,status,NEWONLY,agOnly,agCx,agWm,agDay,skip==='tdh'?'':tdm]);if(kept&&kept.has(key))return kept.get(key);
-const rows=DATA.filter(r=>dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!sz||szOk(r,sz))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(skip==='daerah'||!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(!bks||BKN.has(r[SID]))&&(skip==='tdh'||tdhOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(dadState==='unsold'||(status==='all'?stOf(r)!=='expired'||pendR(r):status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
+const srcKey=srcSel(),kept=FQ,key=kept&&JSON.stringify([srcKey,sz,n,skip==='jenis'?'':j,skip==='pegangan'?'':pg,skip==='bankSel'?'':bs,skip==='aucSel'?'':as,dadOwner,dadState,(dadOwner||dadState)&&!!skip,qw,skip==='daerah'?[]:[...selD],skip==='tarikh'?[]:[...selT],skip==='cy'||skip==='catcy'?[]:[...selY],skip==='cat'||skip==='catcy'?'':ct,skip==='imp'?'':im,lo,hi,rs,bks,bmv,laca,status,NEWONLY,agOnly,agCx,agWm,agDay,skip==='tdh'?'':tdm]);if(kept&&kept.has(key))return kept.get(key);
+const rows=DATA.filter(r=>srcMatch(r,srcKey)&&dadMatch(r,dadOwner,dadState,skip)&&(skip==='aucSel'||!as||aucOf(r)===as)&&(!lo&&!hi||inPrice(r,lo,hi))&&(!sz||szOk(r,sz))&&(!qw.length||qw.every(w=>qHit(hay(r),w)))&&(!NEWONLY||isNew(r))&&(!n||r[2]===n)&&(skip==='daerah'||!selD.size||selD.has(r[3]))&&(skip==='jenis'||!j||r[28]===j)&&(skip==='pegangan'||!pg||tenOf(r)===pg)&&(skip==='imp'||impOk(r,im))&&(skip==='bankSel'||!bs||(faC(r)||{}).b===bs)&&(!bmv||bmvv(r)>=bmv)&&(!laca||r[17]===laca)&&(!rs||listingTrain(r))&&(!bks||BKN.has(r[SID]))&&(skip==='tdh'||tdhOk(r,tdm))&&(!ags||agOk(r))&&(skip==='tarikh'||!selT.size||selT.has(r[12]))&&(skip==='cat'||skip==='catcy'||!ct||r[21]===ct)&&(skip==='cy'||skip==='catcy'||!selY.size||selY.has(r[19]))&&(dadState==='unsold'||(status==='all'?stOf(r)!=='expired'||pendR(r):status==='available'?isAvail(r):status==='pending'?pendR(r):stOf(r)===status)));
 if(kept)kept.set(key,rows);return rows;
 }
 const szNum=v=>{const m=/([\d,.]+)\s*(sq\.?\s*ft|sq\.?\s*m|acres?|hectares?)\b/i.exec(String(v||''));return m?Math.floor((parseFloat(m[1].replace(/,/g,''))||0)*(/^a/i.test(m[2])?43560:/^h/i.test(m[2])?107639:/m$/i.test(m[2])?10.7639:1)+.5):0};
@@ -3694,7 +3762,7 @@ const szClr=()=>{$('sMin').value='';$('sMax').value=''};
 const priceLo=()=>num($('pMin').value),priceHi=()=>num($('pMax').value);
 const inPrice=(r,lo=priceLo(),hi=priceHi())=>{if(!lo&&!hi)return true;const p=num(r[7]);return p>0&&p>=lo&&(!hi||p<=hi)};
 const fmtNum=v=>{const d=String(v||'').replace(/[^0-9]/g,'');return d?Number(d).toLocaleString('en-US'):''};
-function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),bknSel(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi(),szR(),fpOn()&&phOnly,fpOn()&&wmOnly].filter(Boolean).length}
+function activeN(){return [$('q').value!=='',NEWONLY,$('negeri').value,selD.size,$('jenis').value,selT.size,selY.size,$('cat').value,$('pegangan').value,$('impSel').value,$('bankSel').value,$('aucSel').value,bmv,laca,railSelected(),bknSel(),srcSel(),tdhSelected(),agSelected(),$('dadOwner').value,$('dadState').value,priceLo()||priceHi(),szR(),fpOn()&&phOnly,fpOn()&&wmOnly].filter(Boolean).length}
 function calUrl(r){const d0=dt(r[12]);if(!d0)return '';const d=new Date(d0),p2=n=>String(n).padStart(2,'0'),ymd=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate());
 let dates;const m=/(\d{1,2})[:.](\d{2})\s*([ap])?/i.exec(ok(r[13])?r[13]:'');
 if(m){let h=+m[1];const mi=+m[2];if(m[3]){const pm=m[3].toLowerCase()==='p';if(pm&&h<12)h+=12;if(!pm&&h===12)h=0}
@@ -3749,7 +3817,7 @@ if(b.s)L.push(tx('bkn_sale',{m:'<b>'+rm(b.s[0])+'</b>',a:rm(b.s[1]),b:rm(b.s[2])
 if(b.old)L.push(tx('bkn_old',{p:'<b>'+esc(b.old[1])+'</b>',d:esc(fmtDay(b.old[0]))})+(/^(unsold|calloff)$/.test(b.old[2])?' ('+tx('bkn_o_'+b.old[2])+')':''));
 const w=[b.laca?esc(b.laca):'',b.mv?tx('market_value')+' '+esc(b.mv):''].filter(Boolean).join(' \u00b7 ');if(w)L.push(tx('bkn_then')+': '+w);
 return L.map(t=>'<div class="bkn-l">'+t+'</div>').join('')}
-const bknNote=r=>BKN.has(r[SID])?'<div class="bkn">'+tx('bkn_note',{d:BKNAT.split('-').reverse().join('/')})+bkMore(r)+'</div>':'';
+const bknNote=r=>JSRC&&JSRC.priv.has(r[SID])?srcNote(r):BKN.has(r[SID])?'<div class="bkn">'+tx('bkn_note',{d:BKNAT.split('-').reverse().join('/')})+bkMore(r)+'</div>':'';
 function kindLine(r,cn,help){return '<div class="kindt">'+dash(bkK(r)||typeName(r))+(ok(r[9])?' \u00b7 '+(tenOwn(r)?esc(r[9]):'<span title="'+esc(tx('ten_star'))+'">'+esc(r[9])+'</span>')+(help?qb('tenure'):''):'')+(cn?' \u00b7 '+cn:'')+'</div>'}
 function valueBox(r,ex,help){if(ex)return '';const p=num(r[7]),mv=suspect(r)||locked(r[8])?0:num(r[8]);if(!p||!mv)return '';
 let o='<div class="pval"><div class="pval-r"><span>'+tx('market_value')+(help?qb('bmv'):'')+'</span><b>'+winRm(mv)+'</b></div>';
@@ -4872,7 +4940,7 @@ function axHay(){const I=window.requestIdleCallback;if(!I)return;let i=0;const g
 function axJoin(L,ok){
 if(L){const n=META.listings.slice(0,META.n0).filter(META.ok).length,have=new Set(DATA.slice(0,n).map(r=>r[20])),rows=L.filter(r=>!have.has(r[20])&&(ok?ok.has(r):META.ok({outcome:r[26],laca:r[17],auction_date:r[12]}))),ids=new Set(rows.map(r=>r[20])),tail=DATA.splice(n);
 for(const r of rows){if(!ok){axTidy(r);r[21]=catOf(r)}cnt[stOf(r)]++;DATA.push(r)}
-for(const r of tail){if(ids.has(r[20])){cnt[stOf(r)]--;BKN.delete(r[SID])}else DATA.push(r)}
+for(const r of tail){if(ids.has(r[20])){cnt[stOf(r)]--;BKN.delete(r[SID]);if(typeof JSRC!=="undefined"&&JSRC)JSRC.priv.delete(r[SID])}else DATA.push(r)}
 for(let i=n;i<DATA.length;i++){POS.set(DATA[i],i);if(!CATS.includes(DATA[i][21]))CATS.push(DATA[i][21])}
 AXL=0;axSpan();axFav();AXMAP=AXTR=null;AGSIG='';META.vip_days=365;
 if(rows.some(isAvail)){STATS=AREA=SIMN=null;updLine()}
@@ -4980,7 +5048,7 @@ function axClick(e){const t=e.target,b=t.closest('[data-ax]');if(b){axOpen(axEl(
 const c=t.closest('.ax-c');if(c&&!t.closest('a,button,select,input,textarea,label,summary')&&!String(window.getSelection&&getSelection()||''))openDetail(axEl(c))}
 const AXQ=['todo','relist','expired','pending','posted','reposted'];
 function axClient(){const A=DATA.filter(r=>FAV.has(r[20])),L=A.slice(0,15);if(!L.length)return;if(A.length>15)toast(axT('fav_15',{n:A.length}));const q='?utm_source=share&utm_medium=list&utm_campaign=client_share',u=shcUrl(BASE+q),
-text=rm1(inEn(()=>['\u{1F3E0} *'+L.length+(L.length>1?' auction properties':' auction property')+' for you*',''].concat(...L.map((r,i)=>{const b=bmvTxt(r),w=WALKTXT&&WALKTXT(r),ns=stOf(r)==='unsold';return [(i+1)+'. *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+'*','\u{1F4CD} '+pv(r[1]),w?'\u{1F686} Below 1 KM walk to '+w:'','\u{1F4B0} '+(stOf(r)==='sold'?axFrom(r)!==num(r[7])?'Sold for '+winRm(axFrom(r)):'Reserve '+pv(r[7]):ns?'Last auction price: '+pv(r[7])+(num(r[7])>0?'\n\u{1F4C9} Estimate next price: RM '+Math.round(num(r[7])*.9).toLocaleString('en-US')+' (-10%)':''):pv(r[7]))+(b&&!ns&&stOf(r)==='active'?' ('+b+')':''),'\u{1F4C6} '+(stOf(r)==='active'?fmtDay(r[12])+(ok(r[13])?', '+r[13]:''):stOf(r)==='unsold'?'next date to be announced':'this auction has ended'),'\u{1F449} '+u+(BKN.has(r[SID])?'':'#'+(r[SID]||r[20])),''].filter((x,j)=>x||j===6)})).join('\n').trim()));
+text=rm1(inEn(()=>['\u{1F3E0} *'+L.length+(L.length>1?' auction properties':' auction property')+' for you*',''].concat(...L.map((r,i)=>{const b=bmvTxt(r),w=WALKTXT&&WALKTXT(r),ns=stOf(r)==='unsold';return [(i+1)+'. *'+pv(typeName(r))+(ok(r[3])?' \u00b7 '+pv(r[3]):'')+'*','\u{1F4CD} '+pv(r[1]),w?'\u{1F686} Below 1 KM walk to '+w:'','\u{1F4B0} '+(stOf(r)==='sold'?axFrom(r)!==num(r[7])?'Sold for '+winRm(axFrom(r)):'Reserve '+pv(r[7]):ns?'Last auction price: '+pv(r[7])+(num(r[7])>0?'\n\u{1F4C9} Estimate next price: RM '+Math.round(num(r[7])*.9).toLocaleString('en-US')+' (-10%)':''):pv(r[7]))+(b&&!ns&&stOf(r)==='active'?' ('+b+')':''),'\u{1F4C6} '+(stOf(r)==='active'?fmtDay(r[12])+(ok(r[13])?', '+r[13]:''):stOf(r)==='unsold'?'next date to be announced':'this auction has ended'),'\u{1F449} '+u+(BKN.has(r[SID])||JSRC&&JSRC.priv.has(r[SID])?'':'#'+(r[SID]||r[20])),''].filter((x,j)=>x||j===6)})).join('\n').trim()));
 track('share_click',{share_type:'fav_client',n:L.length});if(navigator.share)navigator.share({text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 function axBack(){const h=history.state||{};if(!axOn()||h.guard||h.ov||MDL||AT||document.documentElement.classList.contains('agm-open')||!favMode&&!$('q').value.trim())return false;try{history.pushState({guard:1},'')}catch(e){}if(favMode)$('favBack').click();else{$('q').value='';render()}scrollTo(0,0);axBars();return true}
 function axSprite(){const sp=document.createElement('div');sp.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'+Object.keys(AXI).map(k=>'<symbol id="axi-'+k+'" viewBox="0 0 24 24">'+AXI[k]+'</symbol>').join('')+'</svg>';document.body.appendChild(sp.firstChild)}
@@ -5011,7 +5079,7 @@ const axPick=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('change',{bubb
 function axMode(v){if(v===AXR)return;AXR=v;try{localStorage.setItem(KP+'axr',v)}catch(e){}track('agent_mode',{v});const o=$('dadOwner'),s=$('dadState'),had=o.value||s.value;
 if(v==='agent'){AXKEEP=[o.value,s.value];o.value='';s.value=''}else{[o.value,s.value]=AXKEEP}
 if(had||o.value||s.value){clearShared();render()}else{drawList();axUI()}}
-const AXG=[['loc','pin',['negeri','daerahBtn']],['prop','unit',['cat','cyNote','jenis','pegangan','szFld','cyFld','railFld']],['price','tag',['pMin','bmvFld','tdhFld']],['auc','cal',['tarikhBtn','impSel','lacaSeg','aucFld','bknFld']],['agent','agent',['bankFld','agFld']]];
+const AXG=[['loc','pin',['negeri','daerahBtn']],['prop','unit',['cat','cyNote','jenis','pegangan','szFld','cyFld','railFld']],['price','tag',['pMin','bmvFld','tdhFld']],['auc','cal',['tarikhBtn','impSel','lacaSeg','aucFld','srcFld','bknFld']],['agent','agent',['bankFld','agFld']]];
 function axSheet(){const B=document.querySelector('#sheet .sh-body'),nav=document.createElement('nav');nav.id='axGn';nav.innerHTML=AXG.map(([k,i])=>'<button type="button" data-g="'+k+'">'+axS(i)+'<span data-axi="g_'+k+'"></span><em hidden></em></button>').join('');
 nav.onclick=e=>{const b=e.target.closest('[data-g]');if(b){const s=G('axg-'+b.dataset.g);B.scrollBy({top:s.getBoundingClientRect().top-B.getBoundingClientRect().top-nav.offsetHeight-6,behavior:'smooth'})}};
 const put=AXG.map(([k,i,F])=>{const s=document.createElement('section');s.className='ax-g';s.id='axg-'+k;s.innerHTML='<h3>'+axS(i)+'<span data-axi="g_'+k+'"></span></h3><div></div>';F.forEach(f=>{const x=$(f),y=x&&(x.classList.contains('fld')||f==='cyNote'?x:x.closest('.fld'));if(y){y.dataset.f=f;s.lastElementChild.appendChild(y)}});return s});
@@ -5033,7 +5101,7 @@ G('axRole').setAttribute('aria-label',axT('role'));G('axRole').querySelectorAll(
 const S=$('sort'),so=S.selectedOptions[0],sm=G('fpSum')&&G('fpSum').lastElementChild;if(sm)sm.dataset.so=so&&!favMode&&!sharedId?' · '+so.textContent:'';
 if(!adm){const free=!favMode&&!sharedId;G('axQ').querySelectorAll('button').forEach(b=>{const t=b.dataset.x==='t',on=t?tdhFilterOn():railFilterOn();b.hidden=!on;if(!on)return;b.setAttribute('aria-pressed',String(free&&(t?tdhOnly==='any':railSelected())));b.children[1].textContent=axT('q_'+b.dataset.x);b.children[2].textContent=PBASE.filter(t?tdhHas:axNear).length.toLocaleString('en-MY')})}
 else axAdmUI();
-const g={loc:[$('negeri').value,selD.size],prop:[$('cat').value,$('jenis').value,$('pegangan').value,szR(),selY.size,railSelected()],price:[priceLo()||priceHi(),bmv,tdhSelected()],auc:[selT.size,$('impSel').value,laca,$('aucSel').value,bknSel()],agent:[$('bankSel').value,agSelected()]};
+const g={loc:[$('negeri').value,selD.size],prop:[$('cat').value,$('jenis').value,$('pegangan').value,szR(),selY.size,railSelected()],price:[priceLo()||priceHi(),bmv,tdhSelected()],auc:[selT.size,$('impSel').value,laca,$('aucSel').value,bknSel(),srcSel()],agent:[$('bankSel').value,agSelected()]};
 for(const k in g){const c=g[k].filter(Boolean).length,e=G('axGn').querySelector('[data-g="'+k+'"] em');W(e,c)}}
 function axAdmUI(){const ready=DAD.status()==='ready'&&DAD.sourceReady(),o=$('dadOwner').value,s=$('dadState').value;
 G('axOwn').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===o)));
@@ -5209,6 +5277,7 @@ if(bmv)add('bmv',tx('st_bmv',{p:bmv}));
 if(laca)add('laca',laca);
 if($('dadOwner').value)add('dadOwner',$('dadOwner').value);
 if($('dadState').value)add('dadState',tx('dad_'+$('dadState').value));
+if(srcSel())add('srcOnly',JSRC['label_'+srcSel()]);
 if(bknSel())add('bkn',tx('bkn_only'));
 if(railSelected())add('rail',tx('f_rail')+' · '+tx('rail_walk'));
 if(tdhSelected())add('tdh',tx('f_tdh')+' · '+tx('tdh_'+tdhOnly));
@@ -5457,6 +5526,7 @@ $('emptyMsg').innerHTML=esc(tx(!DAD.sourceReady()?'dad_source_error':DAD.status(
 const lbl=status==='all'?'':fpV()&&status==='active'?tx('fpv_up'):stName(status);
 const tot=status==='available'?STN.available:status==='pending'?(STN.pending||0):(cnt[status]||0);
 const on=[[$('q').value!=='','f_search'],[$('negeri').value,'f_state'],[selD.size,'f_district'],[$('cat').value,'f_cat'],[$('pegangan').value,'f_tenure'],[$('impSel').value,'f_imp'],[$('bankSel').value,'f_bank'],[$('jenis').value,'f_type'],[selT.size,'f_date'],[selY.size,'f_cy'],[priceLo()||priceHi(),'f_price'],[szR(),'f_sz'],[bmv,'f_bmv'],[laca,'LACA'],[railSelected(),'rail_walk'],[bknSel(),'bkn_only'],[tdhSelected(),'tdh_'+(tdhOnly||'any')],[agSelected(),'f_ag'],[$('dadState').value,'dad_'+$('dadState').value],[$('dadOwner').value,'dad_heading'],[NEWONLY,'f_new'],[fpOn()&&phOnly,'fp_p'],[fpOn()&&wmOnly,'fp_w']].filter(f=>f[0]).map(f=>tx(f[1]));
+if(srcSel())on.push(JSRC['label_'+srcSel()]);
 $('emptyMsg').innerHTML=tx('empty1',{s:'<b>'+esc(lbl)+'</b>'})+(on.length?' ('+esc(on.join(', '))+')':'')+'.'
 +(tot&&on.length?'<small>'+tx('empty2',{n:tot,s:esc(lbl)})+'</small>':'')
 +((status==='sold'||status==='calloff'||status==='unsold')&&selT.size?'<small>'+tx('empty3')+'</small>':'');
@@ -5471,7 +5541,7 @@ $('lastBar').hidden=!(LASTON&&a>0&&!favMode&&!sharedId);
 saveLast();
 }
 function clearShared(){if(!sharedId&&!GONE)return;sharedId=null;GONE=false;try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
-function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';szClr();bmv=0;laca='';railOnly=false;bknOnly=false;tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
+function reset(quiet){clearShared();wmOnly=false;phOnly=false;favMode=false;LASTON=false;NEWONLY=false;ls.del('last');status='available';['q','negeri','jenis','cat','pegangan','impSel','bankSel','aucSel'].forEach(k=>$(k).value='');selD.clear();selT.clear();selY.clear();tarikhToggle(false);cyToggle(false);cyFlag(false);$('daerahQ').value='';daerahOpts();$('pMin').value='';$('pMax').value='';szClr();bmv=0;laca='';railOnly=false;bknOnly=false;srcOnly='';tdhOnly='';agOnly=false;agCx=false;agWm='';agDay='';$('dadOwner').value='';$('dadState').value='';if(!quiet){paint();render()}}
 $('dadOwner').onchange=$('dadState').onchange=()=>{if(!faOn())return;clearShared();favMode=false;render();dadFilterUI()};
 $('dadRetry').onclick=dadRefresh;
 $('dadLedger').onclick=()=>dadOpenLedger($('dadOwner').value);
@@ -5512,7 +5582,7 @@ $('agCxToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agCx
 $('agToggle').onclick=()=>{if(!agHas())return;clearShared();favMode=false;agOnly=!agOnly;if(agOnly&&agCx){agCx=false;agDay=''}paint();render();track('filter_agent_tg',{on:agOnly})};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-pf]');if(b){e.preventDefault();e.stopPropagation();openPhoto(IMG+'pf/'+b.dataset.pf+'.webp',tx('fag_tdh_note'));LB.dl=b.dataset.pn||'unit';lbDl()}},true);
 $('tdhSeg').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!tdhFilterOn())return;clearShared();favMode=false;tdhOnly=tdhOnly===b.dataset.v?'':b.dataset.v;paint();render();track('filter_tdh',{on:tdhOnly||'off'})};
-$('bknToggle').onclick=()=>{if(!bknOn())return;clearShared();favMode=false;bknOnly=!bknOnly;paint();render();track('filter_bkn',{on:bknOnly})};
+$('bknToggle').onclick=()=>{if(!bknOn())return;clearShared();favMode=false;bknOnly=!bknOnly;srcOnly='';paint();render();track('filter_bkn',{on:bknOnly})};
 $('railToggle').onclick=()=>{if(!railFilterOn())return;clearShared();favMode=false;railOnly=!railOnly;paint();render();track('filter_rail',{on:railOnly})};
 document.querySelectorAll('.rs').forEach(b=>b.onclick=()=>{const all=status==='all';reset(true);if(all)status='all';paint();render()});
 $('resetInline').onclick=()=>reset();
@@ -5667,7 +5737,7 @@ if(f==='all'){reset();return}
 if(f==='q')$('q').value='';else if(f==='new')NEWONLY=false;else if(f==='negeri'){$('negeri').value='';daerahOpts()}
 else if(f==='daerah'){b.dataset.v!=null?selD.delete(b.dataset.v):selD.clear();daerahOpts()}
 else if(f==='cat'){$('cat').value='';cyFlag(false)}else if(f==='pegangan')$('pegangan').value='';else if(f==='impSel')$('impSel').value='';else if(f==='bankSel')$('bankSel').value='';else if(f==='aucSel')$('aucSel').value='';else if(f==='jenis')$('jenis').value='';else if(f==='tarikh')selT.clear();else if(f==='cy')selY.clear();
-else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='sz')szClr();else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='bkn')bknOnly=false;else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
+else if(f==='harga'){$('pMin').value='';$('pMax').value=''}else if(f==='sz')szClr();else if(f==='bmv')bmv=0;else if(f==='laca')laca='';else if(f==='rail')railOnly=false;else if(f==='bkn')bknOnly=false;else if(f==='srcOnly')srcOnly='';else if(f==='tdh')tdhOnly='';else if(f==='ag'){agOnly=false;agCx=false;agWm='';agDay=''}else if(f==='dadOwner'||f==='dadState')$(f).value='';
 paint();render()};
 $('stats').onclick=e=>{const b=e.target.closest('.stat');if(!b)return;const k=b.dataset.st;track('stats_click',{stat:k});
 if(k==='st_bmv'&&TRIAL){gtrack('premium_click',{from:'stats'});location.href=reqUrl();return}
@@ -6105,6 +6175,30 @@ if(B.units){BW=BW||new Map();for(const o of O){const e=B.units[o.sid],cur=String
 }finally{j.listings=all}
 for(const o of O){o.r[H]=o.photo;o.r[Q]=o.photos}
 return L}
+let JSRC=null;
+function srcCan(){return oldxCan()&&!!OKID&&AVIEW==='agent'}
+function srcMerge(j,b){
+if(!srcCan()||!b||b.v!==1||!b.label_bn||!b.label_lt||![b.bn,b.lt,b.review,b.listings].every(Array.isArray))return;
+const ids=new Set(j.listings.map(o=>o.id)),sids=new Set(j.listings.map(o=>o.sid)),add=[],priv=new Map(),bn=new Set(b.bn),lt=new Set(b.lt);
+const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kuala_Lumpur'});
+for(const x of b.listings){
+if(!x||!x.id||!x.sid||ids.has(x.id)||sids.has(x.sid)||x.outcome||!x.auction_date)continue;
+const day=Date.parse(x.auction_date);if(!Number.isFinite(day)||new Date(day).toLocaleDateString('sv-SE',{timeZone:'Asia/Kuala_Lumpur'})<today)continue;
+ids.add(x.id);sids.add(x.sid);priv.set(x.sid,x.party||x.bank);add.push(x)
+}
+const review=b.review.filter(x=>x&&x.ref&&(!x.date||x.date>=today));
+j.listings=j.listings.concat(add);
+JSRC={bn,lt,review,priv,label_bn:String(b.label_bn),label_lt:String(b.label_lt),as_at:String(b.as_at||'')};
+}
+async function srcLoad(j){
+JSRC=null;if(!srcCan())return;
+const key=DKEY5;
+try{const o=await fetch('agent/jaysrc.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);
+if(!o||!o.ct||o.kid!==OKID||!srcCan()||key!==DKEY5)return;
+const b=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},key,b64(o.ct))));
+if(key===DKEY5&&o.kid===OKID)srcMerge(j,b)
+}catch(e){JSRC=null}
+}
 async function loadListings(){const fetch=axFetch();if(TRIAL){const ask=f=>fetch(TRIAL_DATA+fv(f),fopt(f)),g=f=>(RTRIAL?(f?ask(true):early('t',()=>ask(false))).then(r=>r.json()):getData(f)).then(freeOpen);return g(false).catch(()=>g(true))}
 const side=p=>p.then(r=>r.ok?r.json():null).catch(()=>null);
 const hist=f=>side(fetch('vip/history.json'+fv(f),fopt(f))),info=f=>side(fetch('agent/info.json'+fv(f),fopt(f)));
@@ -6140,6 +6234,7 @@ BKN=new Set();BKNAT='';if(oldxCan()){try{const o=await fetch('agent/bank_new.jso
 const b=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},DKEY5,b64(o.ct)))),ids=new Set(j.listings.map(x=>x.id)),add=(b.listings||[]).filter(x=>x&&x.id&&x.sid&&!ids.has(x.id));
 j.listings=j.listings.concat(add);BKN=new Set(add.map(x=>x.sid));BKNI=new Map(add.filter(x=>x.bk).map(x=>[x.sid,x.bk]));BKNAT=b.as_at||'';
 for(const l in I18N)for(const k of ['bkn_only','bkn_note'])if(I18N[l][k])I18N[l][k]=I18N[l][k].replace('{p}',b.src||(l==='ms'?'laman lain':'other sites'))}}catch(x){BKN=new Set();BKNI=new Map()}}
+await srcLoad(j);
 const set2=(U,M)=>{const ok=h=>/^[0-9a-f]{20}$/.test(h);
 for(const o of j.listings){const e=o&&o.sid?U[o.sid]:null,cur=String(o&&o.photo||'');if(!e||M.has(o.sid)||!Array.isArray(e.p)||!e.p.length||!e.p.every(ok))continue;
 if(cur.startsWith('u:')&&e.p.includes(cur.slice(2))){M.set(o.sid,[o.photo,o.photos,e.w,e.d]);continue}
@@ -6634,7 +6729,7 @@ function shcPend(){try{return localStorage.getItem(KP+'shpend')||''}catch(e){ret
 function shcGet(used){if(!faOn())return;const u=used||shcPend();
 fetch('https://agent.lelongbidgroup.com/api/share-code',{method:'POST',headers:{'Content-Type':'text/plain'},cache:'no-store',keepalive:true,body:JSON.stringify({c:ACODE,d:agDevice(),u:u})})
 .then(r=>r.ok?r.json():null).then(o=>{if(!o||!o.ok||!o.code)return;if(u&&shcPend()===u){try{localStorage.removeItem(KP+'shpend')}catch(e){}}if(o.code!==u)SHC=o.code}).catch(()=>{})}
-function shcUrl(url){if(!faOn())return url;const c=SHC||shcPend();if(!c)return url;SHC='';try{localStorage.setItem(KP+'shpend',c)}catch(e){}shcGet(c);
+function shcUrl(url){if(!faOn())return url;if(typeof JSRC!=='undefined'&&JSRC&&JSRC.priv.has(url.split('#')[1]))url=url.split('#')[0];const c=SHC||shcPend();if(!c)return url;SHC='';try{localStorage.setItem(KP+'shpend',c)}catch(e){}shcGet(c);
 const i=url.indexOf('#'),b=i<0?url:url.slice(0,i),h=i<0?'':url.slice(i);return b+(b.indexOf('?')<0?'?':'&')+'c='+encodeURIComponent(c)+h}
 function keepLinkCode(){if(!LINK_CODE)return;try{if(!localStorage.getItem('lelong.code'))localStorage.setItem('lelong.code',normCode(LINK_CODE))}catch(e){}}
 function agentHelp(){const l=G('atInfoLbl');if(l){l.hidden=false;l.onclick=atReplay}const g=document.querySelector('.tgrp.ts');if(g)g.hidden=true;
