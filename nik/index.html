@@ -254,6 +254,7 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 .exp-tag.sold{background:var(--accent);color:var(--accent-fg);border-radius:10px;padding:7px 14px;font-size:1.05rem;font-weight:800;letter-spacing:.05em}
 .exp-tag.calloff{background:var(--red-bg);color:var(--red)}
 .exp-tag.unsold,.exp-tag.nonlaca{background:var(--warn-bg);color:var(--warn)}
+.unsd{background:#a84300!important;color:#fff!important}.exp-tag.unsd{border-radius:10px;padding:7px 14px;font-weight:800}.unsd b{font-size:1.05rem;letter-spacing:.05em}.unsd span{text-transform:none;letter-spacing:0}
 .unsold-note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:1rem;line-height:1.4;display:flex;flex-direction:column;gap:2px}
 .unsold-note b{display:flex;align-items:center;gap:6px}
 .pval{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}.pval-r{display:flex;justify-content:space-between;align-items:center;gap:8px}.pval-r span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.92rem;font-weight:700}.pval-r b{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
@@ -1552,12 +1553,12 @@ const loanSel=()=>'<span class="mo-s"><select class="lsel" data-loan="m" aria-la
 +RATES.map(v=>'<option value="'+v+'"'+(v===LOAN.r?' selected':'')+'>'+v+'%'+(v===4?' '+tx('mo_avg'):'')+'</option>').join('')+'</select></span>';
 const HOME_CATS=()=>[CATS[0],CATS[1],CATS[2],CATS[5]];
 const winRm=v=>'RM '+Math.round(v).toLocaleString('en-MY');
-const winOpts=(p,mv)=>{const seen=new Set([p]);let o='<option value="'+p+'">'+winRm(p)+' ('+tx('win_base')+')</option>';[2,5,10,15,20,25,30,40,50].forEach(s=>{const v=Math.round(p*(1+s/100)/1000)*1000;if(seen.has(v)||(mv&&v>mv*1.05))return;seen.add(v);o+='<option value="'+v+'">'+winRm(v)+' (+'+s+'%)</option>'});return o};
+const winOpts=(p,mv,un)=>{const seen=new Set([p]);let o='<option value="'+p+'">'+winRm(p)+' ('+(un?(LANG==='ms'?'anggaran seterusnya':'est. next price'):tx('win_base'))+')</option>';[2,5,10,15,20,25,30,40,50].forEach(s=>{const v=Math.round(p*(1+s/100)/1000)*1000;if(seen.has(v)||(mv&&v>mv*1.05))return;seen.add(v);o+='<option value="'+v+'">'+winRm(v)+' (+'+s+'%)</option>'});return o};
 const winRes=(p,w,mv,home)=>(mv?(w<mv?'<span class="w-b">'+tx('win_below',{p:Math.round((1-w/mv)*100),v:winRm(mv-w)})+'</span>':'<span class="w-o">'+tx('win_over')+'</span>'):'')+(home&&w>p?'<span class="w-u">'+tx('win_up',{v:winRm(moOf(w)-moOf(p))})+'</span>':'');
 function winPaint(b){const p=+b.dataset.p,mv=+b.dataset.mv,home=b.dataset.home==='1',w=+b.querySelector('.wsel').value||p;b.querySelector('.w-r').innerHTML=winRes(p,w,mv,home);
 const m=b.querySelector('.mo');if(m){m.dataset.p=w;m.querySelector('.mo-v').textContent=tx('mo_lbl',{v:winRm(moOf(w))});m.querySelector('.mo-l').textContent=moLine(w)}}
-function saveRow(r,ex){if(ex)return '';const p=num(r[7]);if(!p)return '';const mv=suspect(r)||locked(r[8])?0:num(r[8]),home=HOME_CATS().includes(r[21]);if(!mv&&!home)return '';
-return '<div class="save wcalc" data-p="'+p+'" data-mv="'+mv+'" data-home="'+(home?1:0)+'"><label class="w-l"><span>'+tx('win_lbl')+'</span><select class="wsel" aria-label="'+esc(tx('win_lbl'))+'">'+winOpts(p,mv)+'</select></label><div class="w-r">'+winRes(p,p,mv,home)+'</div>'
+function saveRow(r,ex){if(ex)return '';const p=estP(r);if(!p)return '';const mv=suspect(r)||locked(r[8])?0:num(r[8]),home=HOME_CATS().includes(r[21]);if(!mv&&!home)return '';
+return '<div class="save wcalc" data-p="'+p+'" data-mv="'+mv+'" data-home="'+(home?1:0)+'"><label class="w-l"><span>'+tx('win_lbl')+'</span><select class="wsel" aria-label="'+esc(tx('win_lbl'))+'">'+winOpts(p,mv,stOf(r)==='unsold')+'</select></label><div class="w-r">'+winRes(p,p,mv,home)+'</div>'
 +(home?'<details class="mo" data-p="'+p+'"><summary class="mo-v">'+tx('mo_lbl',{v:winRm(moOf(p))})+'</summary><div class="mo-b">'+loanSel()+'<small class="mo-l">'+moLine(p)+'</small><small class="mo-n">'+esc(tx('mo_note'))+'</small></div></details>':'')+'</div>'}
 function hero(r){const ph=/^[ub]:[0-9a-f]{20}$/.test(r[32]||'')?r[32]:'';const alb=ph&&PHS>=0&&Array.isArray(r[PHS])?r[PHS].filter(h=>/^[0-9a-f]{20}$/.test(h)):[];const k=artOf(r);if(!k&&!ph)return '';const m=/^https:\/\//i.test(r[4]||'')?satUrl(r[4]):'';const img='<img src="'+IMG+(ph?'tg/'+ph.slice(2):k)+'.webp" width="960" height="540" alt="" loading="lazy" decoding="async" onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')">'+heroChips(r);
 const cap='<span class="hero-cap">'+tx(ph?'hero_cap_'+ph[0]:'hero_cap')+'</span>';
@@ -1634,6 +1635,7 @@ const T0=(()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()})();
 const isExp=r=>{const d=dt(r[12]);return d>0&&d<T0};
 const OUTC={unsold:1,calloff:1,sold:1};
 const stOf=r=>r[17]==='Non-LACA'&&isExp(r)&&!OUTC[r[26]]?'nonlaca':OUTC[r[26]]?r[26]:(isExp(r)?'expired':'active');
+const estP=r=>{const p=num(r[7]);return stOf(r)==='unsold'?Math.round(p*.9):p};
 const RECENT=30*864e5;const liveUnsold=r=>stOf(r)==='unsold'&&dt(r[12])>=T0-RECENT;
 const isAvail=r=>stOf(r)==='active'||liveUnsold(r);
 const dkey=r=>{const t=dt(r[12])||9e15;return t>=T0?t:2e15-t};
@@ -1973,6 +1975,7 @@ d.querySelector('.sip-live').innerHTML=sipOut(v)}
 const unsoldNote=r=>{const p=num(r[7]);const np=p>0?'RM '+Math.round(p*0.9).toLocaleString('en-US'):'';
 return '<div class="unsold-note"><b>'+tx(r[NBU]?'unsold_tu':'unsold_t')+'</b>'+(np?'<div class="unsold-next"><span>'+tx('unsold_p')+'</span><b>'+np+'</b></div>':'')+'<small>'+tx(r[NBU]?'unsold_hu':'unsold_h')+'</small></div>'};
 const tagText=(r,st)=>st==='sold'?tx('tag_sold')+(ok(r[27])?' · '+dash(r[27]):''):st==='calloff'?tx('tag_calloff'):st==='unsold'?tx(r[NBU]?'tag_unsold_u':'tag_unsold'):st==='nonlaca'?tx('tag_nonlaca'):tx('tag_expired');
+const unsTag=(r,st,c)=>st==='unsold'&&ISAGENT?'<div class="'+c+' unsold unsd"><b>UNSOLD</b><span>'+(c==='exp-tag'?' · ':'')+esc(r[NBU]?tx('tag_unsold_u').split(' · ')[0]:(LANG==='ms'?'Tiada pembida, ':'No bidder, ')+fmtDay(r[12]))+'</span></div>':'';
 let STATS=null;function statsLine(){const el=$('stats');if(!el)return;
 if(!STATS){const av=DATA.filter(isAvail),lim=TRIAL?10:30;
 STATS={n:av.length,lim,b:av.filter(r=>(TRIAL&&/^XX%/.test(String(r[6]||'')))||(!suspect(r)&&num(r[6])>=lim)).length,w:av.filter(isNew).length}}
@@ -2579,7 +2582,7 @@ const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
 const cal=!ex&&dt(r[12])>=T0?calUrl(r):'';
 let hz=hero(r);if(i<2)hz=hz.replace('loading="lazy"','loading="eager" fetchpriority="high"');
 const onPhoto=!!(hz&&bt&&!ex);
-return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'">'+hz+(ex?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
+return '<article class="card v2'+(ex?' expired':'')+(simple?' simple':'')+(sharedId?' hl':'')+'" data-k="'+i+'" data-id="'+esc(r[20])+'">'+hz+(ex?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':unsTag(r,st,'exp-tag'))
 +kindLine(r,cn)
 +'<div class="head"><span class="num">'+(i+1)+'</span><div class="addr">'+hlAddr(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+'</div>'
 +railWalkNote(r)+priceBox(r,ex,fire,bt,onPhoto)
@@ -2596,7 +2599,7 @@ const fire=!ex&&(!/\d/.test(String(r[6]||''))||num(r[6])>=10);
 const bt=bmvTxt(r),cn=nthTxt(r),fav=FAV.has(r[20]);
 const cal=!ex&&dt(r[12])>=T0?calUrl(r):'';
 const hz=hero(r).replace('loading="lazy"','loading="eager"');
-if(ISAGENT)return '<div class="card detail'+(ex?' expired':'')+'" data-id="'+esc(r[20])+'">'+hz+(ex?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
+if(ISAGENT)return '<div class="card detail'+(ex?' expired':'')+'" data-id="'+esc(r[20])+'">'+hz+(ex?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':unsTag(r,st,'exp-tag'))
 +kindLine(r,'',true)+'<div class="head"><div class="addr">'+esc(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+'</div>'
 +railWalkNote(r)+priceBox(r,ex,fire,bt,false,true)
 +(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')
@@ -2609,7 +2612,7 @@ if(ISAGENT)return '<div class="card detail'+(ex?' expired':'')+'" data-id="'+esc
 +'<div class="acts v3">'+mapBtn(r)+favBtn(r,fav)+shareBtn(r)+'</div>'+simBtn(r)
 +'<p class="lgnote">'+tx('risk_note')+' <button type="button" class="lnk" data-legal="disc">'+tx('lg_disc')+' \u203A</button></p></div>';
 QLOCK=true;try{
-return '<div class="card detail'+(ex?' expired':'')+'" data-id="'+esc(r[20])+'">'+hz+(ex?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':'')
+return '<div class="card detail'+(ex?' expired':'')+'" data-id="'+esc(r[20])+'">'+hz+(ex?'<div class="exp-tag '+st+'">'+tagText(r,st)+'</div>':unsTag(r,st,'exp-tag'))
 +kindLine(r,'',true)+'<div class="head"><div class="addr">'+esc(r[1])+'</div>'+(TRIAL?'':'<button type="button" class="cpy" data-id="'+esc(r[20])+'" aria-label="'+esc(tx('copy_al'))+'" title="'+esc(tx('copy_al'))+'">'+CPY+'</button>')+'</div>'
 +railWalkNote(r)
 +dsec('auc',tx('sec_auction'),priceBox(r,ex,fire,bt,false,true)+(st==='unsold'&&liveUnsold(r)?unsoldNote(r):'')+whenRows(r,ex,cn,cal,true)+posBtn(r))
