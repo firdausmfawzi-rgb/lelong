@@ -317,7 +317,7 @@ html.trial #cyNote,html.trial #bmvSeg,html.trial #cyBtn,html.trial #cyPanel{disp
 #srcReviewList article{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:5px;overflow-wrap:anywhere;line-height:1.4}
 #srcReviewList small{color:var(--muted);font-size:.85rem}
 #srcReviewList span{color:var(--warn);font-size:.88rem}
-@media print{#srcWindow[open],#srcFld,.src-note{display:none!important}}
+@media print{#srcWindow[open],#srcFld,.src-note,.card:has(.src-note){display:none!important}}
 .bkn{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.4}
 .bkn-l{margin-top:6px;padding-top:6px;border-top:1px solid rgba(127,127,127,.25)}
 .exp-tag.unsold,.exp-tag.nonlaca{background:var(--warn-bg);color:var(--warn)}
@@ -3665,7 +3665,16 @@ function railSelected(){return railFilterOn()&&railOnly}
 let srcOnly='',srcCounts=null;
 function srcSel(){return JSRC&&srcCan()?srcOnly:''}
 function srcMatch(r,k){return !k||JSRC[k].has(r[SID])&&stOf(r)==='active'}
-function srcNote(r){if(!JSRC||!srcCan()||!JSRC.priv.has(r[SID]))return '';const party=JSRC.priv.get(r[SID])||r[16];return '<div class="bkn src-note">'+esc(JSRC.label_lt)+(ok(party)?' · '+esc(party):'')+'</div>'}
+function srcNote(r){
+if(!JSRC||!srcCan()||!JSRC.priv.has(r[SID]))return '';
+const s=r[SID],{party,est,sold,walk}=JSRC.priv.get(s),q=AGINFO?.get(s)?.teduh_bumi,ms=LANG==='ms';
+const parts=[JSRC.label_lt];if(ok(party))parts.push(party);
+if(q==='Y'||q==='T')parts.push(ms?'Kuota Bumi projek (TEDUH) '+(q==='Y'?'Ya':'Tidak'):'Project Bumi quota (TEDUH) '+(q==='Y'?'Yes':'No'));
+if(Number.isInteger(sold)&&sold>0)parts.push(ms?sold+' unit terjual di bangunan sama':sold+' sold in this building');
+if(Array.isArray(walk)&&walk[0]&&Number.isFinite(walk[1])&&walk[1]>0&&walk[1]<1000)parts.push(walk[0]+' · '+walk[1]+(ms?' m berjalan kaki (OSM)':' m on foot (OSM)'));
+if(typeof est==='string'&&est.trim())parts.push(est.trim());
+return '<div class="bkn src-note">'+parts.map(esc).join(' · ')+'</div>'
+}
 function srcUI(){
 const f=$('srcFld');if(!f)return;f.hidden=!srcCan()||!JSRC;if(f.hidden){srcOnly='';return}
 if(!srcCounts||srcCounts.n!==DATA.length){
@@ -3708,7 +3717,29 @@ q.oninput=show;d.querySelector('button').onclick=()=>d.close();
 d.onkeydown=e=>e.stopPropagation();d.onclose=()=>{d.remove();$('srcReview').focus({preventScroll:true})};
 show();d.showModal()
 }
+function srcDesk(){
+const privateRow=r=>!!(r&&JSRC?.priv.has(r[SID]));
+const message=()=>LANG==='ms'?'Unit ini untuk paparan pemilik sahaja.':'This listing is for the owner only.';
+const shots=axShots,share=doShare,poster=hlOpen,client=axClient,msg=favMsg;
+I18N.en.hero_cap_src='Illustration only, building photo';I18N.ms.hero_cap_src='Illustration only, gambar bangunan';
+axShots=r=>{const p=shots(r);if(privateRow(r)&&(p.k==='b'||p.k==='p'))p.k='src';return p};
+const panel=draw=>r=>privateRow(r)?'<p class="ax-mute">'+esc(message())+'</p>':draw(r);
+axShare=panel(axShare);axAds=panel(axAds);
+doShare=(kind,r,hd)=>privateRow(r)?toast(message()):share(kind,r,hd);
+const guard=send=>(r,...args)=>privateRow(r)?toast(message()):send(r,...args);
+scoreShare=guard(scoreShare);flipShare=guard(flipShare);depShare=guard(depShare);
+regShare=guard(regShare);kiraShare=guard(kiraShare);faOpen=guard(faOpen);axCopy=guard(axCopy);
+hlOpen=ai=>{
+if(!Array.isArray(ai))return poster(ai);
+const list=ai.filter(x=>!privateRow(x.r));if(list.length!==ai.length)toast(message());
+if(list.length)return poster(list)
+};
+favMsg=rows=>msg(rows.filter(r=>!privateRow(r)));
+axClient=()=>DATA.some(r=>FAV.has(r[20])&&privateRow(r))?
+toast(LANG==='ms'?'Keluarkan unit pemilik sahaja sebelum berkongsi.':'Remove owner-only listings before sharing.'):client()
+}
 if(JSRC&&srcCan()){
+if(JSRC.priv.size)srcDesk();
 $('bknFld').insertAdjacentHTML('beforebegin','<div class="fld" id="srcFld" hidden><span id="srcTitle"></span><div class="seg"><button type="button" id="srcBn" aria-pressed="false"></button><button type="button" id="srcLt" aria-pressed="false"></button><button type="button" id="srcReview" aria-haspopup="dialog"></button></div></div>');
 $('srcBn').onclick=()=>srcChoose('bn');$('srcLt').onclick=()=>srcChoose('lt');$('srcReview').onclick=srcOpen
 }
@@ -6175,27 +6206,46 @@ for(const o of O){o.r[H]=o.photo;o.r[Q]=o.photos}
 return L}
 let JSRC=null;
 function srcCan(){return oldxCan()&&!!OKID&&AVIEW==='agent'}
+function srcClear(){if(JSRC)JSRC.restore();JSRC=null}
 function srcMerge(j,b){
+srcClear();
 if(!srcCan()||!b||b.v!==1||!b.label_bn||!b.label_lt||![b.bn,b.lt,b.review,b.listings].every(Array.isArray))return;
 const ids=new Set(j.listings.map(o=>o.id)),sids=new Set(j.listings.map(o=>o.sid)),add=[],priv=new Map(),bn=new Set(b.bn),lt=new Set(b.lt);
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kuala_Lumpur'});
 for(const x of b.listings){
-if(!x||!x.id||!x.sid||ids.has(x.id)||sids.has(x.sid)||x.outcome||!x.auction_date)continue;
+if(!x||!x.id||!x.sid||!lt.has(x.sid)||ids.has(x.id)||sids.has(x.sid)||x.outcome||!x.auction_date)continue;
 const day=Date.parse(x.auction_date);if(!Number.isFinite(day)||new Date(day).toLocaleDateString('sv-SE',{timeZone:'Asia/Kuala_Lumpur'})<today)continue;
-ids.add(x.id);sids.add(x.sid);priv.set(x.sid,x.party||x.bank);add.push(x)
+ids.add(x.id);sids.add(x.sid);priv.set(x.sid,{party:x.party||x.bank,est:x.src_est,sold:x.src_sold,walk:x.src_walk});add.push(x)
 }
 const review=b.review.filter(x=>x&&x.ref&&(!x.date||x.date>=today));
-j.listings=j.listings.concat(add);
-JSRC={bn,lt,review,priv,label_bn:String(b.label_bn),label_lt:String(b.label_lt),as_at:String(b.as_at||'')};
+const base=j.listings,prevAds=ADS,prevInfo=AGINFO,merged=base.concat(add);
+let ads=ADS,info=AGINFO,at;
+for(const {sid:s} of add){
+const c=b.com?.[s],a=b.ads?.[s],v=b.info?.[s];
+if(v&&!info?.has(s)){
+if(info===prevInfo)info=new Map(prevInfo||[]);
+info.set(s,v)
+}
+if(!c||typeof c.w!=='string'||!c.b||!c.s||ads?.units?.[s])continue;
+if(!at){
+ads={...(prevAds||{pdf:b.pdf||''}),units:{...prevAds?.units},rules:[...(prevAds?.rules||[])]};
+at=new Map(ads.rules.map((w,i)=>[w,i]))
+}
+if(!at.has(c.w)){at.set(c.w,ads.rules.length);ads.rules.push(c.w)}
+ads.units[s]={...a,c:{...c,w:at.get(c.w)}}
+}
+j.listings=merged;ADS=ads;AGINFO=info;
+JSRC={bn,lt,review,priv,label_bn:String(b.label_bn),label_lt:String(b.label_lt),as_at:String(b.as_at||''),
+restore(){if(j.listings===merged)j.listings=base;if(ADS===ads)ADS=prevAds;if(AGINFO===info)AGINFO=prevInfo}};
 }
 async function srcLoad(j){
-JSRC=null;if(!srcCan())return;
+srcClear();if(!srcCan())return;
 const key=DKEY5;
 try{const o=await fetch('agent/jaysrc.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);
 if(!o||!o.ct||o.kid!==OKID||!srcCan()||key!==DKEY5)return;
 const b=JSON.parse(await gunzip(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},key,b64(o.ct))));
 if(key===DKEY5&&o.kid===OKID)srcMerge(j,b)
-}catch(e){JSRC=null}
+}catch(e){if(key===DKEY5)srcClear()}
 }
 async function loadListings(){const fetch=axFetch();if(TRIAL){const ask=f=>fetch(TRIAL_DATA+fv(f),fopt(f)),g=f=>(RTRIAL?(f?ask(true):early('t',()=>ask(false))).then(r=>r.json()):getData(f)).then(freeOpen);return g(false).catch(()=>g(true))}
 const side=p=>p.then(r=>r.ok?r.json():null).catch(()=>null);
