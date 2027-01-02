@@ -3373,6 +3373,13 @@ agvSet();
 if(AVIEW==='agent'&&!ls.get('lang')&&LANG!=='en'){LANG='en';applyI18n()}}
 function freeMode(){earlyDrop();RTRIAL=TRIAL=true;LANDING=SIP_URL.replace(/#.*$/,'');document.documentElement.classList.add('trial');
 G('trialBar').hidden=false;G('trialCta').href=reqUrl();G('trialCta').target='_blank';G('trialCta').rel='noopener';G('haveCode').hidden=false;G('haveCode').onclick=goCode;trialLocks()}
+const LO_TXT={en:['Log out','Press again to log out. You need your code to come back'],ms:['Log keluar','Tekan sekali lagi untuk log keluar. Anda perlu kod untuk masuk semula']};
+const loT=i=>(LO_TXT[LANG]||LO_TXT.en)[i];
+function logOut(b){const s=b.querySelector('span')||b;if(b.dataset.sure!=='1'){b.dataset.sure='1';s.textContent=loT(1);setTimeout(()=>{b.dataset.sure='';s.textContent=loT(0)},5000);return}
+gtrack('logout',{});for(const k of ['nmauction.code','nmauction.kdk',KP+'agv',KP+'axr',KP+'ent',KP+'shpend'])try{localStorage.removeItem(k)}catch(e){}
+if(KP==='test.')for(const k of ['test.me','test.t','test.codes'])try{localStorage.removeItem(k)}catch(e){}
+for(const k of [KP+'aview','lelong.welcome'])try{sessionStorage.removeItem(k)}catch(e){}
+location.replace(location.pathname+(KP==='test.'?'?masuk':''))}
 function goCode(){gtrack('have_code_click',{});if(RTRIAL){G('gateBack').hidden=false;G('gateBack').onclick=()=>{G('gate').hidden=true};openGate('');return}location.href=(PAID_SITE||BASE)+'?gate=1'}
 function freeShare(){freeMode();try{sessionStorage.removeItem('lelong.welcome')}catch(e){}G('haveCode').hidden=false;G('haveCode').onclick=goCode;G('gateBack').hidden=false;G('gateBack').onclick=()=>{G('gate').hidden=true};
 if(/[?&]gate=1/.test(location.search)){try{const u=new URL(location.href);u.searchParams.delete('gate');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(e){}setTimeout(()=>openGate(''),250)}start()}
@@ -3643,7 +3650,7 @@ if(k.startsWith('go:')){g.only=k.slice(3);g.dir=1;g.i=g.steps.findIndex(x=>x.ch=
 if(k==='qf'||k==='text'){atDone();if(MDL)closeModal();if(k==='qf')G('qfBtn').click();else showGuide();return true}
 return false}
 function clGuide(){if(AT)return;if(MDL)closeModal();if(!document.querySelector('#list .card')){showGuide();return}gtrack('client_guide_start',{plan:clPlan()});atMount(clSteps(),0,true)}
-function start(){if(STARTED)return;STARTED=true;agentView();showTierBadge();visitStart();G('count').textContent=tx('loading');loadListings().then(j=>{
+function start(){if(STARTED)return;STARTED=true;agentView();showTierBadge();visitStart();if(!TRIAL||REALAGENT){const b=document.createElement('button');b.type='button';b.id='logOut';b.className='btn';b.textContent=loT(0);b.onclick=()=>logOut(b);const w=document.createElement('div');w.style.cssText='order:-9;text-align:right;margin:0 0 8px';w.appendChild(b);document.querySelector('.tier-row').after(w)}G('count').textContent=tx('loading');loadListings().then(j=>{
 const t0=new Date();t0.setHours(0,0,0,0);
 const listed=o=>o.outcome||o.laca==='Non-LACA'||!(Date.parse(o.auction_date)>0&&Date.parse(o.auction_date)<t0.getTime());
 boot(j.listings.filter(listed).map(o=>FIELDS.map(f=>o[f])),j);setTimeout(()=>(window.requestIdleCallback||setTimeout)(gaLoad),1800);}).catch(()=>{G('count').textContent=tx('load_err');G('list').innerHTML=''})}
