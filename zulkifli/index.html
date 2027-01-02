@@ -161,7 +161,6 @@ button#countPh{font:inherit;font-size:.78rem;line-height:1.15;min-height:0;min-w
 .lbox-n{right:max(8px,env(safe-area-inset-right,0px))}
 .lbox-nav:hover,.lbox-nav:focus-visible{background:rgba(0,0,0,.18)}.lbox-nav:active{transform:translateY(-50%) scale(.94)}
 .hero,.hero img,.lbox,.lbox img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
-html.nopix:not(.agv) .hero img,html.nopix:not(.agv) .lbox img{filter:blur(30px) brightness(.6)}
 @media print{.hero img,.lbox img{visibility:hidden!important}}
 html.nocp body{-webkit-user-select:none;user-select:none}html.nocp :is(input,textarea,select,[contenteditable=true]){-webkit-user-select:text;user-select:text}html.nocp img:not([src^="blob:"],[src^="data:"]){-webkit-touch-callout:none}
 @media print{html.nocp:not(.prok) body>*{display:none!important}html.nocp:not(.prok) body::after{content:"Cetakan dikunci. Buka Senarai saya untuk mencetak unit pilihan. / Printing is locked. Open My list to print the units you saved."!important;display:block!important;position:static!important;padding:40px;font:600 16px/1.6 system-ui,sans-serif;color:#000;background:none}}
@@ -5431,16 +5430,10 @@ if(LB===L)lbDl(bad)}
 function lbStep(d){const n=LB.list.length;if(n<2)return;LB.i=(LB.i+d+n)%n;lbShow();track('photo_next',{})}
 function openPhoto(src,cap,list){if(G('lbox').hidden)histPush('photo');const L=Array.isArray(list)&&list.length?list:[src];LB={list:L,i:Math.max(0,L.indexOf(src)),cap:cap||''};lbShow();G('lbox').hidden=false;document.documentElement.style.overflow='hidden';track('photo_open',{n:L.length})}
 function closePhoto(fromBack){G('lbox').hidden=true;G('lboxImg').removeAttribute('src');LB={list:[],i:0,cap:''};document.documentElement.style.overflow='';if(!fromBack)histDone('photo')}
-(()=>{const H=document.documentElement,PH='.hero,.lbox';let t=0;
-const hide=ms=>{H.classList.add('nopix');clearTimeout(t);if(ms)t=setTimeout(()=>H.classList.remove('nopix'),ms)},show=()=>{clearTimeout(t);H.classList.remove('nopix')};
+(()=>{const PH='.hero,.lbox';
 document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(PH))e.preventDefault()},true);
 document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest(PH))e.preventDefault()},true);
-document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();
-if(k==='printscreen'||((e.metaKey||e.ctrlKey)&&e.shiftKey&&/^[345s]$/.test(k)))hide(4000);
-if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&k==='s')e.preventDefault()},true);
-document.addEventListener('keyup',e=>{if(e.key==='PrintScreen')hide(4000)},true);
-addEventListener('blur',()=>hide());addEventListener('focus',show);
-document.addEventListener('visibilitychange',()=>{document.hidden?hide():show()})})();
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key||'').toLowerCase()==='s')e.preventDefault()},true)})();
 let CPN={},CPT=0,CPS=0;
 function cpTell(w){CPN[w]=Math.min((CPN[w]||0)+1,5);clearTimeout(CPT);CPT=setTimeout(()=>{const n=CPN;CPN={};if(!BGCID||CPS>=20)return;CPS++;
 fetch(BG_API+'/c',{method:'POST',mode:'cors',cache:'no-store',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:ISAGENT?'a':TIER==='sip'?'v':'p',c:BGCID,d:bgDev(),w:n,b:BGPASS})}).catch(()=>{})},1200)}
@@ -5799,7 +5792,7 @@ function entPut(id,e){try{let m=JSON.parse(localStorage.getItem(KP+'ent')||'null
 const ks=Object.keys(m.m);while(ks.length>4)delete m.m[ks.shift()];localStorage.setItem(KP+'ent',JSON.stringify(m))}catch(x){}}
 function entDrop(){try{localStorage.removeItem(KP+'ent')}catch(e){}}
 async function liveCode(n,k,id){LIVE_ERR=false;try{const own=String(KP||'').replace(/\.$/,'');
-const r=await fetch('https://agent.lelongbidgroup.com/api/code',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',
+const r=await fetch('https://agent.lelongbidgroup.com/api/code',{method:'POST',headers:BGPASS?{'Content-Type':'application/json','X-Lelong-Bot':BGPASS}:{'Content-Type':'application/json'},cache:'no-store',
 body:JSON.stringify({c:n,i:id||'',s:own==='lelong'?'':own,salt:k.salt,iter:k.iter,kid:ACCESS.kid||''})});
 if(r.status===404||r.status===400)return {found:false};if(!r.ok){LIVE_ERR=true;return null}return await r.json()}catch(e){LIVE_ERR=true;return null}}
 let DKEY4=null,FKID='';const FK=kid=>DKEY4&&kid===FKID?DKEY4:kid===ACCESS.akid?DKEY3:null;
@@ -6048,7 +6041,6 @@ swap(pb,LANG==='ms'?'Tekan \u201C'+pw+'\u201D untuk menampal kod akses yang anda
 gtrack('gate_paste_spot',{})}
 function shareGate(){if((location.hash||'').length<2||!/[?&]reg=1(&|$)/.test(location.search))return;let had='';try{had=localStorage.getItem('lelong.hadcode')||''}catch(e){}if(had)return;
 setTimeout(()=>{openGate('gate_share');gtrack('shared_code_ask',{})},300)}
-const AGL=/^(lelong|stg|maple)\.$/.test(KP);
 function codeSwitch(){gtrack('agent_login_click',{});if(KP==='test.'){let me='';try{me=localStorage.getItem('test.me')||''}catch(e){}location.href=location.pathname+(me?'':'?masuk');return}
 const b=G('gateBack'),p=document.querySelector('#gate [data-i18n="gate_p"]');SWITCH=true;if(p)p.dataset.i18n='gate_ag';b.dataset.i18n='gate_list';b.hidden=false;b.onclick=()=>{SWITCH=false;WAITGEN++;GATE_BUSY=false;G('gate').hidden=true};applyI18n();G('gateCode').value='';openGate('')}
 function goCode(){gtrack('have_code_click',{});if(RTRIAL){G('gateBack').hidden=false;G('gateBack').onclick=()=>{G('gate').hidden=true};openGate('');return}location.href=(PAID_SITE||BASE)+'?gate=1'+(FROMPROSES?'&dari=proses&lang='+LANG+'&t='+Date.now().toString(36):'')}
@@ -6350,7 +6342,7 @@ const ln=k=>'<a class="agm-i" id="cgm_'+k+'">'+cgmSvg(k)+'<span data-cgm="'+k+'"
 const seg=(k,x)=>'<div class="agm-row"><span data-cgm="'+k+'"></span><div class="agm-seg" role="group">'+x+'</div></div>',sz=(v,t)=>'<button type="button" data-s="'+v+'">'+t+'</button>';
 p.innerHTML='<div class="agm-h"><h2 id="cgmT" data-cgm="menu"></h2><button type="button" class="agm-x" data-cgm-go="x">\u2715</button></div><div class="agm-b">'
 +(REALAGENT?'<section class="agm-s cgm-va"><h3 data-cgm="view"></h3><p id="cgmViewing"></p><div class="agm-seg" id="cgmView"></div></section>':'')
-+sec('',(TRIAL?it('code','key'):'')+it('list','list','<em id="cgmFavN"></em>')+it('share','share')+(!AGL||TRIAL||REALAGENT?'':it('login','key')))
++sec('',(TRIAL?it('code','key'):'')+it('list','list','<em id="cgmFavN"></em>')+it('share','share')+(TRIAL||REALAGENT?'':it('login','key')))
 +sec('help',it('guide','help')+it('status','tag')+ln('call')+ln('wa'))
 +sec('set',seg('lang','<button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ms" lang="ms">BM</button>')+seg('size',sz('','A')+sz('l','A+')+sz('xl','A++'))+it('theme','moon'))
 +sec('legal',it('privacy','doc')+it('terms','doc'))+'</div>';
