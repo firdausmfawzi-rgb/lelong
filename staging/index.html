@@ -6358,6 +6358,7 @@ swap(pb,LANG==='ms'?'Tekan \u201C'+pw+'\u201D untuk menampal kod akses yang anda
 gtrack('gate_paste_spot',{})}
 function shareGate(){if((location.hash||'').length<2||!/[?&]reg=1(&|$)/.test(location.search))return;let had='';try{had=localStorage.getItem('lelong.hadcode')||''}catch(e){}if(had)return;
 setTimeout(()=>{openGate('gate_share');gtrack('shared_code_ask',{})},300)}
+const AGL=/^(lelong|stg|maple)\.$/.test(KP);
 function codeSwitch(){gtrack('agent_login_click',{});if(KP==='test.'){let me='';try{me=localStorage.getItem('test.me')||''}catch(e){}location.href=location.pathname+(me?'':'?masuk');return}
 const b=G('gateBack'),p=document.querySelector('#gate [data-i18n="gate_p"]');SWITCH=true;if(p)p.dataset.i18n='gate_ag';b.dataset.i18n='gate_list';b.hidden=false;b.onclick=()=>{SWITCH=false;WAITGEN++;GATE_BUSY=false;G('gate').hidden=true};applyI18n();G('gateCode').value='';openGate('')}
 function goCode(){gtrack('have_code_click',{});if(RTRIAL){G('gateBack').hidden=false;G('gateBack').onclick=()=>{G('gate').hidden=true};openGate('');return}location.href=(PAID_SITE||BASE)+'?gate=1'+(FROMPROSES?'&dari=proses&lang='+LANG+'&t='+Date.now().toString(36):'')}
@@ -6659,7 +6660,7 @@ const ln=k=>'<a class="agm-i" id="cgm_'+k+'">'+cgmSvg(k)+'<span data-cgm="'+k+'"
 const seg=(k,x)=>'<div class="agm-row"><span data-cgm="'+k+'"></span><div class="agm-seg" role="group">'+x+'</div></div>',sz=(v,t)=>'<button type="button" data-s="'+v+'">'+t+'</button>';
 p.innerHTML='<div class="agm-h"><h2 id="cgmT" data-cgm="menu"></h2><button type="button" class="agm-x" data-cgm-go="x">\u2715</button></div><div class="agm-b">'
 +(REALAGENT?'<section class="agm-s cgm-va"><h3 data-cgm="view"></h3><p id="cgmViewing"></p><div class="agm-seg" id="cgmView"></div></section>':'')
-+sec('',(TRIAL?it('code','key'):'')+it('list','list','<em id="cgmFavN"></em>')+it('share','share')+(TRIAL||REALAGENT?'':it('login','key')))
++sec('',(TRIAL?it('code','key'):'')+it('list','list','<em id="cgmFavN"></em>')+it('share','share')+(!AGL||TRIAL||REALAGENT?'':it('login','key')))
 +sec('help',it('guide','help')+it('status','tag')+ln('call')+ln('wa'))
 +sec('set',seg('lang','<button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ms" lang="ms">BM</button>')+seg('size',sz('','A')+sz('l','A+')+sz('xl','A++'))+it('theme','moon'))
 +sec('legal',it('privacy','doc')+it('terms','doc'))+'</div>';
